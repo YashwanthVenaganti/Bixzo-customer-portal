@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#170008"/>
+      <stop offset=".48" stop-color="#4b071b"/>
+      <stop offset="1" stop-color="#120006"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#9b3150" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#2b0010" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0a6"/>
+      <stop offset=".35" stop-color="#d8a747"/>
+      <stop offset=".7" stop-color="#9a6424"/>
+      <stop offset="1" stop-color="#f4d47b"/>
+    </linearGradient>
+    <linearGradient id="basket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c1832"/>
+      <stop offset=".45" stop-color="#3a0718"/>
+      <stop offset="1" stop-color="#170008"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d170e"/>
+      <stop offset=".45" stop-color="#d34b21"/>
+      <stop offset=".75" stop-color="#8c160e"/>
+      <stop offset="1" stop-color="#39070b"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5d9a1"/>
+      <stop offset="1" stop-color="#b87942"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 4H18 M0 13H18" stroke="#d18a4a" stroke-opacity=".28" stroke-width="3"/>
+      <path d="M4 0V18 M13 0V18" stroke="#160008" stroke-opacity=".5" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <!-- Dramatic burgundy fabric backdrop -->
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <ellipse cx="300" cy="370" rx="330" ry="390" fill="url(#glow)"/>
+  <path d="M-30 95C110 20 170 165 285 88S480 8 640 115" fill="none" stroke="#9d3a53" stroke-opacity=".22" stroke-width="38"/>
+  <path d="M-35 760C105 680 170 850 310 770S490 680 635 790" fill="none" stroke="#a43c57" stroke-opacity=".2" stroke-width="54"/>
+
+  <!-- Satin gold ribbon looping behind the hamper -->
+  <path d="M-35 210C80 55 150 50 240 160C330 270 390 245 500 95C555 20 615 50 642 110"
+        fill="none" stroke="#4b250f" stroke-width="38" opacity=".75"/>
+  <path d="M-35 194C80 39 150 34 240 144C330 254 390 229 500 79C555 4 615 34 642 94"
+        fill="none" stroke="url(#gold)" stroke-width="22"/>
+  <path d="M-35 194C80 39 150 34 240 144C330 254 390 229 500 79C555 4 615 34 642 94"
+        fill="none" stroke="#fff0b3" stroke-opacity=".55" stroke-width="3"/>
+
+  <!-- Shadow under hamper -->
+  <ellipse cx="304" cy="685" rx="270" ry="75" fill="#050003" opacity=".7" filter="url(#shadow)"/>
+
+  <!-- Open luxury hamper base -->
+  <path d="M62 340L535 310L570 650Q565 700 510 716L104 700Q48 688 42 640Z"
+        fill="url(#basket)" stroke="#d39a4c" stroke-width="9"/>
+  <path d="M62 340L535 310L570 650Q565 700 510 716L104 700Q48 688 42 640Z"
+        fill="url(#weave)" opacity=".5"/>
+  <path d="M62 340L535 310L570 380L45 410Z" fill="#a52c48" stroke="#e1b35d" stroke-width="7"/>
+  <path d="M77 365L520 337" stroke="#f4d58a" stroke-width="5" opacity=".8"/>
+  <path d="M70 405L540 380" stroke="#170008" stroke-width="8" opacity=".8"/>
+
+  <!-- Snack bed -->
+  <path d="M78 350L515 327L535 510L82 535Z" fill="#25100c" opacity=".85"/>
+
+  <!-- Left: stacked gourmet sandwich triangles -->
+  <g stroke="#6a351b" stroke-width="5" stroke-linejoin="round">
+    <path d="M86 355L157 250L219 365Z" fill="#d79a54"/>
+    <path d="M96 345L157 267L207 357Z" fill="#f2d7a0"/>
+    <path d="M108 337L157 282L195 350Z" fill="#4e8b55"/>
+    <path d="M117 328L157 290L185 344Z" fill="#b43e32"/>
+    <path d="M143 372L207 268L269 379Z" fill="#d9a05b"/>
+    <path d="M153 365L207 285L257 370Z" fill="#f4dfb0"/>
+    <path d="M164 356L207 299L245 364Z" fill="#47784b"/>
+  </g>
+
+  <!-- Top center: truffle cluster -->
+  <g>
+    <g fill="#2d1717" stroke="#b78a5a" stroke-width="3">
+      <circle cx="268" cy="270" r="31"/><circle cx="321" cy="256" r="27"/>
+      <circle cx="365" cy="285" r="30"/><circle cx="300" cy="319" r="29"/>
+      <circle cx="352" cy="337" r="25"/><circle cx="248" cy="328" r="24"/>
+    </g>
+    <g fill="#d8c7b0" opacity=".8">
+      <circle cx="258" cy="260" r="3"/><circle cx="275" cy="278" r="3"/><circle cx="320" cy="246" r="3"/>
+      <circle cx="333" cy="264" r="3"/><circle cx="359" cy="274" r="3"/><circle cx="371" cy="293" r="3"/>
+      <circle cx="291" cy="310" r="3"/><circle cx="310" cy="326" r="3"/><circle cx="346" cy="330" r="3"/>
+      <circle cx="240" cy="321" r="3"/><circle cx="257" cy="339" r="3"/>
+    </g>
+  </g>
+
+  <!-- Right: roasted nuts in small gold-rimmed bowl -->
+  <ellipse cx="468" cy="305" rx="65" ry="49" fill="#8c4a1c" stroke="#e5bd70" stroke-width="6"/>
+  <ellipse cx="468" cy="294" rx="56" ry="36" fill="#b96b24"/>
+  <g fill="#d58a35" stroke="#6b3515" stroke-width="2">
+    <ellipse cx="432" cy="286" rx="13" ry="8" transform="rotate(25 432 286)"/>
+    <ellipse cx="458" cy="276" rx="14" ry="8" transform="rotate(-20 458 276)"/>
+    <ellipse cx="483" cy="288" rx="14" ry="8" transform="rotate(35 483 288)"/>
+    <ellipse cx="506" cy="279" rx="13" ry="8" transform="rotate(-30 506 279)"/>
+    <ellipse cx="447" cy="307" rx="14" ry="8" transform="rotate(-10 447 307)"/>
+    <ellipse cx="476" cy="312" rx="13" ry="8" transform="rotate(22 476 312)"/>
+    <ellipse cx="501" cy="306" rx="14" ry="8" transform="rotate(-18 501 306)"/>
+  </g>
+
+  <!-- Two artisan drink bottles -->
+  <g transform="rotate(-12 143 485)">
+    <rect x="113" y="420" width="58" height="155" rx="22" fill="url(#glass)" stroke="#e4bd70" stroke-width="5"/>
+    <rect x="127" y="395" width="30" height="38" rx="7" fill="#d8b66e"/>
+    <rect x="121" y="472" width="42" height="48" rx="5" fill="#f4d9a5" opacity=".92"/>
+    <path d="M128 483H156" stroke="#7a1c21" stroke-width="4"/>
+  </g>
+  <g transform="rotate(13 458 465)">
+    <rect x="429" y="395" width="58" height="160" rx="22" fill="#a51c27" stroke="#e4bd70" stroke-width="5"/>
+    <rect x="443" y="370" width="30" height="38" rx="7" fill="#d8b66e"/>
+    <rect x="437" y="448" width="42" height="49" rx="5" fill="#f4d9a5" opacity=".92"/>
+    <path d="M444 460H472" stroke="#7a1c21" stroke-width="4"/>
+  </g>
+
+  <!-- Cookies and savory bites -->
+  <g>
+    <g fill="#8a4b2b" stroke="#d39a5c" stroke-width="4">
+      <circle cx="230" cy="443" r="27"/><circle cx="282" cy="455" r="25"/>
+      <circle cx="335" cy="438" r="28"/><circle cx="380" cy="458" r="24"/>
+    </g>
+    <g fill="#f0c27c">
+      <circle cx="220" cy="436" r="4"/><circle cx="239" cy="450" r="4"/><circle cx="276" cy="446" r="4"/>
+      <circle cx="291" cy="462" r="4"/><circle cx="326" cy="430" r="4"/><circle cx="345" cy="446" r="4"/>
+      <circle cx="374" cy="451" r="4"/><circle cx="388" cy="465" r="4"/>
+    </g>
+  </g>
+
+  <!-- Mini pinwheel wraps -->
+  <g stroke="#e7c58a" stroke-width="4">
+    <circle cx="235" cy="555" r="35" fill="#e8c58b"/>
+    <circle cx="235" cy="555" r="25" fill="#47794b"/>
+    <circle cx="235" cy="555" r="15" fill="#d95b3d"/>
+    <circle cx="235" cy="555" r="6" fill="#f4dfb3"/>
+    <circle cx="320" cy="558" r="35" fill="#e8c58b"/>
+    <circle cx="320" cy="558" r="25" fill="#47794b"/>
+    <circle cx="320" cy="558" r="15" fill="#d95b3d"/>
+    <circle cx="320" cy="558" r="6" fill="#f4dfb3"/>
+  </g>
+
+  <!-- Fruit and chocolates -->
+  <g>
+    <circle cx="405" cy="560" r="22" fill="#d94a36" stroke="#f0c57d" stroke-width="4"/>
+    <circle cx="457" cy="580" r="20" fill="#75a64a" stroke="#f0c57d" stroke-width="4"/>
+    <circle cx="500" cy="548" r="18" fill="#dca23c" stroke="#f0c57d" stroke-width="4"/>
+    <rect x="365" y="590" width="36" height="28" rx="7" fill="#4b1c18" stroke="#d7a75a" stroke-width="3"/>
+    <rect x="413" y="615" width="34" height="26" rx="7" fill="#6c2d24" stroke="#d7a75a" stroke-width="3"/>
+  </g>
+
+  <!-- Front decorative ribbon -->
+  <path d="M-30 790C90 710 140 790 205 825C280 865 340 825 410 775C500 710 565 760 635 815"
+        fill="none" stroke="#6c3a17" stroke-width="42" opacity=".9"/>
+  <path d="M-30 772C90 692 140 772 205 807C280 847 340 807 410 757C500 692 565 742 635 797"
+        fill="none" stroke="url(#gold)" stroke-width="25"/>
+  <path d="M-30 772C90 692 140 772 205 807C280 847 340 807 410 757C500 692 565 742 635 797"
+        fill="none" stroke="#fff1b4" stroke-opacity=".5" stroke-width="3"/>
+
+  <!-- Ribbon bow on lower right -->
+  <path d="M455 782C390 720 395 685 455 700C505 712 514 760 485 790Z" fill="url(#gold)" stroke="#8d5b24" stroke-width="5"/>
+  <path d="M478 786C540 705 588 710 576 770C568 815 520 823 478 786Z" fill="url(#gold)" stroke="#8d5b24" stroke-width="5"/>
+  <path d="M470 785L435 875L485 836L510 890L502 790Z" fill="url(#gold)" stroke="#8d5b24" stroke-width="5"/>
+  <circle cx="478" cy="785" r="17" fill="#f4d47b" stroke="#8d5b24" stroke-width="4"/>
+
+  <!-- Fine highlights -->
+  <path d="M42 640Q60 695 112 696L510 710" fill="none" stroke="#e2b86c" stroke-width="4" opacity=".7"/>
+  <path d="M72 351L535 320" stroke="#ffe2a0" stroke-width="3" opacity=".65"/>
+</svg>

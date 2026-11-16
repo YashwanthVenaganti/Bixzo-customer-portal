@@ -1,0 +1,793 @@
+
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+import {
+  Box,
+  Container,
+  Grid,
+  Typography,
+  TextField,
+  Button,
+  IconButton,
+  InputAdornment,
+  Checkbox,
+  FormControlLabel,
+  Alert,
+  CircularProgress,
+  LinearProgress,
+} from "@mui/material";
+
+import {
+  Visibility,
+  VisibilityOff,
+  Restaurant,
+} from "@mui/icons-material";
+
+const textFieldStyles = {
+  "& .MuiOutlinedInput-root": {
+    height: { xs: "42px", sm: "40px" },
+    borderRadius: "8px",
+    backgroundColor: "rgba(20, 0, 5, 0.18)",
+    color: "#FFFFFF",
+    fontFamily: "Delight, sans-serif",
+    fontSize: "12px",
+    transition: "background-color 0.2s ease, border-color 0.2s ease",
+
+    "& fieldset": {
+      borderColor: "rgba(255,255,255,0.22)",
+      borderWidth: "1px",
+    },
+
+    "&:hover": {
+      backgroundColor: "#76000A",
+      "& fieldset": {
+        borderColor: "#76000A",
+      },
+    },
+
+    "&.Mui-focused": {
+      backgroundColor: "#76000A",
+      "& fieldset": {
+        borderColor: "#76000A",
+        borderWidth: "1px",
+      },
+    },
+  },
+
+  "& .MuiOutlinedInput-input": {
+    padding: "8px !important",
+    fontFamily: "Delight, sans-serif",
+    fontWeight: 400,
+    fontSize: "12px",
+    lineHeight: "100%",
+    color: "#FFFFFF",
+
+    "&::placeholder": {
+      color: "rgba(255,255,255,0.75)",
+      opacity: 1,
+      fontFamily: "Delight, sans-serif",
+      fontWeight: 400,
+      fontSize: "12px",
+      padding: "8px !important",
+    },
+  },
+
+  "& .MuiInputAdornment-root": {
+    marginRight: "8px",
+  },
+};
+
+
+const defaultTypographyStyles = {
+  fontFamily: "Delight, sans-serif",
+  fontWeight: 400,
+  fontStyle: "normal",
+  fontSize: "16px",
+  lineHeight: "100%",
+  letterSpacing: "0%",
+};
+
+export default function RegistrationPage() {
+  const router = useRouter();
+
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+    agreeTerms: false,
+    subscribeNewsletter: true,
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
+  const calculatePasswordStrength = (pass) => {
+    if (!pass) return { score: 0, label: "", color: "" };
+
+    let score = 0;
+
+    if (pass.length >= 8) score += 25;
+    if (/[A-Z]/.test(pass)) score += 25;
+    if (/[0-9]/.test(pass)) score += 25;
+    if (/[^A-Za-z0-9]/.test(pass)) score += 25;
+
+    if (score <= 25)
+      return { score, label: "Weak", color: "#f44336" };
+
+    if (score <= 50)
+      return { score, label: "Fair", color: "#ff9800" };
+
+    if (score <= 75)
+      return { score, label: "Good", color: "#DFB574" };
+
+    return { score, label: "Strong & Secure", color: "#4caf50" };
+  };
+
+  const strength = calculatePasswordStrength(formData.password);
+
+  const handleChange = (e) => {
+    const { name, value, checked, type } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+
+    if (errorMsg) setErrorMsg("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setErrorMsg("");
+    setSuccessMsg("");
+
+    if (!formData.fullName.trim()) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
+    if (!formData.phone.trim()) {
+      setErrorMsg("Please enter your phone number.");
+      return;
+    }
+
+    if (!formData.email.trim() || !formData.email.includes("@")) {
+      setErrorMsg("Please provide a valid email address.");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setErrorMsg("Password should be at least 6 characters long.");
+      return;
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      setErrorMsg("Passwords do not match. Please re-enter.");
+      return;
+    }
+
+    if (!formData.agreeTerms) {
+      setErrorMsg("Please agree to the Terms & Conditions and Privacy Policy.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      // Replace this simulated request with your registration API.
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      if (typeof window !== "undefined") {
+        localStorage.setItem(
+          "bixzo_auth_token",
+          "bixzo_registered_jwt_" + Date.now()
+        );
+
+        localStorage.setItem(
+          "bixzo_user",
+          JSON.stringify({
+            username: formData.fullName,
+            email: formData.email,
+            phone: formData.phone,
+            role: "vip_member",
+          })
+        );
+      }
+
+      setSuccessMsg("Account created successfully! Welcome to Bixzo.");
+
+      setTimeout(() => {
+        router.push("/login");
+      }, 1500);
+    } catch (err) {
+      setErrorMsg(
+        err.message || "Registration failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const labelStyles = {
+    fontFamily: "Delight, sans-serif",
+    fontSize: "11px",
+    fontWeight: 400,
+    color: "#FFFFFF",
+    mb: "4px !important",
+  };
+
+  return (
+    <Box
+      sx={{
+        minHeight: "100vh",
+        width: "100%",
+        backgroundColor: "#FFF5F5",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+        py: { xs: "24px !important", md: "16px !important" },
+        px: {
+          xs: "0px !important",
+          sm: "20px !important",
+
+        },
+      }}
+    >
+      <Container
+        maxWidth={false}
+        sx={{
+          width: "100%",
+          p: { xs: "4px !important", md: "32px !important" },
+        }}
+      >
+        <Grid
+          container
+          spacing={{ xs: 0, md: 6 }}
+          alignItems="stretch"
+        >
+
+          <Grid size={{ xs: 0, md: 6 }}>
+            <Box
+              sx={{
+                width: "100%",
+                height: {
+                  xs: "300px",
+                  sm: "550px",
+
+                },
+                minHeight: { md: "550px" },
+                borderRadius: "14px",
+                overflow: "hidden",
+                position: "relative",
+
+                
+                backgroundImage: `
+                  url('/register-bg.svg')
+                `,
+                backgroundSize: "auto, cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "repeat, no-repeat",
+
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                p: { xs: 1.5, sm: 2 },
+              }}
+            >
+              
+              <Box
+                component="img"
+                src="/register.svg"
+                alt="Friends enjoying food"
+                sx={{
+                  width: "100%",
+                  height: { xs: "100%", md: "86%" },
+                  maxHeight: { md: "500px" },
+                  objectFit: "cover",
+                  objectPosition: "center",
+                  display: "block",
+                  borderRadius: "14px",
+                  position: "relative",
+                  zIndex: 1,
+                }}
+              />
+            </Box>
+          </Grid>
+
+         
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Box
+              sx={{
+                width: "100%",
+                maxWidth: { xs: "100%", md: "550px" },
+                height: "auto",
+                minHeight: { xs: "auto", md: "650px" },
+                mx: "auto",
+                borderRadius: "14px",
+                overflow: "hidden",
+                position: "relative",
+
+                backgroundImage: `
+                  linear-gradient(
+                    135deg,
+                    rgba(45, 0, 9, 0.96),
+                    rgba(83, 0, 20, 0.96),
+                    rgba(35, 0, 8, 0.98)
+                  ),
+                  url('/registration-form-bg.png')
+                `,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+
+                px: {
+                  xs: "20px !important",
+                  sm: "28px !important",
+                  md: "32px !important",
+                },
+                py: {
+                  xs: "24px !important",
+                  sm: "26px !important",
+                  md: "24px !important",
+                },
+
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+              }}
+            >
+              
+              <Box sx={{ mb: { xs: 2, md: 2.5 } }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    mb: 1.5,
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: "22px",
+                      height: "22px",
+                      borderRadius: "50%",
+                      backgroundColor: "#850015",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      mb: "20px !important"
+                    }}
+                  >
+                    <Restaurant
+                      sx={{
+                        color: "#FFFFFF",
+                        fontSize: "13px",
+                      }}
+                    />
+                  </Box>
+
+                  <Typography
+                    sx={{
+                      fontFamily: "Delight, sans-serif",
+                      fontSize: "16px",
+                      fontWeight: 400,
+                      fontStyle: "normal",
+                      lineHeight: "100%",
+                      letterSpacing: "0%",
+                      color: "#FFFFFF",
+                      mb: "20px !important"
+                    }}
+                  >
+                    Create Your Account
+                  </Typography>
+                </Box>
+
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontFamily: "Alga, serif",
+                    fontSize: {
+                      xs: "32px",
+                      sm: "40px",
+                      md: "52px",
+
+                    },
+                    fontWeight: 400,
+                    fontStyle: "normal",
+                    lineHeight: "100%",
+                    letterSpacing: "0%",
+                    color: "#FFFFFF",
+                    textTransform: "uppercase",
+                    mb: "8px !important",
+                  }}
+                >
+                  LET&apos;S GET STARTED!
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: "Delight, sans-serif",
+                    fontSize: "14px",
+                    fontWeight: 300,
+                    fontStyle: "normal",
+                    lineHeight: "100%",
+                    letterSpacing: "0%",
+                    color: "rgba(255,255,255,0.7)",
+                    maxWidth: "100%",
+                    mb: "30px !important"
+                  }}
+                >
+                  Join us today by setting up your account and enjoy a
+                  seamless, personalized experience with easy access to all
+                  our services and features.
+                </Typography>
+              </Box>
+
+              
+              {errorMsg && (
+                <Alert
+                  severity="error"
+                  sx={{
+                    mb: 1.5,
+                    py: 0,
+                    backgroundColor: "rgba(211,47,47,0.15)",
+                    color: "#FFFFFF",
+                    fontSize: "11px",
+                  }}
+                >
+                  {errorMsg}
+                </Alert>
+              )}
+
+         
+              {successMsg && (
+                <Alert
+                  severity="success"
+                  sx={{
+                    mb: 1.5,
+                    py: 0,
+                    fontSize: "11px",
+                  }}
+                >
+                  {successMsg}
+                </Alert>
+              )}
+
+ 
+              <Box
+                component="form"
+                onSubmit={handleSubmit}
+                noValidate
+                sx={{
+                  width: "100%",
+                }}
+              >
+             
+                <Box sx={{ mb: "9px !important" }}>
+                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                    Full Name
+                  </Typography>
+
+                  <TextField
+                    fullWidth
+                    name="fullName"
+                    value={formData.fullName}
+                    onChange={handleChange}
+                    placeholder="ex: john marcus"
+                    required
+                    sx={textFieldStyles}
+                  />
+                </Box>
+
+                
+                <Box sx={{ mb: "9px !important" }}>
+                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                    Phone Number
+                  </Typography>
+
+                  <TextField
+                    fullWidth
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="ex: +91 00023442"
+                    required
+                    sx={textFieldStyles}
+                  />
+                </Box>
+
+               
+                <Box sx={{ mb: "9px !important" }}>
+                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                    Email Address
+                  </Typography>
+
+                  <TextField
+                    fullWidth
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="ex: john@gmail.com"
+                    required
+                    sx={textFieldStyles}
+                  />
+                </Box>
+
+              
+                <Box sx={{ mb: "9px !important" }}>
+                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                    Password
+                  </Typography>
+
+                  <TextField
+                    fullWidth
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="Ex: ABCD@1234"
+                    required
+                    sx={textFieldStyles}
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              onClick={() => setShowPassword((prev) => !prev)}
+                              edge="end"
+                              size="small"
+                              aria-label="Toggle password visibility"
+                              sx={{
+                                color: "rgba(255,255,255,0.7)",
+                                padding: "6px",
+                                mr: "2px",
+                              }}
+                            >
+                              {showPassword ? (
+                                <VisibilityOff sx={{ fontSize: 16 }} />
+                              ) : (
+                                <Visibility sx={{ fontSize: 16 }} />
+                              )}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+
+               
+                  {formData.password && (
+                    <Box sx={{ mt: 0.75 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          mb: 0.4,
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            ...defaultTypographyStyles,
+                            color: "rgba(255,255,255,0.65)",
+                          }}
+                        >
+                          Password Strength
+                        </Typography>
+
+                        <Typography
+                          sx={{
+                            ...defaultTypographyStyles,
+                            color: strength.color,
+                          }}
+                        >
+                          {strength.label}
+                        </Typography>
+                      </Box>
+
+                      <LinearProgress
+                        variant="determinate"
+                        value={strength.score}
+                        sx={{
+                          height: 4,
+                          borderRadius: 3,
+                          backgroundColor: "rgba(255,255,255,0.15)",
+                          "& .MuiLinearProgress-bar": {
+                            backgroundColor: strength.color,
+                          },
+                        }}
+                      />
+                    </Box>
+                  )}
+                </Box>
+
+                
+                <Box sx={{ mb: "9px !important" }}>
+                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                    Confirm Password
+                  </Typography>
+
+                  <TextField
+                    fullWidth
+                    name="confirmPassword"
+                    type={showConfirmPassword ? "text" : "password"}
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    placeholder="Ex: ABCD@1234"
+                    required
+                    sx={textFieldStyles}
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <IconButton
+                              onClick={() => setShowConfirmPassword((prev) => !prev)}
+                              edge="end"
+                              size="small"
+                              aria-label="Toggle confirm password visibility"
+                              sx={{
+                                color: "rgba(255,255,255,0.7)",
+                                padding: "6px",
+                                mr: "2px",
+                              }}
+                            >
+                              {showConfirmPassword ? (
+                                <VisibilityOff sx={{ fontSize: 16 }} />
+                              ) : (
+                                <Visibility sx={{ fontSize: 16 }} />
+                              )}
+                            </IconButton>
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+                </Box>
+
+                {/* Terms and Conditions */}
+                <FormControlLabel
+                  sx={{
+                    ml: "-5px !important",
+                    mt: "1px !importannt",
+                   mb: { xs: "12px !important", md: "16px !important" },
+                    alignItems: "center",
+                    "& .MuiFormControlLabel-label": {
+                      ...defaultTypographyStyles,
+                      fontSize: {
+                        xs: "12px",
+                        sm: "14px",
+                        md: "16px",
+                      },
+                      color: "#FFFFFF",
+                    },
+                  }}
+                  control={
+                    <Checkbox
+                      name="agreeTerms"
+                      checked={formData.agreeTerms}
+                      onChange={handleChange}
+                      size="small"
+                      sx={{
+                        color: "rgba(255,255,255,0.7)",
+                        padding: "5px",
+                        "&.Mui-checked": {
+                          color: "#FFFFFF",
+                        },
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography
+                      sx={{
+                        ...defaultTypographyStyles,
+                        fontSize: {
+                          xs: "12px",
+                          sm: "14px",
+                          md: "16px",
+                        },
+                        color: "#FFFFFF",
+                      }}
+                    >
+                      I agree to the{" "}
+                      <Box
+                        component="span"
+                        sx={{ textDecoration: "underline" }}
+                      >
+                        Terms &amp; Conditions
+                      </Box>{" "}
+                      and Privacy Policy.
+                    </Typography>
+                  }
+                />
+
+              
+                <Button
+                  type="submit"
+                  fullWidth
+                  disabled={loading}
+                  variant="contained"
+                  sx={{
+                    height: { xs: "42px", md: "34px" },
+                    borderRadius: "30px",
+                    mt:"10px !important",
+                    backgroundColor: "#850015",
+                    color: "#FFFFFF",
+                    ...defaultTypographyStyles,
+                    textTransform: "none",
+                    boxShadow: "none",
+                    "&:hover": {
+                      backgroundColor: "#76000A",
+                      boxShadow: "none",
+                    },
+                    "&.Mui-disabled": {
+                      backgroundColor: "#B88A91",
+                      color: "#FFFFFF",
+                    },
+                  }}
+                >
+                  {loading ? (
+                    <CircularProgress
+                      size={18}
+                      sx={{ color: "#FFFFFF" }}
+                    />
+                  ) : (
+                    "Create Account"
+                  )}
+                </Button>
+              </Box>
+
+              
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 0.5,
+                  mt: "9px !important",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: "Delight, sans-serif",
+                    fontSize: "10px",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  Already Have an Account?
+                </Typography>
+
+                <Typography
+                  component={Link}
+                  href="/login"
+                  sx={{
+                    fontFamily: "Delight, sans-serif",
+                    fontSize: "10px",
+                    color: "#FFFFFF",
+                    textDecoration: "underline",
+                    "&:hover": {
+                      color: "#F2C5C9",
+                    },
+                  }}
+                >
+                  Login
+                </Typography>
+              </Box>
+            </Box>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
+  );
+}
+
+RegistrationPage.noHeaderFooter = true;

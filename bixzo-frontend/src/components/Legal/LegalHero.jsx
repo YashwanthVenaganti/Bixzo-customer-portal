@@ -1,0 +1,225 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import {
+  Box,
+  Container,
+  Typography,
+  Breadcrumbs,
+  Chip,
+  Stack,
+} from "@mui/material";
+import { NavigateNextIcon, ClockIcon } from "./LegalIcons";
+
+export default function LegalHero({
+  code = "10.01",
+  title = "Privacy Policy",
+  heroSubtitle = "Your Privacy Matters.",
+  heroDescription = "BIXZO respects your privacy and is committed to protecting the information you share with us.",
+  lastUpdated = "November 2026",
+}) {
+  return (
+    <Box
+      sx={{
+        width: "100%",
+        mt: {
+          xs: "70px !important",
+          md: "100px !important",
+        },
+        pt: {
+          xs: "36px !important",
+          sm: "48px !important",
+          md: "60px !important",
+        },
+        pb: {
+          xs: "40px !important",
+          sm: "52px !important",
+          md: "68px !important",
+        },
+        background:
+          "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
+        color: "#FFFFFF",
+        position: "relative",
+        overflow: "hidden",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          top: "-40%",
+          right: "-10%",
+          width: "520px",
+          height: "520px",
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(209, 150, 15, 0.18) 0%, rgba(85, 0, 17, 0) 70%)",
+          filter: "blur(40px)",
+          pointerEvents: "none",
+        },
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          bottom: "-40%",
+          left: "-10%",
+          width: "420px",
+          height: "420px",
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(252, 216, 120, 0.08) 0%, rgba(53, 0, 6, 0) 70%)",
+          filter: "blur(40px)",
+          pointerEvents: "none",
+        },
+      }}
+    >
+      <Container
+        maxWidth="lg"
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          px: {
+            xs: "16px !important",
+            sm: "24px !important",
+            md: "32px !important",
+          },
+        }}
+      >
+        {/* Breadcrumbs */}
+        <Breadcrumbs
+          separator={
+            <NavigateNextIcon
+              sx={{ fontSize: "14px", color: "rgba(255, 255, 255, 0.5)" }}
+            />
+          }
+          aria-label="breadcrumb"
+          sx={{
+            mb: { xs: "18px !important", md: "24px !important" },
+            "& .MuiBreadcrumbs-li": {
+              display: "inline-flex",
+              alignItems: "center",
+            },
+          }}
+        >
+          <Link
+            href="/"
+            style={{
+              textDecoration: "none",
+              color: "rgba(255, 255, 255, 0.7)",
+              fontFamily: "Delight, sans-serif",
+              fontSize: "13px",
+              fontWeight: 500,
+              transition: "color 0.2s ease",
+            }}
+          >
+            Home
+          </Link>
+          <Typography
+            sx={{
+              color: "rgba(255, 255, 255, 0.7)",
+              fontFamily: "Delight, sans-serif",
+              fontSize: "13px",
+              fontWeight: 500,
+            }}
+          >
+            Legal
+          </Typography>
+          <Typography
+            sx={{
+              color: "#FCD878",
+              fontFamily: "Delight, sans-serif",
+              fontSize: "13px",
+              fontWeight: 600,
+            }}
+          >
+            {title}
+          </Typography>
+        </Breadcrumbs>
+
+        {/* Section Code Badge + Last Updated */}
+        <Stack
+          direction="row"
+          spacing={1.5}
+          alignItems="center"
+          flexWrap="wrap"
+          useFlexGap
+          sx={{ mb: { xs: "14px !important", md: "18px !important" } }}
+        >
+          <Chip
+            label={`${code} LEGAL DOCUMENT`}
+            size="small"
+            sx={{
+              backgroundColor: "rgba(209, 150, 15, 0.2)",
+              color: "#FCD878",
+              border: "1px solid rgba(209, 150, 15, 0.45)",
+              fontFamily: "Delight, sans-serif",
+              fontSize: "11px",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              px: "4px !important",
+              py: "2px !important",
+            }}
+          />
+          <Stack
+            direction="row"
+            spacing={0.5}
+            alignItems="center"
+            sx={{ color: "rgba(255, 255, 255, 0.65)" }}
+          >
+            <ClockIcon sx={{ fontSize: "14px", color: "#FCD878" }} />
+            <Typography
+              sx={{
+                fontFamily: "Delight, sans-serif",
+                fontSize: "12px",
+                fontWeight: 500,
+              }}
+            >
+              Last Updated: {lastUpdated}
+            </Typography>
+          </Stack>
+        </Stack>
+
+        {/* Page Title */}
+        <Typography
+          variant="h1"
+          sx={{
+            fontFamily: "Alga, serif",
+            fontSize: { xs: "32px", sm: "42px", md: "52px" },
+            fontWeight: 400,
+            color: "#FFFFFF",
+            lineHeight: 1.15,
+            mb: { xs: "8px !important", md: "12px !important" },
+            letterSpacing: "-0.01em",
+          }}
+        >
+          {title}
+        </Typography>
+
+        {/* Hero Subtitle */}
+        <Typography
+          sx={{
+            fontFamily: "Alga, serif",
+            fontSize: { xs: "18px", sm: "22px", md: "26px" },
+            fontWeight: 400,
+            color: "#FCD878",
+            mb: { xs: "12px !important", md: "16px !important" },
+            lineHeight: 1.3,
+          }}
+        >
+          {heroSubtitle}
+        </Typography>
+
+        {/* Hero Description */}
+        <Typography
+          sx={{
+            fontFamily: "Delight, sans-serif",
+            fontSize: { xs: "14px", sm: "16px", md: "17px" },
+            color: "rgba(255, 255, 255, 0.85)",
+            maxWidth: "780px",
+            lineHeight: 1.65,
+            m: "0 !important",
+          }}
+        >
+          {heroDescription}
+        </Typography>
+      </Container>
+    </Box>
+  );
+}

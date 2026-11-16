@@ -1,0 +1,10 @@
+export { default } from "../../pages/mixzo/MixzoPage";
+export { default as MixzoPage } from "../../pages/mixzo/MixzoPage";
+export { default as MixzoHero } from "./MixzoHero";
+export { default as MixzoBuilder } from "./MixzoBuilder";
+export { default as MixzoSlotTray } from "./MixzoSlotTray";
+export { default as MixzoOrderSummary } from "./MixzoOrderSummary";
+export { default as MixzoFeaturesSection } from "./MixzoFeaturesSection";
+export { default as MixzoFaqSection } from "./MixzoFaqSection";
+export * from "./mixzoData";
+export * from "./MixzoIcons";

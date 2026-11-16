@@ -1,0 +1,72 @@
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
+    ],
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/login",
+        destination: "/Login",
+      },
+      {
+        source: "/account",
+        destination: "/Login",
+      },
+      {
+        source: "/registration",
+        destination: "/Registration",
+      },
+      {
+        source: "/register",
+        destination: "/Registration",
+      },
+      {
+        source: "/forgot-password",
+        destination: "/ForgotPassword",
+      },
+      {
+        source: "/forgotpassword",
+        destination: "/ForgotPassword",
+      },
+      {
+        source: "/cart",
+        destination: "/Cart",
+      },
+      {
+        source: "/checkout",
+        destination: "/Checkout",
+      },
+      {
+        source: "/enquiry",
+        destination: "/enquiry",
+      },
+      {
+        source: "/enquiry-form",
+        destination: "/enquiry",
+      },
+      {
+        source: "/enquiryform",
+        destination: "/enquiry",
+      },
+      {
+        source: "/enquiry-success",
+        destination: "/enquiry-success",
+      },
+      {
+        source: "/thank-you",
+        destination: "/enquiry-success",
+      },
+    ];
+  },
+};
+
+export default nextConfig;

@@ -1,0 +1,10 @@
+export { default as LegalHero } from "./LegalHero";
+export { default as LegalNavTabs } from "./LegalNavTabs";
+export { default as LegalContentSection } from "./LegalContentSection";
+export { default as LegalHelpBanner } from "./LegalHelpBanner";
+export { default as PrivacyPolicyPage } from "./PrivacyPolicyPage";
+export { default as TermsPage } from "./TermsPage";
+export { default as ShippingPolicyPage } from "./ShippingPolicyPage";
+export { default as RefundPolicyPage } from "./RefundPolicyPage";
+export * from "./legalData";
+export * from "./LegalIcons";
