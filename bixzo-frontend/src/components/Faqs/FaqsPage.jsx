@@ -50,10 +50,12 @@ export default function FaqsPage() {
 
         {/* 2. Main Content Container */}
         <Container
-          maxWidth="lg"
+          maxWidth={false}
           sx={{
-            py: { xs: "36px !important", sm: "52px !important", md: "68px !important" },
-            px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+            py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+            px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+            width: "100% !important",
+            boxSizing: "border-box !important",
           }}
         >
           {/* Quick Categories Navigation (Shown when not filtering search) */}

@@ -11,14 +11,21 @@ export default function AboutFinalCta() {
     <Box
       component="section"
       sx={{
-        py: { xs: "36px !important", sm: "52px !important", md: "72px !important" },
+        py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+        px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+        m: "0px !important",
+        width: "100% !important",
         backgroundColor: "#FFFFFF",
+        boxSizing: "border-box !important",
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
-          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+          px: { xs: "0px !important", sm: "16px !important", md: "24px !important" },
+          m: "0 auto !important",
+          width: "100% !important",
+          boxSizing: "border-box !important",
         }}
       >
         <Box
@@ -31,6 +38,8 @@ export default function AboutFinalCta() {
             position: "relative",
             overflow: "hidden",
             boxShadow: "0 16px 40px rgba(53, 0, 6, 0.2)",
+            width: "100% !important",
+            boxSizing: "border-box !important",
             "&::before": {
               content: '""',
               position: "absolute",
@@ -46,9 +55,9 @@ export default function AboutFinalCta() {
             },
           }}
         >
-          <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center">
+          <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center" sx={{ width: "100% !important", m: "0 auto !important" }}>
             {/* Text Information: Grid size={{ xs: 12, md: 6 }} */}
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <Box sx={{ position: "relative", zIndex: 1 }}>
                 <Typography
                   sx={{
@@ -92,7 +101,7 @@ export default function AboutFinalCta() {
             </Grid>
 
             {/* CTAs: Grid size={{ xs: 12, md: 6 }} */}
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <Box
                 sx={{
                   position: "relative",

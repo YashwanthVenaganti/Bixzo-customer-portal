@@ -71,18 +71,24 @@ export default function LegalHero({
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
           position: "relative",
           zIndex: 1,
+          width: "100% !important",
           px: {
             xs: "16px !important",
             sm: "24px !important",
-            md: "32px !important",
+            md: "36px !important",
+            lg: "48px !important",
           },
+          display: "flex !important",
+          flexDirection: "column !important",
+          alignItems: "center !important",
+          textAlign: "center !important",
         }}
       >
-        {/* Breadcrumbs */}
+        {/* Breadcrumbs - Centered */}
         <Breadcrumbs
           separator={
             <NavigateNextIcon
@@ -92,6 +98,11 @@ export default function LegalHero({
           aria-label="breadcrumb"
           sx={{
             mb: { xs: "18px !important", md: "24px !important" },
+            display: "flex !important",
+            justifyContent: "center !important",
+            "& .MuiBreadcrumbs-ol": {
+              justifyContent: "center !important",
+            },
             "& .MuiBreadcrumbs-li": {
               display: "inline-flex",
               alignItems: "center",
@@ -133,14 +144,15 @@ export default function LegalHero({
           </Typography>
         </Breadcrumbs>
 
-        {/* Section Code Badge + Last Updated */}
+        {/* Section Code Badge + Last Updated - Centered */}
         <Stack
           direction="row"
           spacing={1.5}
           alignItems="center"
+          justifyContent="center"
           flexWrap="wrap"
           useFlexGap
-          sx={{ mb: { xs: "14px !important", md: "18px !important" } }}
+          sx={{ mb: { xs: "14px !important", md: "18px !important" }, m: "0 auto 14px auto !important" }}
         >
           <Chip
             label={`${code} LEGAL DOCUMENT`}
@@ -176,7 +188,7 @@ export default function LegalHero({
           </Stack>
         </Stack>
 
-        {/* Page Title */}
+        {/* Page Title - Centered & Full Width */}
         <Typography
           variant="h1"
           sx={{
@@ -187,12 +199,14 @@ export default function LegalHero({
             lineHeight: 1.15,
             mb: { xs: "8px !important", md: "12px !important" },
             letterSpacing: "-0.01em",
+            textAlign: "center !important",
+            width: "100% !important",
           }}
         >
           {title}
         </Typography>
 
-        {/* Hero Subtitle */}
+        {/* Hero Subtitle - Centered & Full Width */}
         <Typography
           sx={{
             fontFamily: "Alga, serif",
@@ -201,20 +215,23 @@ export default function LegalHero({
             color: "#FCD878",
             mb: { xs: "12px !important", md: "16px !important" },
             lineHeight: 1.3,
+            textAlign: "center !important",
+            width: "100% !important",
           }}
         >
           {heroSubtitle}
         </Typography>
 
-        {/* Hero Description */}
+        {/* Hero Description - Centered & Full Width */}
         <Typography
           sx={{
             fontFamily: "Delight, sans-serif",
             fontSize: { xs: "14px", sm: "16px", md: "17px" },
             color: "rgba(255, 255, 255, 0.85)",
-            maxWidth: "780px",
             lineHeight: 1.65,
-            m: "0 !important",
+            m: "0 auto !important",
+            textAlign: "center !important",
+            width: "100% !important",
           }}
         >
           {heroDescription}

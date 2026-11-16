@@ -48,23 +48,34 @@ export default function BixzoDifferenceSection() {
     <Box
       component="section"
       sx={{
-        py: { xs: "40px !important", sm: "56px !important", md: "72px !important" },
+        py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+        px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+        m: "0px !important",
+        width: "100% !important",
         backgroundColor: "#FFFFFF",
+        boxSizing: "border-box !important",
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
-          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+          px: { xs: "0px !important", sm: "16px !important", md: "24px !important" },
+          m: "0 auto !important",
+          width: "100% !important",
+          boxSizing: "border-box !important",
         }}
       >
-        {/* Section Header */}
+        {/* Section Header - Centered without maxWidth */}
         <Box
           sx={{
-            textAlign: "center",
-            maxWidth: "760px",
-            mx: "auto",
-            mb: { xs: "28px !important", md: "48px !important" },
+            textAlign: "center !important",
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "center !important",
+            justifyContent: "center !important",
+            width: "100% !important",
+            mx: "auto !important",
+            mb: { xs: "28px !important", md: "44px !important" },
           }}
         >
           <Typography
@@ -76,6 +87,7 @@ export default function BixzoDifferenceSection() {
               textTransform: "uppercase",
               letterSpacing: "0.12em",
               mb: "8px !important",
+              textAlign: "center !important",
             }}
           >
             Why Choose Bixzo
@@ -90,6 +102,8 @@ export default function BixzoDifferenceSection() {
               color: "#350006",
               mb: "12px !important",
               lineHeight: 1.2,
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             The BIXZO Difference
@@ -101,6 +115,8 @@ export default function BixzoDifferenceSection() {
               fontSize: { xs: "14px", sm: "16px" },
               color: "#666",
               lineHeight: 1.6,
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             Experience a higher standard of snacking where flavor, aesthetic, and
@@ -108,12 +124,16 @@ export default function BixzoDifferenceSection() {
           </Typography>
         </Box>
 
-        {/* 4 Cards in Grid size={{ xs: 12, md: 6 }} */}
-        <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
+        {/* 4 Cards in Responsive Full-Width Grid */}
+        <Grid
+          container
+          spacing={{ xs: 2, sm: 2.5, md: 3 }}
+          sx={{ width: "100% !important", m: "0 auto !important", boxSizing: "border-box !important" }}
+        >
           {differences.map((item) => {
             const Icon = item.icon;
             return (
-              <Grid size={{ xs: 12, md: 6 }} key={item.id}>
+              <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }} key={item.id} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
                 <Box
                   sx={{
                     backgroundColor: "#FFFFFF",
@@ -124,6 +144,7 @@ export default function BixzoDifferenceSection() {
                       md: "32px !important",
                     },
                     height: "100%",
+                    width: "100% !important",
                     border: "1px solid #F0D5D8",
                     boxShadow: "0 4px 18px rgba(53, 0, 6, 0.04)",
                     display: "flex",

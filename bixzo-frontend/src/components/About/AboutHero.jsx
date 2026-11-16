@@ -54,18 +54,24 @@ export default function AboutHero() {
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
           position: "relative",
           zIndex: 1,
+          width: "100% !important",
           px: {
             xs: "16px !important",
             sm: "24px !important",
-            md: "32px !important",
+            md: "36px !important",
+            lg: "48px !important",
           },
+          display: "flex !important",
+          flexDirection: "column !important",
+          alignItems: "center !important",
+          textAlign: "center !important",
         }}
       >
-        {/* Breadcrumbs */}
+        {/* Breadcrumbs - Centered */}
         <Breadcrumbs
           separator={
             <NavigateNextIcon
@@ -73,7 +79,14 @@ export default function AboutHero() {
               sx={{ color: "rgba(255, 255, 255, 0.55)" }}
             />
           }
-          sx={{ mb: "16px !important" }}
+          sx={{
+            mb: "16px !important",
+            display: "flex !important",
+            justifyContent: "center !important",
+            "& .MuiBreadcrumbs-ol": {
+              justifyContent: "center !important",
+            },
+          }}
           aria-label="breadcrumb"
         >
           <Link
@@ -99,7 +112,7 @@ export default function AboutHero() {
           </Typography>
         </Breadcrumbs>
 
-        {/* Badge */}
+        {/* Badge - Centered */}
         <Chip
           label="✨ Our Story & Vision"
           sx={{
@@ -112,21 +125,33 @@ export default function AboutHero() {
             letterSpacing: "0.06em",
             mb: "16px !important",
             py: "4px !important",
+            display: "inline-flex !important",
+            m: "0 auto 16px auto !important",
           }}
         />
 
-        {/* Main Content */}
-        <Box sx={{ maxWidth: { xs: "100%", md: "860px" } }}>
+        {/* Main Content - Centered without maxWidth */}
+        <Box
+          sx={{
+            width: "100% !important",
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "center !important",
+            textAlign: "center !important",
+          }}
+        >
           {/* Header Title */}
           <Typography
             variant="h1"
             sx={{
               fontFamily: "Alga, serif",
-              fontSize: { xs: "34px", sm: "46px", md: "58px" },
+              fontSize: { xs: "30px", sm: "44px", md: "56px" },
               fontWeight: 400,
               lineHeight: 1.15,
               color: "#FFFFFF",
               mb: "18px !important",
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             Thoughtfully Packed. Made to Delight.
@@ -139,19 +164,26 @@ export default function AboutHero() {
               fontSize: { xs: "15px", sm: "17px", md: "19px" },
               color: "rgba(255, 255, 255, 0.9)",
               lineHeight: 1.65,
-              maxWidth: "780px",
               mb: "28px !important",
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             BIXZO brings together good food, thoughtful curation and beautiful
             presentation to create boxes made for every occasion.
           </Typography>
 
-          {/* Quick CTAs */}
+          {/* Quick CTAs - Centered */}
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={2}
-            sx={{ gap: { xs: "12px !important", sm: "16px !important" } }}
+            justifyContent="center"
+            alignItems="center"
+            sx={{
+              gap: { xs: "12px !important", sm: "16px !important" },
+              m: "0 auto !important",
+              width: { xs: "100%", sm: "auto" },
+            }}
           >
             <Button
               component={Link}
@@ -168,6 +200,7 @@ export default function AboutHero() {
                 py: { xs: "12px !important", sm: "13px !important" },
                 borderRadius: "8px",
                 textTransform: "none",
+                width: { xs: "100%", sm: "auto" },
                 "&:hover": {
                   backgroundColor: "#FCD878",
                 },
@@ -189,6 +222,7 @@ export default function AboutHero() {
                 py: { xs: "12px !important", sm: "13px !important" },
                 borderRadius: "8px",
                 textTransform: "none",
+                width: { xs: "100%", sm: "auto" },
                 "&:hover": {
                   borderColor: "#FFFFFF",
                   backgroundColor: "rgba(255, 255, 255, 0.08)",

@@ -37,29 +37,49 @@ export default function OccasionFaqSection({
     <Box
       component="section"
       sx={{
-        py: { xs: "36px !important", sm: "48px !important", md: "64px !important" },
+        py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+        px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+        m: "0px !important",
+        width: "100% !important",
         backgroundColor: "#FFFFFF",
+        boxSizing: "border-box !important",
       }}
     >
       <Container
-        maxWidth="md"
+        maxWidth={false}
         sx={{
-          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+          px: { xs: "0px !important", sm: "16px !important", md: "24px !important" },
+          m: "0 auto !important",
+          width: "100% !important",
+          boxSizing: "border-box !important",
+          display: "flex !important",
+          flexDirection: "column !important",
+          alignItems: "center !important",
+          textAlign: "center !important",
         }}
       >
-        {/* Header */}
+        {/* Header - Centered */}
         <Box
           sx={{
-            textAlign: "center",
-            mb: { xs: "28px !important", md: "40px !important" },
+            textAlign: "center !important",
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "center !important",
+            justifyContent: "center !important",
+            width: "100% !important",
+            mb: { xs: "24px !important", sm: "32px !important", md: "40px !important" },
+            m: { xs: "0 auto 24px auto !important", sm: "0 auto 32px auto !important", md: "0 auto 40px auto !important" },
+            p: "0px !important",
           }}
         >
           <Box
             sx={{
-              display: "inline-flex",
-              alignItems: "center",
+              display: "inline-flex !important",
+              alignItems: "center !important",
+              justifyContent: "center !important",
               gap: 0.8,
               mb: "8px !important",
+              m: "0 auto 8px auto !important",
             }}
           >
             <HelpOutlineIcon sx={{ fontSize: 16, color: "#7A1626" }} />
@@ -71,6 +91,7 @@ export default function OccasionFaqSection({
                 color: "#7A1626",
                 textTransform: "uppercase",
                 letterSpacing: "0.1em",
+                textAlign: "center !important",
               }}
             >
               Need Clarification?
@@ -81,11 +102,14 @@ export default function OccasionFaqSection({
             variant="h2"
             sx={{
               fontFamily: "Alga, serif",
-              fontSize: { xs: "26px", sm: "32px", md: "36px" },
+              fontSize: { xs: "24px !important", sm: "30px !important", md: "36px !important" },
               fontWeight: 400,
               color: "#350006",
-              mb: "12px !important",
+              mb: "10px !important",
+              m: "0 auto 10px auto !important",
               lineHeight: 1.25,
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             {title}
@@ -95,9 +119,12 @@ export default function OccasionFaqSection({
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "14px", sm: "15px" },
+                fontSize: { xs: "13.5px !important", sm: "15px !important" },
                 color: "#666",
                 lineHeight: 1.6,
+                textAlign: "center !important",
+                width: "100% !important",
+                m: "0 auto !important",
               }}
             >
               {subtitle}
@@ -105,8 +132,19 @@ export default function OccasionFaqSection({
           )}
         </Box>
 
-        {/* FAQs Accordions */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+        {/* FAQs Accordions - Centered */}
+        <Box
+          sx={{
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "center !important",
+            justifyContent: "center !important",
+            width: "100% !important",
+            gap: "12px !important",
+            m: "0 auto !important",
+            p: "0px !important",
+          }}
+        >
           {faqs.map((faq, idx) => {
             const panelId = `panel-${idx}`;
             const isCurrentExpanded = expanded === panelId;
@@ -119,12 +157,15 @@ export default function OccasionFaqSection({
                 disableGutters
                 elevation={0}
                 sx={{
+                  width: "100% !important",
+                  m: "0 auto !important",
                   border: "1px solid",
                   borderColor: isCurrentExpanded ? "#550011" : "#F0D5D8",
                   borderRadius: "12px !important",
                   overflow: "hidden",
                   transition: "all 0.25s ease",
                   backgroundColor: isCurrentExpanded ? "#FAF5F6" : "#FAFAF8",
+                  boxSizing: "border-box !important",
                   "&::before": { display: "none" },
                   "&:hover": {
                     borderColor: "#C98892",
@@ -143,18 +184,24 @@ export default function OccasionFaqSection({
                   sx={{
                     px: { xs: 2, sm: 3 },
                     py: 1,
+                    textAlign: "center !important",
                     "& .MuiAccordionSummary-content": {
                       my: 1,
+                      justifyContent: "center !important",
+                      textAlign: "center !important",
+                      display: "flex !important",
                     },
                   }}
                 >
                   <Typography
                     sx={{
                       fontFamily: "Delight, sans-serif",
-                      fontSize: { xs: "14.5px", sm: "15.5px" },
+                      fontSize: { xs: "14px !important", sm: "15.5px !important" },
                       fontWeight: 700,
                       color: isCurrentExpanded ? "#550011" : "#350006",
                       lineHeight: 1.4,
+                      textAlign: "center !important",
+                      width: "100% !important",
                     }}
                   >
                     {faq.question}
@@ -166,14 +213,19 @@ export default function OccasionFaqSection({
                     px: { xs: 2, sm: 3 },
                     pt: 0,
                     pb: 2.5,
+                    textAlign: "center !important",
+                    display: "flex !important",
+                    justifyContent: "center !important",
                   }}
                 >
                   <Typography
                     sx={{
                       fontFamily: "Delight, sans-serif",
-                      fontSize: "14px",
+                      fontSize: { xs: "13.5px !important", sm: "14px !important" },
                       color: "#555555",
                       lineHeight: 1.7,
+                      textAlign: "center !important",
+                      width: "100% !important",
                     }}
                   >
                     {faq.answer}

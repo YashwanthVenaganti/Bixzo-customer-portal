@@ -155,15 +155,17 @@ export default function OccasionDetailPage({ occasion }) {
 
         {/* Dedicated Products Showcase Grid */}
         <Container
-          maxWidth="lg"
+          maxWidth={false}
           ref={boxesSectionRef}
           sx={{
+            width: "100% !important",
             py: { xs: "36px !important", sm: "48px !important", md: "64px !important" },
-            px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+            px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+            boxSizing: "border-box !important",
           }}
         >
           {/* Section Heading */}
-          <Box sx={{ mb: { xs: "20px !important", sm: "26px !important", md: "32px !important" } }}>
+          <Box sx={{ mb: { xs: "20px !important", sm: "26px !important", md: "32px !important" }, textAlign: "center !important" }}>
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
@@ -173,6 +175,7 @@ export default function OccasionDetailPage({ occasion }) {
                 textTransform: "uppercase",
                 color: "#7A1626",
                 mb: "6px !important",
+                textAlign: "center !important",
               }}
             >
               Curated For {occasion.title}
@@ -185,6 +188,7 @@ export default function OccasionDetailPage({ occasion }) {
                 color: "#350006",
                 fontWeight: 400,
                 lineHeight: 1.25,
+                textAlign: "center !important",
               }}
             >
               Dedicated Box Selections
@@ -203,11 +207,11 @@ export default function OccasionDetailPage({ occasion }) {
             totalCount={filteredProducts.length}
           />
 
-          {/* Cards Grid */}
+          {/* Cards Grid - 3x3 on laptop & big screens, 1x1 on mobile */}
           {filteredProducts.length > 0 ? (
-            <Grid container spacing={{ xs: 2.5, md: 3 }}>
+            <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }} sx={{ width: "100% !important", m: "0 auto !important" }}>
               {filteredProducts.map((box) => (
-                <Grid size={{ xs: 12, md: 6 }} key={box.id}>
+                <Grid size={{ xs: 12, sm: 6, md: 4, lg: 4 }} key={box.id} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
                   <OccasionProductCard
                     box={box}
                     onAddToCart={handleAddToCart}

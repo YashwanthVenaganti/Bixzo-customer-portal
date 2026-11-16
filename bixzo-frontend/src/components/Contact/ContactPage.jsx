@@ -37,26 +37,29 @@ export default function ContactPage() {
         {/* 1. Hero Section */}
         <ContactHero />
 
-        {/* 2. Main Content: Grid size={{ xs: 12, md: 6 }} */}
+        {/* 2. Main Content: Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} */}
         <Container
-          maxWidth="lg"
+          maxWidth={false}
           sx={{
-            py: { xs: "36px !important", sm: "52px !important", md: "68px !important" },
-            px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+            py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+            px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+            width: "100% !important",
+            boxSizing: "border-box !important",
           }}
         >
           <Grid
             container
-            spacing={{ xs: 3.5, md: 4.5 }}
+            spacing={{ xs: 3, md: 4 }}
             alignItems="stretch"
+            sx={{ width: "100% !important", m: "0 auto !important" }}
           >
             {/* Column 1: Enquiry Form */}
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <ContactEnquiryForm />
             </Grid>
 
             {/* Column 2: Direct Contact Channels (Still Need Help?) */}
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <DirectContactChannels />
             </Grid>
           </Grid>

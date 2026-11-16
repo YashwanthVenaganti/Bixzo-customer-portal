@@ -42,14 +42,14 @@ export default function LegalNavTabs({ activeId = "privacy-policy" }) {
         </Typography>
       </Box>
 
-      {/* Grid size={{ xs: 12, md: 6 }} for responsive 2-column layout */}
-      <Grid container spacing={{ xs: 2, sm: 2.5 }}>
+      {/* Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }} for responsive layout */}
+      <Grid container spacing={{ xs: 2, sm: 2.5 }} sx={{ width: "100% !important", m: "0 auto !important" }}>
         {legalNavTabs.map((tab) => {
           const isActive = tab.id === activeId;
           const Icon = tab.icon;
 
           return (
-            <Grid size={{ xs: 12, md: 6 }} key={tab.id}>
+            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }} key={tab.id} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <Link
                 href={tab.href}
                 style={{ textDecoration: "none", display: "block" }}

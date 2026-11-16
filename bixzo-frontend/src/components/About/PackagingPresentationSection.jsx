@@ -69,25 +69,33 @@ export default function PackagingPresentationSection() {
     <Box
       component="section"
       sx={{
-        py: { xs: "40px !important", sm: "56px !important", md: "76px !important" },
+        py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+        px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+        m: "0px !important",
+        width: "100% !important",
         backgroundColor: "#FAFAF8",
         borderTop: "1px solid #F0D5D8",
         borderBottom: "1px solid #F0D5D8",
+        boxSizing: "border-box !important",
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
-          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+          px: { xs: "0px !important", sm: "16px !important", md: "24px !important" },
+          m: "0 auto !important",
+          width: "100% !important",
+          boxSizing: "border-box !important",
         }}
       >
         <Grid
           container
-          spacing={{ xs: 4, md: 5 }}
+          spacing={{ xs: 3, md: 4 }}
           alignItems="center"
+          sx={{ width: "100% !important", m: "0 auto !important", boxSizing: "border-box !important" }}
         >
           {/* Side 1: Video Playing Box Opening */}
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
             <Box
               sx={{
                 position: "relative",
@@ -202,7 +210,7 @@ export default function PackagingPresentationSection() {
           </Grid>
 
           {/* Side 2: Packaging & Presentation Copy */}
-          <Grid size={{ xs: 12, md: 6 }}>
+          <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
             <Box sx={{ pl: { md: "16px !important" } }}>
               {/* Eyebrow Label */}
               <Typography

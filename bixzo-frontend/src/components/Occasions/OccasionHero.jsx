@@ -64,26 +64,33 @@ export default function OccasionHero({
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
           position: "relative",
           zIndex: 1,
+          width: "100% !important",
           px: {
             xs: "16px !important",
             sm: "24px !important",
-            md: "32px !important",
+            md: "36px !important",
+            lg: "48px !important",
           },
+          display: "flex !important",
+          flexDirection: "column !important",
+          alignItems: "center !important",
+          textAlign: "center !important",
         }}
       >
         {/* Breadcrumbs & Navigation */}
         <Stack
           direction="row"
           alignItems="center"
-          justifyContent="space-between"
+          justifyContent="center"
           sx={{
             mb: { xs: "20px !important", md: "28px !important" },
             flexWrap: "wrap",
             gap: "10px !important",
+            width: "100% !important",
           }}
         >
           <Breadcrumbs
@@ -94,6 +101,13 @@ export default function OccasionHero({
               />
             }
             aria-label="breadcrumb"
+            sx={{
+              display: "flex !important",
+              justifyContent: "center !important",
+              "& .MuiBreadcrumbs-ol": {
+                justifyContent: "center !important",
+              },
+            }}
           >
             <Link
               href="/"
@@ -151,8 +165,16 @@ export default function OccasionHero({
           </Button>
         </Stack>
 
-        {/* Main Content */}
-        <Box sx={{ maxWidth: { xs: "100%", md: "850px" } }}>
+        {/* Main Content - Centered without maxWidth */}
+        <Box
+          sx={{
+            width: "100% !important",
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "center !important",
+            textAlign: "center !important",
+          }}
+        >
           {/* Subtitle / Tagline */}
           <Typography
             sx={{
@@ -163,6 +185,8 @@ export default function OccasionHero({
               textTransform: "uppercase",
               color: "#D1960F",
               mb: { xs: "8px !important", md: "10px !important" },
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             {subtitle}
@@ -178,6 +202,8 @@ export default function OccasionHero({
               lineHeight: 1.15,
               color: "#FFFFFF",
               mb: { xs: "16px !important", md: "20px !important" },
+              textAlign: "center !important",
+              width: "100% !important",
             }}
           >
             {title}
@@ -192,7 +218,8 @@ export default function OccasionHero({
                 color: "rgba(255, 255, 255, 0.85)",
                 lineHeight: 1.7,
                 mb: { xs: "22px !important", md: "28px !important" },
-                maxWidth: "760px",
+                textAlign: "center !important",
+                width: "100% !important",
               }}
             >
               {description}

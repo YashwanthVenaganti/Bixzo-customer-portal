@@ -41,13 +41,13 @@ export default function LegalContentSection({
         </Typography>
       </Box>
 
-      {/* Grid container with size={{ xs: 12, md: 6 }} */}
-      <Grid container spacing={{ xs: 2.5, sm: 3 }}>
+      {/* Grid container with size={{ xs: 12, sm: 6, md: 6, lg: 6 }} */}
+      <Grid container spacing={{ xs: 2.5, sm: 3 }} sx={{ width: "100% !important", m: "0 auto !important" }}>
         {sections.map((section, index) => {
           const clauseNumber = `${policyCode}.${String(index + 1).padStart(2, "0")}`;
 
           return (
-            <Grid size={{ xs: 12, md: 6 }} key={section.id || index}>
+            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }} key={section.id || index} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <Box
                 id={section.id}
                 sx={{

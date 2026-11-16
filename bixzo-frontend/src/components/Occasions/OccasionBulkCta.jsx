@@ -18,14 +18,21 @@ export default function OccasionBulkCta({
     <Box
       component="section"
       sx={{
-        py: { xs: "36px !important", sm: "48px !important", md: "64px !important" },
+        py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
+        px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+        m: "0px !important",
+        width: "100% !important",
         backgroundColor: "#FFFFFF",
+        boxSizing: "border-box !important",
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
-          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
+          px: { xs: "0px !important", sm: "16px !important", md: "24px !important" },
+          m: "0 auto !important",
+          width: "100% !important",
+          boxSizing: "border-box !important",
         }}
       >
         <Box
@@ -34,10 +41,17 @@ export default function OccasionBulkCta({
               "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
             borderRadius: { xs: "18px", sm: "24px" },
             p: { xs: "24px !important", sm: "36px !important", md: "48px !important" },
+            m: "0px !important",
+            width: "100% !important",
+            boxSizing: "border-box !important",
             color: "#FFFFFF",
             position: "relative",
             overflow: "hidden",
             boxShadow: "0 16px 40px rgba(53, 0, 6, 0.2)",
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "center !important",
+            textAlign: "center !important",
             "&::before": {
               content: '""',
               position: "absolute",
@@ -55,12 +69,18 @@ export default function OccasionBulkCta({
         >
           <Box
             sx={{
-              maxWidth: "760px",
+              width: "100% !important",
               position: "relative",
               zIndex: 1,
+              display: "flex !important",
+              flexDirection: "column !important",
+              alignItems: "center !important",
+              textAlign: "center !important",
+              p: "0px !important",
+              m: "0 auto !important",
             }}
           >
-            {/* Badge */}
+            {/* Badge - Centered */}
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
@@ -70,45 +90,58 @@ export default function OccasionBulkCta({
                 textTransform: "uppercase",
                 letterSpacing: "0.1em",
                 mb: "10px !important",
+                textAlign: "center !important",
               }}
             >
               Custom Event Concierge
             </Typography>
 
-            {/* Title */}
+            {/* Title - Centered without maxWidth */}
             <Typography
               variant="h2"
               sx={{
                 fontFamily: "Alga, serif",
-                fontSize: { xs: "26px", sm: "34px", md: "40px" },
+                fontSize: { xs: "24px !important", sm: "32px !important", md: "40px !important" },
                 fontWeight: 400,
                 color: "#FFFFFF",
                 lineHeight: 1.2,
-                mb: { xs: "14px !important", md: "18px !important" },
+                mb: { xs: "12px !important", md: "16px !important" },
+                m: { xs: "0 auto 12px auto !important", md: "0 auto 16px auto !important" },
+                textAlign: "center !important",
+                width: "100% !important",
               }}
             >
               {title}
             </Typography>
 
-            {/* Description */}
+            {/* Description - Centered without maxWidth */}
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "14px", sm: "15.5px", md: "16px" },
+                fontSize: { xs: "13.5px !important", sm: "15px !important", md: "16px !important" },
                 color: "rgba(255, 255, 255, 0.85)",
                 lineHeight: 1.7,
-                mb: { xs: "24px !important", md: "32px !important" },
+                mb: { xs: "20px !important", md: "28px !important" },
+                m: { xs: "0 auto 20px auto !important", md: "0 auto 28px auto !important" },
+                textAlign: "center !important",
+                width: "100% !important",
               }}
             >
               {description}
             </Typography>
 
-            {/* Actions */}
+            {/* Actions - Centered */}
             <Stack
               direction={{ xs: "column", sm: "row" }}
               spacing={2}
-              alignItems={{ xs: "stretch", sm: "center" }}
-              sx={{ gap: { xs: "12px !important", sm: "16px !important" } }}
+              alignItems="center"
+              justifyContent="center"
+              sx={{
+                gap: { xs: "12px !important", sm: "16px !important" },
+                m: "0 auto !important",
+                p: "0px !important",
+                width: { xs: "100%", sm: "auto" },
+              }}
             >
               <Button
                 component={Link}
@@ -120,11 +153,13 @@ export default function OccasionBulkCta({
                   color: "#350006",
                   fontFamily: "Delight, sans-serif",
                   fontWeight: 700,
-                  fontSize: "14px",
-                  px: 3.5,
-                  py: 1.4,
+                  fontSize: { xs: "13px !important", sm: "14px !important" },
+                  px: { xs: "24px !important", sm: "28px !important" },
+                  py: { xs: "11px !important", sm: "13px !important" },
+                  m: "0px !important",
                   borderRadius: "8px",
                   textTransform: "none",
+                  width: { xs: "100%", sm: "auto" },
                   "&:hover": {
                     backgroundColor: "#b8830b",
                   },
@@ -143,11 +178,13 @@ export default function OccasionBulkCta({
                   borderColor: "rgba(255, 255, 255, 0.4)",
                   fontFamily: "Delight, sans-serif",
                   fontWeight: 600,
-                  fontSize: "14px",
-                  px: 3,
-                  py: 1.4,
+                  fontSize: { xs: "13px !important", sm: "14px !important" },
+                  px: { xs: "20px !important", sm: "24px !important" },
+                  py: { xs: "11px !important", sm: "13px !important" },
+                  m: "0px !important",
                   borderRadius: "8px",
                   textTransform: "none",
+                  width: { xs: "100%", sm: "auto" },
                   "&:hover": {
                     borderColor: "#FFFFFF",
                     backgroundColor: "rgba(255, 255, 255, 0.08)",

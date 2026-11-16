@@ -48,16 +48,19 @@ export default function ShippingPolicyPage() {
           lastUpdated={shippingPolicyData.lastUpdated}
         />
 
-        {/* 2. Main Content Container */}
+        {/* 2. Main Content Container - Full Width without maxWidth */}
         <Container
-          maxWidth="lg"
+          maxWidth={false}
           sx={{
+            width: "100% !important",
             py: { xs: "28px !important", md: "44px !important" },
             px: {
               xs: "16px !important",
               sm: "24px !important",
-              md: "32px !important",
+              md: "36px !important",
+              lg: "48px !important",
             },
+            boxSizing: "border-box !important",
           }}
         >
           {/* Quick Policy Switcher (Grid size={{ xs: 12, md: 6 }}) */}

@@ -51,18 +51,24 @@ export default function ContactHero() {
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
         sx={{
           position: "relative",
           zIndex: 1,
+          width: "100% !important",
           px: {
             xs: "16px !important",
             sm: "24px !important",
-            md: "32px !important",
+            md: "36px !important",
+            lg: "48px !important",
           },
+          display: "flex !important",
+          flexDirection: "column !important",
+          alignItems: "center !important",
+          textAlign: "center !important",
         }}
       >
-        {/* Breadcrumbs */}
+        {/* Breadcrumbs - Centered */}
         <Breadcrumbs
           separator={
             <NavigateNextIcon
@@ -70,7 +76,14 @@ export default function ContactHero() {
               sx={{ color: "rgba(255, 255, 255, 0.55)" }}
             />
           }
-          sx={{ mb: "16px !important" }}
+          sx={{
+            mb: "16px !important",
+            display: "flex !important",
+            justifyContent: "center !important",
+            "& .MuiBreadcrumbs-ol": {
+              justifyContent: "center !important",
+            },
+          }}
           aria-label="breadcrumb"
         >
           <Link
@@ -96,7 +109,7 @@ export default function ContactHero() {
           </Typography>
         </Breadcrumbs>
 
-        {/* Badge */}
+        {/* Badge - Centered */}
         <Chip
           label="✨ Concierge & Support"
           sx={{
@@ -109,32 +122,37 @@ export default function ContactHero() {
             letterSpacing: "0.06em",
             mb: "16px !important",
             py: "4px !important",
+            display: "inline-flex !important",
+            m: "0 auto 16px auto !important",
           }}
         />
 
-        {/* Header Title (Exact user value) */}
+        {/* Header Title - Centered & Full Width */}
         <Typography
           variant="h1"
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "34px", sm: "46px", md: "56px" },
+            fontSize: { xs: "32px", sm: "44px", md: "56px" },
             fontWeight: 400,
             lineHeight: 1.15,
             color: "#FFFFFF",
             mb: "16px !important",
+            textAlign: "center !important",
+            width: "100% !important",
           }}
         >
           Need Help? We&apos;re Here.
         </Typography>
 
-        {/* Subtitle (Exact user value) */}
+        {/* Subtitle - Centered & Full Width */}
         <Typography
           sx={{
             fontFamily: "Delight, sans-serif",
             fontSize: { xs: "15px", sm: "17px", md: "18.5px" },
             color: "rgba(255, 255, 255, 0.9)",
             lineHeight: 1.65,
-            maxWidth: "760px",
+            textAlign: "center !important",
+            width: "100% !important",
           }}
         >
           Have a question about your order, delivery, MIXZO or a bulk
