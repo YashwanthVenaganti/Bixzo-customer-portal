@@ -156,7 +156,7 @@ export default function Section1() {
             </Box>
           </Grid>
 
-      
+
           <Grid
             size={{ xs: 12, md: 7.5 }}
             sx={{
@@ -232,13 +232,13 @@ export default function Section1() {
               everything in between.
             </Typography>
 
-            {/* Buttons */}
+
             <Box
               sx={{
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "flex-start",
-                gap: "10px",
+                gap: "10px !important",
                 width: "100%",
               }}
             >
@@ -268,10 +268,11 @@ export default function Section1() {
                   </Box>
                 }
                 sx={{
-                  width: "230px",
-                  height: "36px",
-                  minHeight: "36px",
-                  borderRadius: "30px",
+                  width: "292px",
+                  height: "54px",
+                  minWidth: "292px",
+                  minHeight: "54px",
+                  borderRadius: "44px",
                   background:
                     "linear-gradient(85.16deg, #D1960F 0.42%, #750015 79.28%)",
                   color: "#FFFFFF !important",
@@ -283,19 +284,16 @@ export default function Section1() {
                   letterSpacing: "0%",
                   textTransform: "none",
                   justifyContent: "space-between",
-                  px: "11px !important",
+                  padding: "0px 16px !important",
                   whiteSpace: "nowrap",
-
                   "& .MuiButton-endIcon": {
-                    marginLeft: "4px",
-                    marginRight: 0,
+                    marginLeft: "4px !important",
+                    marginRight: "0px !important",
                     color: "#FFFFFF !important",
                   },
-
                   "& .MuiSvgIcon-root": {
                     color: "#FFFFFF !important",
                   },
-
                   "&:hover": {
                     background:
                       "linear-gradient(85.16deg, #D1960F 0.42%, #750015 79.28%)",
@@ -312,10 +310,11 @@ export default function Section1() {
                 endIcon={<ArrowForwardIcon />}
                 variant="outlined"
                 sx={{
-                  width: "230px",
-                  height: "36px",
-                  minHeight: "36px",
-                  borderRadius: "30px",
+                  width: "292px",
+                  height: "54px",
+                  minWidth: "292px",
+                  minHeight: "54px",
+                  borderRadius: "44px",
                   border: "0.5px solid rgba(255,255,255,0.55)",
                   color: "#FFFFFF !important",
                   fontFamily: "Alga, serif",
@@ -326,20 +325,17 @@ export default function Section1() {
                   letterSpacing: "0%",
                   textTransform: "none",
                   justifyContent: "space-between",
-                  px: "11px !important",
+                  padding: "0px 16px !important",
                   whiteSpace: "nowrap",
-
                   "& .MuiButton-endIcon": {
-                    marginLeft: "4px",
-                    marginRight: 0,
+                    marginLeft: "4px !important",
+                    marginRight: "0px !important",
                     color: "#FFFFFF !important",
                   },
-
                   "& .MuiSvgIcon-root": {
                     fontSize: "17px",
                     color: "#FFFFFF !important",
                   },
-
                   "&:hover": {
                     borderColor: "#E8C96E",
                     backgroundColor: "rgba(255,255,255,0.05)",

@@ -181,3 +181,7 @@ export function StepButtons({ onNext, onBack, nextLabel = "Next Step" }) {
     </Box>
   );
 }
+
+export default function CheckoutShared() {
+  return null;
+}

@@ -29,3 +29,7 @@ export const InfoIcon = () => (
     />
   </SvgIcon>
 );
+
+export default function CheckoutIcons() {
+  return null;
+}

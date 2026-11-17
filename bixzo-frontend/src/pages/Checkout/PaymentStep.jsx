@@ -143,7 +143,7 @@ function CardField({
 }
 
 export default function PaymentStep({
-  total,
+  total = 0,
   onBack,
   onComplete,
 }) {
@@ -701,7 +701,7 @@ export default function PaymentStep({
               py: "8px !important",
             }}
           >
-            Pay ₹{total.toLocaleString("en-IN")}
+            Pay ₹{(total || 0).toLocaleString("en-IN")}
           </Button>
 
           <Button

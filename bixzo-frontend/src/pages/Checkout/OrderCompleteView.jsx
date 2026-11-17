@@ -5,15 +5,15 @@ import { Box, Typography, Button } from "@mui/material";
 import { PRIMARY } from "./checkoutStyles";
 
 export default function OrderCompleteView({
-    addressData,
-    deliveryData,
-    paymentType,
-    formatDate,
-    items,
-    subtotal,
-    shipping,
-    discount,
-    total,
+    addressData = {},
+    deliveryData = {},
+    paymentType = "",
+    formatDate = (d) => d || "",
+    items = [],
+    subtotal = 0,
+    shipping = 0,
+    discount = 0,
+    total = 0,
 }) {
     return (
         <Box
@@ -108,10 +108,10 @@ export default function OrderCompleteView({
             >
                 {[
                     ["Order Id", "#77829232"],
-                    ["Deliver City", addressData.city],
+                    ["Deliver City", addressData?.city || ""],
                     ["Order Date", "25-Nov-2026"],
-                    ["Delivery Date", formatDate(deliveryData.date)],
-                    ["Delivery Time", deliveryData.timeSlot],
+                    ["Delivery Date", formatDate ? formatDate(deliveryData?.date) : ""],
+                    ["Delivery Time", deliveryData?.timeSlot || ""],
                     ["Payment Type", paymentType],
                 ].map(([label, value]) => (
                     <Box key={label}>

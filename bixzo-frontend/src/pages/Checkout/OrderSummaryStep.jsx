@@ -6,11 +6,11 @@ import { PRIMARY, BG } from "./checkoutStyles";
 import { StepButtons } from "./CheckoutShared";
 
 export default function OrderSummaryStep({
-  items,
-  subtotal,
-  shipping,
-  discount,
-  total,
+  items = [],
+  subtotal = 0,
+  shipping = 0,
+  discount = 0,
+  total = 0,
   onNext,
   onBack,
 }) {
@@ -236,7 +236,7 @@ export default function OrderSummaryStep({
       <StepButtons
         onNext={onNext}
         onBack={onBack}
-        nextLabel={`Pay ₹${total.toLocaleString("en-IN")}`}
+        nextLabel={`Pay ₹${(total || 0).toLocaleString("en-IN")}`}
       />
     </Box>
   );

@@ -12,7 +12,7 @@ import {
 import { ArrowIcon } from "./CheckoutIcons";
 import { Field } from "./CheckoutShared";
 
-export default function DeliveryDetailsStep({ data, onChange, onNext, onBack }) {
+export default function DeliveryDetailsStep({ data = {}, onChange = () => {}, onNext, onBack }) {
   const [errors, setErrors] = useState({});
 
   const submit = (event) => {
@@ -59,7 +59,7 @@ export default function DeliveryDetailsStep({ data, onChange, onNext, onBack }) 
             select
             fullWidth
             size="small"
-            value={data.city}
+            value={data?.city || ""}
             onChange={(e) => onChange("city", e.target.value)}
             sx={fieldStyles}
           >
@@ -81,7 +81,7 @@ export default function DeliveryDetailsStep({ data, onChange, onNext, onBack }) 
             <Field
               label="Landmark"
               placeholder="Near Royal Enclave, Opposite City Central Mall..."
-              value={data.landmark}
+              value={data?.landmark || ""}
               onChange={(e) => onChange("landmark", e.target.value)}
             />
           </Box>
@@ -94,7 +94,7 @@ export default function DeliveryDetailsStep({ data, onChange, onNext, onBack }) 
             multiline
             minRows={4}
             placeholder="Start typing"
-            value={data.address}
+            value={data?.address || ""}
             onChange={(e) => onChange("address", e.target.value)}
             error={Boolean(errors.address)}
             helperText={errors.address || ""}
@@ -112,7 +112,7 @@ export default function DeliveryDetailsStep({ data, onChange, onNext, onBack }) 
         <Field
           label="Apartment / Building / Floor"
           placeholder="Near Royal Enclave, Opposite City Central Mall......."
-          value={data.apartment}
+          value={data?.apartment || ""}
           onChange={(e) => onChange("apartment", e.target.value)}
         />
 

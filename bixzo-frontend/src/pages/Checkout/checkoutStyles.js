@@ -108,3 +108,7 @@ export const backButtonStyles = {
     backgroundColor: "#FFFFFF",
   },
 };
+
+export default function CheckoutStyles() {
+  return null;
+}

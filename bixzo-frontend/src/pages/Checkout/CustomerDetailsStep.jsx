@@ -6,7 +6,7 @@ import { BG, buttonStyles } from "./checkoutStyles";
 import { ArrowIcon, InfoIcon } from "./CheckoutIcons";
 import { Field, StepButtons } from "./CheckoutShared";
 
-export default function CustomerDetailsStep({ data, onChange, onNext }) {
+export default function CustomerDetailsStep({ data = {}, onChange = () => {}, onNext }) {
   const [errors, setErrors] = useState({});
 
   const submit = (event) => {
@@ -57,7 +57,7 @@ export default function CustomerDetailsStep({ data, onChange, onNext }) {
         <Field
           label="Full Name"
           placeholder="ex: john marcus"
-          value={data.fullName}
+          value={data?.fullName || ""}
           onChange={(e) => {
             onChange("fullName", e.target.value);
             setErrors((prev) => ({ ...prev, fullName: "" }));
@@ -68,7 +68,7 @@ export default function CustomerDetailsStep({ data, onChange, onNext }) {
         <Field
           label="Mobile Number"
           placeholder="ex: +91 900023234"
-          value={data.phone}
+          value={data?.phone || ""}
           onChange={(e) => {
             onChange("phone", e.target.value);
             setErrors((prev) => ({ ...prev, phone: "" }));
@@ -80,7 +80,7 @@ export default function CustomerDetailsStep({ data, onChange, onNext }) {
           label="Email Address"
           placeholder="ex: john123@gmail.com"
           type="email"
-          value={data.email}
+          value={data?.email || ""}
           onChange={(e) => {
             onChange("email", e.target.value);
             setErrors((prev) => ({ ...prev, email: "" }));

@@ -1,4 +1,6 @@
 
+'use client';
+
 import { Box, Typography, Button } from "@mui/material";
 
 function InstagramIcon() {
@@ -60,7 +62,6 @@ export default function Section10() {
         },
       }}
     >
-      {/* Heading and Buttons */}
       <Box
         sx={{
           width: "100%",
@@ -119,7 +120,6 @@ export default function Section10() {
           See what’s inside. Share the moment. Tag @BIXZO.
         </Typography>
 
-        {/* Buttons */}
         <Box
           sx={{
             width: "100%",
@@ -219,7 +219,6 @@ export default function Section10() {
         </Box>
       </Box>
 
-      {/* Marquee Gallery */}
       <Box
         sx={{
           width: "100%",
@@ -236,9 +235,8 @@ export default function Section10() {
             display: "flex",
             width: "max-content",
             animation: "bixzoMarquee 28s linear infinite",
-            "&:hover": {
-              animationPlayState: "paused",
-            },
+            willChange: "transform",
+
             "@keyframes bixzoMarquee": {
               "0%": {
                 transform: "translateX(0)",
@@ -256,15 +254,22 @@ export default function Section10() {
                 display: "flex",
                 alignItems: "center",
                 flexShrink: 0,
+                width: "max-content",
+                boxSizing: "border-box",
                 gap: {
                   xs: "12px",
                   sm: "16px",
                   md: "22px",
                 },
-                pr: {
-                  xs: "12px",
-                  sm: "16px",
-                  md: "22px",
+                paddingLeft: {
+                  xs: "12px !important",
+                  sm: "16px !important",
+                  md: "22px !important",
+                },
+                paddingRight: {
+                  xs: "12px !important",
+                  sm: "16px !important",
+                  md: "22px !important",
                 },
               }}
             >

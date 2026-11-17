@@ -130,7 +130,7 @@ export default function Section9() {
           spacing={{
             xs: 2.5,
             sm: 3,
-            md: 1,
+            md: 3.5,
           }}
           alignItems="center"
           justifyContent="center"

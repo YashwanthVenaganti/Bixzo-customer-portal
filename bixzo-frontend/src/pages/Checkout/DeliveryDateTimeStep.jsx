@@ -6,9 +6,9 @@ import { PRIMARY, BG } from "./checkoutStyles";
 import { InfoIcon } from "./CheckoutIcons";
 import { StepButtons } from "./CheckoutShared";
 
-export default function DeliveryDateTimeStep({ data, onChange, onNext, onBack }) {
+export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, onNext, onBack }) {
   const [selectedDate, setSelectedDate] = useState(
-    data.date || "2026-11-14"
+    data?.date || "2026-11-14"
   );
 
   const dates = [
@@ -168,7 +168,7 @@ export default function DeliveryDateTimeStep({ data, onChange, onNext, onBack })
         {slots.map((slot, index) => {
           const disabled = index === 1 || index === 4;
           const active =
-            data.timeSlot === slot || (!data.timeSlot && index === 2);
+            data?.timeSlot === slot || (!data?.timeSlot && index === 2);
 
           return (
             <Button
