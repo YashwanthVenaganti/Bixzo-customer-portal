@@ -14,10 +14,9 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 
 /* -------------------------------------------------------
-   BREAKPOINTS USED IN THIS FILE
-   xs : 0   - 599px   (mobile)
-   sm : 600 - 899px   (large mobile / tablet)
-   md : 900px +       (laptop / PC)  <- sizes UNCHANGED
+   VERTICAL (PORTRAIT) CITY POPUP
+   mobile (xs) : full width minus 32px, height grows with content
+   tablet / laptop (sm+) : 280px wide x 480px tall
 
    Every padding and margin value carries !important.
 ------------------------------------------------------- */
@@ -124,31 +123,28 @@ export default function CitySelectorModal({
       }}
       PaperProps={{
         sx: {
-          // width fits the screen on mobile, fixed 550px from tablet up
+          // NARROWER: 280px wide (was 300px)
           width: {
             xs: "calc(100vw - 32px) !important",
-            sm: "550px !important",
+            sm: "280px !important",
           },
-          maxWidth: "550px !important",
+          maxWidth: "280px !important",
           minWidth: 0,
 
-          // height grows with content on mobile, 400px from tablet up.
-          // maxHeight + scrolling keeps it inside short / landscape screens.
-          height: {
-            xs: "auto !important",
-            sm: "400px !important",
-          },
+          // TALLER: at least 480px tall from tablet up (was auto height)
+          height: "auto !important",
           minHeight: {
             xs: "0px !important",
-            sm: "400px !important",
+            sm: "480px !important",
           },
+          // never taller than the screen, scrolls inside if the screen is short
           maxHeight: "calc(100dvh - 32px) !important",
 
           margin: "16px !important",
           boxSizing: "border-box",
           borderRadius: {
             xs: "20px !important",
-            sm: "24px !important",
+            sm: "22px !important",
           },
           overflow: "hidden",
           backgroundColor: "#FFFFFF",
@@ -163,57 +159,68 @@ export default function CitySelectorModal({
           flex: "1 1 auto",
           boxSizing: "border-box",
           overflowY: "auto",
-          p: {
-            xs: "18px 14px !important",
-            sm: "14px !important",
+          px: {
+            xs: "18px !important",
+            sm: "20px !important",
+          },
+          py: {
+            xs: "20px !important",
+            sm: "22px !important",
           },
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
+          // spreads the 4 sections evenly down the tall card
+          justifyContent: "space-between",
         }}
       >
-        <Typography
-          sx={{
-            fontFamily: "Alga, serif",
-            fontSize: { xs: "26px", sm: "32px", md: "36px" },
-            fontWeight: 400,
-            fontStyle: "normal",
-            color: "#171313",
-            lineHeight: "100%",
-            letterSpacing: "0%",
-            textAlign: "center",
-            textTransform: "uppercase",
-            mb: "7px !important",
-          }}
-        >
-          CHOOSE YOUR CITY
-        </Typography>
+        {/* Title & Subtitle */}
+        <Box sx={{ width: "100%", textAlign: "center" }}>
+          <Typography
+            sx={{
+              fontFamily: "Alga, serif",
+              fontSize: { xs: "24px", sm: "22px" },
+              fontWeight: 400,
+              fontStyle: "normal",
+              color: "#171313",
+              lineHeight: "105%",
+              letterSpacing: "0%",
+              textAlign: "center",
+              textTransform: "uppercase",
+              mb: "6px !important",
+            }}
+          >
+            CHOOSE YOUR CITY
+          </Typography>
 
-        <Typography
-          sx={{
-            fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "13px", sm: "15px", md: "16px" },
-            fontWeight: 300,
-            fontStyle: "normal",
-            color: "#555555",
-            lineHeight: { xs: "130%", sm: "100%" },
-            letterSpacing: "0%",
-            textAlign: "center",
-            maxWidth: "440px",
-            mb: { xs: "18px !important", sm: "25px !important" },
-          }}
-        >
-          Select your city to explore available locations and
-          services in your area.
-        </Typography>
+          <Typography
+            sx={{
+              fontFamily: "Delight, sans-serif",
+              fontSize: { xs: "13px", sm: "12px" },
+              fontWeight: 300,
+              fontStyle: "normal",
+              color: "#555555",
+              lineHeight: "125%",
+              letterSpacing: "0%",
+              textAlign: "center",
+              maxWidth: "330px",
+              mx: "auto !important",
+              mb: { xs: "14px !important", sm: "16px !important" },
+            }}
+          >
+            Select your city to explore available locations and
+            services in your area.
+          </Typography>
+        </Box>
 
+      
         <Box
           sx={{
             width: "100%",
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: { xs: "8px", sm: "9px" },
-            mb: { xs: "14px !important", sm: "18px !important" },
+            gridTemplateColumns: "0.5fr 0.5fr",
+            gap: "10px",
+            mb: { xs: "14px !important", sm: "16px !important" },
           }}
         >
           {CITIES.map((city) => {
@@ -234,14 +241,15 @@ export default function CitySelectorModal({
                 }}
                 sx={{
                   position: "relative",
-                  height: { xs: "88px", sm: "95px" },
+                  width: "100%",
+                  aspectRatio: "1 / 1",
                   minWidth: 0,
-                  borderRadius: "8px",
+                  borderRadius: "10px",
                   border: isSelected
                     ? `1px solid ${burgundy}`
                     : "1px solid #E5E5E5",
-                  backgroundColor: isSelected
-                    ? burgundy
+                  background: isSelected
+                    ? "radial-gradient(circle at center, #700016 0%, #3A000B 100%)"
                     : "#FFFFFF",
                   display: "flex",
                   flexDirection: "column",
@@ -260,21 +268,21 @@ export default function CitySelectorModal({
                     sx={{
                       position: "absolute",
                       top: "-8px",
-                      left: "5px",
+                      left: "6px",
                       display: "flex",
                       alignItems: "center",
                       gap: "4px",
                       backgroundColor: "#C9FFC9",
                       borderRadius: "20px",
                       px: "7px !important",
-                      py: "3px !important",
+                      py: "2.5px !important",
                       zIndex: 2,
                     }}
                   >
                     <Box
                       sx={{
-                        width: "6px",
-                        height: "6px",
+                        width: "5px",
+                        height: "5px",
                         borderRadius: "50%",
                         backgroundColor: "#16A34A",
                       }}
@@ -298,20 +306,20 @@ export default function CitySelectorModal({
                 {/* City Image */}
                 <Box
                   sx={{
-                    width: { xs: "36px", sm: "42px" },
-                    height: { xs: "37px", sm: "43px" },
+                    width: { xs: "90px", sm: "90px" },
+                    height: { xs: "90px", sm: "90px" },
                     position: "relative",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    mb: "7px !important",
+                    mb: "8px !important",
                   }}
                 >
                   <Image
                     src={city.image}
                     alt={city.name}
-                    width={42}
-                    height={43}
+                    width={90}
+                    height={90}
                     priority
                     style={{
                       width: "100%",
@@ -328,7 +336,7 @@ export default function CitySelectorModal({
                 <Typography
                   sx={{
                     fontFamily: "Alga, serif",
-                    fontSize: { xs: "16px", sm: "18px", md: "20px" },
+                    fontSize: { xs: "16px", sm: "16px" },
                     fontWeight: 400,
                     fontStyle: "normal",
                     color: isSelected ? "#FFFFFF" : "#000000",
@@ -345,26 +353,27 @@ export default function CitySelectorModal({
           })}
         </Box>
 
+        
         <Button
           onClick={handleConfirm}
           fullWidth
           variant="contained"
           sx={{
-            height: { xs: "40px", sm: "34px" },
-            minHeight: { xs: "40px", sm: "34px" },
+            height: { xs: "40px", sm: "40px" },
+            minHeight: "40px",
             flexShrink: 0,
             backgroundColor: burgundy,
             color: "#FFFFFF",
-            borderRadius: "22px",
+            borderRadius: "24px",
             fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "13px", sm: "15px", md: "16px" },
+            fontSize: { xs: "13px", sm: "13px" },
             fontWeight: 300,
             fontStyle: "normal",
             textTransform: "none",
             lineHeight: "100%",
             letterSpacing: "0%",
             boxShadow: "none",
-            mb: { xs: "14px !important", sm: "18px !important" },
+            mb: { xs: "14px !important", sm: "14px !important" },
             "&:hover": {
               backgroundColor: burgundy,
               boxShadow: "none",
@@ -374,6 +383,7 @@ export default function CitySelectorModal({
           Confirm Location
         </Button>
 
+        {/* Note Box */}
         <Box
           sx={{
             width: "100%",
@@ -381,20 +391,20 @@ export default function CitySelectorModal({
             boxSizing: "border-box",
             border: "1px solid #E0E0E0",
             borderRadius: "11px",
-            px: { xs: "10px !important", sm: "12px !important" },
-            py: { xs: "10px !important", sm: "10px !important" },
+            px: { xs: "12px !important", sm: "14px !important" },
+            py: { xs: "10px !important", sm: "11px !important" },
           }}
         >
           <Typography
             sx={{
               fontFamily: "Delight, sans-serif",
-              fontSize: { xs: "13px", sm: "15px", md: "16px" },
+              fontSize: "13px",
               fontWeight: 500,
               fontStyle: "normal",
               color: "#171313",
               lineHeight: "100%",
               letterSpacing: "0%",
-              mb: { xs: "10px !important", sm: "12px !important" },
+              mb: "8px !important",
             }}
           >
             Note:
@@ -404,26 +414,27 @@ export default function CitySelectorModal({
             sx={{
               display: "flex",
               alignItems: "flex-start",
-              gap: "7px",
-              mb: "9px !important",
+              gap: "8px",
+              mb: "7px !important",
             }}
           >
             <CheckCircleIcon
               sx={{
-                fontSize: "14px",
+                fontSize: "15px",
                 color: burgundy,
                 flexShrink: 0,
+                mt: "1px !important",
               }}
             />
 
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "13px", sm: "15px", md: "16px" },
+                fontSize: "12px",
                 fontWeight: 400,
                 fontStyle: "normal",
                 color: "#333333",
-                lineHeight: { xs: "130%", sm: "100%" },
+                lineHeight: "120%",
                 letterSpacing: "0%",
               }}
             >
@@ -435,25 +446,26 @@ export default function CitySelectorModal({
             sx={{
               display: "flex",
               alignItems: "flex-start",
-              gap: "7px",
+              gap: "8px",
             }}
           >
             <Box
               sx={{
-                width: "16px",
-                height: "16px",
-                minWidth: "16px",
+                width: "15px",
+                height: "15px",
+                minWidth: "15px",
                 borderRadius: "50%",
                 backgroundColor: burgundy,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 flexShrink: 0,
+                mt: "2px !important",
               }}
             >
               <NotificationsNoneIcon
                 sx={{
-                  fontSize: "14px",
+                  fontSize: "11px",
                   color: "#FFFFFF",
                 }}
               />
@@ -462,11 +474,11 @@ export default function CitySelectorModal({
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "13px", sm: "15px", md: "16px" },
+                fontSize: "12px",
                 fontWeight: 400,
                 fontStyle: "normal",
                 color: "#333333",
-                lineHeight: { xs: "130%", sm: "100%" },
+                lineHeight: "120%",
                 letterSpacing: "0%",
               }}
             >

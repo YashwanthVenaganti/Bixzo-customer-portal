@@ -22,10 +22,17 @@ export default function Section4() {
             component="section"
             sx={{
                 width: "100%",
+                flex: 1,
                 ...viewportHeight,
-                overflow: "hidden",
-                boxSizing: "border-box",
+                backgroundImage: "url('/section4.svg')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+                position: "relative",
+                color: "#FFFFFF",
+                boxSizing: "border-box"
             }}
+
         >
             <Grid
                 container
@@ -49,14 +56,8 @@ export default function Section4() {
                         sx={{
                             width: "100%",
                             flex: 1,
-                            ...viewportHeight,
-                            backgroundImage: "url('/section4.svg')",
-                            backgroundSize: "cover",
-                            backgroundPosition: "center",
-                            backgroundRepeat: "no-repeat",
-                            position: "relative",
-                            color: "#FFFFFF",
-                            boxSizing: "border-box",
+
+
                             px: {
                                 xs: "20px",
                                 sm: "30px",

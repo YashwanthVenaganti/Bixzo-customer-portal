@@ -614,8 +614,8 @@ export default function Section3() {
         aria-hidden
         sx={{
           position: 'absolute',
-          top: { xs: -60, md: -90 },
-          left: { xs: -120, md: -170 },
+          top: { xs: -60, md: -350 },
+          left: { xs: -120, md: -10 },
           width: { xs: 320, md: 620 },
           height: { xs: 320, md: 620 },
           backgroundImage: `url("${FLOWER_BG}")`,

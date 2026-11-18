@@ -27,7 +27,7 @@ const collections = [
             "Colourful treats, tasty bites and fun snack combinations made especially for little ones.",
         href: "/boxes/kids",
         icon: SentimentSatisfiedAltIcon,
-        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600",
+        image: "/section2.1.svg",
     },
     {
         id: 2,
@@ -50,7 +50,7 @@ const collections = [
             "Make every celebration special with premium treats, delightful combinations and thoughtfully curated gifts.",
         href: "/boxes/premium",
         icon: CardGiftcardIcon,
-        image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600",
+        image: "/section2.1.svg",
     },
     {
         id: 4,
@@ -62,7 +62,7 @@ const collections = [
             "Enjoy your favourite everyday snacks, from savoury bites to sweet treats, all in one convenient box.",
         href: "/boxes/normal",
         icon: LocalOfferIcon,
-        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600",
+        image: "/section2.1.svg",
     },
 ];
 
