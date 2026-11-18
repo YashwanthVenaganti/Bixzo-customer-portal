@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -16,11 +17,6 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-/*
-  Responsive font sizes.
-  md (900px+) values are the ORIGINAL sizes, so laptop / PC is unchanged.
-  Only xs (mobile) and sm (tablet) are smaller.
-*/
 const FONT_HEADING = {
   xs: "22px",
   sm: "26px",
@@ -44,12 +40,123 @@ const FONT_BAR = {
   sm: "14px",
   md: "20px",
 };
+
+const linkSx = {
+  fontFamily: "Delight, sans-serif",
+  fontWeight: 300,
+  fontSize: FONT_BODY,
+  fontStyle: "normal",
+  lineHeight: 1.7,
+  letterSpacing: 0,
+  color: "#F5EDEF",
+  textDecoration: "none",
+  "&:hover": {
+    color: "#E8C96E",
+  },
+};
+
+const headingSx = {
+  fontFamily: "Alga, serif",
+  fontWeight: 400,
+  fontSize: FONT_HEADING,
+  fontStyle: "normal",
+  lineHeight: 1,
+  letterSpacing: 0,
+  color: "#E8C96E",
+  mb: "14px",
+};
+
+const navigationSections = [
+  {
+    title: "Explore",
+    size: { xs: 6, md: 2 },
+    links: [
+      { label: "Home", href: "/" },
+      { label: "BIXZO Boxes", href: "/boxes" },
+      { label: "MIXZO", href: "/mixzo" },
+      { label: "Occasions", href: "/occasions" },
+      { label: "About Us", href: "/about" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "FAQs", href: "/faqs" },
+    ],
+  },
+  {
+    title: "BIXZO Boxes",
+    size: { xs: 6, md: 3 },
+    links: [
+      { label: "Kids", href: "/boxes/kids" },
+      { label: "Healthy", href: "/boxes/healthy" },
+      { label: "Premium", href: "/boxes/premium" },
+      { label: "Normal", href: "/boxes/normal" },
+    ],
+  },
+  {
+    title: "Businesses",
+    size: { xs: 6, md: 2 },
+    links: [
+      {
+        label: "Corporate & Bulk Orders",
+        href: "/businesses/corporate-orders",
+      },
+      {
+        label: "Corporate Gifting",
+        href: "/businesses/corporate-gifting",
+      },
+      { label: "Events", href: "/businesses/events" },
+      {
+        label: "Customization",
+        href: "/businesses/customization",
+      },
+    ],
+  },
+];
+
+const socialLinks = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/",
+    icon: <InstagramIcon />,
+    color: "#E4405F",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: <FacebookIcon />,
+    color: "#1877F2",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    icon: <LinkedInIcon />,
+    color: "#0A66C2",
+  },
+];
+
+const policyLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  {
+    label: "Shipping & Delivery Policy",
+    href: "/shipping-policy",
+  },
+  {
+    label: "Cancellation & Refund Policy",
+    href: "/refund-policy",
+  },
+];
+
 export default function Footer() {
   return (
     <Box
       component="footer"
       sx={{
         width: "100%",
+        minHeight: "80vh",
+        "@supports (min-height: 80svh)": {
+          minHeight: "80svh",
+        },
+        display: "flex",
+        flexDirection: "column",
         color: "#FFFFFF",
         backgroundColor: "#350006",
         backgroundImage: "url('/footer.jpg')",
@@ -57,9 +164,7 @@ export default function Footer() {
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         overflow: "hidden",
-        // fixed height only on laptop/PC; on mobile the content decides the height
-        height: { xs: "auto", md: "525px" },
-        pb: { xs: 0, md: 0 },
+        boxSizing: "border-box",
       }}
     >
       {/* Main Footer Content */}
@@ -68,6 +173,11 @@ export default function Footer() {
         disableGutters
         sx={{
           maxWidth: "1440px",
+          width: "100%",
+          flex: "1 0 auto",
+          display: "flex",
+          flexDirection: "column",
+          boxSizing: "border-box",
           px: {
             xs: "16px",
             sm: "24px",
@@ -78,7 +188,6 @@ export default function Footer() {
             sm: "24px !important",
             md: "32px !important",
           },
-
           paddingRight: {
             xs: "16px !important",
             sm: "24px !important",
@@ -88,6 +197,7 @@ export default function Footer() {
           mt: "0px !important",
         }}
       >
+        {/* Navigation and Help Section */}
         <Grid
           container
           columnSpacing={{ xs: 2, sm: 2, md: 3 }}
@@ -98,190 +208,35 @@ export default function Footer() {
             pt: 0,
           }}
         >
-          <Grid size={{ xs: 12, md: 2 }}>
-            <Typography
-              sx={{
-                fontFamily: "Alga, serif",
-                fontWeight: 400,
-                fontSize: FONT_HEADING,
-                fontStyle: "normal",
-                lineHeight: 1,
-                letterSpacing: 0,
-                color: "#E8C96E",
-                mb: "14px",
-              }}
-            >
-              Explore
-            </Typography>
+          {navigationSections.map((section) => (
+            <Grid key={section.title} size={section.size}>
+              <Typography sx={headingSx}>
+                {section.title}
+              </Typography>
 
-            <Stack
-              spacing="10px"
-              sx={{
-                marginTop: "20px !important",
-              }}
-            >
-              {[
-                { label: "Home", href: "/" },
-                { label: "BIXZO Boxes", href: "/boxes" },
-                { label: "MIXZO", href: "/mixzo" },
-                { label: "Occasions", href: "/occasions" },
-                { label: "About Us", href: "/about" },
-                { label: "Contact Us", href: "/contact" },
-                { label: "FAQs", href: "/faqs" },
-              ].map((item) => (
-                <Typography
-                  key={item.label}
-                  component={Link}
-                  href={item.href}
-                  sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 300,
-                    fontSize: FONT_BODY,
-                    fontStyle: "normal",
-                    lineHeight: 1.7,
-                    letterSpacing: 0,
-                    color: "#F5EDEF",
-                    textDecoration: "none",
-                    "&:hover": {
-                      color: "#E8C96E",
-                    },
-                  }}
-                >
-                  {item.label}
-                </Typography>
-              ))}
-            </Stack>
-          </Grid>
-          <Grid size={{ xs: 12, md: 3 }}>
-            <Typography
-              sx={{
-                fontFamily: "Alga, serif",
-                fontWeight: 400,
-                fontSize: FONT_HEADING,
-                fontStyle: "normal",
-                lineHeight: 1,
-                letterSpacing: 0,
-                color: "#E8C96E",
-                mb: "14px",
-              }}
-            >
-              BIXZO Boxes
-            </Typography>
+              <Stack
+                spacing="10px"
+                sx={{
+                  marginTop: "20px !important",
+                }}
+              >
+                {section.links.map((item) => (
+                  <Typography
+                    key={item.label}
+                    component={Link}
+                    href={item.href}
+                    sx={linkSx}
+                  >
+                    {item.label}
+                  </Typography>
+                ))}
+              </Stack>
+            </Grid>
+          ))}
 
-            <Stack
-              spacing="10px"
-              sx={{
-                marginTop: "20px !important",
-              }}
-            >
-              {[
-                { label: "Kids", href: "/boxes/kids" },
-                { label: "Healthy", href: "/boxes/healthy" },
-                { label: "Premium", href: "/boxes/premium" },
-                { label: "Normal", href: "/boxes/normal" },
-              ].map((item) => (
-                <Typography
-                  key={item.label}
-                  component={Link}
-                  href={item.href}
-                  sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 300,
-                    fontSize: FONT_BODY,
-                    fontStyle: "normal",
-                    lineHeight: 1.7,
-                    letterSpacing: 0,
-                    color: "#F5EDEF",
-                    textDecoration: "none",
-                    "&:hover": {
-                      color: "#E8C96E",
-                    },
-                  }}
-                >
-                  {item.label}
-                </Typography>
-              ))}
-            </Stack>
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 2 }}>
-            <Typography
-              sx={{
-                fontFamily: "Alga, serif",
-                fontWeight: 400,
-                fontSize: FONT_HEADING,
-                fontStyle: "normal",
-                lineHeight: 1,
-                letterSpacing: 0,
-                color: "#E8C96E",
-                mb: "14px",
-              }}
-            >
-              Businesses
-            </Typography>
-
-            <Stack
-              spacing="10px"
-              sx={{
-                marginTop: "20px !important",
-              }}
-            >
-              {[
-                {
-                  label: "Corporate & Bulk Orders",
-                  href: "/businesses/corporate-orders",
-                },
-                {
-                  label: "Corporate Gifting",
-                  href: "/businesses/corporate-gifting",
-                },
-                {
-                  label: "Events",
-                  href: "/businesses/events",
-                },
-                {
-                  label: "Customization",
-                  href: "/businesses/customization",
-                },
-              ].map((item) => (
-                <Typography
-                  key={item.label}
-                  component={Link}
-                  href={item.href}
-                  sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 300,
-                    fontSize: FONT_BODY,
-                    fontStyle: "normal",
-                    lineHeight: 1.7,
-                    letterSpacing: 0,
-                    color: "#F5EDEF",
-                    textDecoration: "none",
-                    "&:hover": {
-                      color: "#E8C96E",
-                    },
-                  }}
-                >
-                  {item.label}
-                </Typography>
-              ))}
-            </Stack>
-          </Grid>
-          <Grid size={{ xs: 12, md: 2 }}>
-            <Typography
-              sx={{
-                fontFamily: "Alga, serif",
-                fontWeight: 400,
-                fontSize: FONT_HEADING,
-                fontStyle: "normal",
-                lineHeight: 1,
-                letterSpacing: 0,
-                color: "#E8C96E",
-                mb: "14px",
-              }}
-            >
-              Connect
-            </Typography>
+          {/* Connect */}
+          <Grid size={{ xs: 6, md: 2 }}>
+            <Typography sx={headingSx}>Connect</Typography>
 
             <Stack
               spacing="12px"
@@ -291,26 +246,7 @@ export default function Footer() {
                 maxWidth: "155px",
               }}
             >
-              {[
-                {
-                  label: "Instagram",
-                  href: "https://www.instagram.com/",
-                  icon: <InstagramIcon />,
-                  color: "#E4405F",
-                },
-                {
-                  label: "Facebook",
-                  href: "https://www.facebook.com/",
-                  icon: <FacebookIcon />,
-                  color: "#1877F2",
-                },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/",
-                  icon: <LinkedInIcon />,
-                  color: "#0A66C2",
-                },
-              ].map((item) => (
+              {socialLinks.map((item) => (
                 <Box
                   key={item.label}
                   component="a"
@@ -367,6 +303,7 @@ export default function Footer() {
             </Stack>
           </Grid>
 
+          {/* Help Card */}
           <Grid size={{ xs: 12, md: 3 }}>
             <Box
               sx={{
@@ -392,12 +329,7 @@ export default function Footer() {
               >
                 <Typography
                   sx={{
-                    fontFamily: "Alga, serif",
-                    fontWeight: 400,
-                    fontSize: FONT_HEADING,
-                    fontStyle: "normal",
-                    lineHeight: 1,
-                    letterSpacing: 0,
+                    ...headingSx,
                     color: "#FFFFFF",
                     mb: "13px",
                   }}
@@ -455,7 +387,6 @@ export default function Footer() {
                 </Button>
               </Box>
 
-              {/* Divider */}
               <Divider
                 sx={{
                   borderColor: "rgba(255,255,255,0.35)",
@@ -497,11 +428,9 @@ export default function Footer() {
               </Box>
             </Box>
           </Grid>
-
-
-
         </Grid>
 
+        {/* Logo and Policy Links */}
         <Grid
           container
           alignItems="center"
@@ -509,7 +438,7 @@ export default function Footer() {
           rowSpacing={2}
           sx={{
             width: "100%",
-            mt: { xs: "32px", md: "30px !important" }
+            mt: { xs: "32px", md: "30px !important" },
           }}
         >
           {/* BIXZO Logo */}
@@ -551,7 +480,7 @@ export default function Footer() {
               justifyContent: "flex-start",
               alignItems: "center",
               minWidth: 0,
-              mt: { xs: "0px", md: "35px !important" }
+              mt: { xs: "0px", md: "35px !important" },
             }}
           >
             <Stack
@@ -581,18 +510,7 @@ export default function Footer() {
                 width: "100%",
               }}
             >
-              {[
-                { label: "Privacy Policy", href: "/privacy-policy" },
-                { label: "Terms & Conditions", href: "/terms-and-conditions" },
-                {
-                  label: "Shipping & Delivery Policy",
-                  href: "/shipping-policy",
-                },
-                {
-                  label: "Cancellation & Refund Policy",
-                  href: "/refund-policy",
-                },
-              ].map((item) => (
+              {policyLinks.map((item) => (
                 <Typography
                   key={item.label}
                   component={Link}
@@ -619,13 +537,9 @@ export default function Footer() {
             </Stack>
           </Grid>
         </Grid>
-
-
-
-
-
-
       </Container>
+
+      {/* Bottom Copyright Bar */}
       <Box
         component="div"
         sx={{
@@ -635,9 +549,15 @@ export default function Footer() {
           display: "flex",
           alignItems: "center",
           boxSizing: "border-box",
-          px: { xs: "16px !important", md: "20px !important" },
-          py: { xs: "12px", md: 0 },
-          mt: { xs: "32px !important", md: "50px !important" }
+          px: {
+            xs: "16px !important",
+            md: "20px !important",
+          },
+          py: {
+            xs: "12px",
+            md: 0,
+          },
+          mt: "auto !important",
         }}
       >
         <Grid
@@ -645,7 +565,7 @@ export default function Footer() {
           alignItems="center"
           justifyContent="space-between"
           columnSpacing={0}
-          rowSpacing={1}
+          
           sx={{
             width: "100%",
             minHeight: "40px",
@@ -663,7 +583,7 @@ export default function Footer() {
             <Typography
               sx={{
                 fontFamily: "Montserrat, sans-serif",
-                fontWeight: 400,
+                fontWeight: 300,
                 fontStyle: "normal",
                 fontSize: FONT_BAR,
                 lineHeight: "100%",
@@ -682,13 +602,16 @@ export default function Footer() {
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: { xs: "flex-start", sm: "flex-end" },
+              justifyContent: {
+                xs: "flex-start",
+                sm: "flex-end",
+              },
             }}
           >
             <Typography
               sx={{
                 fontFamily: "Montserrat, sans-serif",
-                fontWeight: 400,
+                fontWeight: 300,
                 fontStyle: "normal",
                 fontSize: FONT_BAR,
                 lineHeight: "100%",
@@ -702,9 +625,6 @@ export default function Footer() {
           </Grid>
         </Grid>
       </Box>
-
-
-
     </Box>
   );
 }

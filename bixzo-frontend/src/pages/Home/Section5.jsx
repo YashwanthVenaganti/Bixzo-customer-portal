@@ -68,7 +68,7 @@ function NonFeaturedCard({ item }) {
                 overflow: "visible",
             }}
         >
-            {/* SIDE CARD IMAGE */}
+            
 
             <Box
                 sx={{
@@ -104,7 +104,7 @@ function NonFeaturedCard({ item }) {
                 }}
             />
 
-            {/* SIDE CARD CONTENT */}
+            
 
             <Box
                 sx={{
@@ -130,7 +130,7 @@ function NonFeaturedCard({ item }) {
                     textAlign: "center",
                 }}
             >
-                {/* TITLE */}
+                
 
                 <Typography
                     sx={{
@@ -155,12 +155,12 @@ function NonFeaturedCard({ item }) {
                     {item.title}
                 </Typography>
 
-                {/* SUBTITLE */}
+                
 
                 <Typography
                     sx={{
                         fontFamily: "Montserrat, sans-serif",
-                        fontWeight: 400,
+                        fontWeight: 300,
                         fontStyle: "normal",
                         fontSize: {
                             xs: "10px",
@@ -193,7 +193,7 @@ function NonFeaturedCard({ item }) {
                     {item.subtitle}
                 </Typography>
 
-                {/* PRICE / ITEMS / MINIMUM */}
+               
 
                 <Box
                     sx={{
@@ -235,7 +235,7 @@ function NonFeaturedCard({ item }) {
                                 />
                             )}
 
-                            {/* ICON + LABEL / VALUE */}
+                            
 
                             <Box
                                 sx={{
@@ -294,7 +294,7 @@ function NonFeaturedCard({ item }) {
                                         sx={{
                                             fontFamily:
                                                 "Montserrat, sans-serif",
-                                            fontWeight: 400,
+                                            fontWeight: 300,
                                             fontStyle: "normal",
                                             fontSize: {
                                                 xs: "8px",
@@ -468,7 +468,7 @@ function FeaturedCard({ item }) {
                 <Typography
                     sx={{
                         fontFamily: "Montserrat, sans-serif",
-                        fontWeight: 400,
+                        fontWeight: 300,
                         fontSize: {
                             xs: "11px",
                             sm: "12px",

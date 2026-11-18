@@ -13,6 +13,8 @@ import {
 import SentimentSatisfiedAltIcon from "@mui/icons-material/SentimentSatisfiedAlt";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import SpaIcon from "@mui/icons-material/Spa";
+
 
 const collections = [
     {
@@ -31,13 +33,12 @@ const collections = [
         id: 2,
         category: "HEALTHY",
         title: "Mindful Munching",
-        description:
-            "Healthy choices for everyday snacking.",
+        description: "Healthy choices for everyday snacking.",
         backDescription:
             "Discover wholesome snacks, crunchy nuts, fresh fruits and delicious bites that make healthy eating enjoyable.",
         href: "/boxes/healthy",
-        icon: SentimentSatisfiedAltIcon,
-        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+        icon: SpaIcon,
+        image: "/section2.1.svg",
     },
     {
         id: 3,
@@ -79,6 +80,7 @@ function CollectionCard({ item }) {
                 mx: "auto",
                 position: "relative",
                 zIndex: 1,
+                overflow: "visible",
                 transition: "margin-top 0.4s ease, z-index 0.3s ease",
 
                 "&:hover": {
@@ -129,20 +131,21 @@ function CollectionCard({ item }) {
                             height: "36px",
                             minHeight: "36px",
                             borderRadius: "50%",
-                            background:
-                                "linear-gradient(135deg, #D1960F, #750015)",
+                            background: "linear-gradient(135deg, #D1960F, #750015)",
                             display: "flex",
                             justifyContent: "center",
                             alignItems: "center",
                             mb: "35px !important",
                         }}
                     >
-                        <Icon
-                            sx={{
-                                fontSize: "21px",
-                                color: "#FFFFFF",
-                            }}
-                        />
+                        {Icon && (
+                            <Icon
+                                sx={{
+                                    fontSize: "21px",
+                                    color: "#FFFFFF",
+                                }}
+                            />
+                        )}
                     </Box>
 
                     <Typography
@@ -183,7 +186,7 @@ function CollectionCard({ item }) {
                         sx={{
                             fontFamily: "Montserrat, sans-serif",
                             fontSize: { xs: "13px", sm: "16px" },
-                            fontWeight: 400,
+                            fontWeight: 300,
                             fontStyle: "normal",
                             lineHeight: "130%",
                             textAlign: "center",
@@ -206,7 +209,7 @@ function CollectionCard({ item }) {
                             mb: "8px !important",
                         }}
                     >
-                        HOVER TO EXPLORE
+                        
                     </Typography>
 
                     <Button
@@ -234,7 +237,7 @@ function CollectionCard({ item }) {
                     </Button>
                 </Box>
 
-
+                {/* Back side */}
                 <Box
                     sx={{
                         position: "absolute",
@@ -253,6 +256,7 @@ function CollectionCard({ item }) {
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
 
+                        // Top-left ellipse
                         "&::before": {
                             content: '""',
                             position: "absolute",
@@ -266,15 +270,16 @@ function CollectionCard({ item }) {
                             pointerEvents: "none",
                         },
 
+                        // Bottom-right ellipse
                         "&::after": {
                             content: '""',
                             position: "absolute",
-                            width: "260px",
-                            height: "260px",
+                            width: "340px",
+                            height: "280px",
                             border: "1px solid #FFABBC",
                             borderRadius: "50%",
-                            bottom: "-250px",
-                            right: "-230px",
+                            bottom: "-165px",
+                            right: "-185px",
                             zIndex: 0,
                             pointerEvents: "none",
                         },
@@ -352,7 +357,7 @@ export default function CollectionsPage() {
             component="section"
             sx={{
                 width: "100%",
-                minHeight: "595px",
+                height:"100%",
                 backgroundImage: "url('/section2.svg')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
@@ -399,7 +404,7 @@ export default function CollectionsPage() {
                     <Typography
                         sx={{
                             fontFamily: "Montserrat, sans-serif",
-                            fontWeight: 400,
+                            fontWeight: 300,
                             fontStyle: "normal",
                             fontSize: { xs: "13px", sm: "20px" },
                             lineHeight: "100%",

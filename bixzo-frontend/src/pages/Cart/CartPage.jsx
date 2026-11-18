@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -96,10 +95,10 @@ function QuantityButton({ children, onClick }) {
       size="small"
       sx={{
         color: "inherit",
-        p: "3px",
-        width: "28px",
+        p: "3px !important",
+        width: { xs: "24px", sm: "28px" },
         height: "32px",
-        fontSize: "18px",
+        fontSize: { xs: "16px", sm: "18px" },
         fontWeight: 300,
         flexShrink: 0,
       }}
@@ -120,11 +119,15 @@ function DeleteButton({ onClick, selected }) {
           ? "rgba(255,255,255,0.18)"
           : "#F1F1F1",
         color: selected ? "#FFFFFF" : "#555555",
-        width: "24px",
-        height: "24px",
+        width: { xs: "26px", md: "28px" },
+        height: { xs: "26px", md: "28px" },
+        p: "6px !important",
+        ml: { xs: "6px !important", md: "14px !important", lg: "24px !important" },
         flexShrink: 0,
         "&:hover": {
-          backgroundColor: "#E5DADA",
+          backgroundColor: selected
+            ? "rgba(255,255,255,0.28)"
+            : "#E5DADA",
         },
       }}
     >
@@ -161,17 +164,19 @@ function DeleteButton({ onClick, selected }) {
   );
 }
 
-// Same grid columns are used for both the header and cart rows.
+// Same grid columns and horizontal padding are used for both header and cart rows
 const cartGridColumns = {
-  xs: "minmax(0, 1fr) 88px",
-  sm: "minmax(0, 1fr) 100px",
-  md: "minmax(0, 2fr) minmax(85px, 0.75fr) minmax(110px, 1fr) minmax(120px, 0.9fr)",
+  xs: "minmax(0, 1fr) 82px",
+  sm: "minmax(0, 1.8fr) minmax(70px, 0.7fr) minmax(96px, 0.9fr) minmax(105px, 0.9fr)",
+  md: "minmax(0, 2fr) minmax(75px, 0.7fr) minmax(105px, 0.95fr) minmax(125px, 1fr)",
+  lg: "minmax(0, 2.1fr) minmax(85px, 0.75fr) minmax(120px, 1fr) minmax(145px, 1fr)",
 };
 
 const cartGridPadding = {
-  xs: "10px 12px !important",
-  sm: "12px 18px !important",
-  md: "12px 20px !important",
+  xs: "0px 10px !important",
+  sm: "0px 16px !important",
+  md: "0px 18px !important",
+  lg: "0px 24px !important",
 };
 
 const headerTypography = {
@@ -179,7 +184,8 @@ const headerTypography = {
   fontSize: {
     xs: "13px",
     sm: "14px",
-    md: "16px",
+    md: "15px",
+    lg: "16px",
   },
   color: "#FFFFFF",
   whiteSpace: "nowrap",
@@ -236,12 +242,10 @@ export default function CartPage() {
         backgroundColor: "#FFFFFF",
         minHeight: "100vh",
         fontFamily: "Delight, sans-serif",
-        pb: "40px !important",
         overflowX: "hidden",
       }}
     >
       {/* PAGE HEADING */}
-
       <Box
         sx={{
           width: "100%",
@@ -259,8 +263,10 @@ export default function CartPage() {
           justifyContent: "center",
           flexDirection: "column",
           textAlign: "center",
-          mb: "20px !important",
-          mt: "100px !important",
+          mt: {
+            xs: "76px !important",
+            md: "100px !important",
+          },
           px: "12px !important",
         }}
       >
@@ -270,7 +276,7 @@ export default function CartPage() {
             fontWeight: 400,
             fontStyle: "normal",
             fontSize: {
-              xs: "30px",
+              xs: "26px",
               sm: "38px",
               md: "48px",
             },
@@ -301,64 +307,74 @@ export default function CartPage() {
         </Typography>
       </Box>
 
-
-
+      {/* MAIN CART LAYOUT - EQUAL SURROUNDING PADDING & EQUAL GAP */}
       <Box
         sx={{
           width: "100%",
-          mx: "auto",
-          px: {
+          maxWidth: "1440px",
+          mx: "auto !important",
+          p: {
             xs: "16px !important",
-            sm: "22px !important",
-            md: "26px !important",
-          },
-          pt: {
-            xs: "22px !important",
-            sm: "26px !important",
-            md: "33px !important",
+            sm: "24px !important",
+            md: "28px !important",
+            lg: "36px !important",
           },
           display: "grid",
           gridTemplateColumns: {
             xs: "minmax(0, 1fr)",
-            md: "minmax(0, 2.2fr) minmax(250px, 0.9fr)",
+            md: "minmax(0, 1fr) 310px",
+            lg: "minmax(0, 1fr) 360px",
           },
           gap: {
-            xs: "30px",
-            md: "23px",
+            xs: "20px !important",
+            sm: "24px !important",
+            md: "28px !important",
+            lg: "36px !important",
           },
           alignItems: "start",
+          boxSizing: "border-box",
         }}
       >
-
-
+        {/* LEFT TABLE + COUPON SECTION */}
         <Box sx={{ minWidth: 0, width: "100%" }}>
-
-
+          {/* TABLE HEADER */}
           <Box
             sx={{
               minHeight: {
                 xs: "38px",
-                md: "42px",
+                md: "44px",
               },
               background:
                 "linear-gradient(105deg, #990014 0%, #4B0006 100%)",
-              borderRadius: "3px",
+              borderRadius: "4px",
               display: "grid",
               gridTemplateColumns: cartGridColumns,
               alignItems: "center",
-              px: "10px !important",
+              px: cartGridPadding,
+              py: "0px !important",
               color: "#FFFFFF",
               columnGap: "8px",
+              boxSizing: "border-box",
             }}
           >
-            <Typography sx={headerTypography}>
+            <Typography
+              sx={{
+                ...headerTypography,
+                pl: {
+                  xs: "0px !important",
+                  sm: "28px !important",
+                  md: "32px !important",
+                  lg: "34px !important",
+                },
+              }}
+            >
               Item
             </Typography>
 
             <Typography
               sx={{
                 ...headerTypography,
-                display: { xs: "none", md: "block" },
+                display: { xs: "none", sm: "block" },
               }}
             >
               Price
@@ -373,35 +389,51 @@ export default function CartPage() {
               Quantity
             </Typography>
 
-            <Typography
+            <Box
               sx={{
-                ...headerTypography,
-                display: { xs: "none", md: "block" },
-                textAlign: "right",
+                display: { xs: "none", sm: "flex" },
+                alignItems: "center",
+                justifyContent: "flex-end",
+                pr: {
+                  sm: "34px !important",
+                  md: "42px !important",
+                  lg: "52px !important",
+                },
               }}
             >
-              Subtotal
-            </Typography>
+              <Typography sx={headerTypography}>
+                Subtotal
+              </Typography>
+            </Box>
           </Box>
 
           {/* CART ITEMS */}
-
           {cartItems.map((item) => (
             <Box
               key={item.id}
               sx={{
+                height: {
+                  xs: "92px !important",
+                  sm: "96px !important",
+                  md: "100px !important",
+                },
                 minHeight: {
-                  xs: "100px",
-                  sm: "100px",
-                  md: "84px",
+                  xs: "92px !important",
+                  sm: "96px !important",
+                  md: "100px !important",
+                },
+                maxHeight: {
+                  xs: "92px !important",
+                  sm: "96px !important",
+                  md: "100px !important",
                 },
                 display: "grid",
                 gridTemplateColumns: cartGridColumns,
                 alignItems: "center",
-                px: cartGridPadding,
+                px: { xs: cartGridPadding, md: "10px !important" },
                 columnGap: "8px",
                 borderBottom: item.selected
-                  ? "none"
+                  ? "1px solid transparent"
                   : "1px solid #E0E0E0",
                 background: item.selected
                   ? "linear-gradient(105deg, #700015 0%, #350006 100%)"
@@ -411,8 +443,7 @@ export default function CartPage() {
                 boxSizing: "border-box",
               }}
             >
-
-
+              {/* COLUMN 1: CHECKBOX + IMAGE + NAME */}
               <Box
                 sx={{
                   display: "flex",
@@ -422,7 +453,8 @@ export default function CartPage() {
                   gap: {
                     xs: "6px",
                     sm: "10px",
-                    md: "11px",
+                    md: "12px",
+                    lg: "14px",
                   },
                 }}
               >
@@ -453,21 +485,22 @@ export default function CartPage() {
                   alt={item.name}
                   sx={{
                     width: {
-                      xs: "44px",
-                      sm: "52px",
-                      md: "54px",
+                      xs: "42px",
+                      sm: "48px",
+                      md: "52px",
+                      lg: "54px",
                     },
                     height: {
-                      xs: "44px",
-                      sm: "52px",
-                      md: "54px",
+                      xs: "42px",
+                      sm: "48px",
+                      md: "52px",
+                      lg: "54px",
                     },
                     borderRadius: "50%",
                     objectFit: "cover",
                     flexShrink: 0,
                   }}
                 />
-
 
                 <Box
                   sx={{
@@ -483,10 +516,11 @@ export default function CartPage() {
                         backgroundColor: "#A50019",
                         color: "#FFFFFF",
                         borderRadius: "10px",
-                        px: "5px !important",
-                        py: "1px !important",
+                        px: "7px !important",
+                        py: "2px !important",
                         fontSize: "8px",
-                        mb: "2px",
+                        lineHeight: 1,
+                        mb: "4px !important",
                       }}
                     >
                       {item.tag}
@@ -500,8 +534,9 @@ export default function CartPage() {
                       fontStyle: "normal",
                       fontSize: {
                         xs: "13px",
-                        sm: "15px",
-                        md: "16px",
+                        sm: "14px",
+                        md: "15px",
+                        lg: "16px",
                       },
                       lineHeight: "100%",
                       letterSpacing: "0%",
@@ -519,8 +554,9 @@ export default function CartPage() {
                       fontSize: {
                         xs: "11px",
                         sm: "12px",
-                        md: "14px",
+                        md: "13px",
                       },
+                      lineHeight: "125%",
                       color: item.selected ? "#D5BFC2" : "#0000005E",
                       mt: "4px !important",
                       whiteSpace: "normal",
@@ -532,10 +568,10 @@ export default function CartPage() {
                   </Typography>
                 </Box>
 
-
+                {/* MOBILE DELETE BUTTON */}
                 <Box
                   sx={{
-                    display: { xs: "flex", md: "none" },
+                    display: { xs: "flex", sm: "none" },
                     alignItems: "center",
                     justifyContent: "flex-end",
                     ml: "auto !important",
@@ -549,21 +585,19 @@ export default function CartPage() {
                 </Box>
               </Box>
 
-
+              {/* COLUMN 2: PRICE */}
               <Typography
                 sx={{
-                  display: { xs: "none", md: "block" },
+                  display: { xs: "none", sm: "block" },
                   ...fontRegular,
-                  fontSize: {
-                    md: "14px",
-                  },
+                  fontSize: { sm: "13px", md: "14px" },
                   whiteSpace: "nowrap",
                 }}
               >
                 {formatPrice(item.price)}
               </Typography>
 
-
+              {/* COLUMN 3: QUANTITY */}
               <Box
                 sx={{
                   display: "flex",
@@ -571,15 +605,17 @@ export default function CartPage() {
                   justifyContent: "center",
                   justifySelf: "center",
                   width: {
-                    xs: "80px",
-                    sm: "92px",
-                    md: "103px",
+                    xs: "76px",
+                    sm: "88px",
+                    md: "96px",
+                    lg: "103px",
                   },
                   maxWidth: "100%",
                   height: {
                     xs: "32px",
-                    sm: "38px",
-                    md: "42px",
+                    sm: "36px",
+                    md: "40px",
+                    lg: "42px",
                   },
                   border: item.selected
                     ? "1px solid rgba(255,255,255,0.35)"
@@ -604,7 +640,7 @@ export default function CartPage() {
                       md: "14px",
                     },
                     fontWeight: 500,
-                    minWidth: "20px",
+                    minWidth: "18px",
                     textAlign: "center",
                     flex: 1,
                   }}
@@ -619,21 +655,23 @@ export default function CartPage() {
                 </QuantityButton>
               </Box>
 
-
+              {/* COLUMN 4: SUBTOTAL + DELETE ICON */}
               <Box
                 sx={{
-                  display: { xs: "none", md: "flex" },
+                  display: { xs: "none", sm: "flex" },
                   alignItems: "center",
                   justifyContent: "flex-end",
-                  gap: "12px",
+                  width: "100%",
                   minWidth: 0,
                 }}
               >
                 <Typography
                   sx={{
                     ...fontRegular,
-                    fontSize: "14px",
+                    fontSize: { sm: "13px", md: "14px" },
                     whiteSpace: "nowrap",
+                    minWidth: { sm: "48px", md: "56px" },
+                    textAlign: "right",
                   }}
                 >
                   {formatPrice(item.subtotal)}
@@ -647,14 +685,14 @@ export default function CartPage() {
             </Box>
           ))}
 
-
+          {/* COUPON BAR & CLEAR CART */}
           <Box
             sx={{
               display: "flex",
-              alignItems: { xs: "stretch", sm: "flex-end" },
+              alignItems: { xs: "stretch", sm: "center" },
               flexWrap: "wrap",
-              gap: { xs: "10px", sm: "8px" },
-              mt: "21px !important",
+              gap: { xs: "10px", sm: "10px" },
+              mt: "24px !important",
               width: "100%",
             }}
           >
@@ -669,19 +707,21 @@ export default function CartPage() {
               sx={{
                 flex: {
                   xs: "1 1 100%",
-                  sm: "0 1 329px",
+                  sm: "1 1 220px",
+                  lg: "0 1 329px",
                 },
                 width: {
                   xs: "100% !important",
-                  sm: "329px !important",
+                  sm: "auto !important",
+                  lg: "329px !important",
                 },
                 maxWidth: {
                   xs: "100%",
-                  sm: "329px",
+                  lg: "329px",
                 },
-                height: "58px",
+                height: { xs: "48px", md: "52px" },
                 "& .MuiOutlinedInput-root": {
-                  height: "58px !important",
+                  height: { xs: "48px !important", md: "52px !important" },
                   borderRadius: "44px !important",
                   backgroundColor: "#F5F5F5",
                   fontFamily: "Delight, sans-serif",
@@ -699,8 +739,12 @@ export default function CartPage() {
             <Button
               onClick={applyCoupon}
               sx={{
-                width: { xs: "calc(50% - 5px)", sm: "117px !important" },
-                minWidth: { xs: 0, sm: "117px !important" },
+                width: {
+                  xs: "calc(50% - 5px)",
+                  sm: "105px !important",
+                  lg: "117px !important",
+                },
+                minWidth: { xs: 0, sm: "105px !important", lg: "117px !important" },
                 height: "48px",
                 borderRadius: "44px !important",
                 backgroundColor: "#650014",
@@ -722,8 +766,12 @@ export default function CartPage() {
                 setCouponApplied(false);
               }}
               sx={{
-                width: { xs: "calc(50% - 5px)", sm: "117px !important" },
-                minWidth: { xs: 0, sm: "117px !important" },
+                width: {
+                  xs: "calc(50% - 5px)",
+                  sm: "105px !important",
+                  lg: "117px !important",
+                },
+                minWidth: { xs: 0, sm: "105px !important", lg: "117px !important" },
                 height: "48px",
                 border: "1px solid #D5D5D5",
                 borderRadius: "44px !important",
@@ -739,7 +787,7 @@ export default function CartPage() {
             <Box
               sx={{
                 flexGrow: 1,
-                display: { xs: "none", sm: "block" },
+                display: { xs: "none", lg: "block" },
               }}
             />
 
@@ -748,12 +796,12 @@ export default function CartPage() {
               sx={{
                 color: "#111111",
                 textDecoration: "underline",
-                fontSize: "12px",
+                fontSize: "13px",
                 textTransform: "none",
-                px: 0,
+                px: "0px !important",
                 whiteSpace: "nowrap",
-                ml: { xs: "auto", sm: 0 },
-                alignSelf: { xs: "flex-end", sm: "auto" },
+                ml: { xs: "auto !important", lg: "0px !important" },
+                alignSelf: { xs: "flex-end", sm: "center" },
               }}
             >
               Clear Shopping Cart
@@ -765,7 +813,7 @@ export default function CartPage() {
               sx={{
                 fontSize: "11px",
                 color: "#168A20",
-                mt: "8px",
+                mt: "8px !important",
               }}
             >
               Coupon code entered successfully.
@@ -773,29 +821,36 @@ export default function CartPage() {
           )}
         </Box>
 
-
+        {/* RIGHT ORDER SUMMARY + CHECKOUT NOTES */}
         <Box
           sx={{
             width: "100%",
+            maxWidth: {
+              xs: "100% !important",
+              md: "310px !important",
+              lg: "360px !important",
+            },
             minWidth: 0,
             display: "flex",
             flexDirection: "column",
-            gap: "13px",
+            gap: "13px !important",
+            boxSizing: "border-box !important",
           }}
         >
+          {/* ORDER SUMMARY */}
           <Box
             sx={{
               border: "1px solid #E5E5E5",
               borderRadius: "7px",
               overflow: "hidden",
               width: "100%",
-              boxSizing: "border-box",
+              boxSizing: "border-box !important",
             }}
           >
             <Typography
               sx={{
                 ...fontRegular,
-                fontSize: "20px",
+                fontSize: { xs: "18px", md: "20px" },
                 px: "16px !important",
                 py: "18px !important",
               }}
@@ -819,8 +874,9 @@ export default function CartPage() {
                 key={item.label}
                 sx={{
                   minHeight: {
-                    xs: "55px",
-                    sm: "60px",
+                    xs: "52px",
+                    sm: "58px",
+                    md: "60px",
                   },
                   px: {
                     xs: "16px !important",
@@ -834,6 +890,7 @@ export default function CartPage() {
                     item.label === "Total"
                       ? "none"
                       : "1px solid #E5E5E5",
+                  boxSizing: "border-box !important",
                 }}
               >
                 <Typography
@@ -841,7 +898,8 @@ export default function CartPage() {
                     ...fontRegular,
                     fontSize: {
                       xs: "14px",
-                      sm: "16px",
+                      sm: "15px",
+                      md: "16px",
                     },
                     color: "#838383",
                   }}
@@ -854,8 +912,9 @@ export default function CartPage() {
                     sx={{
                       ...fontRegular,
                       fontSize: {
-                        xs: "17px",
-                        sm: "20px",
+                        xs: "16px",
+                        sm: "18px",
+                        md: "20px",
                       },
                       backgroundColor: "#D9FFD2",
                       color: "#168A20",
@@ -872,8 +931,9 @@ export default function CartPage() {
                     sx={{
                       ...fontRegular,
                       fontSize: {
-                        xs: "17px",
-                        sm: "20px",
+                        xs: "16px",
+                        sm: "18px",
+                        md: "20px",
                       },
                       whiteSpace: "nowrap",
                     }}
@@ -885,25 +945,37 @@ export default function CartPage() {
             ))}
           </Box>
 
-          {/* CHECKOUT BUTTON */}
 
           <Button
             component={Link}
             href="/checkout"
             fullWidth
             sx={{
+              width: "100%",
               height: "45px",
               borderRadius: "30px",
               backgroundColor: "#650014",
-              color: "#FFFFFF",
+              color: "#FFFFFF !important",
               fontSize: "14px",
               textTransform: "none",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              textDecoration: "none",
+              textDecoration: "none !important",
+
+              "&:link": {
+                color: "#FFFFFF !important",
+              },
+              "&:visited": {
+                color: "#FFFFFF !important",
+              },
               "&:hover": {
                 backgroundColor: "#850019",
+                color: "#FFFFFF !important",
+                textDecoration: "none !important",
+              },
+              "&:active": {
+                color: "#FFFFFF !important",
               },
             }}
           >
@@ -914,6 +986,7 @@ export default function CartPage() {
           <Button
             fullWidth
             sx={{
+              width: "100%",
               height: "45px",
               borderRadius: "30px",
               border: "1px solid #D5D5D5",
@@ -925,15 +998,16 @@ export default function CartPage() {
             Continue Shopping
           </Button>
 
-
-
+          {/* BEFORE YOU CHECKOUT CARD */}
           <Box
             sx={{
+              width: "100%",
               background:
                 "linear-gradient(110deg, #650014 0%, #3B080D 100%)",
               borderRadius: "8px",
               overflow: "hidden",
               color: "#FFFFFF",
+              boxSizing: "border-box !important",
             }}
           >
             <Typography
@@ -941,7 +1015,7 @@ export default function CartPage() {
                 fontFamily: "Delight, sans-serif",
                 fontWeight: 500,
                 fontStyle: "normal",
-                fontSize: "20px",
+                fontSize: { xs: "18px", md: "20px" },
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 px: "14px !important",
@@ -977,12 +1051,9 @@ export default function CartPage() {
                     fontSize: {
                       xs: "13px",
                       sm: "14px",
-                      md: "16px",
+                      md: "15px",
                     },
-                    lineHeight: {
-                      xs: "130%",
-                      md: "100%",
-                    },
+                    lineHeight: "130%",
                     letterSpacing: "0%",
                     color: "#F5E8E9",
                     display: "flex",

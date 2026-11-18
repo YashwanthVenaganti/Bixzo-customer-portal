@@ -1,367 +1,413 @@
-
 import { Box, Typography } from "@mui/material";
 import {
-    CheckCircle2,
-    Gift,
-    ShoppingBag,
-    Sparkles,
+  CheckCircle2,
+  Gift,
+  ShoppingBag,
+  Sparkles,
 } from "lucide-react";
 
 const promises = [
-    {
-        icon: <CheckCircle2 size={13} />,
-        title: "Thoughtfully Curated",
-        description: "Every box is assembled with intention.",
-    },
-    {
-        icon: <Gift size={13} />,
-        title: "Made for Every Moment",
-        description: "From everyday snacking to celebrations and gifting.",
-    },
-    {
-        icon: <ShoppingBag size={13} />,
-        title: "Easy to Customise",
-        description: "Create your own box with MIXZO.",
-    },
-    {
-        icon: <Sparkles size={13} />,
-        title: "Packed to Impress",
-        description:
-            "A beautiful unboxing experience from the first look to the last bite.",
-    },
+  {
+    icon: <CheckCircle2 size={14} />,
+    title: "Thoughtfully Curated",
+    description: "Every box is assembled with intention.",
+  },
+  {
+    icon: <Gift size={14} />,
+    title: "Made for Every Moment",
+    description: "From everyday snacking to celebrations and gifting.",
+  },
+  {
+    icon: <ShoppingBag size={14} />,
+    title: "Easy to Customise",
+    description: "Create your own box with MIXZO.",
+  },
+  {
+    icon: <Sparkles size={14} />,
+    title: "Packed to Impress",
+    description:
+      "A beautiful unboxing experience from the first look to the last bite.",
+  },
 ];
 
 export default function Section7() {
-    return (
+  return (
+    <Box
+      sx={{
+        width: "100% !important",
+        height: {
+          xs: "auto !important",
+          md: "100vh !important",
+        },
+        minHeight: {
+          xs: "auto !important",
+          md: "100vh !important",
+        },
+        "@supports (height: 100svh)": {
+          height: {
+            xs: "auto !important",
+            md: "100svh !important",
+          },
+          minHeight: {
+            xs: "auto !important",
+            md: "100svh !important",
+          },
+        },
+        backgroundColor: "#F9F9F7 !important",
+        position: "relative !important",
+        boxSizing: "border-box !important",
+        overflow: "hidden !important",
+        pb: {
+          xs: "95px !important",
+          sm: "115px !important",
+          md: "120px !important",
+          lg: "145px !important",
+        },
+      }}
+    >
+      <Box
+        sx={{
+          width: "100% !important",
+          height: {
+            xs: "auto !important",
+            md: "100% !important",
+          },
+          minHeight: 0,
+          position: "relative !important",
+          overflow: "visible !important",
+          backgroundColor: "#F9F9F7 !important",
+          backgroundImage: "url('/section7.svg') !important",
+          backgroundSize: "cover !important",
+          backgroundPosition: "center center !important",
+          backgroundRepeat: "no-repeat !important",
+          px: {
+            xs: "18px !important",
+            sm: "28px !important",
+            md: "3.5% !important",
+            lg: "4% !important",
+          },
+          pt: {
+            xs: "38px !important",
+            sm: "45px !important",
+            md: "40px !important",
+            lg: "52px !important",
+          },
+          pb: {
+            xs: "160px !important",
+            sm: "195px !important",
+            md: "35px !important",
+          },
+          boxSizing: "border-box !important",
+        }}
+      >
+        {/* Left Content & Promise Cards */}
         <Box
-            sx={{
-                width: "100% !important",
-                backgroundColor: "#F9F9F7 !important",
-                position: "relative !important",
-                boxSizing: "border-box !important",
-                overflow: "hidden",
-
-                // Space below the snack images
-                pb: {
-                    xs: "100px !important",
-                    sm: "120px !important",
-                    md: "200px !important",
-                },
-            }}
+          sx={{
+            position: "relative !important",
+            zIndex: "2 !important",
+            width: {
+              xs: "100% !important",
+              md: "58% !important",
+              lg: "60% !important",
+            },
+            maxWidth: "740px !important",
+          }}
         >
-            {/* Main Section */}
-            <Box
+          <Typography
+            sx={{
+              fontFamily: "Alga, serif !important",
+              fontSize: {
+                xs: "44px !important",
+                sm: "64px !important",
+                md: "74px !important",
+                lg: "92px !important",
+              },
+              fontWeight: "400 !important",
+              fontStyle: "normal !important",
+              lineHeight: "100% !important",
+              letterSpacing: "0% !important",
+              color: "#FFFFFF !important",
+              mb: {
+                xs: "8px !important",
+                md: "10px !important",
+              },
+            }}
+          >
+            Why BIXZO?
+          </Typography>
+
+          <Typography
+            sx={{
+              fontFamily: "Montserrat, sans-serif !important",
+              fontSize: {
+                xs: "13px !important",
+                sm: "16px !important",
+                md: "17px !important",
+                lg: "20px !important",
+              },
+              fontWeight: "300 !important",
+              fontStyle: "normal !important",
+              lineHeight: "135% !important",
+              letterSpacing: "0% !important",
+              textAlign: "left",
+              color: "#FFFFFF !important",
+              mb: {
+                xs: "22px !important",
+                sm: "26px !important",
+                md: "24px !important",
+                lg: "30px !important",
+              },
+            }}
+          >
+            Four small promises that add up to a box people remember.
+          </Typography>
+
+          {/* 2x2 Grid of Promises */}
+          <Box
+            sx={{
+              display: "grid !important",
+              gridTemplateColumns: {
+                xs: "1fr !important",
+                sm: "1fr 1fr !important",
+              },
+              gap: {
+                xs: "12px !important",
+                sm: "14px !important",
+                md: "16px !important",
+                lg: "20px !important",
+              },
+              maxWidth: "740px !important",
+              width: "100% !important",
+            }}
+          >
+            {promises.map((item, index) => (
+              <Box
+                key={item.title}
                 sx={{
-                    width: "100% !important",
-                    minHeight: {
-                        xs: "auto",
-                        md: "400px !important",
-                    },
-                    position: "relative !important",
-                    overflow: "visible !important",
-                    backgroundColor: "#F9F9F7 !important",
-                    backgroundImage: "url('/section7.svg') !important",
-                    backgroundSize: "cover !important",
-                    backgroundPosition: "center center !important",
-                    backgroundRepeat: "no-repeat !important",
-
-                    px: {
-                        xs: "18px !important",
-                        sm: "28px !important",
-                        md: "3% !important",
-                    },
-                    pt: {
-                        xs: "35px !important",
-                        sm: "40px !important",
-                        md: "45px !important",
-                    },
-                    pb: {
-                        xs: "190px !important",
-                        sm: "220px !important",
-                        md: "35px !important",
-                    },
+                  display: "flex !important",
+                  alignItems: "center !important",
+                  gap: {
+                    xs: "14px !important",
+                    sm: "14px !important",
+                    md: "16px !important",
+                    lg: "22px !important",
+                  },
+                  width: "100% !important",
+                  minHeight: {
+                    xs: "88px !important",
+                    sm: "108px !important",
+                    md: "112px !important",
+                    lg: "125px !important",
+                  },
+                  height: {
+                    xs: "auto !important",
+                    md: "112px !important",
+                    lg: "125px !important",
+                  },
+                  boxSizing: "border-box !important",
+                  p: {
+                    xs: "13px !important",
+                    sm: "15px !important",
+                    md: "16px !important",
+                    lg: "20px !important",
+                  },
+                  background:
+                    index === 0
+                      ? "linear-gradient(90deg, #8D0000 0%, rgba(74, 3, 3, 0) 100%) !important"
+                      : "rgba(55,0,12,0.25) !important",
                 }}
-            >
-                {/* Left Content */}
+              >
                 <Box
-                    sx={{
-                        position: "relative !important",
-                        zIndex: "2 !important",
-                        width: {
-                            xs: "100% !important",
-                            md: "62% !important",
-                        },
-                        maxWidth: "680px !important",
-                    }}
+                  sx={{
+                    width: {
+                      xs: "28px !important",
+                      lg: "32px !important",
+                    },
+                    height: {
+                      xs: "28px !important",
+                      lg: "32px !important",
+                    },
+                    minWidth: {
+                      xs: "28px !important",
+                      lg: "32px !important",
+                    },
+                    borderRadius: "50% !important",
+                    backgroundColor: "#A84D32 !important",
+                    color: "#FFFFFF !important",
+                    display: "flex !important",
+                    justifyContent: "center !important",
+                    alignItems: "center !important",
+                  }}
                 >
-                    {/* Heading */}
-                    <Typography
-                        sx={{
-                            fontFamily: "Alga, serif !important",
-                            fontSize: {
-                                xs: "48px !important",
-                                sm: "68px !important",
-                                md: "96px !important",
-                            },
-                            fontWeight: "400 !important",
-                            fontStyle: "normal !important",
-                            lineHeight: "100% !important",
-                            letterSpacing: "0% !important",
-                            color: "#FFFFFF !important",
-                            mb: "8px !important",
-                        }}
-                    >
-                        Why BIXZO?
-                    </Typography>
-
-                    {/* Subtitle */}
-                    <Typography
-                        sx={{
-                            fontFamily: "Montserrat, sans-serif !important",
-                            fontSize: {
-                                xs: "13px !important",
-                                sm: "16px !important",
-                                md: "20px !important",
-                            },
-                            fontWeight: "400 !important",
-                            fontStyle: "normal !important",
-                            lineHeight: {
-                                xs: "140% !important",
-                                md: "100% !important",
-                            },
-                            letterSpacing: "0% !important",
-                            textAlign: "left",
-                            color: "#FFFFFF !important",
-                            mb: {
-                                xs: "22px !important",
-                                md: "25px !important",
-                            },
-                        }}
-                    >
-                        Four small promises that add up to a box people remember.
-                    </Typography>
-
-                    {/* Promises Grid */}
-                    <Box
-                        sx={{
-                            display: "grid !important",
-                            gridTemplateColumns: {
-                                xs: "1fr !important",
-                                sm: "1fr 1fr !important",
-                            },
-                            gap: {
-                                xs: "12px !important",
-                                sm: "16px !important",
-                                md: "20px !important",
-                            },
-                            maxWidth: "600px !important",
-                            width: "100% !important",
-                        }}
-                    >
-                        {promises.map((item, index) => (
-                            <Box
-                                key={item.title}
-                                sx={{
-                                    display: "flex !important",
-                                    alignItems: "center !important",
-                                    gap: {
-                                        xs: "14px !important",
-                                        sm: "16px !important",
-                                        md: "24px !important",
-                                    },
-                                    width: "100% !important",
-                                    maxWidth: "490px !important",
-                                    minHeight: {
-                                        xs: "95px !important",
-                                        sm: "110px !important",
-                                        md: "125px !important",
-                                    },
-                                    height: {
-                                        xs: "auto",
-                                        md: "125px !important",
-                                    },
-                                    boxSizing: "border-box !important",
-                                    p: {
-                                        xs: "13px !important",
-                                        sm: "16px !important",
-                                        md: "20px !important",
-                                    },
-                                    background:
-                                        index === 0
-                                            ? "linear-gradient(90deg, #8D0000 0%, rgba(74, 3, 3, 0) 100%) !important"
-                                            : "rgba(55,0,12,0.25) !important",
-                                }}
-                            >
-                                {/* Icon */}
-                                <Box
-                                    sx={{
-                                        width: {
-                                            xs: "28px !important",
-                                            md: "30px !important",
-                                        },
-                                        height: {
-                                            xs: "28px !important",
-                                            md: "30px !important",
-                                        },
-                                        minWidth: {
-                                            xs: "28px !important",
-                                            md: "30px !important",
-                                        },
-                                        borderRadius: "50% !important",
-                                        backgroundColor: "#A84D32 !important",
-                                        color: "#FFFFFF !important",
-                                        display: "flex !important",
-                                        justifyContent: "center !important",
-                                        alignItems: "center !important",
-                                    }}
-                                >
-                                    {item.icon}
-                                </Box>
-
-                                {/* Text */}
-                                <Box
-                                    sx={{
-                                        flex: "1 !important",
-                                        minWidth: 0,
-                                        display: "flex !important",
-                                        flexDirection: "column !important",
-                                        justifyContent: "center !important",
-                                        textAlign: "left !important",
-                                    }}
-                                >
-                                    {/* Title */}
-                                    <Typography
-                                        sx={{
-                                            fontFamily: "Alga, serif !important",
-                                            fontSize: {
-                                                xs: "19px !important",
-                                                sm: "21px !important",
-                                                md: "24px !important",
-                                            },
-                                            fontWeight: "400 !important",
-                                            fontStyle: "normal !important",
-                                            lineHeight: "110% !important",
-                                            letterSpacing: "0% !important",
-                                            color: "#FFFFFF !important",
-                                            mb: "8px !important",
-                                        }}
-                                    >
-                                        {item.title}
-                                    </Typography>
-
-                                    {/* Description */}
-                                    <Typography
-                                        sx={{
-                                            fontFamily:
-                                                "Montserrat, sans-serif !important",
-                                            fontSize: {
-                                                xs: "11px !important",
-                                                sm: "13px !important",
-                                                md: "16px !important",
-                                            },
-                                            fontWeight: "400 !important",
-                                            fontStyle: "normal !important",
-                                            lineHeight: {
-                                                xs: "130% !important",
-                                                md: "100% !important",
-                                            },
-                                            letterSpacing: "0% !important",
-                                            color: "rgba(255,255,255,0.85) !important",
-                                        }}
-                                    >
-                                        {item.description}
-                                    </Typography>
-                                </Box>
-                            </Box>
-                        ))}
-                    </Box>
+                  {item.icon}
                 </Box>
 
-                {/* Snack Images */}
                 <Box
-                    sx={{
-                        position: "absolute !important",
-                        top: {
-                            xs: "auto !important",
-                            md: "250px !important",
-                        },
-                        bottom: {
-                            xs: "-75px !important",
-                            sm: "-95px !important",
-                            md: "auto !important",
-                        },
-                        right: "0px !important",
-                        zIndex: "3 !important",
-                        width: {
-                            xs: "100% !important",
-                            md: "40% !important",
-                        },
-                        display: "flex !important",
-                        justifyContent: {
-                            xs: "center !important",
-                            md: "flex-start !important",
-                        },
-                        alignItems: "flex-start !important",
-                        gap: {
-                            xs: "6px !important",
-                            md: "7px !important",
-                        },
-                        pointerEvents: "none !important",
-                    }}
+                  sx={{
+                    flex: "1 !important",
+                    minWidth: 0,
+                    display: "flex !important",
+                    flexDirection: "column !important",
+                    justifyContent: "center !important",
+                    textAlign: "left !important",
+                  }}
                 >
-                    {/* First Snack Image */}
-                    <Box
-                        component="img"
-                        src="/snack1.svg"
-                        alt="Assorted snacks and pastries"
-                        sx={{
-                            width: {
-                                xs: "42% !important",
-                                sm: "36% !important",
-                                md: "239px !important",
-                            },
-                            maxWidth: {
-                                xs: "165px !important",
-                                md: "239px !important",
-                            },
-                            height: {
-                                xs: "230px !important",
-                                sm: "300px !important",
-                                md: "431px !important",
-                            },
-                            objectFit: "cover !important",
-                            borderRadius: "44px !important",
-                            display: "block !important",
-                        }}
-                    />
+                  <Typography
+                    sx={{
+                      fontFamily: "Alga, serif !important",
+                      fontSize: {
+                        xs: "18px !important",
+                        sm: "20px !important",
+                        md: "20px !important",
+                        lg: "24px !important",
+                      },
+                      fontWeight: "400 !important",
+                      fontStyle: "normal !important",
+                      lineHeight: "110% !important",
+                      letterSpacing: "0% !important",
+                      color: "#FFFFFF !important",
+                      mb: "6px !important",
+                    }}
+                  >
+                    {item.title}
+                  </Typography>
 
-                    {/* Second Snack Image */}
-                    <Box
-                        component="img"
-                        src="/snack2.svg"
-                        alt="Assorted snacks and pastries"
-                        sx={{
-                            width: {
-                                xs: "42% !important",
-                                sm: "36% !important",
-                                md: "239px !important",
-                            },
-                            maxWidth: {
-                                xs: "165px !important",
-                                md: "239px !important",
-                            },
-                            height: {
-                                xs: "230px !important",
-                                sm: "300px !important",
-                                md: "431px !important",
-                            },
-                            objectFit: "cover !important",
-                            borderRadius: "44px !important",
-                            display: "block !important",
-                        }}
-                    />
+                  <Typography
+                    sx={{
+                      fontFamily: "Montserrat, sans-serif !important",
+                      fontSize: {
+                        xs: "12px !important",
+                        sm: "13px !important",
+                        md: "13.5px !important",
+                        lg: "15px !important",
+                      },
+                      fontWeight: "300 !important",
+                      fontStyle: "normal !important",
+                      lineHeight: "135% !important",
+                      letterSpacing: "0% !important",
+                      color: "rgba(255,255,255,0.85) !important",
+                    }}
+                  >
+                    {item.description}
+                  </Typography>
                 </Box>
-            </Box>
+              </Box>
+            ))}
+          </Box>
         </Box>
-    );
+
+        {/* Right Overlapping Snack Images */}
+        <Box
+          sx={{
+            position: "absolute !important",
+            top: {
+              xs: "auto !important",
+              md: "auto !important",
+            },
+            bottom: {
+              xs: "-75px !important",
+              sm: "-95px !important",
+              md: "-95px !important",
+              lg: "-115px !important",
+            },
+            right: {
+              xs: "0px !important",
+              md: "2% !important",
+              lg: "3% !important",
+            },
+            zIndex: "3 !important",
+            width: {
+              xs: "100% !important",
+              md: "38% !important",
+              lg: "36% !important",
+            },
+            maxWidth: {
+              xs: "100% !important",
+              md: "410px !important",
+              lg: "490px !important",
+            },
+            display: "flex !important",
+            justifyContent: {
+              xs: "center !important",
+              md: "flex-end !important",
+            },
+            alignItems: "flex-end !important",
+            gap: {
+              xs: "8px !important",
+              sm: "10px !important",
+              md: "8px !important",
+              lg: "10px !important",
+            },
+            pointerEvents: "none !important",
+          }}
+        >
+          <Box
+            component="img"
+            src="/snack1.svg"
+            alt="Assorted snacks and pastries"
+            sx={{
+              width: {
+                xs: "43% !important",
+                sm: "35% !important",
+                md: "48% !important",
+                lg: "239px !important",
+              },
+              maxWidth: {
+                xs: "160px !important",
+                sm: "185px !important",
+                md: "195px !important",
+                lg: "239px !important",
+              },
+              height: {
+                xs: "220px !important",
+                sm: "275px !important",
+                md: "340px !important",
+                lg: "431px !important",
+              },
+              objectFit: "cover !important",
+              borderRadius: {
+                xs: "32px !important",
+                md: "40px !important",
+                lg: "44px !important",
+              },
+              display: "block !important",
+            }}
+          />
+
+          <Box
+            component="img"
+            src="/snack2.svg"
+            alt="Assorted snacks and pastries"
+            sx={{
+              width: {
+                xs: "43% !important",
+                sm: "35% !important",
+                md: "48% !important",
+                lg: "239px !important",
+              },
+              maxWidth: {
+                xs: "160px !important",
+                sm: "185px !important",
+                md: "195px !important",
+                lg: "239px !important",
+              },
+              height: {
+                xs: "220px !important",
+                sm: "275px !important",
+                md: "340px !important",
+                lg: "431px !important",
+              },
+              objectFit: "cover !important",
+              borderRadius: {
+                xs: "32px !important",
+                md: "40px !important",
+                lg: "44px !important",
+              },
+              display: "block !important",
+            }}
+          />
+        </Box>
+      </Box>
+    </Box>
+  );
 }

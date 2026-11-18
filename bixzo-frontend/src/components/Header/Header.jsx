@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import {
   AppBar,
@@ -20,6 +20,9 @@ import {
   Menu,
   MenuItem,
   Collapse,
+  FormControl,
+  Select,
+  Typography,
 } from "@mui/material";
 
 import {
@@ -54,14 +57,15 @@ const cities = [
   },
 ];
 
-const CITY_SELECTOR_WIDTH = "180px";
+const CITY_SELECTOR_WIDTH = "150px";
 
 export default function Header() {
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("Hyderabad");
   const [cityAnchor, setCityAnchor] = useState(null);
 
-  const [boxesAnchor, setBoxesAnchor] = useState(null);
+  const [selectedBoxCategory, setSelectedBoxCategory] = useState("");
   const [mobileBoxesOpen, setMobileBoxesOpen] = useState(false);
 
   useEffect(() => {
@@ -118,17 +122,16 @@ export default function Header() {
     handleCityClose();
   };
 
-  const handleBoxesOpen = (event) => {
-    setBoxesAnchor(event.currentTarget);
+  const handleBoxCategoryChange = (event) => {
+    const href = event.target.value;
+    setSelectedBoxCategory(href);
+    if (href) {
+      router.push(href);
+    }
   };
 
-  const handleBoxesClose = () => {
-    setBoxesAnchor(null);
-  };
-
-  const selectedCityData = cities.find(
-    (city) => city.name === selectedCity
-  ) || cities[0];
+  const selectedCityData =
+    cities.find((city) => city.name === selectedCity) || cities[0];
 
   const cityMenu = (
     <Menu
@@ -150,6 +153,7 @@ export default function Header() {
           width: CITY_SELECTOR_WIDTH,
           minWidth: `${CITY_SELECTOR_WIDTH} !important`,
           maxWidth: `${CITY_SELECTOR_WIDTH} !important`,
+          boxSizing: "border-box",
           backgroundColor: "#FFFFFF",
           borderRadius: "6px",
           boxShadow: "0px 4px 15px rgba(0,0,0,0.18)",
@@ -179,26 +183,13 @@ export default function Header() {
               fontWeight: 400,
               whiteSpace: "nowrap",
 
-              "&.Mui-selected": {
+              "&.Mui-selected, &.Mui-selected:hover, &:hover": {
                 backgroundColor: "#5A0111",
                 color: "#FFFFFF",
               },
 
-              "&.Mui-selected:hover": {
-                backgroundColor: "#5A0111",
-                color: "#FFFFFF",
-              },
-
-              "&:hover": {
-                backgroundColor: "#5A0111",
-                color: "#FFFFFF",
-              },
-
-              "&:hover .city-dropdown-image": {
-                filter: "brightness(0) invert(1)",
-              },
-
-              "&.Mui-selected .city-dropdown-image": {
+              "&:hover .city-dropdown-image, &.Mui-selected .city-dropdown-image":
+              {
                 filter: "brightness(0) invert(1)",
               },
             }}
@@ -298,7 +289,6 @@ export default function Header() {
           </Box>
 
           {/* Desktop City Selector */}
-
           <Box
             sx={{
               display: { xs: "none", md: "block" },
@@ -375,7 +365,6 @@ export default function Header() {
           </Box>
 
           {/* Desktop Navigation */}
-
           <Box
             sx={{
               display: { xs: "none", lg: "flex" },
@@ -388,10 +377,46 @@ export default function Header() {
             {navigationLinks.map((item) => (
               <Box key={item.href}>
                 {item.label === "BIXZO Boxes" ? (
-                  <>
-                    <Button
-                      onClick={handleBoxesOpen}
-                      endIcon={<KeyboardArrowDown />}
+                  <FormControl
+                    fullWidth
+                    sx={{
+                      width: { lg: "148px", xl: "156px" },
+                      minWidth: { lg: "148px", xl: "156px" },
+                      maxWidth: { lg: "148px", xl: "156px" },
+                    }}
+                  >
+                    <Select
+                      id="bixzo-boxes-select"
+                      value={selectedBoxCategory}
+                      onChange={handleBoxCategoryChange}
+                      displayEmpty
+                      IconComponent={KeyboardArrowDown}
+                      renderValue={() => "BIXZO Boxes"}
+                      MenuProps={{
+                        disableScrollLock: true,
+                        anchorOrigin: {
+                          vertical: "bottom",
+                          horizontal: "left",
+                        },
+                        transformOrigin: {
+                          vertical: "top",
+                          horizontal: "left",
+                        },
+                        PaperProps: {
+                          sx: {
+                            mt: 1,
+                            width: { lg: "148px", xl: "156px" },
+                            minWidth: {
+                              lg: "148px !important",
+                              xl: "156px !important",
+                            },
+                            backgroundColor: "#FFFFFF",
+                            borderRadius: "6px",
+                            padding: "4px !important",
+                            boxShadow: "0px 4px 15px rgba(0,0,0,0.18)",
+                          },
+                        },
+                      }}
                       sx={{
                         color: "#F5E6D0",
                         fontSize: "20px",
@@ -400,18 +425,34 @@ export default function Header() {
                         fontFamily: "Alga, serif",
                         lineHeight: 1,
                         letterSpacing: "0%",
-                        textTransform: "none",
-                        whiteSpace: "nowrap",
-                        minWidth: "auto",
-                        px: 0.5,
-                        background: "transparent",
+                        backgroundColor: "transparent",
+                        boxShadow: "none",
+                        border: "none !important",
+                        outline: "none !important",
 
-                        "& .MuiButton-endIcon": {
-                          color: "#FFFFFF",
-                          marginLeft: "3px",
+                        "& .MuiOutlinedInput-notchedOutline": {
+                          border: "none !important",
+                        },
+                        "&:hover .MuiOutlinedInput-notchedOutline": {
+                          border: "none !important",
+                        },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                          border: "none !important",
                         },
 
-                        "&:hover": {
+                        "& .MuiSelect-select": {
+                          padding: "6px 28px 6px 4px !important",
+                          display: "flex",
+                          alignItems: "center",
+                          whiteSpace: "nowrap",
+                        },
+
+                        "& .MuiSelect-icon": {
+                          color: "#FFFFFF",
+                          right: "2px",
+                        },
+
+                        "&:hover .MuiSelect-select": {
                           background:
                             "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
                           backgroundClip: "text",
@@ -420,39 +461,10 @@ export default function Header() {
                         },
                       }}
                     >
-                      BIXZO Boxes
-                    </Button>
-
-                    <Menu
-                      anchorEl={boxesAnchor}
-                      open={Boolean(boxesAnchor)}
-                      onClose={handleBoxesClose}
-                      disableScrollLock
-                      anchorOrigin={{
-                        vertical: "bottom",
-                        horizontal: "left",
-                      }}
-                      transformOrigin={{
-                        vertical: "top",
-                        horizontal: "left",
-                      }}
-                      PaperProps={{
-                        sx: {
-                          mt: 1,
-                          minWidth: "205px",
-                          backgroundColor: "#FFFFFF",
-                          borderRadius: "6px",
-                          padding: "4px !important",
-                          boxShadow: "0px 4px 15px rgba(0,0,0,0.18)",
-                        },
-                      }}
-                    >
                       {boxCategories.map((category) => (
                         <MenuItem
                           key={category.label}
-                          component={Link}
-                          href={category.href}
-                          onClick={handleBoxesClose}
+                          value={category.href}
                           sx={{
                             padding: "8px 12px !important",
                             borderRadius: "4px",
@@ -460,17 +472,21 @@ export default function Header() {
                             fontFamily: "Alga, serif",
                             fontSize: "17px",
                             fontWeight: 400,
-                            "&:hover": {
-                              backgroundColor: "#5A0111",
-                              color: "#FFFFFF",
+                            "&.Mui-selected": {
+                              backgroundColor: "#FFFFFF",
+                              color: "#350006",
+                            },
+                            "&.Mui-selected:hover, &:hover": {
+                              backgroundColor: "#5A0111 !important",
+                              color: "#FFFFFF !important",
                             },
                           }}
                         >
                           {category.label}
                         </MenuItem>
                       ))}
-                    </Menu>
-                  </>
+                    </Select>
+                  </FormControl>
                 ) : (
                   <Button
                     component={Link}
@@ -512,7 +528,6 @@ export default function Header() {
           </Box>
 
           {/* Desktop Actions */}
-
           <Box
             sx={{
               display: { xs: "none", sm: "flex" },
@@ -598,7 +613,6 @@ export default function Header() {
           </Box>
 
           {/* Mobile Menu Button */}
-
           <IconButton
             onClick={toggleDrawer}
             aria-label="Open navigation menu"
@@ -613,7 +627,6 @@ export default function Header() {
       </AppBar>
 
       {/* Mobile Navigation Drawer */}
-
       <Drawer
         anchor="top"
         open={mobileOpen}
@@ -636,69 +649,77 @@ export default function Header() {
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
-            px: { xs: 2, sm: 3 },
-            pt: { xs: 2, sm: 2.5 },
-            pb: { xs: 3, sm: 3.5 },
+            alignItems: "flex-start",
+            px: {
+              xs: "20px !important",
+              sm: "32px !important",
+            },
+            pt: {
+              xs: "16px !important",
+              sm: "24px !important",
+            },
+            pb: {
+              xs: "24px !important",
+              sm: "32px !important",
+            },
             backgroundColor: "#550011",
             color: "#FFFFFF",
           }}
         >
           {/* Drawer Header */}
-
           <Box
             sx={{
               width: "100%",
               display: "flex",
-              justifyContent: "center",
+              justifyContent: "space-between",
               alignItems: "center",
-              position: "relative",
-              mb: 2,
+              mb: "16px !important",
             }}
           >
-            <Image
-              src="/Logo.svg"
-              alt="BIXZO"
-              width={226}
-              height={61}
-              priority
-              style={{
-                width: "clamp(105px, 30vw, 130px)",
-                height: "auto",
-                objectFit: "contain",
+            <Typography
+              sx={{
+                fontFamily: "Alga, serif",
+                fontSize: { xs: "20px", sm: "23px" },
+                fontWeight: 400,
+                letterSpacing: "1px",
+                color: "#FFFFFF",
               }}
-            />
+            >
+              MENU
+            </Typography>
 
             <IconButton
               onClick={closeDrawer}
               aria-label="Close navigation menu"
               sx={{
-                position: "absolute",
-                right: 0,
                 color: "#FFFFFF",
-                width: { xs: 36, sm: 42 },
-                height: { xs: 36, sm: 42 },
+                width: 40,
+                height: 40,
+                border: "1px solid rgba(255,255,255,0.35)",
+                borderRadius: "50%",
+                "&:hover": {
+                  backgroundColor: "rgba(255,255,255,0.12)",
+                },
               }}
             >
-              <CloseIcon sx={{ fontSize: { xs: 23, sm: 27 } }} />
+              <CloseIcon sx={{ fontSize: 22 }} />
             </IconButton>
           </Box>
 
           <Divider
             sx={{
               width: "100%",
-              borderColor: "rgba(255,255,255,0.3)",
+              borderColor: "rgba(255,255,255,0.25)",
             }}
           />
 
-          {/* Mobile City Selector */}
-
+          {/* City Selector */}
           <Box
             sx={{
-              mt: "16px !important",
-              mb: "16px !important",
-              width: CITY_SELECTOR_WIDTH,
-              minWidth: CITY_SELECTOR_WIDTH,
+              mt: "20px !important",
+              mb: "20px !important",
+              width: "100%",
+              maxWidth: "260px",
             }}
           >
             <Button
@@ -706,18 +727,16 @@ export default function Header() {
               endIcon={<KeyboardArrowDown />}
               sx={{
                 justifyContent: "flex-start",
-                width: `${CITY_SELECTOR_WIDTH} !important`,
-                minWidth: `${CITY_SELECTOR_WIDTH} !important`,
-                maxWidth: `${CITY_SELECTOR_WIDTH} !important`,
-                height: "44px",
+                width: "100%",
+                height: "46px",
+                px: "12px !important",
                 color: "#FFFFFF",
                 textTransform: "none",
                 fontFamily: "Alga, serif",
                 fontSize: { xs: "16px", sm: "18px" },
                 fontWeight: 400,
-                whiteSpace: "nowrap",
-                px: "8px !important",
-
+                border: "1px solid rgba(255,255,255,0.4)",
+                borderRadius: "6px",
                 "& .MuiButton-endIcon": {
                   marginLeft: "auto !important",
                   color: "#FFFFFF",
@@ -729,10 +748,10 @@ export default function Header() {
                 src={selectedCityData.image}
                 alt={selectedCity}
                 sx={{
-                  width: "25px",
-                  height: "25px",
+                  width: "24px",
+                  height: "24px",
                   objectFit: "contain",
-                  mr: "10px !important",
+                  mr: "12px !important",
                   flexShrink: 0,
                   filter: "brightness(0) invert(1)",
                 }}
@@ -741,10 +760,7 @@ export default function Header() {
               <Box
                 component="span"
                 sx={{
-                  width: "92px",
-                  minWidth: "92px",
                   textAlign: "left",
-                  whiteSpace: "nowrap",
                 }}
               >
                 {selectedCity}
@@ -757,17 +773,16 @@ export default function Header() {
           <Divider
             sx={{
               width: "100%",
-              borderColor: "rgba(255,255,255,0.3)",
+              borderColor: "rgba(255,255,255,0.25)",
             }}
           />
 
-          {/* Mobile Navigation Links */}
-
+          {/* Navigation Links */}
           <List
+            disablePadding
             sx={{
               width: "100%",
-              py: 1,
-              color: "#FFFFFF",
+              py: "10px !important",
             }}
           >
             {navigationLinks.map((item) => (
@@ -775,10 +790,8 @@ export default function Header() {
                 key={item.href}
                 disablePadding
                 sx={{
-                  justifyContent: "center",
-                  display: "flex",
-                  flexDirection: "column",
-                  color: "#FFFFFF",
+                  display: "block",
+                  width: "100%",
                 }}
               >
                 {item.label === "BIXZO Boxes" ? (
@@ -788,25 +801,29 @@ export default function Header() {
                         setMobileBoxesOpen((prev) => !prev)
                       }
                       sx={{
-                        justifyContent: "center",
-                        textAlign: "center",
-                        py: { xs: 1.2, sm: 1.5 },
-                        borderRadius: "6px",
+                        width: "100%",
+                        minHeight: "54px",
+                        px: "8px !important",
+                        py: "8px !important",
+                        justifyContent: "flex-start",
+                        borderBottom:
+                          "1px solid rgba(255,255,255,0.15)",
+                        borderRadius: 0,
                         color: "#FFFFFF",
                         "&:hover": {
-                          backgroundColor: "rgba(255,255,255,0.12)",
+                          backgroundColor: "rgba(255,255,255,0.08)",
                         },
                       }}
                     >
                       <ListItemText
                         primary="BIXZO Boxes"
-                        sx={{ textAlign: "center" }}
+                        sx={{
+                          flexGrow: 1,
+                          textAlign: "left",
+                          m: "0 !important",
+                        }}
                         primaryTypographyProps={{
-                          fontSize: {
-                            xs: "16px",
-                            sm: "18px",
-                            md: "19px",
-                          },
+                          fontSize: { xs: "17px", sm: "19px" },
                           fontWeight: 400,
                           fontFamily: "Alga, serif",
                           color: "#FFFFFF",
@@ -819,7 +836,7 @@ export default function Header() {
                           transform: mobileBoxesOpen
                             ? "rotate(180deg)"
                             : "rotate(0deg)",
-                          transition: "transform 0.2s ease",
+                          transition: "transform 0.25s ease",
                         }}
                       />
                     </ListItemButton>
@@ -833,9 +850,13 @@ export default function Header() {
                         disablePadding
                         sx={{
                           width: "100%",
-                          padding: "4px !important",
-                          backgroundColor: "rgba(255,255,255,0.08)",
-                          borderRadius: "6px",
+                          py: "6px !important",
+                          pl: "18px !important",
+                          backgroundColor: "rgba(255,255,255,0.07)",
+                          borderLeft:
+                            "2px solid rgba(255,255,255,0.45)",
+                          ml: "8px !important",
+                          boxSizing: "border-box",
                         }}
                       >
                         {boxCategories.map((category) => (
@@ -848,9 +869,9 @@ export default function Header() {
                               href={category.href}
                               onClick={closeDrawer}
                               sx={{
-                                justifyContent: "center",
-                                textAlign: "center",
-                                py: 1,
+                                minHeight: "42px",
+                                px: "12px !important",
+                                justifyContent: "flex-start",
                                 borderRadius: "4px",
                                 color: "#FFFFFF",
                                 "&:hover": {
@@ -861,7 +882,10 @@ export default function Header() {
                             >
                               <ListItemText
                                 primary={category.label}
-                                sx={{ textAlign: "center" }}
+                                sx={{
+                                  textAlign: "left",
+                                  m: "0 !important",
+                                }}
                                 primaryTypographyProps={{
                                   fontSize: {
                                     xs: "14px",
@@ -869,7 +893,7 @@ export default function Header() {
                                   },
                                   fontWeight: 400,
                                   fontFamily: "Alga, serif",
-                                  color: "#FFFFFF",
+                                  color: "rgba(255,255,255,0.85)",
                                 }}
                               />
                             </ListItemButton>
@@ -884,25 +908,28 @@ export default function Header() {
                     href={item.href}
                     onClick={closeDrawer}
                     sx={{
-                      justifyContent: "center",
-                      textAlign: "center",
-                      py: { xs: 1.2, sm: 1.5 },
-                      borderRadius: "6px",
+                      width: "100%",
+                      minHeight: "54px",
+                      px: "8px !important",
+                      py: "8px !important",
+                      justifyContent: "flex-start",
+                      borderBottom:
+                        "1px solid rgba(255,255,255,0.15)",
+                      borderRadius: 0,
                       color: "#FFFFFF",
                       "&:hover": {
-                        backgroundColor: "rgba(255,255,255,0.12)",
+                        backgroundColor: "rgba(255,255,255,0.08)",
                       },
                     }}
                   >
                     <ListItemText
                       primary={item.label}
-                      sx={{ textAlign: "center" }}
+                      sx={{
+                        textAlign: "left",
+                        m: "0 !important",
+                      }}
                       primaryTypographyProps={{
-                        fontSize: {
-                          xs: "16px",
-                          sm: "18px",
-                          md: "19px",
-                        },
+                        fontSize: { xs: "17px", sm: "19px" },
                         fontWeight: 400,
                         fontFamily: "Alga, serif",
                         color: "#FFFFFF",
@@ -917,12 +944,12 @@ export default function Header() {
           <Divider
             sx={{
               width: "100%",
-              borderColor: "rgba(255,255,255,0.3)",
+              mt: "12px !important",
+              borderColor: "rgba(255,255,255,0.25)",
             }}
           />
 
-          {/* Mobile Actions */}
-
+          {/* Action Buttons */}
           <Box
             sx={{
               width: "100%",
@@ -931,27 +958,34 @@ export default function Header() {
                 xs: "column",
                 sm: "row",
               },
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1.5,
-              mt: "20px !important",
+              alignItems: "stretch",
+              justifyContent: "flex-start",
+              gap: "12px !important",
+              mt: "22px !important",
             }}
           >
+            {/* Cart */}
             <Button
               component={Link}
               href="/cart"
               startIcon={<ShoppingCartOutlined />}
               onClick={closeDrawer}
               sx={{
-                width: { xs: "100%", sm: "auto" },
-                minWidth: { sm: 110 },
+                width: {
+                  xs: "100% !important",
+                  sm: "auto !important",
+                },
+                minHeight: "46px",
+                px: "20px !important",
+                py: "10px !important",
+                justifyContent: "flex-start",
                 color: "#FFFFFF",
                 fontFamily: "Alga, serif",
-                fontSize: { xs: "16px", sm: "18px" },
+                fontSize: "16px",
                 fontWeight: 400,
                 textTransform: "none",
                 border: "1px solid rgba(255,255,255,0.5)",
-                borderRadius: "44px",
+                borderRadius: "5px",
                 "&:hover": {
                   backgroundColor: "rgba(255,255,255,0.12)",
                 },
@@ -960,19 +994,26 @@ export default function Header() {
               Cart
             </Button>
 
+            {/* Login */}
             <Button
               component={Link}
               href="/login"
               onClick={closeDrawer}
               sx={{
-                width: { xs: "100%", sm: "auto" },
-                minWidth: { sm: 110 },
+                width: {
+                  xs: "100% !important",
+                  sm: "auto !important",
+                },
+                minHeight: "46px",
+                px: "20px !important",
+                py: "10px !important",
+                justifyContent: "flex-start",
                 color: "#FFFFFF",
                 backgroundColor: "rgba(255,255,255,0.12)",
                 border: "1px solid rgba(255,255,255,0.5)",
-                borderRadius: "44px",
+                borderRadius: "5px",
                 fontFamily: "Alga, serif",
-                fontSize: { xs: "16px", sm: "18px" },
+                fontSize: "16px",
                 fontWeight: 400,
                 textTransform: "none",
                 "&:hover": {
@@ -983,19 +1024,26 @@ export default function Header() {
               Login
             </Button>
 
+            {/* Call Us */}
             <Button
               component={Link}
               href="/contact"
               onClick={closeDrawer}
               variant="outlined"
               sx={{
-                width: { xs: "100%", sm: "auto" },
-                minWidth: { sm: 110 },
+                width: {
+                  xs: "100% !important",
+                  sm: "auto !important",
+                },
+                minHeight: "46px",
+                px: "20px !important",
+                py: "10px !important",
+                justifyContent: "flex-start",
                 color: "#FFFFFF",
                 borderColor: "#FFFFFF",
-                borderRadius: "44px",
+                borderRadius: "5px",
                 fontFamily: "Alga, serif",
-                fontSize: { xs: "16px", sm: "18px" },
+                fontSize: "16px",
                 fontWeight: 400,
                 textTransform: "none",
                 "&:hover": {

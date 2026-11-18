@@ -4,362 +4,378 @@
 import { Box, Typography, Button } from "@mui/material";
 
 function InstagramIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#C13584"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="18" cy="6" r="1" fill="#C13584" />
-    </svg>
-  );
+    return (
+        <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#C13584"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="18" cy="6" r="1" fill="#C13584" />
+        </svg>
+    );
 }
 
 export default function Section10() {
-  const images = [
-    {
-      src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800",
-      shape: "circle",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800",
-      shape: "square",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=800",
-      shape: "circle",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800",
-      shape: "square",
-    },
-  ];
-
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        minHeight: { xs: "auto", md: "555px" },
-        backgroundColor: "#F5F5F196",
-        overflow: "hidden",
-        boxSizing: "border-box",
-        pt: {
-          xs: "35px !important",
-          sm: "40px !important",
-          md: "42px !important",
+    const images = [
+        {
+            src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800",
+            shape: "circle",
         },
-        pb: {
-          xs: "30px !important",
-          sm: "45px !important",
-          md: "65px !important",
+        {
+            src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800",
+            shape: "square",
         },
-      }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          px: {
-            xs: "16px !important",
-            sm: "25px !important",
-            md: "16px !important",
-          },
-          boxSizing: "border-box",
-          textAlign: "center",
-        }}
-      >
-        <Typography
-          component="h2"
-          sx={{
-            fontFamily: "Alga, serif !important",
-            fontWeight: "400 !important",
-            fontStyle: "normal !important",
-            fontSize: {
-              xs: "34px !important",
-              sm: "52px !important",
-              md: "74px !important",
-            },
-            lineHeight: "100% !important",
-            letterSpacing: "0% !important",
-            textAlign: "center !important",
-            color: "#550011 !important",
-            textTransform: "uppercase",
-            width: "100%",
-          }}
-        >
-          FOLLOW THE UNBOXING.
-        </Typography>
+        {
+            src: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=800",
+            shape: "circle",
+        },
+        {
+            src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800",
+            shape: "square",
+        },
+    ];
 
-        <Typography
-          sx={{
-            fontFamily: "Delight, sans-serif !important",
-            fontWeight: "300 !important",
-            fontStyle: "normal !important",
-            fontSize: {
-              xs: "14px !important",
-              sm: "17px !important",
-              md: "20px !important",
-            },
-            lineHeight: "120% !important",
-            letterSpacing: "0% !important",
-            textAlign: "center !important",
-            color: "#292323",
-            mt: {
-              xs: "12px !important",
-              md: "20px !important",
-            },
-            width: "100%",
-          }}
-        >
-          See what’s inside. Share the moment. Tag @BIXZO.
-        </Typography>
-
+    return (
         <Box
-          sx={{
-            width: "100%",
-            mt: {
-              xs: "18px !important",
-              md: "21px !important",
-            },
-            mb: {
-              xs: "10px !important",
-              md: "20px !important",
-            },
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: {
-              xs: "10px",
-              md: "8px",
-            },
-          }}
-        >
-          <Button
-            variant="contained"
             sx={{
-              width: {
-                xs: "100%",
-                sm: "221px",
-              },
-              maxWidth: "221px",
-              height: {
-                xs: "48px",
-                md: "54px",
-              },
-              borderRadius: "44px",
-              backgroundColor: "#550011",
-              color: "#FFFFFF",
-              fontFamily: "Alga, serif",
-              fontWeight: 400,
-              fontStyle: "normal",
-              fontSize: {
-                xs: "17px",
-                md: "20px",
-              },
-              lineHeight: "100%",
-              letterSpacing: "0%",
-              textAlign: "center",
-              textTransform: "none",
-              boxShadow: "none",
-              "&:hover": {
-                backgroundColor: "#550011",
-                boxShadow: "none",
-              },
-            }}
-          >
-            Follow BIXZO
-          </Button>
-
-          <Button
-            variant="outlined"
-            startIcon={<InstagramIcon />}
-            sx={{
-              width: {
-                xs: "100%",
-                sm: "221px",
-              },
-              maxWidth: "221px",
-              height: {
-                xs: "48px",
-                md: "54px",
-              },
-              borderRadius: "44px",
-              border: "0.5px solid #999999",
-              color: "#292323",
-              fontFamily: "Alga, serif",
-              fontWeight: 400,
-              fontStyle: "normal",
-              fontSize: {
-                xs: "16px",
-                md: "20px",
-              },
-              lineHeight: "100%",
-              letterSpacing: "0%",
-              textAlign: "center",
-              textTransform: "none",
-              backgroundColor: "transparent",
-              "&:hover": {
-                border: "0.5px solid #999999",
-                backgroundColor: "transparent",
-              },
-              "& .MuiButton-startIcon": {
-                marginRight: "7px !important",
-              },
-            }}
-          >
-            Follow Us on Instagram
-          </Button>
-        </Box>
-      </Box>
-
-      <Box
-        sx={{
-          width: "100%",
-          overflow: "hidden",
-          mt: {
-            xs: "25px !important",
-            sm: "40px !important",
-            md: "55px !important",
-          },
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            width: "max-content",
-            animation: "bixzoMarquee 28s linear infinite",
-            willChange: "transform",
-
-            "@keyframes bixzoMarquee": {
-              "0%": {
-                transform: "translateX(0)",
-              },
-              "100%": {
-                transform: "translateX(-50%)",
-              },
-            },
-          }}
-        >
-          {[0, 1].map((group) => (
-            <Box
-              key={group}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                flexShrink: 0,
-                width: "max-content",
+                width: "100%",
+                minHeight: { xs: "auto", md: "555px" },
+                backgroundColor: "#F5F5F196",
+                overflow: "hidden",
                 boxSizing: "border-box",
-                gap: {
-                  xs: "12px",
-                  sm: "16px",
-                  md: "22px",
+                pt: {
+                    xs: "35px !important",
+                    sm: "40px !important",
+                    md: "42px !important",
                 },
-                paddingLeft: {
-                  xs: "12px !important",
-                  sm: "16px !important",
-                  md: "22px !important",
+                pb: {
+                    xs: "30px !important",
+                    sm: "45px !important",
+                    md: "65px !important",
                 },
-                paddingRight: {
-                  xs: "12px !important",
-                  sm: "16px !important",
-                  md: "22px !important",
-                },
-              }}
+            }}
+        >
+            {/* TOP CONTENT */}
+            <Box
+                sx={{
+                    width: "100%",
+                    px: {
+                        xs: "16px !important",
+                        sm: "25px !important",
+                        md: "16px !important",
+                    },
+                    boxSizing: "border-box",
+                    textAlign: "center",
+                }}
             >
-              {images.map((image, index) => (
-                <Box
-                  key={`${group}-${index}`}
-                  sx={{
-                    width: {
-                      xs: "145px",
-                      sm: "190px",
-                      md: "256px",
-                    },
-                    height: {
-                      xs: "145px",
-                      sm: "190px",
-                      md: "260px",
-                    },
-                    flexShrink: 0,
-                    position: "relative",
-                    overflow: "hidden",
-                    borderRadius:
-                      image.shape === "circle" ? "50%" : "28px",
-                    opacity: {
-                      xs: 0.8,
-                      md: 0.25,
-                    },
-                    transition:
-                      "opacity 0.4s ease, transform 0.4s ease",
-                    "&:hover": {
-                      opacity: 1,
-                      transform: "scale(1.02)",
-                    },
-                    "&:hover .view-post-button": {
-                      opacity: 1,
-                      visibility: "visible",
-                    },
-                  }}
+                <Typography
+                    component="h2"
+                    sx={{
+                        fontFamily: "Alga, serif !important",
+                        fontWeight: "400 !important",
+                        fontStyle: "normal !important",
+                        fontSize: {
+                            xs: "34px !important",
+                            sm: "52px !important",
+                            md: "74px !important",
+                        },
+                        lineHeight: "100% !important",
+                        letterSpacing: "0% !important",
+                        textAlign: "center !important",
+                        color: "#550011 !important",
+                        textTransform: "uppercase",
+                        width: "100%",
+                    }}
                 >
-                  <Box
-                    component="img"
-                    src={image.src}
-                    alt="BIXZO gifting and unboxing"
-                    sx={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
+                    FOLLOW THE UNBOXING.
+                </Typography>
 
-                  <Button
-                    className="view-post-button"
+                <Typography
                     sx={{
-                      position: "absolute",
-                      top: "50%",
-                      left: "50%",
-                      transform: "translate(-50%, -50%)",
-                      minWidth: "85px",
-                      height: "35px",
-                      px: "16px !important",
-                      borderRadius: "30px",
-                      backgroundColor: "#FFFFFF",
-                      color: "#292323",
-                      fontFamily: "Alga, serif",
-                      fontSize: "12px",
-                      fontWeight: 400,
-                      textTransform: "none",
-                      whiteSpace: "nowrap",
-                      opacity: {
-                        xs: 1,
-                        md: 0,
-                      },
-                      visibility: {
-                        xs: "visible",
-                        md: "hidden",
-                      },
-                      transition: "opacity 0.3s ease",
-                      "&:hover": {
-                        backgroundColor: "#FFFFFF",
-                      },
+                        fontFamily: "Delight, sans-serif !important",
+                        fontWeight: "300 !important",
+                        fontStyle: "normal !important",
+                        fontSize: {
+                            xs: "14px !important",
+                            sm: "17px !important",
+                            md: "20px !important",
+                        },
+                        lineHeight: "120% !important",
+                        letterSpacing: "0% !important",
+                        textAlign: "center !important",
+                        color: "#292323",
+                        mt: {
+                            xs: "12px !important",
+                            md: "20px !important",
+                        },
+                        width: "100%",
                     }}
-                  >
-                    View Post
-                  </Button>
+                >
+                    See what’s inside. Share the moment. Tag @BIXZO.
+                </Typography>
+
+                {/* BUTTONS */}
+                <Box
+                    sx={{
+                        width: "100%",
+                        mt: {
+                            xs: "18px !important",
+                            md: "21px !important",
+                        },
+                        mb: {
+                            xs: "10px !important",
+                            md: "20px !important",
+                        },
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                        gap: {
+                            xs: "10px",
+                            md: "8px",
+                        },
+                    }}
+                >
+                    <Button
+                        variant="contained"
+                        sx={{
+                            width: {
+                                xs: "100%",
+                                sm: "221px",
+                            },
+                            maxWidth: "221px",
+                            height: {
+                                xs: "48px",
+                                md: "54px",
+                            },
+                            borderRadius: "44px",
+                            backgroundColor: "#550011",
+                            color: "#FFFFFF",
+                            fontFamily: "Alga, serif",
+                            fontWeight: 400,
+                            fontStyle: "normal",
+                            fontSize: {
+                                xs: "17px",
+                                md: "20px",
+                            },
+                            lineHeight: "100%",
+                            letterSpacing: "0%",
+                            textAlign: "center",
+                            textTransform: "none",
+                            boxShadow: "none",
+                            "&:hover": {
+                                backgroundColor: "#550011",
+                                boxShadow: "none",
+                            },
+                        }}
+                    >
+                        Follow BIXZO
+                    </Button>
+
+                    <Button
+                        variant="outlined"
+                        startIcon={<InstagramIcon />}
+                        sx={{
+                            width: {
+                                xs: "100%",
+                                sm: "221px",
+                            },
+                            maxWidth: "221px",
+                            height: {
+                                xs: "48px",
+                                md: "54px",
+                            },
+                            borderRadius: "44px",
+                            border: "0.5px solid #999999",
+                            color: "#292323",
+                            fontFamily: "Alga, serif",
+                            fontWeight: 400,
+                            fontStyle: "normal",
+                            fontSize: {
+                                xs: "16px",
+                                md: "20px",
+                            },
+                            lineHeight: "100%",
+                            letterSpacing: "0%",
+                            textAlign: "center",
+                            textTransform: "none",
+                            backgroundColor: "transparent",
+                            "&:hover": {
+                                border: "0.5px solid #999999",
+                                backgroundColor: "transparent",
+                            },
+                            "& .MuiButton-startIcon": {
+                                marginRight: "7px !important",
+                            },
+                        }}
+                    >
+                        Follow Us on Instagram
+                    </Button>
                 </Box>
-              ))}
             </Box>
-          ))}
+
+            {/* INSTAGRAM IMAGE MARQUEE */}
+            <Box
+                sx={{
+                    width: "100%",
+                    overflow: "hidden",
+                    mt: {
+                        xs: "25px !important",
+                        sm: "40px !important",
+                        md: "55px !important",
+                    },
+                }}
+            >
+                {/* Animated Track */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        width: "max-content",
+                        animation: "bixzoMarquee 28s linear infinite",
+                        animationPlayState: "running",
+                        willChange: "transform",
+
+                        // Pause the complete marquee when any image is hovered
+                        "&:has(.marquee-image:hover)": {
+                            animationPlayState: "paused !important",
+                        },
+
+                        "@keyframes bixzoMarquee": {
+                            "0%": {
+                                transform: "translateX(0)",
+                            },
+                            "100%": {
+                                transform: "translateX(-50%)",
+                            },
+                        },
+                    }}
+                >
+                    {[0, 1].map((group) => (
+                        <Box
+                            key={group}
+                            sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                flexShrink: 0,
+                                width: "max-content",
+                                boxSizing: "border-box",
+                                gap: {
+                                    xs: "12px",
+                                    sm: "16px",
+                                    md: "22px",
+                                },
+                                paddingLeft: {
+                                    xs: "12px !important",
+                                    sm: "16px !important",
+                                    md: "22px !important",
+                                },
+                                paddingRight: {
+                                    xs: "12px !important",
+                                    sm: "16px !important",
+                                    md: "22px !important",
+                                },
+                            }}
+                        >
+                            {images.map((image, index) => (
+                                <Box
+                                    key={`${group}-${index}`}
+                                    className="marquee-image"
+                                    sx={{
+                                        width: {
+                                            xs: "145px",
+                                            sm: "190px",
+                                            md: "256px",
+                                        },
+                                        height: {
+                                            xs: "145px",
+                                            sm: "190px",
+                                            md: "260px",
+                                        },
+                                        flexShrink: 0,
+                                        position: "relative",
+                                        overflow: "hidden",
+                                        borderRadius:
+                                            image.shape === "circle"
+                                                ? "50%"
+                                                : "28px",
+                                        opacity: {
+                                            xs: 0.8,
+                                            md: 0.25,
+                                        },
+                                        transition:
+                                            "opacity 0.4s ease, transform 0.4s ease",
+
+                                        "&:hover": {
+                                            opacity: 1,
+                                            transform: "scale(1.02)",
+                                        },
+
+                                        "&:hover .view-post-button": {
+                                            opacity: 1,
+                                            visibility: "visible",
+                                        },
+                                    }}
+                                >
+                                    <Box
+                                        component="img"
+                                        src={image.src}
+                                        alt="BIXZO gifting and unboxing"
+                                        sx={{
+                                            width: "100%",
+                                            height: "100%",
+                                            objectFit: "cover",
+                                            display: "block",
+                                        }}
+                                    />
+
+                                    <Button
+                                        className="view-post-button"
+                                        sx={{
+                                            position: "absolute",
+                                            top: "50%",
+                                            left: "50%",
+                                            transform:
+                                                "translate(-50%, -50%)",
+                                            minWidth: "85px",
+                                            height: "35px",
+                                            px: "16px !important",
+                                            borderRadius: "30px",
+                                            backgroundColor: "#FFFFFF",
+                                            color: "#292323",
+                                            fontFamily: "Alga, serif",
+                                            fontSize: "12px",
+                                            fontWeight: 400,
+                                            textTransform: "none",
+                                            whiteSpace: "nowrap",
+                                            opacity: {
+                                                xs: 1,
+                                                md: 0,
+                                            },
+                                            visibility: {
+                                                xs: "visible",
+                                                md: "hidden",
+                                            },
+                                            transition: "opacity 0.3s ease",
+                                            "&:hover": {
+                                                backgroundColor: "#FFFFFF",
+                                            },
+                                        }}
+                                    >
+                                        View Post
+                                    </Button>
+                                </Box>
+                            ))}
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
         </Box>
-      </Box>
-    </Box>
-  );
+    );
 }

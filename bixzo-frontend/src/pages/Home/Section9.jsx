@@ -1,4 +1,3 @@
-
 import { Box, Grid, Typography } from "@mui/material";
 
 const testimonials = [
@@ -29,23 +28,36 @@ export default function Section9() {
   return (
     <Box
       sx={{
-        width: "100%",
-        minHeight: { xs: "auto", md: "570px" },
-        backgroundColor: "#FFFFFF",
+        width: "100% !important",
+        minHeight: {
+          xs: "auto !important",
+          lg: "100vh !important",
+        },
+        "@supports (min-height: 100svh)": {
+          minHeight: {
+            xs: "auto !important",
+            lg: "100svh !important",
+          },
+        },
+        display: "flex",
+        alignItems: "center",
         backgroundImage: "url('/section9-bg.png')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        boxSizing: "border-box",
+        boxSizing: "border-box !important",
+        overflow: "hidden",
         py: {
-          xs: "40px !important",
-          sm: "55px !important",
+          xs: "48px !important",
+          sm: "60px !important",
           md: "75px !important",
+          lg: "80px !important",
         },
         px: {
           xs: "16px !important",
-          sm: "25px !important",
-          md: "4% !important",
+          sm: "28px !important",
+          md: "3.5% !important",
+          lg: "4% !important",
         },
       }}
     >
@@ -54,8 +66,8 @@ export default function Section9() {
         direction="column"
         alignItems="center"
         sx={{
-          width: "100%",
-          maxWidth: "1200px",
+          width: "100% !important",
+          maxWidth: "1360px !important",
           mx: "auto !important",
         }}
       >
@@ -68,9 +80,10 @@ export default function Section9() {
           sx={{
             textAlign: "center",
             mb: {
-              xs: "25px !important",
-              sm: "35px !important",
-              md: "42px !important",
+              xs: "28px !important",
+              sm: "36px !important",
+              md: "48px !important",
+              lg: "56px !important",
             },
           }}
         >
@@ -81,11 +94,12 @@ export default function Section9() {
               fontSize: {
                 xs: "34px !important",
                 sm: "48px !important",
-                md: "64px !important",
+                md: "56px !important",
+                lg: "64px !important",
               },
               fontWeight: "400 !important",
               fontStyle: "normal !important",
-              lineHeight: "100% !important",
+              lineHeight: "105% !important",
               letterSpacing: "0% !important",
               textAlign: "center !important",
               textTransform: "uppercase !important",
@@ -102,11 +116,12 @@ export default function Section9() {
               fontSize: {
                 xs: "13px !important",
                 sm: "16px !important",
-                md: "20px !important",
+                md: "18px !important",
+                lg: "20px !important",
               },
-              fontWeight: "400 !important",
+              fontWeight: "300 !important",
               fontStyle: "normal !important",
-              lineHeight: "120% !important",
+              lineHeight: "135% !important",
               letterSpacing: "0% !important",
               color: "#292323 !important",
               textAlign: "center !important",
@@ -130,25 +145,26 @@ export default function Section9() {
           spacing={{
             xs: 2.5,
             sm: 3,
-            md: 3.5,
+            md: 2.5,
+            lg: 3.5,
           }}
-          alignItems="center"
+          alignItems="stretch"
           justifyContent="center"
           sx={{
-            width: "100%",
+            width: "100% !important",
             flexWrap: {
               xs: "wrap",
               md: "nowrap",
             },
-            mt: {
-              xs: "15px !important",
-              sm: "30px !important",
-              md: "100px !important",
-            },
-            p: {
+            py: {
               xs: "0px !important",
-              sm: "20px !important",
-              md: "64px !important",
+              md: "28px !important",
+              lg: "36px !important",
+            },
+            px: {
+              xs: "0px !important",
+              sm: "12px !important",
+              md: "0px !important",
             },
             boxSizing: "border-box",
           }}
@@ -171,40 +187,54 @@ export default function Section9() {
               <Box
                 sx={{
                   position: "relative",
-                  top: {
-                    xs: "0px",
-                    md: index === 1 ? "-32px" : "32px",
+                  transform: {
+                    xs: "none",
+                    md:
+                      index === 1
+                        ? "translateY(-22px)"
+                        : "translateY(22px)",
+                    lg:
+                      index === 1
+                        ? "translateY(-32px)"
+                        : "translateY(32px)",
                   },
                   width: "100%",
                   maxWidth: {
                     xs: "100%",
-                    sm: "380px",
+                    sm: "460px",
                     md: "380px",
                   },
                   minHeight: {
                     xs: "auto",
-                    sm: "auto",
-                    md: "300px",
+                    md: "320px",
+                    lg: "340px",
                   },
                   boxSizing: "border-box",
                   borderRadius: {
-                    xs: "16px",
-                    sm: "20px",
-                    md: "27px",
+                    xs: "18px",
+                    sm: "22px",
+                    md: "24px",
+                    lg: "27px",
                   },
                   p: {
-                    xs: "20px !important",
-                    sm: "25px !important",
-                    md: "20px !important",
+                    xs: "22px !important",
+                    sm: "26px !important",
+                    md: "22px !important",
+                    lg: "26px !important",
                   },
                   display: "flex",
                   flexDirection: "column",
+                  justifyContent: "space-between",
                   backgroundColor:
                     item.variant === "dark"
                       ? "#550011"
                       : item.variant === "light"
                         ? "#F5F5F1"
                         : "rgba(255,255,255,0.55)",
+                  backdropFilter:
+                    item.variant === "outlined"
+                      ? "blur(6px)"
+                      : "none",
                   border:
                     item.variant === "outlined"
                       ? "0.7px solid #D5D5D5"
@@ -213,131 +243,140 @@ export default function Section9() {
                     item.variant === "dark" ? "#FFFFFF" : "#550011",
                 }}
               >
-                {/* Quote Icon */}
-                <Typography
-                  component="div"
-                  sx={{
-                    fontFamily: "Georgia, serif",
-                    fontSize: {
-                      xs: "48px",
-                      md: "66px",
-                    },
-                    fontWeight: "bold",
-                    lineHeight: {
-                      xs: "42px",
-                      md: "55px",
-                    },
-                    height: {
-                      xs: "42px",
-                      md: "55px",
-                    },
-                    color:
-                      item.variant === "dark"
-                        ? "#FFFFFF"
-                        : item.variant === "outlined"
-                          ? "#000000"
+                <Box>
+                  {/* Quote Icon */}
+                  <Typography
+                    component="div"
+                    sx={{
+                      fontFamily: "Georgia, serif",
+                      fontSize: {
+                        xs: "48px",
+                        sm: "56px",
+                        md: "58px",
+                        lg: "66px",
+                      },
+                      fontWeight: "bold",
+                      lineHeight: {
+                        xs: "40px",
+                        md: "48px",
+                        lg: "55px",
+                      },
+                      height: {
+                        xs: "40px",
+                        md: "48px",
+                        lg: "55px",
+                      },
+                      color:
+                        item.variant === "dark"
+                          ? "#FFFFFF"
+                          : item.variant === "outlined"
+                            ? "#000000"
+                            : "#550011",
+                      mb: {
+                        xs: "10px !important",
+                        md: "12px !important",
+                        lg: "15px !important",
+                      },
+                    }}
+                  >
+                    “
+                  </Typography>
+
+                  {/* Quote */}
+                  <Typography
+                    sx={{
+                      fontFamily: "Alga, serif !important",
+                      fontSize: {
+                        xs: "19px !important",
+                        sm: "21px !important",
+                        md: "20px !important",
+                        lg: "24px !important",
+                      },
+                      fontWeight: "400 !important",
+                      fontStyle: "normal !important",
+                      lineHeight: "120% !important",
+                      letterSpacing: "0% !important",
+                      color:
+                        item.variant === "dark"
+                          ? "#FFFFFF"
                           : "#550011",
-                    mb: {
-                      xs: "10px !important",
-                      md: "15px !important",
-                    },
-                  }}
-                >
-                  “
-                </Typography>
+                    }}
+                  >
+                    “ {item.quote} ”
+                  </Typography>
+                </Box>
 
-                {/* Quote */}
-                <Typography
-                  sx={{
-                    fontFamily: "Alga, serif !important",
-                    fontSize: {
-                      xs: "19px !important",
-                      sm: "21px !important",
-                      md: "24px !important",
-                    },
-                    fontWeight: "400 !important",
-                    fontStyle: "normal !important",
-                    lineHeight: "110% !important",
-                    letterSpacing: "0% !important",
-                    color:
-                      item.variant === "dark"
-                        ? "#FFFFFF"
-                        : "#3A3030",
-                    minHeight: {
-                      xs: "auto",
-                      md: "96px",
-                    },
-                  }}
-                >
-                  “ {item.quote} ”
-                </Typography>
+                <Box sx={{ width: "100%" }}>
+                  {/* Divider */}
+                  <Box
+                    sx={{
+                      width: "100%",
+                      height: "1px",
+                      flexShrink: 0,
+                      backgroundColor:
+                        item.variant === "dark"
+                          ? "rgba(255,255,255,0.4)"
+                          : item.variant === "light"
+                            ? "rgba(85,0,17,0.35)"
+                            : "#A8A8A8",
+                      mt: {
+                        xs: "18px !important",
+                        md: "20px !important",
+                      },
+                      mb: {
+                        xs: "14px !important",
+                        md: "16px !important",
+                      },
+                    }}
+                  />
 
-                {/* Divider */}
-                <Box
-                  sx={{
-                    width: "100%",
-                    height: "1px",
-                    flexShrink: 0,
-                    backgroundColor:
-                      item.variant === "dark"
-                        ? "rgba(255,255,255,0.4)"
-                        : item.variant === "light"
-                          ? "rgba(85,0,17,0.35)"
-                          : "#A8A8A8",
-                    mt: {
-                      xs: "18px !important",
-                      md: "18px !important",
-                    },
-                    mb: {
-                      xs: "16px !important",
-                      md: "18px !important",
-                    },
-                  }}
-                />
+                  {/* Name */}
+                  <Typography
+                    sx={{
+                      fontFamily: "Alga, serif !important",
+                      fontSize: {
+                        xs: "20px !important",
+                        sm: "22px !important",
+                        md: "21px !important",
+                        lg: "24px !important",
+                      },
+                      fontWeight: "400 !important",
+                      fontStyle: "normal !important",
+                      lineHeight: "110% !important",
+                      letterSpacing: "0% !important",
+                      color:
+                        item.variant === "dark"
+                          ? "#FFFFFF"
+                          : "#550011",
+                      mb: "6px !important",
+                    }}
+                  >
+                    {item.name}
+                  </Typography>
 
-                {/* Name */}
-                <Typography
-                  sx={{
-                    fontFamily: "Alga, serif !important",
-                    fontSize: {
-                      xs: "20px !important",
-                      md: "24px !important",
-                    },
-                    fontWeight: "400 !important",
-                    fontStyle: "normal !important",
-                    lineHeight: "100% !important",
-                    letterSpacing: "0% !important",
-                    color:
-                      item.variant === "dark"
-                        ? "#FFFFFF"
-                        : "#3A3030",
-                    mb: "7px !important",
-                  }}
-                >
-                  {item.name}
-                </Typography>
-
-                {/* Role */}
-                <Typography
-                  sx={{
-                    fontFamily: "Montserrat, sans-serif !important",
-                    fontSize: {
-                      xs: "12px !important",
-                      sm: "14px !important",
-                      md: "16px !important",
-                    },
-                    fontWeight: "400 !important",
-                    fontStyle: "normal !important",
-                    lineHeight: "120% !important",
-                    letterSpacing: "0% !important",
-                    color:
-                      item.variant === "dark"
-                        ? "#FFFFFF"
-                        : "#3A3030",
-                  }}
-                >
-                  {item.role}
-                </Typography>
+                  {/* Role */}
+                  <Typography
+                    sx={{
+                      fontFamily: "Montserrat, sans-serif !important",
+                      fontSize: {
+                        xs: "12px !important",
+                        sm: "14px !important",
+                        md: "13.5px !important",
+                        lg: "16px !important",
+                      },
+                      fontWeight: "400 !important",
+                      fontStyle: "normal !important",
+                      lineHeight: "130% !important",
+                      letterSpacing: "0% !important",
+                      color:
+                        item.variant === "dark"
+                          ? "#FFFFFF"
+                          : "#550011",
+                    }}
+                  >
+                    {item.role}
+                  </Typography>
+                </Box>
               </Box>
             </Grid>
           ))}

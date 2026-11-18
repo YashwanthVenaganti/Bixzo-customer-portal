@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -92,66 +91,95 @@ export default function LoginPage() {
     <Box
       component="section"
       sx={{
+        height: { xs: "auto", md: "100vh" },
         minHeight: "100vh",
+        "@supports (height: 100svh)": {
+          height: { xs: "auto", md: "100svh" },
+          minHeight: "100svh",
+        },
         width: "100%",
-        backgroundImage:"url('/login.jpg')",
+        backgroundImage: "url('/login.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         display: "flex",
-        alignItems: "center",
+        alignItems: "stretch",
         justifyContent: "center",
-        px: { xs: "20px !important", sm: "35px !important", md: "50px !important" },
-        py: { xs: "35px !important", md: "50px !important" },
+        px: {
+          xs: "20px !important",
+          sm: "35px !important",
+          md: "36px !important",
+          lg: "50px !important",
+        },
+        py: {
+          xs: "35px !important",
+          md: "24px !important",
+          lg: "32px !important",
+        },
+        boxSizing: "border-box",
+        overflow: { xs: "visible", md: "hidden" },
       }}
     >
       <Container
         maxWidth={false}
         sx={{
-
           width: "100%",
+          height: { xs: "auto", md: "100%" },
           p: "0 !important",
+          display: "flex",
+          alignItems: "stretch",
         }}
       >
         <Grid
           container
-          spacing={{ xs: 0, md: 5 }}
-          alignItems="center"
+          spacing={{ xs: 0, md: 4, lg: 6 }}
+          alignItems="stretch"
           justifyContent="center"
+          sx={{
+            width: "100%",
+            height: { xs: "auto", md: "100%" },
+          }}
         >
-
-
-          <Grid size={{ xs: 0, md: 5 }}>
+          {/* Left Vertical Rectangle Card */}
+          <Grid
+            size={{ xs: 0, md: 5 }}
+            sx={{
+              display: { xs: "none", md: "flex" },
+              height: "100%",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
             <Box
               sx={{
                 width: "100%",
-                maxWidth: { xs: "420px", md: "100%" },
-                minHeight: { xs: "430px", sm: "500px", md: "520px" },
+                maxWidth: { md: "440px", lg: "500px", xl: "540px" },
+                height: "100%",
                 mx: "auto",
-                borderRadius: "12px",
+                borderRadius: "16px",
                 overflow: "hidden",
-
-
+                backgroundColor: "#420008",
                 backgroundImage: "url('/section4.svg')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
-
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
+                boxSizing: "border-box",
               }}
             >
-
+              {/* Top Snack Box Image (Vertical Rectangle Proportion) */}
               <Box
                 sx={{
                   width: "100%",
-                  height: { xs: "250px", sm: "300px", md: "320px" },
+                  height: { md: "58%", lg: "60%" },
                   flexShrink: 0,
-                  px: "10px !important",
-                  pt: "10px !important",
+                  px: "14px !important",
+                  pt: "14px !important",
                   position: "relative",
                   zIndex: 1,
+                  boxSizing: "border-box",
                 }}
               >
                 <Box
@@ -164,61 +192,65 @@ export default function LoginPage() {
                     display: "block",
                     objectFit: "cover",
                     objectPosition: "center",
-                    borderRadius: "10px",
+                    borderRadius: "12px",
                   }}
                 />
               </Box>
 
-
+              {/* Bottom Maroon Callout Section */}
               <Box
                 sx={{
                   width: "100%",
                   flex: 1,
+                  minHeight: 0,
                   backgroundImage: "url('/login-card-bg.png')",
                   backgroundSize: "cover",
-                  backgroundPosition: "center",
+                  backgroundPosition: "top center",
                   backgroundRepeat: "no-repeat",
-                  px: { xs: "18px !important", sm: "20px !important" },
-                  pt: { xs: "28px !important", sm: "35px !important" },
-                  pb: { xs: "18px !important", sm: "28px !important" },
+                  px: { md: "24px !important", lg: "28px !important" },
+                  pt: { md: "24px !important", lg: "32px !important" },
+                  pb: { md: "24px !important", lg: "28px !important" },
                   color: "#FFFFFF",
                   display: "flex",
                   flexDirection: "column",
+                  justifyContent: "space-between",
                   alignItems: "flex-start",
+                  boxSizing: "border-box",
                 }}
               >
-                <Typography
-                  sx={{
-                    fontFamily: "Alga, serif",
-                    fontWeight: 400,
-                    fontStyle: "normal",
-                    fontSize: { xs: "28px", sm: "34px", md: "40px" },
-                    lineHeight: "100%",
-                    letterSpacing: "0%",
-                    textTransform: "uppercase",
-                    color: "#FFFFFF",
-                    mb: "8px !important",
-                  }}
-                >
-                  NEW TO BIXZO?
-                </Typography>
+                <Box>
+                  <Typography
+                    sx={{
+                      fontFamily: "Alga, serif",
+                      fontWeight: 400,
+                      fontStyle: "normal",
+                      fontSize: { md: "32px", lg: "38px" },
+                      lineHeight: "105%",
+                      letterSpacing: "0%",
+                      textTransform: "uppercase",
+                      color: "#FFFFFF",
+                      mb: "10px !important",
+                    }}
+                  >
+                    NEW TO BIXZO?
+                  </Typography>
 
-                <Typography
-                  sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 300,
-                    fontStyle: "normal",
-                    fontSize: { xs: "13px", sm: "14px", md: "16px" },
-                    lineHeight: "100%",
-                    letterSpacing: "0%",
-                    color: "#FFFFFF",
-
-                    mb: "18px !important",
-                  }}
-                >
-                  Create an account to explore our snack boxes, build your
-                  own MIXZO combinations and manage your orders.
-                </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: "Delight, sans-serif",
+                      fontWeight: 300,
+                      fontStyle: "normal",
+                      fontSize: { md: "14px", lg: "15px" },
+                      lineHeight: "135%",
+                      letterSpacing: "0%",
+                      color: "rgba(255,255,255,0.9)",
+                      maxWidth: "380px",
+                    }}
+                  >
+                    Create an account to explore our snack boxes, build your
+                    own MIXZO combinations and manage your orders.
+                  </Typography>
+                </Box>
 
                 <Button
                   component={Link}
@@ -226,10 +258,10 @@ export default function LoginPage() {
                   variant="outlined"
                   endIcon={<ArrowForward />}
                   sx={{
-                    width: { xs: "100%", sm: "256px" },
+                    width: "100%",
                     maxWidth: "256px",
-                    minWidth: "256px",
-                    height: "58px",
+                    minWidth: { md: "220px", lg: "256px" },
+                    height: { md: "50px", lg: "56px" },
                     borderRadius: "8px",
                     borderWidth: "0.5px",
                     borderColor: "rgba(255,255,255,0.65)",
@@ -237,11 +269,12 @@ export default function LoginPage() {
                     fontFamily: "Delight, sans-serif",
                     fontWeight: 400,
                     fontStyle: "normal",
-                    fontSize: "16px",
+                    fontSize: { md: "15px", lg: "16px" },
                     lineHeight: "100%",
                     letterSpacing: "0%",
                     textTransform: "none",
                     px: "20px !important",
+                    mt: "16px !important",
                     justifyContent: "space-between",
                     "& .MuiButton-endIcon": {
                       marginLeft: "auto",
@@ -259,15 +292,24 @@ export default function LoginPage() {
             </Box>
           </Grid>
 
-
-
-          <Grid size={{ xs: 12, md: 7 }}>
+          {/* Right Login Form Section */}
+          <Grid
+            size={{ xs: 12, md: 7 }}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              height: { xs: "auto", md: "100%" },
+            }}
+          >
             <Box
               sx={{
                 width: "100%",
-
                 mx: "auto",
-                px: { xs: "0px !important", sm: "15px !important", md: "10px !important" },
+                px: {
+                  xs: "0px !important",
+                  sm: "15px !important",
+                  md: "10px !important",
+                },
               }}
             >
               <Typography
@@ -280,7 +322,7 @@ export default function LoginPage() {
                   letterSpacing: "0%",
                   color: "#555555",
                   mb: "10px !important",
-                  mt: "40px !important"
+                  mt: { xs: "20px !important", md: "0px !important" },
                 }}
               >
                 Login to your BIXZO account now
@@ -295,13 +337,14 @@ export default function LoginPage() {
                   fontSize: {
                     xs: "36px",
                     sm: "48px",
-                    md: "64px",
+                    md: "52px",
+                    lg: "64px",
                   },
                   lineHeight: "100%",
                   letterSpacing: "0%",
                   color: "#171717",
                   textTransform: "uppercase",
-                  mb: "28px !important",
+                  mb: { xs: "24px !important", md: "22px !important", lg: "28px !important" },
                 }}
               >
                 WELCOME BACK!, GOOD TO SEE YOU AGAIN.
@@ -326,11 +369,10 @@ export default function LoginPage() {
                 sx={{
                   width: "100%",
                   maxWidth: { xs: "100%", sm: "500px" },
-                 
                 }}
               >
                 {/* Email / Phone Number */}
-                <Box sx={{ mb: "20px !important" }}>
+                <Box sx={{ mb: "18px !important" }}>
                   <Typography
                     sx={{
                       fontFamily: "Montserrat, sans-serif",
@@ -453,11 +495,9 @@ export default function LoginPage() {
                         letterSpacing: "0%",
                         color: "#AAAAAA",
                         opacity: 1,
-                        marginLeft: "20px !important"
                       },
                       "& .MuiInputAdornment-root": {
                         marginRight: "8px !important",
-                        marginLeft: "20px !important"
                       },
                     }}
                     slotProps={{
@@ -493,7 +533,7 @@ export default function LoginPage() {
                   sx={{
                     display: "flex",
                     justifyContent: "flex-end",
-                    mb: "28px !important",
+                    mb: "24px !important",
                   }}
                 >
                   <Typography

@@ -1,34 +1,37 @@
 
+'use client';
+
 import { Box, Typography, Button } from "@mui/material";
 
-function Section11() {
+export default function Section11() {
   return (
     <Box
       sx={{
         width: "100%",
-        minHeight: {
-          xs: "auto",
-          sm: "500px",
-          md: "378px",
+        minHeight: "80vh",
+        "@supports (min-height: 80svh)": {
+          minHeight: "80svh",
         },
         position: "relative",
         overflow: "hidden",
         boxSizing: "border-box",
+
         backgroundImage: `
-          linear-gradient(
-            90deg,
-            rgba(0,0,0,0.25) 0%,
-            rgba(0,0,0,0.02) 65%,
-            rgba(0,0,0,0.15) 100%
-          ),
-          url("/section11.svg")
-        `,
+                    linear-gradient(
+                        90deg,
+                        rgba(0,0,0,0.25) 0%,
+                        rgba(0,0,0,0.02) 65%,
+                        rgba(0,0,0,0.15) 100%
+                    ),
+                    url("/section11.svg")
+                `,
         backgroundSize: "cover",
         backgroundPosition: {
           xs: "center center",
           md: "center",
         },
         backgroundRepeat: "no-repeat",
+
         px: {
           xs: "20px !important",
           sm: "28px !important",
@@ -46,7 +49,7 @@ function Section11() {
         },
       }}
     >
-      {/* Left Content */}
+      {/* LEFT CONTENT */}
       <Box
         sx={{
           position: {
@@ -70,7 +73,7 @@ function Section11() {
           zIndex: 2,
         }}
       >
-        {/* Buttons */}
+        {/* BUTTONS */}
         <Box
           sx={{
             display: "flex",
@@ -124,9 +127,9 @@ function Section11() {
               width: {
                 xs: "100%",
                 sm: "205px",
-                md: "205px",
+                md: "250px",
               },
-              maxWidth: "205px",
+              maxWidth: "260px",
               height: {
                 xs: "46px",
                 md: "44px",
@@ -166,9 +169,9 @@ function Section11() {
               width: {
                 xs: "100%",
                 sm: "205px",
-                md: "205px",
+                md: "260px",
               },
-              maxWidth: "205px",
+              maxWidth: "260px",
               height: {
                 xs: "46px",
                 md: "44px",
@@ -200,7 +203,7 @@ function Section11() {
           </Button>
         </Box>
 
-        {/* Heading */}
+        {/* HEADING */}
         <Typography
           component="h2"
           sx={{
@@ -235,7 +238,7 @@ function Section11() {
         </Typography>
       </Box>
 
-      {/* Right Description */}
+      {/* RIGHT DESCRIPTION */}
       <Box
         sx={{
           position: {
@@ -275,7 +278,7 @@ function Section11() {
         <Typography
           sx={{
             fontFamily: "Montserrat, sans-serif",
-            fontWeight: 400,
+            fontWeight: 300,
             fontStyle: "normal",
             fontSize: {
               xs: "14px",
@@ -288,18 +291,13 @@ function Section11() {
             },
             letterSpacing: "0%",
             color: "#FFFFFF",
-            textAlign: {
-              xs: "left",
-              md: "left",
-            },
+            textAlign: "left",
           }}
         >
-          Planning an event, gifting your team, or simply looking for the
-          right BIXZO box?
+          Planning an event, gifting your team, or simply looking
+          for the right BIXZO box?
         </Typography>
       </Box>
     </Box>
   );
 }
-
-export default Section11;
