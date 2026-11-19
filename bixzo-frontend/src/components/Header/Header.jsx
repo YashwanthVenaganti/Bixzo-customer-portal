@@ -61,19 +61,37 @@ const CITY_SELECTOR_WIDTH = "150px";
 
 export default function Header() {
   const router = useRouter();
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("Hyderabad");
   const [cityAnchor, setCityAnchor] = useState(null);
 
   const [selectedBoxCategory, setSelectedBoxCategory] = useState("");
   const [mobileBoxesOpen, setMobileBoxesOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 20;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedCity = localStorage.getItem("bixzo_selected_city");
 
       if (savedCity && cities.some((city) => city.name === savedCity)) {
-        setSelectedCity(savedCity);
+        queueMicrotask(() => {
+          setSelectedCity(savedCity);
+        });
       }
 
       const onCityChange = (e) => {
@@ -112,6 +130,7 @@ export default function Header() {
 
     if (typeof window !== "undefined") {
       localStorage.setItem("bixzo_selected_city", city);
+
       window.dispatchEvent(
         new CustomEvent("bixzo_city_change", {
           detail: city,
@@ -124,7 +143,9 @@ export default function Header() {
 
   const handleBoxCategoryChange = (event) => {
     const href = event.target.value;
+
     setSelectedBoxCategory(href);
+
     if (href) {
       router.push(href);
     }
@@ -229,7 +250,7 @@ export default function Header() {
     <>
       <AppBar
         position="fixed"
-        elevation={0}
+        elevation={isScrolled ? 4 : 0}
         sx={{
           backgroundColor: "#350006",
           backgroundImage: "url('/header.jpg')",
@@ -237,14 +258,33 @@ export default function Header() {
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           width: "100%",
-          height: "100px",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1100,
+          height: isScrolled
+            ? { xs: "62px", sm: "66px", md: "70px" }
+            : "100px",
+          boxShadow: isScrolled
+            ? "0 4px 20px rgba(0, 0, 0, 0.28)"
+            : "none",
+          transition:
+            "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
         }}
       >
         <Toolbar
           disableGutters
           sx={{
-            minHeight: "100px !important",
-            height: "100px",
+            minHeight: isScrolled
+              ? {
+                  xs: "62px !important",
+                  sm: "66px !important",
+                  md: "70px !important",
+                }
+              : "100px !important",
+            height: isScrolled
+              ? { xs: "62px", sm: "66px", md: "70px" }
+              : "100px",
             width: "100%",
             boxSizing: "border-box",
             paddingLeft: {
@@ -262,6 +302,8 @@ export default function Header() {
             alignItems: "center",
             justifyContent: "space-between",
             gap: { xs: 1, md: 2 },
+            transition:
+              "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
           }}
         >
           <Box
@@ -274,18 +316,31 @@ export default function Header() {
               textDecoration: "none",
             }}
           >
-            <Image
-              src="/Logo.svg"
-              alt="BIXZO"
-              width={226}
-              height={61}
-              priority
-              style={{
-                width: "130px",
+            <Box
+              sx={{
+                width: isScrolled
+                  ? { xs: "92px", sm: "98px", md: "104px" }
+                  : "130px",
                 height: "auto",
-                objectFit: "contain",
+                display: "flex",
+                alignItems: "center",
+                transition: "width 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
-            />
+            >
+              <Image
+                src="/Logo.svg"
+                alt="BIXZO"
+                width={226}
+                height={61}
+                priority
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
+            </Box>
           </Box>
 
           {/* Desktop City Selector */}
@@ -299,16 +354,15 @@ export default function Header() {
           >
             <Button
               onClick={handleCityOpen}
-              endIcon={<KeyboardArrowDown />}
               sx={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "10px",
+                gap: "12px",
                 width: `${CITY_SELECTOR_WIDTH} !important`,
                 minWidth: `${CITY_SELECTOR_WIDTH} !important`,
                 maxWidth: `${CITY_SELECTOR_WIDTH} !important`,
-                height: "44px",
+                height: isScrolled ? "38px" : "44px",
                 color: "#FFFFFF",
                 textTransform: "none",
                 fontFamily: "Alga, serif",
@@ -319,13 +373,8 @@ export default function Header() {
                 letterSpacing: "0%",
                 whiteSpace: "nowrap",
                 px: "8px !important",
-                overflow: "hidden",
-
-                "& .MuiButton-endIcon": {
-                  marginLeft: "auto !important",
-                  color: "#FFFFFF",
-                  flexShrink: 0,
-                },
+                overflow: "visible",
+                transition: "height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
 
                 "&:hover": {
                   backgroundColor: "rgba(255,255,255,0.08)",
@@ -337,12 +386,14 @@ export default function Header() {
                 src={selectedCityData.image}
                 alt={selectedCity}
                 sx={{
-                  width: "25px",
-                  height: "35px",
+                  width: isScrolled ? "22px" : "25px",
+                  height: isScrolled ? "30px" : "35px",
                   objectFit: "contain",
                   display: "block",
                   flexShrink: 0,
                   filter: "brightness(0) invert(1)",
+                  transition:
+                    "width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                 }}
               />
 
@@ -350,15 +401,23 @@ export default function Header() {
                 component="span"
                 sx={{
                   display: "block",
-                  width: "92px",
-                  minWidth: "92px",
+                  flex: 1,
+                  minWidth: 0,
                   textAlign: "left",
                   whiteSpace: "nowrap",
-                  overflow: "hidden",
                 }}
               >
                 {selectedCity}
               </Box>
+
+              <KeyboardArrowDown
+                sx={{
+                  color: "#FFFFFF",
+                  fontSize: "24px",
+                  flexShrink: 0,
+                  marginLeft: "80px !important",
+                }}
+              />
             </Button>
 
             {cityMenu}
@@ -380,9 +439,9 @@ export default function Header() {
                   <FormControl
                     fullWidth
                     sx={{
-                      width: { lg: "148px", xl: "156px" },
-                      minWidth: { lg: "148px", xl: "156px" },
-                      maxWidth: { lg: "148px", xl: "156px" },
+                      width: { lg: "152px", xl: "160px" },
+                      minWidth: { lg: "152px", xl: "160px" },
+                      maxWidth: { lg: "152px", xl: "160px" },
                     }}
                   >
                     <Select
@@ -405,10 +464,10 @@ export default function Header() {
                         PaperProps: {
                           sx: {
                             mt: 1,
-                            width: { lg: "148px", xl: "156px" },
+                            width: { lg: "152px", xl: "160px" },
                             minWidth: {
-                              lg: "148px !important",
-                              xl: "156px !important",
+                              lg: "152px !important",
+                              xl: "160px !important",
                             },
                             backgroundColor: "#FFFFFF",
                             borderRadius: "6px",
@@ -433,9 +492,11 @@ export default function Header() {
                         "& .MuiOutlinedInput-notchedOutline": {
                           border: "none !important",
                         },
+
                         "&:hover .MuiOutlinedInput-notchedOutline": {
                           border: "none !important",
                         },
+
                         "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
                           border: "none !important",
                         },
@@ -444,12 +505,17 @@ export default function Header() {
                           padding: "6px 28px 6px 4px !important",
                           display: "flex",
                           alignItems: "center",
+                          justifyContent: "flex-start",
                           whiteSpace: "nowrap",
                         },
 
                         "& .MuiSelect-icon": {
                           color: "#FFFFFF",
-                          right: "2px",
+                          fontSize: "24px",
+                          position: "absolute",
+                          left: "120px !important",
+                          right: "auto !important",
+                          marginLeft: "0px !important",
                         },
 
                         "&:hover .MuiSelect-select": {
@@ -472,10 +538,12 @@ export default function Header() {
                             fontFamily: "Alga, serif",
                             fontSize: "17px",
                             fontWeight: 400,
+
                             "&.Mui-selected": {
                               backgroundColor: "#FFFFFF",
                               color: "#350006",
                             },
+
                             "&.Mui-selected:hover, &:hover": {
                               backgroundColor: "#5A0111 !important",
                               color: "#FFFFFF !important",
@@ -504,6 +572,7 @@ export default function Header() {
                       minWidth: "auto",
                       px: 0.5,
                       background: "transparent",
+
                       "&:hover": {
                         background:
                           "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
@@ -511,6 +580,7 @@ export default function Header() {
                         WebkitBackgroundClip: "text",
                         WebkitTextFillColor: "transparent",
                       },
+
                       "&.active": {
                         background:
                           "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
@@ -541,17 +611,26 @@ export default function Header() {
               href="/cart"
               aria-label="Shopping cart"
               sx={{
-                width: "35px",
-                height: "35px",
-                minWidth: "35px",
+                width: isScrolled ? "32px" : "35px",
+                height: isScrolled ? "32px" : "35px",
+                minWidth: isScrolled ? "32px" : "35px",
                 padding: 0,
                 color: "#F5E6D0",
+                transition:
+                  "width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+
                 "&:hover": {
                   color: "#D9A441",
                 },
               }}
             >
-              <ShoppingCartOutlined sx={{ fontSize: 19 }} />
+              <ShoppingCartOutlined
+                sx={{
+                  fontSize: isScrolled ? 18 : 19,
+                  transition:
+                    "font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                }}
+              />
             </IconButton>
 
             <Button
@@ -559,7 +638,7 @@ export default function Header() {
               href="/login"
               sx={{
                 width: "111px",
-                height: "40px",
+                height: isScrolled ? "36px" : "40px",
                 minWidth: "111px",
                 padding: 0,
                 color: "#F5E6D0",
@@ -573,6 +652,9 @@ export default function Header() {
                 letterSpacing: "0%",
                 textTransform: "none",
                 whiteSpace: "nowrap",
+                transition:
+                  "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
+
                 "&:hover": {
                   backgroundColor: "#751024",
                 },
@@ -587,7 +669,7 @@ export default function Header() {
               variant="outlined"
               sx={{
                 width: "111px",
-                height: "40px",
+                height: isScrolled ? "36px" : "40px",
                 minWidth: "111px",
                 padding: 0,
                 color: "#F5E6D0",
@@ -602,6 +684,9 @@ export default function Header() {
                 letterSpacing: "0%",
                 textTransform: "none",
                 whiteSpace: "nowrap",
+                transition:
+                  "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease",
+
                 "&:hover": {
                   border: "0.5px solid #FFAF34",
                   backgroundColor: "rgba(255,175,52,0.08)",
@@ -619,9 +704,18 @@ export default function Header() {
             sx={{
               display: { xs: "flex", lg: "none" },
               color: "#FFFFFF",
+              padding: isScrolled ? "4px" : "8px",
+              transition:
+                "padding 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
             }}
           >
-            <MenuIcon />
+            <MenuIcon
+              sx={{
+                fontSize: isScrolled ? "26px" : "28px",
+                transition:
+                  "font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+              }}
+            />
           </IconButton>
         </Toolbar>
       </AppBar>
@@ -697,6 +791,7 @@ export default function Header() {
                 height: 40,
                 border: "1px solid rgba(255,255,255,0.35)",
                 borderRadius: "50%",
+
                 "&:hover": {
                   backgroundColor: "rgba(255,255,255,0.12)",
                 },
@@ -713,7 +808,7 @@ export default function Header() {
             }}
           />
 
-          {/* City Selector */}
+          {/* Mobile City Selector */}
           <Box
             sx={{
               mt: "20px !important",
@@ -724,7 +819,6 @@ export default function Header() {
           >
             <Button
               onClick={handleCityOpen}
-              endIcon={<KeyboardArrowDown />}
               sx={{
                 justifyContent: "flex-start",
                 width: "100%",
@@ -737,10 +831,6 @@ export default function Header() {
                 fontWeight: 400,
                 border: "1px solid rgba(255,255,255,0.4)",
                 borderRadius: "6px",
-                "& .MuiButton-endIcon": {
-                  marginLeft: "auto !important",
-                  color: "#FFFFFF",
-                },
               }}
             >
               <Box
@@ -765,6 +855,15 @@ export default function Header() {
               >
                 {selectedCity}
               </Box>
+
+              <KeyboardArrowDown
+                sx={{
+                  marginLeft: "auto !important",
+                  color: "#FFFFFF",
+                  fontSize: "24px",
+                  flexShrink: 0,
+                }}
+              />
             </Button>
 
             {cityMenu}
@@ -810,6 +909,7 @@ export default function Header() {
                           "1px solid rgba(255,255,255,0.15)",
                         borderRadius: 0,
                         color: "#FFFFFF",
+
                         "&:hover": {
                           backgroundColor: "rgba(255,255,255,0.08)",
                         },
@@ -874,6 +974,7 @@ export default function Header() {
                                 justifyContent: "flex-start",
                                 borderRadius: "4px",
                                 color: "#FFFFFF",
+
                                 "&:hover": {
                                   backgroundColor:
                                     "rgba(255,255,255,0.12)",
@@ -917,6 +1018,7 @@ export default function Header() {
                         "1px solid rgba(255,255,255,0.15)",
                       borderRadius: 0,
                       color: "#FFFFFF",
+
                       "&:hover": {
                         backgroundColor: "rgba(255,255,255,0.08)",
                       },
@@ -986,6 +1088,7 @@ export default function Header() {
                 textTransform: "none",
                 border: "1px solid rgba(255,255,255,0.5)",
                 borderRadius: "5px",
+
                 "&:hover": {
                   backgroundColor: "rgba(255,255,255,0.12)",
                 },
@@ -1016,6 +1119,7 @@ export default function Header() {
                 fontSize: "16px",
                 fontWeight: 400,
                 textTransform: "none",
+
                 "&:hover": {
                   backgroundColor: "rgba(255,255,255,0.2)",
                 },
@@ -1046,6 +1150,7 @@ export default function Header() {
                 fontSize: "16px",
                 fontWeight: 400,
                 textTransform: "none",
+
                 "&:hover": {
                   borderColor: "#FFFFFF",
                   backgroundColor: "rgba(255,255,255,0.12)",

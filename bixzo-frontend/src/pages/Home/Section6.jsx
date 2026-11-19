@@ -402,7 +402,7 @@ function GalleryCard({ item }) {
               fontFamily: "Alga, serif",
               fontSize: {
                 xs: "10px",
-                md: "12px",
+                md: "20px",
               },
               fontWeight: 400,
               color: "#FFFFFF",

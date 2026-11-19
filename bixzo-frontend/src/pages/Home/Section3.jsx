@@ -336,7 +336,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               sx={{
                 ml: "5px !important",
                 fontSize: { xs: 9, md: 14 },
-                fontWeight: 300,
+                fontWeight: 400,
                 color: active
                   ? "rgba(255,255,255,0.8)"
                   : "#5E5E5E",

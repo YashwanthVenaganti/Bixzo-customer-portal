@@ -580,9 +580,9 @@ export default function Section5() {
                     textAlign: "center",
 
                     mb: {
-                        xs: "30px !important",
-                        sm: "45px !important",
-                        md: "80px !important",
+                        xs: "20px !important",
+                        // sm: "45px !important",
+                         md: "0px !important",
                     },
                 }}
             >

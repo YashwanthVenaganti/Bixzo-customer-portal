@@ -209,7 +209,7 @@ function CollectionCard({ item }) {
                             mb: "8px !important",
                         }}
                     >
-                        
+
                     </Typography>
 
                     <Button
@@ -218,9 +218,9 @@ function CollectionCard({ item }) {
                         variant="outlined"
                         sx={{
                             width: "100%",
-                            height: "42px",
-                            minHeight: "42px",
-                            borderRadius: "30px",
+                            height: "54px",
+                            minHeight: "54px",
+                            borderRadius: "44px",
                             border: "1px solid rgba(255,255,255,0.5)",
                             color: "#FFFFFF !important",
                             fontFamily: "Alga, serif",
@@ -327,11 +327,11 @@ function CollectionCard({ item }) {
                         href={item.href}
                         sx={{
                             width: "86%",
-                            height: "42px",
+                            height: "54px",
                             minHeight: "42px",
                             mt: "auto !important",
                             mb: "12px !important",
-                            borderRadius: "30px",
+                            borderRadius: "44px",
                             backgroundColor: "#550014",
                             color: "#FFFFFF !important",
                             fontFamily: "Alga, serif",
@@ -357,14 +357,17 @@ export default function CollectionsPage() {
             component="section"
             sx={{
                 width: "100%",
-                height:"100%",
+                minHeight: "100vh",
+                height: "auto",
+                backgroundColor: "#Ffff",
                 backgroundImage: "url('/section2.svg')",
                 backgroundSize: "cover",
-                backgroundPosition: "center",
+                backgroundPosition: "center center",
                 backgroundRepeat: "repeat",
                 overflow: "hidden",
                 pt: "57px !important",
                 pb: "32px !important",
+                boxSizing: "border-box",
             }}
         >
             <Container
@@ -463,7 +466,7 @@ export default function CollectionsPage() {
                     fullWidth
                     sx={{
                         height: "42px",
-                        minHeight: "42px",
+                        minHeight: "54px",
                         mt: "45px !important",
                         borderRadius: "30px",
                         border: "1px solid #D6D3D3",

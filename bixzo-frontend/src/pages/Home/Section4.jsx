@@ -11,9 +11,9 @@ export default function Section4() {
     ];
 
     const viewportHeight = {
-        minHeight: "100vh",
-        "@supports (min-height: 100svh)": {
-            minHeight: "100svh",
+        minHeight: "90vh",
+        "@supports (min-height: 90svh)": {
+            minHeight: "90svh",
         },
     };
 
@@ -456,29 +456,34 @@ export default function Section4() {
                                         sx={{
                                             width: {
                                                 xs: "14px",
-                                                md: "16px",
+                                                md: "20px",
                                             },
                                             height: {
                                                 xs: "14px",
-                                                md: "16px",
+                                                md: "20px",
                                             },
                                             minWidth: {
                                                 xs: "14px",
-                                                md: "16px",
+                                                md: "20px",
                                             },
                                             borderRadius: "50%",
                                             backgroundColor: "#8B001B",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
-                                            color: "#FFFFFF",
-                                            fontSize: {
-                                                xs: "9px",
-                                                md: "10px",
-                                            },
+                                            overflow: "hidden",
                                         }}
                                     >
-                                        {["✿", "▣", "↻", "✥"][index]}
+                                        <Box
+                                            component="img"
+                                            src={["/1.svg", "/2.svg", "/3.svg", "/4.svg"][index]}
+                                            alt="Feature"
+                                            sx={{
+                                                width: "100%",
+                                                height: "100%",
+                                                objectFit: "contain",
+                                            }}
+                                        />
                                     </Box>
 
                                     {/* LABEL */}

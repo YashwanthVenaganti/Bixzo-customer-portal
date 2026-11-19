@@ -335,8 +335,8 @@ export default function Section7() {
             gap: {
               xs: "8px !important",
               sm: "10px !important",
-              md: "8px !important",
-              lg: "10px !important",
+              md: "17px !important",
+              lg: "17px !important",
             },
             pointerEvents: "none !important",
           }}

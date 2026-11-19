@@ -45,24 +45,46 @@ export default function Section10() {
     return (
         <Box
             sx={{
-                width: "100%",
-                minHeight: { xs: "auto", md: "555px" },
-                backgroundColor: "#F5F5F196",
-                overflow: "hidden",
-                boxSizing: "border-box",
-                pt: {
-                    xs: "35px !important",
-                    sm: "40px !important",
-                    md: "42px !important",
+                width: "100% !important",
+                minHeight: {
+                    xs: "auto !important",
+                    lg: "100vh !important",
                 },
-                pb: {
-                    xs: "30px !important",
-                    sm: "45px !important",
-                    md: "65px !important",
+                "@supports (min-height: 100svh)": {
+                    minHeight: {
+                        xs: "auto !important",
+                        lg: "100svh !important",
+                    },
+                },
+                
+                alignItems: "center",
+
+                backgroundImage: "url('/Frame 202.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center center",
+                backgroundRepeat: "no-repeat",
+
+                WebkitBackgroundSize: "cover",
+                WebkitBackgroundPosition: "center center",
+
+                boxSizing: "border-box !important",
+                overflow: "hidden",
+
+                py: {
+                    xs: "48px !important",
+                    sm: "60px !important",
+                    md: "75px !important",
+                    lg: "80px !important",
+                },
+                px: {
+                    xs: "16px !important",
+                    sm: "28px !important",
+                    md: "3.5% !important",
+                    lg: "4% !important",
                 },
             }}
         >
-            {/* TOP CONTENT */}
+
             <Box
                 sx={{
                     width: "100%",

@@ -127,12 +127,12 @@ export default function Section11() {
               width: {
                 xs: "100%",
                 sm: "205px",
-                md: "250px",
+                md: "260px",
               },
               maxWidth: "260px",
               height: {
                 xs: "46px",
-                md: "44px",
+                md: "54px",
               },
               borderRadius: "30px",
               backgroundColor: "#FFFFFF",
@@ -174,7 +174,7 @@ export default function Section11() {
               maxWidth: "260px",
               height: {
                 xs: "46px",
-                md: "44px",
+                md: "54px",
               },
               borderRadius: "30px",
               border: "1px solid rgba(255,255,255,0.4)",

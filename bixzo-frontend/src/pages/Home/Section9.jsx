@@ -41,12 +41,18 @@ export default function Section9() {
         },
         display: "flex",
         alignItems: "center",
+
+        backgroundColor: "#FFFF",
         backgroundImage: "url('/section9-bg.png')",
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: "center center",
         backgroundRepeat: "no-repeat",
+        WebkitBackgroundSize: "cover",
+        WebkitBackgroundPosition: "center center",
+
         boxSizing: "border-box !important",
         overflow: "hidden",
+
         py: {
           xs: "48px !important",
           sm: "60px !important",
@@ -71,7 +77,7 @@ export default function Section9() {
           mx: "auto !important",
         }}
       >
-        {/* Heading */}
+
         <Grid
           size={12}
           container
@@ -139,14 +145,14 @@ export default function Section9() {
           </Typography>
         </Grid>
 
-        {/* Testimonial Cards */}
+
         <Grid
           container
           spacing={{
             xs: 2.5,
             sm: 3,
-            md: 2.5,
-            lg: 3.5,
+            md: 1,
+            lg: 1,
           }}
           alignItems="stretch"
           justifyContent="center"

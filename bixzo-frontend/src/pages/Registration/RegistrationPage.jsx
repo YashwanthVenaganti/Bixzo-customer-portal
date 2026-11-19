@@ -28,31 +28,33 @@ import {
 
 const textFieldStyles = {
   "& .MuiOutlinedInput-root": {
-    height: { xs: "40px", md: "38px", lg: "40px" },
+    height: "58px",
     borderRadius: "8px",
     backgroundColor: "rgba(20, 0, 5, 0.18)",
     color: "#FFFFFF",
     fontFamily: "Delight, sans-serif",
     fontSize: "12px",
+    boxSizing: "border-box",
     transition: "background-color 0.2s ease, border-color 0.2s ease",
+    mb: "15px !important",
 
     "& fieldset": {
-      borderColor: "rgba(255,255,255,0.22)",
-      borderWidth: "1px",
+      border: "0.5px solid #A7A7A7",
     },
 
     "&:hover": {
       backgroundColor: "#76000A",
+
       "& fieldset": {
-        borderColor: "#76000A",
+        border: "0.5px solid #A7A7A7",
       },
     },
 
     "&.Mui-focused": {
       backgroundColor: "#76000A",
+
       "& fieldset": {
-        borderColor: "#76000A",
-        borderWidth: "1px",
+        border: "0.5px solid #A7A7A7",
       },
     },
   },
@@ -83,9 +85,10 @@ const defaultTypographyStyles = {
   fontFamily: "Delight, sans-serif",
   fontWeight: 400,
   fontStyle: "normal",
-  fontSize: "16px",
+  fontSize: "20px",
   lineHeight: "100%",
   letterSpacing: "0%",
+  mb: "10px !important"
 };
 
 export default function RegistrationPage() {
@@ -174,7 +177,9 @@ export default function RegistrationPage() {
     }
 
     if (!formData.agreeTerms) {
-      setErrorMsg("Please agree to the Terms & Conditions and Privacy Policy.");
+      setErrorMsg(
+        "Please agree to the Terms & Conditions and Privacy Policy."
+      );
       return;
     }
 
@@ -225,18 +230,17 @@ export default function RegistrationPage() {
   return (
     <Box
       sx={{
-        height: { xs: "auto", md: "100vh" },
+        width: "100%",
         minHeight: "100vh",
-        "@supports (height: 100svh)": {
-          height: { xs: "auto", md: "100svh" },
+        height: { xs: "auto", md: "auto" },
+        "@supports (min-height: 100svh)": {
           minHeight: "100svh",
         },
-        width: "100%",
         backgroundColor: "#FFF5F5",
         display: "flex",
         alignItems: "stretch",
         justifyContent: "center",
-        overflow: { xs: "visible", md: "hidden" },
+        overflow: { xs: "visible", md: "visible" },
         py: {
           xs: "20px !important",
           sm: "28px !important",
@@ -256,7 +260,6 @@ export default function RegistrationPage() {
         maxWidth={false}
         sx={{
           width: "100%",
-          height: { xs: "auto", md: "100%" },
           p: "0 !important",
           display: "flex",
           alignItems: "stretch",
@@ -264,44 +267,62 @@ export default function RegistrationPage() {
       >
         <Grid
           container
-          spacing={{ xs: 0, md: 4, lg: 6 }}
+          columnSpacing={{ xs: 0, md: "10px", lg: "10px" }}
+          rowSpacing={{ xs: 0, md: 0 }}
           alignItems="stretch"
           justifyContent="center"
           sx={{
             width: "100%",
-            height: { xs: "auto", md: "100%" },
+            minHeight: { xs: "auto", md: "850px" },
           }}
         >
-          {/* Left Vertical Rectangle Card */}
+          {/* LEFT IMAGE CARD */}
           <Grid
             size={{ xs: 0, md: 6 }}
             sx={{
               display: { xs: "none", md: "flex" },
-              height: "100%",
-              alignItems: "center",
+              minWidth: 0,
+              minHeight: { md: "850px" },
+              alignItems: "stretch",
               justifyContent: "center",
             }}
           >
             <Box
               sx={{
                 width: "100%",
-                maxWidth: { md: "460px", lg: "540px", xl: "580px" },
+                maxWidth: "none",
                 height: "100%",
+                minHeight: { md: "850px" },
                 mx: "auto",
                 borderRadius: "16px",
                 overflow: "hidden",
                 position: "relative",
-                backgroundImage: "url('/register-bg.svg')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                p: { md: "16px !important", lg: "20px !important" },
+                p: {
+                  md: "16px !important",
+                  lg: "20px !important",
+                },
                 boxSizing: "border-box",
+
+                // Background image occupies only 90% width
+                "&::before": {
+                  content: '""',
+                  position: "absolute",
+                  top: 0,
+                  left: "-50px !important",
+                  width: "85%",
+                  height: "100%",
+                  backgroundImage: "url('/register-bg.svg')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundRepeat: "no-repeat",
+                  zIndex: 0,
+                },
               }}
             >
+              {/* Front image occupies the entire section */}
               <Box
                 component="img"
                 src="/register.svg"
@@ -309,6 +330,7 @@ export default function RegistrationPage() {
                 sx={{
                   width: "100%",
                   height: "100%",
+                  minHeight: { md: "818px" },
                   objectFit: "cover",
                   objectPosition: "center",
                   display: "block",
@@ -320,35 +342,29 @@ export default function RegistrationPage() {
             </Box>
           </Grid>
 
-          {/* Right Registration Form Card */}
+          {/* RIGHT REGISTRATION FORM CARD */}
           <Grid
             size={{ xs: 12, md: 6 }}
             sx={{
               display: "flex",
-              alignItems: "center",
+              minWidth: 0,
+              alignItems: "stretch",
               justifyContent: "center",
-              height: { xs: "auto", md: "100%" },
+              minHeight: { xs: "auto", md: "850px" },
             }}
           >
             <Box
               sx={{
                 width: "100%",
-                maxWidth: { xs: "100%", sm: "540px", md: "550px" },
-                height: { xs: "auto", md: "100%" },
+                maxWidth: "none",
+                minHeight: { xs: "auto", md: "850px" },
+                height: "100%",
                 mx: "auto",
                 borderRadius: "16px",
                 overflowY: { xs: "visible", md: "auto" },
                 overflowX: "hidden",
                 position: "relative",
-                backgroundImage: `
-                  linear-gradient(
-                    135deg,
-                    rgba(45, 0, 9, 0.96),
-                    rgba(83, 0, 20, 0.96),
-                    rgba(35, 0, 8, 0.98)
-                  ),
-                  url('/registration-form-bg.png')
-                `,
+                backgroundImage: "url('/registration-form-bg.jpg')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -375,16 +391,23 @@ export default function RegistrationPage() {
                   backgroundColor: "rgba(255,255,255,0.25)",
                   borderRadius: "4px",
                 },
+                boxShadow: "0px 4px 55px 15px #D2D2D240"
               }}
             >
-              {/* Form Header */}
+              {/* FORM HEADER */}
               <Box sx={{ mb: { xs: 2, md: 1.5, lg: 2 } }}>
                 <Box
                   sx={{
                     display: "flex",
                     alignItems: "center",
                     gap: 1,
-                    mb: { xs: "14px !important", md: "10px !important", lg: "14px !important" },
+                    mb: {
+                      xs: "14px !important",
+                      md: "10px !important",
+                      lg: "14px !important",
+
+                    },
+
                   }}
                 >
                   <Box
@@ -410,7 +433,11 @@ export default function RegistrationPage() {
                   <Typography
                     sx={{
                       fontFamily: "Delight, sans-serif",
-                      fontSize: { xs: "14px", md: "15px", lg: "16px" },
+                      fontSize: {
+                        xs: "14px",
+                        md: "15px",
+                        lg: "16px",
+                      },
                       fontWeight: 400,
                       fontStyle: "normal",
                       lineHeight: "100%",
@@ -447,7 +474,11 @@ export default function RegistrationPage() {
                 <Typography
                   sx={{
                     fontFamily: "Delight, sans-serif",
-                    fontSize: { xs: "12px", sm: "13px", lg: "14px" },
+                    fontSize: {
+                      xs: "12px",
+                      sm: "13px",
+                      lg: "14px",
+                    },
                     fontWeight: 300,
                     fontStyle: "normal",
                     lineHeight: "125%",
@@ -490,7 +521,7 @@ export default function RegistrationPage() {
                 </Alert>
               )}
 
-              {/* Form Fields */}
+              {/* FORM FIELDS */}
               <Box
                 component="form"
                 onSubmit={handleSubmit}
@@ -499,8 +530,22 @@ export default function RegistrationPage() {
                   width: "100%",
                 }}
               >
-                <Box sx={{ mb: { xs: "10px !important", md: "8px !important", lg: "10px !important" } }}>
-                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                {/* FULL NAME */}
+                <Box
+                  sx={{
+                    mb: {
+                      xs: "10px !important",
+                      md: "8px !important",
+                      lg: "10px !important",
+                    },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      ...defaultTypographyStyles,
+                      ...labelStyles,
+                    }}
+                  >
                     Full Name
                   </Typography>
 
@@ -515,8 +560,22 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                <Box sx={{ mb: { xs: "10px !important", md: "8px !important", lg: "10px !important" } }}>
-                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                {/* PHONE NUMBER */}
+                <Box
+                  sx={{
+                    mb: {
+                      xs: "10px !important",
+                      md: "8px !important",
+                      lg: "10px !important",
+                    },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      ...defaultTypographyStyles,
+                      ...labelStyles,
+                    }}
+                  >
                     Phone Number
                   </Typography>
 
@@ -531,8 +590,22 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                <Box sx={{ mb: { xs: "10px !important", md: "8px !important", lg: "10px !important" } }}>
-                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                {/* EMAIL ADDRESS */}
+                <Box
+                  sx={{
+                    mb: {
+                      xs: "10px !important",
+                      md: "8px !important",
+                      lg: "10px !important",
+                    },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      ...defaultTypographyStyles,
+                      ...labelStyles,
+                    }}
+                  >
                     Email Address
                   </Typography>
 
@@ -548,8 +621,22 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                <Box sx={{ mb: { xs: "10px !important", md: "8px !important", lg: "10px !important" } }}>
-                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                {/* PASSWORD */}
+                <Box
+                  sx={{
+                    mb: {
+                      xs: "10px !important",
+                      md: "8px !important",
+                      lg: "10px !important",
+                    },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      ...defaultTypographyStyles,
+                      ...labelStyles,
+                    }}
+                  >
                     Password
                   </Typography>
 
@@ -567,7 +654,9 @@ export default function RegistrationPage() {
                         endAdornment: (
                           <InputAdornment position="end">
                             <IconButton
-                              onClick={() => setShowPassword((prev) => !prev)}
+                              onClick={() =>
+                                setShowPassword((prev) => !prev)
+                              }
                               edge="end"
                               size="small"
                               aria-label="Toggle password visibility"
@@ -635,8 +724,22 @@ export default function RegistrationPage() {
                   )}
                 </Box>
 
-                <Box sx={{ mb: { xs: "10px !important", md: "8px !important", lg: "10px !important" } }}>
-                  <Typography sx={{ ...defaultTypographyStyles, ...labelStyles }}>
+                {/* CONFIRM PASSWORD */}
+                <Box
+                  sx={{
+                    mb: {
+                      xs: "10px !important",
+                      md: "8px !important",
+                      lg: "10px !important",
+                    },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      ...defaultTypographyStyles,
+                      ...labelStyles,
+                    }}
+                  >
                     Confirm Password
                   </Typography>
 
@@ -654,7 +757,9 @@ export default function RegistrationPage() {
                         endAdornment: (
                           <InputAdornment position="end">
                             <IconButton
-                              onClick={() => setShowConfirmPassword((prev) => !prev)}
+                              onClick={() =>
+                                setShowConfirmPassword((prev) => !prev)
+                              }
                               edge="end"
                               size="small"
                               aria-label="Toggle confirm password visibility"
@@ -677,12 +782,16 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                {/* Terms and Conditions */}
+                {/* TERMS AND CONDITIONS */}
                 <FormControlLabel
                   sx={{
                     ml: "-5px !important",
                     mt: "2px !important",
-                    mb: { xs: "10px !important", md: "8px !important", lg: "12px !important" },
+                    mb: {
+                      xs: "10px !important",
+                      md: "8px !important",
+                      lg: "12px !important",
+                    },
                     alignItems: "center",
                     "& .MuiFormControlLabel-label": {
                       ...defaultTypographyStyles,
@@ -733,19 +842,27 @@ export default function RegistrationPage() {
                   }
                 />
 
+                {/* CREATE ACCOUNT BUTTON */}
                 <Button
                   type="submit"
                   fullWidth
                   disabled={loading}
                   variant="contained"
                   sx={{
-                    height: { xs: "42px", md: "40px", lg: "42px" },
+                    height: {
+                      xs: "42px",
+                      md: "40px",
+                      lg: "42px",
+                    },
                     borderRadius: "30px",
                     mt: "4px !important",
                     backgroundColor: "#850015",
                     color: "#FFFFFF",
                     ...defaultTypographyStyles,
-                    fontSize: { xs: "14px", lg: "16px" },
+                    fontSize: {
+                      xs: "14px",
+                      lg: "16px",
+                    },
                     textTransform: "none",
                     boxShadow: "none",
                     "&:hover": {
@@ -769,14 +886,18 @@ export default function RegistrationPage() {
                 </Button>
               </Box>
 
-              {/* Login Link */}
+              {/* LOGIN LINK */}
               <Box
                 sx={{
                   display: "flex",
                   justifyContent: "center",
                   alignItems: "center",
                   gap: 0.5,
-                  mt: { xs: "12px !important", md: "8px !important", lg: "10px !important" },
+                  mt: {
+                    xs: "12px !important",
+                    md: "8px !important",
+                    lg: "10px !important",
+                  },
                 }}
               >
                 <Typography
