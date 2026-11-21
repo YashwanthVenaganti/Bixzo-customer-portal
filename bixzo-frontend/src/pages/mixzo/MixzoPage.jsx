@@ -201,7 +201,7 @@ export default function MixzoPage({ onStartBuilding }) {
           minHeight: "100vh",
           display: "flex",
           flexDirection: "column",
-          backgroundImage: "url('/mixzo.jpg')",
+          backgroundImage: "url('/Frame 606.png')",
           backgroundSize: "cover",
           backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",

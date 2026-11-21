@@ -1,0 +1,117 @@
+"use client";
+
+import { Box, Typography } from "@mui/material";
+
+const AboutHero = () => {
+    return (
+        <Box
+            sx={{
+                position: "relative",
+                width: "100%",
+                height: {
+                    xs: "300px",
+                    sm: "320px",
+                    md: "420px",
+                    lg: "480px",
+                },
+                overflow: "hidden",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+
+                backgroundImage: "url('/Frame 589.png')",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+
+               
+            }}
+        >
+            {/* HERO CONTENT */}
+            <Box
+                sx={{
+                    position: "relative",
+                    zIndex: 2,
+                    width: "100%",
+
+                    px: {
+                        xs: "18px !important",
+                        sm: "30px !important",
+                        md: "40px !important",
+                    },
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
+                    mt:"100px !important"
+                }}
+            >
+
+                <Typography
+                    component="h1"
+                    sx={{
+                        fontFamily: "Alga, serif",
+                        fontSize: {
+                            xs: "32px",
+                            sm: "48px",
+                            md: "62px",
+                            lg: "74px",
+                        },
+                        fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
+                        fontStyle: "normal",
+                        color: "#FFFFFF",
+                        lineHeight: {
+                            xs: "110%",
+                            md: "100%",
+                        },
+                        letterSpacing: "0%",
+                        textTransform: "uppercase",
+                        maxWidth: {
+                            xs: "100%",
+                            md: "850px",
+                        },
+                    }}
+                >
+                    THOUGHTFULLY PACKED.
+                    <br />
+                    MADE TO DELIGHT.
+                </Typography>
+
+
+                <Typography
+                    sx={{
+                        fontFamily: "Montserrat, sans-serif",
+                        fontSize: {
+                            xs: "14px",
+                            sm: "16px",
+                            md: "18px",
+                            lg: "20px",
+                        },
+                        fontWeight: 300,
+                        fontStyle: "normal",
+                        color: "#F5DDE0",
+                        lineHeight: {
+                            xs: "120%",
+                            md: "100%",
+                        },
+                        letterSpacing: "0%",
+                        maxWidth: {
+                            xs: "100%",
+                            md: "650px",
+                        },
+                        mt: {
+                            xs: "10px !important",
+                            md: "16px !important",
+                        },
+                    }}
+                >
+                    BIXZO brings together good food, thoughtful curation and
+                    beautiful presentation to create boxes made for every occasion.
+                </Typography>
+            </Box>
+        </Box>
+    );
+};
+
+export default AboutHero;

@@ -48,13 +48,14 @@ export default function Section8() {
                     py: {
                         xs: "45px !important",
                         sm: "55px !important",
-                        md: "32px !important",
+                        md: "12px !important",
                     },
                     boxSizing: "border-box !important",
                     flexWrap: {
                         xs: "wrap",
                         md: "nowrap",
                     },
+                    mt:"-10px !important"
                 }}
             >
                 {/* Left Image Section */}

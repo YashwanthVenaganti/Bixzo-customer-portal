@@ -1,3 +1,2 @@
-import OccasionsPage from "@/components/Occasions";
-
-export default OccasionsPage;
+export { default } from "./OccasionsPage";
+export { default as OccasionsPage } from "./OccasionsPage";

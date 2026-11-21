@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Box, Typography, Button } from "@mui/material";
@@ -25,19 +24,19 @@ function InstagramIcon() {
 export default function Section10() {
     const images = [
         {
-            src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800",
+            src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=90&auto=format&fit=crop",
             shape: "circle",
         },
         {
-            src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800",
+            src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200&q=90&auto=format&fit=crop",
             shape: "square",
         },
         {
-            src: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=800",
+            src: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=1200&q=90&auto=format&fit=crop",
             shape: "circle",
         },
         {
-            src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800",
+            src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=1200&q=90&auto=format&fit=crop",
             shape: "square",
         },
     ];
@@ -56,20 +55,15 @@ export default function Section10() {
                         lg: "100svh !important",
                     },
                 },
-                
                 alignItems: "center",
-
                 backgroundImage: "url('/Frame 202.png')",
                 backgroundSize: "cover",
                 backgroundPosition: "center center",
                 backgroundRepeat: "no-repeat",
-
                 WebkitBackgroundSize: "cover",
                 WebkitBackgroundPosition: "center center",
-
                 boxSizing: "border-box !important",
                 overflow: "hidden",
-
                 py: {
                     xs: "48px !important",
                     sm: "60px !important",
@@ -84,7 +78,6 @@ export default function Section10() {
                 },
             }}
         >
-
             <Box
                 sx={{
                     width: "100%",
@@ -243,7 +236,6 @@ export default function Section10() {
                 </Box>
             </Box>
 
-            {/* INSTAGRAM IMAGE MARQUEE */}
             <Box
                 sx={{
                     width: "100%",
@@ -255,26 +247,23 @@ export default function Section10() {
                     },
                 }}
             >
-                {/* Animated Track */}
                 <Box
                     sx={{
                         display: "flex",
                         width: "max-content",
                         animation: "bixzoMarquee 28s linear infinite",
                         animationPlayState: "running",
-                        willChange: "transform",
 
-                        // Pause the complete marquee when any image is hovered
                         "&:has(.marquee-image:hover)": {
                             animationPlayState: "paused !important",
                         },
 
                         "@keyframes bixzoMarquee": {
                             "0%": {
-                                transform: "translateX(0)",
+                                transform: "translate3d(0, 0, 0)",
                             },
                             "100%": {
-                                transform: "translateX(-50%)",
+                                transform: "translate3d(-50%, 0, 0)",
                             },
                         },
                     }}
@@ -313,12 +302,12 @@ export default function Section10() {
                                         width: {
                                             xs: "145px",
                                             sm: "190px",
-                                            md: "256px",
+                                            md: "400px",
                                         },
                                         height: {
                                             xs: "145px",
                                             sm: "190px",
-                                            md: "260px",
+                                            md: "400px",
                                         },
                                         flexShrink: 0,
                                         position: "relative",
@@ -327,16 +316,10 @@ export default function Section10() {
                                             image.shape === "circle"
                                                 ? "50%"
                                                 : "28px",
-                                        opacity: {
-                                            xs: 0.8,
-                                            md: 0.25,
-                                        },
-                                        transition:
-                                            "opacity 0.4s ease, transform 0.4s ease",
+                                        opacity: 1,
 
-                                        "&:hover": {
-                                            opacity: 1,
-                                            transform: "scale(1.02)",
+                                        "&:hover .marquee-img": {
+                                            transform: "scale(1.03)",
                                         },
 
                                         "&:hover .view-post-button": {
@@ -347,13 +330,24 @@ export default function Section10() {
                                 >
                                     <Box
                                         component="img"
+                                        className="marquee-img"
                                         src={image.src}
                                         alt="BIXZO gifting and unboxing"
+                                        loading="eager"
+                                        decoding="sync"
                                         sx={{
                                             width: "100%",
                                             height: "100%",
                                             objectFit: "cover",
+                                            objectPosition: "center",
                                             display: "block",
+                                            opacity: 1,
+                                            filter: "none !important",
+                                            backdropFilter: "none !important",
+                                            imageRendering: "-webkit-optimize-contrast",
+                                            backfaceVisibility: "hidden",
+                                            transform: "translateZ(0)",
+                                            transition: "transform 0.4s ease",
                                         }}
                                     />
 

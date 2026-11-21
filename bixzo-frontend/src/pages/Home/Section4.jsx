@@ -302,46 +302,43 @@ export default function Section4() {
                                     {/* STEP BOX */}
                                     <Box
                                         sx={{
-                                            minHeight: {
+                                            width: {
+                                                xs: "100%",
+                                                sm: "125px",
+                                                md: "140px",
+                                            },
+                                            maxWidth: "140px",
+                                            height: {
                                                 xs: "96px",
-                                                sm: "96px",
-                                                md: "102px",
+                                                sm: "100px",
+                                                md: "110px",
                                             },
                                             border: "1px solid #A58B83",
                                             borderRadius: "8px",
-                                            p: {
-                                                xs: "12px !important",
-                                                md: "12px !important",
-                                            },
+                                            opacity: 1,
+                                            p: "12px !important",
                                             boxSizing: "border-box",
                                             display: "flex",
                                             flexDirection: "column",
-                                            alignItems: "center",
-                                            justifyContent: "center",
+                                            alignItems: "flex-start",
+                                            justifyContent: "space-between",
                                             backgroundColor:
-                                                index === 1 || index === 3
-                                                    ? "#550011"
-                                                    : "transparent",
+                                                index === 1 || index === 3 ? "#550011" : "transparent",
                                         }}
                                     >
                                         {/* CHECK ICON */}
                                         <Typography
                                             sx={{
-                                                fontFamily:
-                                                    "Montserrat, sans-serif",
+                                                fontFamily: "Montserrat, sans-serif",
                                                 fontSize: {
                                                     xs: "18px",
                                                     md: "22px",
                                                 },
                                                 fontWeight: 400,
                                                 lineHeight: 1,
-                                                mb: {
-                                                    xs: "12px !important",
-                                                    md: "20px !important",
-                                                },
                                                 color: "#FFFFFF",
-                                                alignSelf: "flex-start",
                                                 textAlign: "left",
+                                                mt:"10px !important"
                                             }}
                                         >
                                             ✓
@@ -350,24 +347,19 @@ export default function Section4() {
                                         {/* STEP DESCRIPTION */}
                                         <Typography
                                             sx={{
-                                                fontFamily:
-                                                    "Montserrat, sans-serif",
+                                                fontFamily: "Montserrat, sans-serif",
                                                 fontWeight: 300,
                                                 fontStyle: "normal",
                                                 fontSize: {
-                                                    xs: "13px",
-                                                    sm: "12px",
-                                                    md: "16px",
+                                                    xs: "12px",
+                                                    sm: "13px",
+                                                    md: "14px",
                                                 },
-                                                lineHeight: {
-                                                    xs: "120%",
-                                                    md: "100%",
-                                                },
+                                                lineHeight: "115%",
                                                 letterSpacing: "0%",
                                                 color: "#FFFFFF",
                                                 textAlign: "left",
-                                                alignSelf: "flex-start",
-                                                overflowWrap: "anywhere",
+                                                overflowWrap: "break-word",
                                             }}
                                         >
                                             {step}

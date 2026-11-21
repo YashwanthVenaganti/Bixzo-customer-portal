@@ -1,6 +1,6 @@
 
 import { Box, Typography, Button } from "@mui/material";
-import { Phone, MessageSquare, MessageCircle } from "lucide-react";
+import { Phone, MessageSquare, MessageCircle, Mail } from "lucide-react";
 
 const galleryImages = [
   {
@@ -332,13 +332,13 @@ export default function MadeForEveryMoment() {
         />
 
         <ContactButton
-          icon={<MessageSquare size={12} />}
+          icon={<Mail size={16} />}
           label="Send Enquiry Form"
           primary
         />
 
         <ContactButton
-          icon={<MessageCircle size={13} />}
+          icon={<WhatsAppIcon size={12} />}
           label="Whatsapp Us"
           whatsapp
         />
@@ -496,5 +496,27 @@ function ContactButton({ icon, label, primary, whatsapp }) {
     >
       {label}
     </Button>
+  );
+}
+
+
+function WhatsAppIcon() {
+  return (
+    <svg
+      width="40px"
+      height="40px"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M16.004 3.2C8.938 3.2 3.2 8.936 3.2 16.002c0 2.256.59 4.458 1.71 6.4L3.09 28.8l6.582-1.726a12.75 12.75 0 0 0 6.332 1.678h.006c7.064 0 12.79-5.736 12.79-12.802 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Z"
+        fill="#25D366"
+      />
+      <path
+        d="M22.248 19.376c-.342-.172-2.024-.998-2.338-1.112-.314-.114-.542-.172-.77.172-.228.342-.884 1.112-1.084 1.34-.2.228-.4.256-.742.086-.342-.172-1.444-.532-2.75-1.698-1.016-.906-1.702-2.026-1.902-2.368-.2-.342-.022-.528.15-.698.154-.154.342-.4.514-.6.172-.2.228-.342.342-.57.114-.228.058-.428-.028-.6-.086-.172-.77-1.854-1.056-2.538-.278-.666-.56-.576-.77-.586-.2-.01-.428-.012-.656-.012-.228 0-.6.086-.914.428-.314.342-1.198 1.17-1.198 2.854 0 1.684 1.226 3.31 1.398 3.538.172.228 2.414 3.686 5.848 5.168.816.352 1.454.562 1.95.72.82.26 1.566.224 2.156.136.658-.098 2.024-.828 2.31-1.626.286-.8.286-1.484.2-1.626-.086-.142-.314-.228-.656-.4Z"
+        fill="#FFFFFF"
+      />
+    </svg>
   );
 }

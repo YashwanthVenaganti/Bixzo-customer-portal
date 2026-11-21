@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -19,10 +19,10 @@ import {
   Divider,
   Menu,
   MenuItem,
+  MenuList,
   Collapse,
-  FormControl,
-  Select,
   Typography,
+  Paper,
 } from "@mui/material";
 
 import {
@@ -66,7 +66,12 @@ export default function Header() {
   const [selectedCity, setSelectedCity] = useState("Hyderabad");
   const [cityAnchor, setCityAnchor] = useState(null);
 
-  const [selectedBoxCategory, setSelectedBoxCategory] = useState("");
+  // Desktop hover dropdown states
+  const [cityHoverOpen, setCityHoverOpen] = useState(false);
+  const [boxesHoverOpen, setBoxesHoverOpen] = useState(false);
+  const cityCloseTimer = useRef(null);
+  const boxesCloseTimer = useRef(null);
+
   const [mobileBoxesOpen, setMobileBoxesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -107,6 +112,47 @@ export default function Header() {
     }
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (cityCloseTimer.current) clearTimeout(cityCloseTimer.current);
+      if (boxesCloseTimer.current) clearTimeout(boxesCloseTimer.current);
+    };
+  }, []);
+
+  // Desktop City Hover Handlers
+  const handleDesktopCityEnter = () => {
+    if (cityCloseTimer.current) clearTimeout(cityCloseTimer.current);
+    setBoxesHoverOpen(false);
+    setCityHoverOpen(true);
+  };
+
+  const handleDesktopCityLeave = () => {
+    cityCloseTimer.current = setTimeout(() => {
+      setCityHoverOpen(false);
+    }, 150);
+  };
+
+  // Desktop BIXZO Boxes Hover Handlers
+  const handleDesktopBoxesEnter = () => {
+    if (boxesCloseTimer.current) clearTimeout(boxesCloseTimer.current);
+    setCityHoverOpen(false);
+    setBoxesHoverOpen(true);
+  };
+
+  const handleDesktopBoxesLeave = () => {
+    boxesCloseTimer.current = setTimeout(() => {
+      setBoxesHoverOpen(false);
+    }, 150);
+  };
+
+  // Close all desktop dropdowns immediately when moving to another nav item
+  const closeAllDesktopDropdowns = () => {
+    if (cityCloseTimer.current) clearTimeout(cityCloseTimer.current);
+    if (boxesCloseTimer.current) clearTimeout(boxesCloseTimer.current);
+    setCityHoverOpen(false);
+    setBoxesHoverOpen(false);
+  };
+
   const toggleDrawer = () => {
     setMobileOpen((prev) => !prev);
   };
@@ -117,11 +163,11 @@ export default function Header() {
     setCityAnchor(null);
   };
 
-  const handleCityOpen = (event) => {
+  const handleMobileCityOpen = (event) => {
     setCityAnchor(event.currentTarget);
   };
 
-  const handleCityClose = () => {
+  const handleMobileCityClose = () => {
     setCityAnchor(null);
   };
 
@@ -138,27 +184,24 @@ export default function Header() {
       );
     }
 
-    handleCityClose();
+    setCityHoverOpen(false);
+    handleMobileCityClose();
   };
 
-  const handleBoxCategoryChange = (event) => {
-    const href = event.target.value;
-
-    setSelectedBoxCategory(href);
-
-    if (href) {
-      router.push(href);
-    }
+  const handleBoxCategorySelect = (href) => {
+    setBoxesHoverOpen(false);
+    router.push(href);
   };
 
   const selectedCityData =
     cities.find((city) => city.name === selectedCity) || cities[0];
 
-  const cityMenu = (
+  // Mobile Click Menu for City Selector
+  const mobileCityMenu = (
     <Menu
       anchorEl={cityAnchor}
       open={Boolean(cityAnchor)}
-      onClose={handleCityClose}
+      onClose={handleMobileCityClose}
       disableScrollLock
       anchorOrigin={{
         vertical: "bottom",
@@ -210,9 +253,9 @@ export default function Header() {
               },
 
               "&:hover .city-dropdown-image, &.Mui-selected .city-dropdown-image":
-              {
-                filter: "brightness(0) invert(1)",
-              },
+                {
+                  filter: "brightness(0) invert(1)",
+                },
             }}
           >
             <Box
@@ -306,9 +349,11 @@ export default function Header() {
               "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
           }}
         >
+          {/* Logo */}
           <Box
             component={Link}
             href="/"
+            onMouseEnter={closeAllDesktopDropdowns}
             sx={{
               display: "flex",
               alignItems: "center",
@@ -343,9 +388,12 @@ export default function Header() {
             </Box>
           </Box>
 
-          {/* Desktop City Selector */}
+          {/* Desktop City Selector (Hover Dropdown) */}
           <Box
+            onMouseEnter={handleDesktopCityEnter}
+            onMouseLeave={handleDesktopCityLeave}
             sx={{
+              position: "relative",
               display: { xs: "none", md: "block" },
               flex: "0 0 auto",
               width: CITY_SELECTOR_WIDTH,
@@ -353,7 +401,6 @@ export default function Header() {
             }}
           >
             <Button
-              onClick={handleCityOpen}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -416,11 +463,105 @@ export default function Header() {
                   fontSize: "24px",
                   flexShrink: 0,
                   marginLeft: "80px !important",
+                  transform: cityHoverOpen
+                    ? "rotate(180deg)"
+                    : "rotate(0deg)",
+                  transition: "transform 0.25s ease",
                 }}
               />
             </Button>
 
-            {cityMenu}
+            {/* Hover Dropdown Panel for City */}
+            {cityHoverOpen && (
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: "100%",
+                  left: 0,
+                  pt: "8px",
+                  zIndex: 1300,
+                }}
+              >
+                <Paper
+                  elevation={4}
+                  sx={{
+                    width: CITY_SELECTOR_WIDTH,
+                    minWidth: CITY_SELECTOR_WIDTH,
+                    maxWidth: CITY_SELECTOR_WIDTH,
+                    boxSizing: "border-box",
+                    backgroundColor: "#FFFFFF",
+                    borderRadius: "6px",
+                    boxShadow: "0px 4px 15px rgba(0,0,0,0.18)",
+                    overflow: "hidden",
+                    py: "4px",
+                  }}
+                >
+                  <MenuList disablePadding autoFocusItem={false}>
+                    {cities.map((city) => {
+                      const isSelected = selectedCity === city.name;
+
+                      return (
+                        <MenuItem
+                          key={city.name}
+                          selected={isSelected}
+                          onClick={() => handleCitySelect(city.name)}
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "12px !important",
+                            minHeight: "48px",
+                            px: "16px !important",
+                            py: "10px !important",
+                            color: "#000000",
+                            backgroundColor: "#FFFFFF",
+                            fontFamily: "Alga, serif",
+                            fontSize: "18px",
+                            fontWeight: 400,
+                            whiteSpace: "nowrap",
+
+                            "&.Mui-selected, &.Mui-selected:hover, &:hover": {
+                              backgroundColor: "#5A0111",
+                              color: "#FFFFFF",
+                            },
+
+                            "&:hover .city-dropdown-image, &.Mui-selected .city-dropdown-image":
+                              {
+                                filter: "brightness(0) invert(1)",
+                              },
+                          }}
+                        >
+                          <Box
+                            component="img"
+                            className="city-dropdown-image"
+                            src={city.image}
+                            alt={city.name}
+                            sx={{
+                              width: "24px",
+                              height: "24px",
+                              objectFit: "contain",
+                              flexShrink: 0,
+                              filter: "brightness(0) saturate(100%)",
+                            }}
+                          />
+
+                          <Box
+                            component="span"
+                            sx={{
+                              color: "inherit",
+                              fontFamily: "Alga, serif",
+                              fontSize: "18px",
+                              fontWeight: 400,
+                            }}
+                          >
+                            {city.name}
+                          </Box>
+                        </MenuItem>
+                      );
+                    })}
+                  </MenuList>
+                </Paper>
+              </Box>
+            )}
           </Box>
 
           {/* Desktop Navigation */}
@@ -436,34 +577,91 @@ export default function Header() {
             {navigationLinks.map((item) => (
               <Box key={item.href}>
                 {item.label === "BIXZO Boxes" ? (
-                  <FormControl
-                    fullWidth
+                  <Box
+                    onMouseEnter={handleDesktopBoxesEnter}
+                    onMouseLeave={handleDesktopBoxesLeave}
                     sx={{
+                      position: "relative",
                       width: { lg: "152px", xl: "160px" },
                       minWidth: { lg: "152px", xl: "160px" },
                       maxWidth: { lg: "152px", xl: "160px" },
                     }}
                   >
-                    <Select
-                      id="bixzo-boxes-select"
-                      value={selectedBoxCategory}
-                      onChange={handleBoxCategoryChange}
-                      displayEmpty
-                      IconComponent={KeyboardArrowDown}
-                      renderValue={() => "BIXZO Boxes"}
-                      MenuProps={{
-                        disableScrollLock: true,
-                        anchorOrigin: {
-                          vertical: "bottom",
-                          horizontal: "left",
+                    <Button
+                      component={Link}
+                      href={item.href}
+                      onClick={() => setBoxesHoverOpen(false)}
+                      sx={{
+                        position: "relative",
+                        width: "100%",
+                        justifyContent: "flex-start",
+                        padding: "6px 28px 6px 4px !important",
+                        color: "#F5E6D0",
+                        fontSize: "20px",
+                        fontWeight: 400,
+                        fontStyle: "normal",
+                        fontFamily: "Alga, serif",
+                        lineHeight: 1,
+                        letterSpacing: "0%",
+                        textTransform: "none",
+                        whiteSpace: "nowrap",
+                        backgroundColor: "transparent",
+
+                        "&:hover .boxes-label": {
+                          background:
+                            "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
+                          backgroundClip: "text",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
                         },
-                        transformOrigin: {
-                          vertical: "top",
-                          horizontal: "left",
-                        },
-                        PaperProps: {
-                          sx: {
-                            mt: 1,
+                      }}
+                    >
+                      <Box
+                        component="span"
+                        className="boxes-label"
+                        sx={{
+                          ...(boxesHoverOpen && {
+                            background:
+                              "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
+                            backgroundClip: "text",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                          }),
+                        }}
+                      >
+                        BIXZO Boxes
+                      </Box>
+
+                      <KeyboardArrowDown
+                        sx={{
+                          color: "#FFFFFF",
+                          fontSize: "24px",
+                          position: "absolute",
+                          left: "120px !important",
+                          right: "auto !important",
+                          marginLeft: "0px !important",
+                          transform: boxesHoverOpen
+                            ? "rotate(180deg)"
+                            : "rotate(0deg)",
+                          transition: "transform 0.25s ease",
+                        }}
+                      />
+                    </Button>
+
+                    {/* Hover Dropdown Panel for BIXZO Boxes */}
+                    {boxesHoverOpen && (
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          top: "100%",
+                          left: 0,
+                          pt: "8px",
+                          zIndex: 1300,
+                        }}
+                      >
+                        <Paper
+                          elevation={4}
+                          sx={{
                             width: { lg: "152px", xl: "160px" },
                             minWidth: {
                               lg: "152px !important",
@@ -473,92 +671,42 @@ export default function Header() {
                             borderRadius: "6px",
                             padding: "4px !important",
                             boxShadow: "0px 4px 15px rgba(0,0,0,0.18)",
-                          },
-                        },
-                      }}
-                      sx={{
-                        color: "#F5E6D0",
-                        fontSize: "20px",
-                        fontWeight: 400,
-                        fontStyle: "normal",
-                        fontFamily: "Alga, serif",
-                        lineHeight: 1,
-                        letterSpacing: "0%",
-                        backgroundColor: "transparent",
-                        boxShadow: "none",
-                        border: "none !important",
-                        outline: "none !important",
-
-                        "& .MuiOutlinedInput-notchedOutline": {
-                          border: "none !important",
-                        },
-
-                        "&:hover .MuiOutlinedInput-notchedOutline": {
-                          border: "none !important",
-                        },
-
-                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                          border: "none !important",
-                        },
-
-                        "& .MuiSelect-select": {
-                          padding: "6px 28px 6px 4px !important",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "flex-start",
-                          whiteSpace: "nowrap",
-                        },
-
-                        "& .MuiSelect-icon": {
-                          color: "#FFFFFF",
-                          fontSize: "24px",
-                          position: "absolute",
-                          left: "120px !important",
-                          right: "auto !important",
-                          marginLeft: "0px !important",
-                        },
-
-                        "&:hover .MuiSelect-select": {
-                          background:
-                            "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
-                          backgroundClip: "text",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
-                        },
-                      }}
-                    >
-                      {boxCategories.map((category) => (
-                        <MenuItem
-                          key={category.label}
-                          value={category.href}
-                          sx={{
-                            padding: "8px 12px !important",
-                            borderRadius: "4px",
-                            color: "#350006",
-                            fontFamily: "Alga, serif",
-                            fontSize: "17px",
-                            fontWeight: 400,
-
-                            "&.Mui-selected": {
-                              backgroundColor: "#FFFFFF",
-                              color: "#350006",
-                            },
-
-                            "&.Mui-selected:hover, &:hover": {
-                              backgroundColor: "#5A0111 !important",
-                              color: "#FFFFFF !important",
-                            },
                           }}
                         >
-                          {category.label}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
+                          <MenuList disablePadding autoFocusItem={false}>
+                            {boxCategories.map((category) => (
+                              <MenuItem
+                                key={category.label}
+                                onClick={() =>
+                                  handleBoxCategorySelect(category.href)
+                                }
+                                sx={{
+                                  padding: "8px 12px !important",
+                                  borderRadius: "4px",
+                                  color: "#350006",
+                                  fontFamily: "Alga, serif",
+                                  fontSize: "17px",
+                                  fontWeight: 400,
+
+                                  "&:hover": {
+                                    backgroundColor: "#5A0111 !important",
+                                    color: "#FFFFFF !important",
+                                  },
+                                }}
+                              >
+                                {category.label}
+                              </MenuItem>
+                            ))}
+                          </MenuList>
+                        </Paper>
+                      </Box>
+                    )}
+                  </Box>
                 ) : (
                   <Button
                     component={Link}
                     href={item.href}
+                    onMouseEnter={closeAllDesktopDropdowns}
                     sx={{
                       color: "#F5E6D0",
                       fontSize: "20px",
@@ -599,6 +747,7 @@ export default function Header() {
 
           {/* Desktop Actions */}
           <Box
+            onMouseEnter={closeAllDesktopDropdowns}
             sx={{
               display: { xs: "none", sm: "flex" },
               alignItems: "center",
@@ -818,7 +967,7 @@ export default function Header() {
             }}
           >
             <Button
-              onClick={handleCityOpen}
+              onClick={handleMobileCityOpen}
               sx={{
                 justifyContent: "flex-start",
                 width: "100%",
@@ -866,7 +1015,7 @@ export default function Header() {
               />
             </Button>
 
-            {cityMenu}
+            {mobileCityMenu}
           </Box>
 
           <Divider

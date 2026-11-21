@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -53,6 +52,7 @@ const linkSx = {
   "&:hover": {
     color: "#E8C96E",
   },
+  mt:"10px !important"
 };
 
 const headingSx = {
@@ -69,7 +69,7 @@ const headingSx = {
 const navigationSections = [
   {
     title: "Explore",
-    size: { xs: 6, md: 2 },
+    size: { xs: 6, md: 2.5 },
     links: [
       { label: "Home", href: "/" },
       { label: "BIXZO Boxes", href: "/boxes" },
@@ -82,7 +82,7 @@ const navigationSections = [
   },
   {
     title: "BIXZO Boxes",
-    size: { xs: 6, md: 3 },
+    size: { xs: 6, md: 2.5 },
     links: [
       { label: "Kids", href: "/boxes/kids" },
       { label: "Healthy", href: "/boxes/healthy" },
@@ -200,7 +200,7 @@ export default function Footer() {
         {/* Navigation and Help Section */}
         <Grid
           container
-          columnSpacing={{ xs: 2, sm: 2, md: 3 }}
+          columnSpacing={{ xs: 3, sm: 3, md: 4 }}
           rowSpacing={{ xs: 4, sm: 3, md: 0 }}
           alignItems="flex-start"
           sx={{
@@ -215,9 +215,9 @@ export default function Footer() {
               </Typography>
 
               <Stack
-                spacing="10px"
+                spacing="16px"
                 sx={{
-                  marginTop: "20px !important",
+                  marginTop: "24px !important",
                 }}
               >
                 {section.links.map((item) => (
@@ -226,6 +226,7 @@ export default function Footer() {
                     component={Link}
                     href={item.href}
                     sx={linkSx}
+                    
                   >
                     {item.label}
                   </Typography>
@@ -239,9 +240,9 @@ export default function Footer() {
             <Typography sx={headingSx}>Connect</Typography>
 
             <Stack
-              spacing="12px"
+              spacing="16px"
               sx={{
-                mt: "20px !important",
+                mt: "24px !important",
                 width: "100%",
                 maxWidth: "155px",
               }}
@@ -268,6 +269,7 @@ export default function Footer() {
                     "&:hover": {
                       backgroundColor: "#700018",
                     },
+                    mt:"10px !important"
                   }}
                 >
                   <Box
@@ -438,7 +440,7 @@ export default function Footer() {
           rowSpacing={2}
           sx={{
             width: "100%",
-            mt: { xs: "32px", md: "30px !important" },
+            mt: { xs: "36px", md: "40px !important" },
           }}
         >
           {/* BIXZO Logo */}
@@ -505,8 +507,8 @@ export default function Footer() {
                 flexDirection: { xs: "column", sm: "row" },
                 alignItems: { xs: "flex-start", sm: "center" },
                 flexWrap: { xs: "nowrap", sm: "wrap", md: "nowrap" },
-                columnGap: { xs: 0, sm: "16px", md: "20px" },
-                rowGap: "16px",
+                columnGap: { xs: 0, sm: "24px", md: "32px" },
+                rowGap: "20px",
                 width: "100%",
               }}
             >
@@ -565,7 +567,6 @@ export default function Footer() {
           alignItems="center"
           justifyContent="space-between"
           columnSpacing={0}
-          
           sx={{
             width: "100%",
             minHeight: "40px",
@@ -585,7 +586,7 @@ export default function Footer() {
                 fontFamily: "Montserrat, sans-serif",
                 fontWeight: 300,
                 fontStyle: "normal",
-                fontSize: FONT_BAR,
+                fontSize: "16px",
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 color: "#FFFFFF",
@@ -613,11 +614,12 @@ export default function Footer() {
                 fontFamily: "Montserrat, sans-serif",
                 fontWeight: 300,
                 fontStyle: "normal",
-                fontSize: FONT_BAR,
+                fontSize: "16px",
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 color: "#FFFFFF",
                 whiteSpace: "nowrap",
+
               }}
             >
               Developed By Waytowebs

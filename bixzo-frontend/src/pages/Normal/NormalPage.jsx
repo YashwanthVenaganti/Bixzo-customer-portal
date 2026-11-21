@@ -18,6 +18,7 @@ import {
 import SearchIcon from "@mui/icons-material/Search";
 import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { useRouter } from "next/router";
 import { BoxHero } from "@/components/BoxPage";
 
 const products = [
@@ -86,6 +87,7 @@ const categories = [
 ];
 
 export default function NormalPage() {
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState("Veg");
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -126,7 +128,7 @@ export default function NormalPage() {
       <Box
         sx={{
           width: "100%",
-          backgroundImage: "url('/cart.jpg')",
+          backgroundImage: "url('/Frame 606.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -611,26 +613,43 @@ export default function NormalPage() {
                 <Paper
                   key={product.id}
                   elevation={0}
-                  onClick={() => setActiveProduct(product.id)}
+                  onClick={() => {
+                    setActiveProduct(product.id);
+                    if (typeof window !== "undefined") {
+                      localStorage.setItem(
+                        "selectedProduct",
+                        JSON.stringify(product)
+                      );
+                      sessionStorage.setItem(
+                        "selectedProduct",
+                        JSON.stringify(product)
+                      );
+                    }
+                    router.push("/Product");
+                  }}
                   sx={{
                     width: "100%",
-                    maxWidth: "100%",
+                    maxWidth: {
+                      xs: "100%",
+                      md: "419px",
+                    },
                     height: {
-                      xs: "350px",
-                      sm: "340px",
-                      md: "340px",
+                      xs: "310px",
+                      sm: "390px",
+                      md: "402px",
                     },
                     minHeight: {
-                      xs: "350px",
-                      sm: "340px",
-                      md: "340px",
+                      xs: "310px",
+                      sm: "390px",
+                      md: "402px",
                     },
+                    opacity: 1,
                     backgroundColor: active ? "#550011" : "#FFFFFF",
                     borderRadius: "16px",
                     padding: {
-                      xs: "10px 10px 14px !important",
-                      sm: "12px 12px 16px !important",
-                      md: "12px 12px 16px !important",
+                      xs: "12px 12px 16px !important",
+                      sm: "14px 14px 18px !important",
+                      md: "16px 16px 20px !important",
                     },
                     boxSizing: "border-box",
                     display: "flex",
@@ -641,16 +660,29 @@ export default function NormalPage() {
                     transition: "background-color 0.2s ease",
                   }}
                 >
-                  {/* Product Image */}
+
                   <Box
                     component="img"
                     src={product.image}
                     alt={product.name}
                     sx={{
                       width: "100%",
-                      height: "150px",
-                      minHeight: "150px",
-                      borderRadius: "23px",
+                      maxWidth: {
+                        xs: "100%",
+                        md: "384px",
+                      },
+                      height: {
+                        xs: "160px",
+                        sm: "175px",
+                        md: "187px",
+                      },
+                      minHeight: {
+                        xs: "160px",
+                        sm: "175px",
+                        md: "187px",
+                      },
+                      opacity: 1,
+                      borderRadius: {xs:"0px",md:"44px"},
                       objectFit: "cover",
                       display: "block",
                       flexShrink: 0,
@@ -673,7 +705,7 @@ export default function NormalPage() {
                       color: active ? "#FFFFFF" : "#171313",
                       lineHeight: "100%",
                       letterSpacing: "0%",
-                      mt: "20px !important",
+                      mt: {xs:"10px !important",md:"40px !important"},
                       mb: "12px !important",
                       whiteSpace: "nowrap",
                       overflow: "hidden",
