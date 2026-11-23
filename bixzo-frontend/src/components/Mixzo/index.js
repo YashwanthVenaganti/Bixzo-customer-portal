@@ -1,6 +1,6 @@
 export { default } from "../../pages/mixzo/MixzoPage";
 export { default as MixzoPage } from "../../pages/mixzo/MixzoPage";
-export { default as MixzoHero } from "./MixzoHero";
+export { default as MixzoHero } from "../../pages/mixzo/MixzoHero";
 export { default as MixzoBuilder } from "./MixzoBuilder";
 export { default as MixzoSlotTray } from "./MixzoSlotTray";
 export { default as MixzoOrderSummary } from "./MixzoOrderSummary";

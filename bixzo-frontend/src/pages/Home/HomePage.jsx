@@ -1,3 +1,4 @@
+import { Box } from "@mui/material";
 import CitySelectorModal from "@/pages/CitySelector";
 import Section1 from "./Section1";
 import Section10 from "./Section10";
@@ -13,7 +14,13 @@ import Section9 from "./Section9";
 
 export default function HomePage() {
   return (
-    <>
+    <Box
+      sx={{
+        width: "100%",
+        minHeight: "100vh",
+        backgroundColor: "#FFFFFF",
+      }}
+    >
       <CitySelectorModal />
       <Section1 />
       <CollectionsPage />
@@ -26,6 +33,6 @@ export default function HomePage() {
       <Section9 />
       <Section10 />
       <Section11 />
-    </>
+    </Box>
   );
 }
