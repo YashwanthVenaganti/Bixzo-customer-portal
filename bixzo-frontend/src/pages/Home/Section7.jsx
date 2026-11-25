@@ -8,22 +8,22 @@ import {
 
 const promises = [
   {
-    icon: <CheckCircle2 size={14} />,
+    icon: <CheckCircle2 size={18} />,
     title: "Thoughtfully Curated",
     description: "Every box is assembled with intention.",
   },
   {
-    icon: <Gift size={14} />,
+    icon: <Gift size={18} />,
     title: "Made for Every Moment",
     description: "From everyday snacking to celebrations and gifting.",
   },
   {
-    icon: <ShoppingBag size={14} />,
+    icon: <ShoppingBag size={18} />,
     title: "Easy to Customise",
     description: "Create your own box with MIXZO.",
   },
   {
-    icon: <Sparkles size={14} />,
+    icon: <Sparkles size={18} />,
     title: "Packed to Impress",
     description:
       "A beautiful unboxing experience from the first look to the last bite.",
@@ -53,7 +53,9 @@ export default function Section7() {
             md: "100svh !important",
           },
         },
-        backgroundColor: "#F9F9F7 !important",
+        background: "#FDF6F0 !important",
+        backgroundColor: "#FDF6F0 !important",
+        backgroundImage: "none !important",
         position: "relative !important",
         boxSizing: "border-box !important",
         overflow: "hidden !important",
@@ -75,7 +77,7 @@ export default function Section7() {
           minHeight: 0,
           position: "relative !important",
           overflow: "visible !important",
-          backgroundColor: "#F9F9F7 !important",
+          backgroundColor: "#FDF6F0 !important",
           backgroundImage: "url('/section7.svg') !important",
           backgroundSize: "cover !important",
           backgroundPosition: "center center !important",
@@ -115,17 +117,18 @@ export default function Section7() {
         >
           <Typography
             sx={{
-              fontFamily: "Alga, serif !important",
+              fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
                 xs: "44px !important",
-                sm: "64px !important",
-                md: "74px !important",
-                lg: "92px !important",
+                sm: "56px !important",
+                md: "64px !important",
+                lg: "64px !important",
               },
-              fontWeight: "400 !important",
+              fontWeight: "500 !important",
               fontStyle: "normal !important",
               lineHeight: "100% !important",
               letterSpacing: "0% !important",
+              textTransform: "uppercase",
               color: "#FFFFFF !important",
               mb: {
                 xs: "8px !important",
@@ -138,16 +141,16 @@ export default function Section7() {
 
           <Typography
             sx={{
-              fontFamily: "Montserrat, sans-serif !important",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
                 xs: "13px !important",
-                sm: "16px !important",
-                md: "17px !important",
-                lg: "20px !important",
+                sm: "14px !important",
+                md: "16px !important",
+                lg: "16px !important",
               },
               fontWeight: "300 !important",
               fontStyle: "normal !important",
-              lineHeight: "135% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
               textAlign: "left",
               color: "#FFFFFF !important",
@@ -162,7 +165,7 @@ export default function Section7() {
             Four small promises that add up to a box people remember.
           </Typography>
 
-          {/* 2x2 Grid of Promises */}
+
           <Box
             sx={{
               display: "grid !important",
@@ -193,6 +196,7 @@ export default function Section7() {
                     lg: "22px !important",
                   },
                   width: "100% !important",
+                  borderRadius:"24px",
                   minHeight: {
                     xs: "88px !important",
                     sm: "108px !important",
@@ -213,8 +217,8 @@ export default function Section7() {
                   },
                   background:
                     index === 0
-                      ? "linear-gradient(90deg, #8D0000 0%, rgba(74, 3, 3, 0) 100%) !important"
-                      : "rgba(55,0,12,0.25) !important",
+                      ? "linear-gradient(90deg, #7B0725 0%, #621327 100%) !important"
+                      : "#621327 !important",
                 }}
               >
                 <Box
@@ -225,15 +229,15 @@ export default function Section7() {
                     },
                     height: {
                       xs: "28px !important",
-                      lg: "32px !important",
+                      lg: "40px !important",
                     },
                     minWidth: {
                       xs: "28px !important",
-                      lg: "32px !important",
+                      lg: "40px !important",
                     },
                     borderRadius: "50% !important",
-                    backgroundColor: "#A84D32 !important",
-                    color: "#FFFFFF !important",
+                    backgroundColor: "#FDF6F0 !important",
+                    color: "#4F1524 !important",
                     display: "flex !important",
                     justifyContent: "center !important",
                     alignItems: "center !important",
@@ -254,16 +258,16 @@ export default function Section7() {
                 >
                   <Typography
                     sx={{
-                      fontFamily: "Alga, serif !important",
+                      fontFamily: "'Cormorant Garamond', serif !important",
                       fontSize: {
                         xs: "18px !important",
                         sm: "20px !important",
                         md: "20px !important",
                         lg: "24px !important",
                       },
-                      fontWeight: "400 !important",
+                      fontWeight: "500 !important",
                       fontStyle: "normal !important",
-                      lineHeight: "110% !important",
+                      lineHeight: "100% !important",
                       letterSpacing: "0% !important",
                       color: "#FFFFFF !important",
                       mb: "6px !important",
@@ -274,16 +278,16 @@ export default function Section7() {
 
                   <Typography
                     sx={{
-                      fontFamily: "Montserrat, sans-serif !important",
+                      fontFamily: "'Source Serif 4', serif !important",
                       fontSize: {
                         xs: "12px !important",
                         sm: "13px !important",
-                        md: "13.5px !important",
-                        lg: "15px !important",
+                        md: "14px !important",
+                        lg: "16px !important",
                       },
                       fontWeight: "300 !important",
                       fontStyle: "normal !important",
-                      lineHeight: "135% !important",
+                      lineHeight: "130% !important",
                       letterSpacing: "0% !important",
                       color: "rgba(255,255,255,0.85) !important",
                     }}
@@ -296,7 +300,7 @@ export default function Section7() {
           </Box>
         </Box>
 
-        {/* Right Overlapping Snack Images */}
+
         <Box
           sx={{
             position: "absolute !important",
@@ -366,9 +370,9 @@ export default function Section7() {
               },
               objectFit: "cover !important",
               borderRadius: {
-                xs: "32px !important",
-                md: "40px !important",
-                lg: "44px !important",
+                xs: "24px !important",
+                md: "23px !important",
+                lg: "24px !important",
               },
               display: "block !important",
             }}
@@ -399,9 +403,9 @@ export default function Section7() {
               },
               objectFit: "cover !important",
               borderRadius: {
-                xs: "32px !important",
-                md: "40px !important",
-                lg: "44px !important",
+                xs: "24px !important",
+                md: "24px !important",
+                lg: "24px !important",
               },
               display: "block !important",
             }}

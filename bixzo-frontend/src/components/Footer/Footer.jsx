@@ -41,29 +41,29 @@ const FONT_BAR = {
 };
 
 const linkSx = {
-  fontFamily: "Delight, sans-serif",
-  fontWeight: 300,
-  fontSize: FONT_BODY,
-  fontStyle: "normal",
-  lineHeight: 1.7,
-  letterSpacing: 0,
-  color: "#F5EDEF",
+  fontFamily: "'Source Serif 4', serif !important",
+  fontWeight: "300 !important",
+  fontSize: "20px !important",
+  fontStyle: "normal !important",
+  lineHeight: "100% !important",
+  letterSpacing: "0% !important",
+  color: "#F5EDEF !important",
   textDecoration: "none",
   "&:hover": {
-    color: "#E8C96E",
+    color: "#E8C96E !important",
   },
-  mt:"10px !important"
+  mt: "30px !important",
 };
 
 const headingSx = {
-  fontFamily: "Alga, serif",
-  fontWeight: 400,
-  fontSize: FONT_HEADING,
-  fontStyle: "normal",
-  lineHeight: 1,
-  letterSpacing: 0,
-  color: "#E8C96E",
-  mb: "14px",
+  fontFamily: "'Cormorant Garamond', serif !important",
+  fontWeight: "500 !important",
+  fontStyle: "normal !important",
+  lineHeight: "100% !important",
+  letterSpacing: "0% !important",
+  color: "#ffff",
+  mb: "0px",
+  fontSize: "32px"
 };
 
 const navigationSections = [
@@ -151,15 +151,15 @@ export default function Footer() {
       component="footer"
       sx={{
         width: "100%",
-        minHeight: "80vh",
-        "@supports (min-height: 80svh)": {
-          minHeight: "80svh",
+        minHeight: "90vh",
+        "@supports (min-height: 90svh)": {
+          minHeight: "90svh",
         },
         display: "flex",
         flexDirection: "column",
         color: "#FFFFFF",
-        backgroundColor: "#350006",
-        backgroundImage: "url('/footer.jpg')",
+        backgroundColor: "#4F1524",
+
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -172,7 +172,7 @@ export default function Footer() {
         maxWidth={false}
         disableGutters
         sx={{
-          maxWidth: "1440px",
+
           width: "100%",
           flex: "1 0 auto",
           display: "flex",
@@ -215,10 +215,8 @@ export default function Footer() {
               </Typography>
 
               <Stack
-                spacing="16px"
-                sx={{
-                  marginTop: "24px !important",
-                }}
+                spacing="8px"
+                
               >
                 {section.links.map((item) => (
                   <Typography
@@ -226,7 +224,7 @@ export default function Footer() {
                     component={Link}
                     href={item.href}
                     sx={linkSx}
-                    
+
                   >
                     {item.label}
                   </Typography>
@@ -242,7 +240,7 @@ export default function Footer() {
             <Stack
               spacing="16px"
               sx={{
-                mt: "24px !important",
+               
                 width: "100%",
                 maxWidth: "155px",
               }}
@@ -262,14 +260,12 @@ export default function Footer() {
                     gap: "12px",
                     px: "20px",
                     boxSizing: "border-box",
-                    backgroundColor: "#550011",
+
                     color: "#F5EDEF",
                     textDecoration: "none",
                     transition: "background-color 0.2s ease",
-                    "&:hover": {
-                      backgroundColor: "#700018",
-                    },
-                    mt:"10px !important"
+
+                    mt: "10px !important"
                   }}
                 >
                   <Box
@@ -311,7 +307,7 @@ export default function Footer() {
               sx={{
                 width: "100%",
                 minHeight: { xs: "auto", md: "304px" },
-                backgroundColor: "#340009",
+                backgroundColor: "#F8E8D8",
                 borderRadius: { xs: "20px", md: "28px" },
                 overflow: "hidden",
                 color: "#FFFFFF",
@@ -332,8 +328,9 @@ export default function Footer() {
                 <Typography
                   sx={{
                     ...headingSx,
-                    color: "#FFFFFF",
+                    color: "#000000",
                     mb: "13px",
+                    fontSize: "32px"
                   }}
                 >
                   Need Help?
@@ -341,15 +338,15 @@ export default function Footer() {
 
                 <Typography
                   sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 300,
+                    fontFamily: "'Source Serif 4', serif !important",
+                    fontWeight: "300 !important",
                     fontSize: FONT_BODY,
-                    fontStyle: "normal",
-                    lineHeight: 1.2,
-                    letterSpacing: 0,
-                    color: "#F5EDEF",
-                    maxWidth: "300px",
-                    mb: "23px",
+                    fontStyle: "normal !important",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
+                    color: "#000000 !important",
+                    maxWidth: "300px !important",
+                    mb: "23px !important",
                   }}
                 >
                   Have a question or planning something special?
@@ -361,27 +358,34 @@ export default function Footer() {
                   variant="outlined"
                   endIcon={<ArrowForwardIcon />}
                   sx={{
-                    width: { xs: "170px", md: "193px" },
-                    height: { xs: "40px", md: "46px" },
+                    width: { xs: "170px !important", md: "193px !important" },
+                    height: { xs: "40px !important", md: "46px !important" },
                     mt: "20px !important",
-                    borderRadius: 0,
-                    border: "1px solid rgba(255,255,255,0.55)",
-                    color: "#FFFFFF",
-                    fontFamily: "Alga, serif",
-                    fontWeight: 400,
-                    fontSize: FONT_MEDIUM,
-                    textTransform: "none",
-                    justifyContent: "space-between",
+                    borderRadius: "44px !important",
+                    border: "0.5px solid rgba(255,255,255,0.55) !important",
+                    backgroundColor: "#4F1524 !important",
+
+                    color: "#FFFFFF !important",
+                    fontFamily: "'Cormorant Garamond', serif !important",
+                    fontWeight: "400 !important",
+                    fontSize: "20px !important",
+                    fontStyle: "normal !important",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
+                    textTransform: "none !important",
+                    justifyContent: "space-between !important",
                     px: "20px !important",
+                    transition: "all 0.3s ease-in-out !important",
                     "& .MuiButton-endIcon": {
-                      ml: 0,
+                      ml: "0 !important",
                     },
                     "& .MuiSvgIcon-root": {
                       fontSize: { xs: "18px", md: "23px" },
                     },
                     "&:hover": {
-                      borderColor: "#E8C96E",
-                      backgroundColor: "rgba(255,255,255,0.05)",
+                      borderColor: "#E8C96E !important",
+                      backgroundColor: "#621D32 !important",
+                      transform: "translateY(-2px) !important",
                     },
                   }}
                 >
@@ -407,14 +411,15 @@ export default function Footer() {
               >
                 <Typography
                   sx={{
-                    fontFamily: "Alga, serif",
-                    fontWeight: 400,
-                    fontSize: FONT_MEDIUM,
-                    lineHeight: 1.2,
-                    letterSpacing: 0,
-                    color: "#F5EDEF",
+                    fontFamily: "'Source Serif 4', serif !important",
+                    fontWeight: "300 !important",
+                    fontSize: "16px !important",
+                    fontStyle: "normal !important",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
+                    color: "#000000 !important",
                     position: "relative",
-                    pl: "18px",
+                    pl: "18px !important",
                     "&::before": {
                       content: '"•"',
                       position: "absolute",
@@ -424,7 +429,7 @@ export default function Footer() {
                   }}
                 >
                   Delivery Cities: Hyderabad,
-                  <br />
+
                   Bengaluru
                 </Typography>
               </Box>
@@ -436,7 +441,7 @@ export default function Footer() {
         <Grid
           container
           alignItems="center"
-          columnSpacing={0}
+          columnSpacing={6}
           rowSpacing={2}
           sx={{
             width: "100%",
@@ -449,6 +454,21 @@ export default function Footer() {
             sx={{
               display: "flex",
               alignItems: "center",
+              width: {
+                xs: "100% !important",
+                md: "459px !important",
+              },
+              maxWidth: {
+                xs: "100% !important",
+                md: "459px !important",
+              },
+              height: "115px !important",
+              flex: {
+                xs: "0 0 100% !important",
+                md: "0 0 459px !important",
+              },
+              boxSizing: "border-box",
+              mb: "20px !important"
             }}
           >
             <Box
@@ -458,6 +478,8 @@ export default function Footer() {
                 display: "inline-flex",
                 alignItems: "center",
                 textDecoration: "none",
+                width: "100% !important",
+                height: "100% !important",
               }}
             >
               <Box
@@ -465,10 +487,11 @@ export default function Footer() {
                 src="/Logo.svg"
                 alt="BIXZO"
                 sx={{
-                  width: { xs: "190px", sm: "210px", md: "235px" },
-                  height: "auto",
+                  width: "100% !important",
+                  height: "115px !important",
                   display: "block",
                   objectFit: "contain",
+                  objectPosition: "left center",
                 }}
               />
             </Box>
@@ -476,7 +499,7 @@ export default function Footer() {
 
           {/* Policy Links */}
           <Grid
-            size={{ xs: 12, md: 9 }}
+            size={{ xs: 12, md: 7 }}
             sx={{
               display: "flex",
               justifyContent: "flex-start",
@@ -507,7 +530,7 @@ export default function Footer() {
                 flexDirection: { xs: "column", sm: "row" },
                 alignItems: { xs: "flex-start", sm: "center" },
                 flexWrap: { xs: "nowrap", sm: "wrap", md: "nowrap" },
-                columnGap: { xs: 0, sm: "24px", md: "32px" },
+                columnGap: { xs: 0, sm: "24px", md: "10px" },
                 rowGap: "20px",
                 width: "100%",
               }}
@@ -518,18 +541,18 @@ export default function Footer() {
                   component={Link}
                   href={item.href}
                   sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 300,
-                    fontStyle: "normal",
-                    fontSize: FONT_BODY,
-                    lineHeight: "100%",
-                    letterSpacing: "0%",
-                    color: "#FFFFFF",
+                    fontFamily: "'Cormorant Garamond', serif !important",
+                    fontWeight: "400 !important",
+                    fontStyle: "normal !important",
+                    fontSize: "18px !important",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
+                    color: "#FFFFFF !important",
                     whiteSpace: "nowrap",
                     textDecoration: "none",
                     flexShrink: 0,
                     "&:hover": {
-                      color: "#E8C96E",
+                      color: "#E8C96E !important",
                     },
                   }}
                 >
@@ -541,12 +564,12 @@ export default function Footer() {
         </Grid>
       </Container>
 
-      {/* Bottom Copyright Bar */}
+
       <Box
         component="div"
         sx={{
           width: "100%",
-          backgroundColor: "#41000C",
+          backgroundColor: "#4F1524",
           minHeight: "40px",
           display: "flex",
           alignItems: "center",
@@ -555,6 +578,8 @@ export default function Footer() {
             xs: "16px !important",
             md: "20px !important",
           },
+          borderTop: "0.5px solid #FFFFFF !important",
+          width: "100% !important",
           py: {
             xs: "12px",
             md: 0,
@@ -583,7 +608,7 @@ export default function Footer() {
           >
             <Typography
               sx={{
-                fontFamily: "Montserrat, sans-serif",
+                fontFamily: "Source Serif 4', serif !important",
                 fontWeight: 300,
                 fontStyle: "normal",
                 fontSize: "16px",
@@ -593,7 +618,7 @@ export default function Footer() {
                 whiteSpace: "nowrap",
               }}
             >
-              © 2026 BIXZO. All rights reserved.
+              © 2026 BIXZO. All Rights Reserved.
             </Typography>
           </Grid>
 
@@ -611,7 +636,7 @@ export default function Footer() {
           >
             <Typography
               sx={{
-                fontFamily: "Montserrat, sans-serif",
+                fontFamily: "Source Serif 4', serif !important",
                 fontWeight: 300,
                 fontStyle: "normal",
                 fontSize: "16px",

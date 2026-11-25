@@ -15,7 +15,7 @@ import { keyframes } from '@mui/material/styles';
 import AddIcon from '@mui/icons-material/Add';
 
 const COLORS = {
-  bg: '#F9F9F7',
+  bg: '#ffffff',
   maroon: '#5C0013',
   maroonText: '#7A1626',
   pillBorder: '#E6B3B8',
@@ -267,9 +267,9 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: "110px !important",
+            width: "120px !important",
             height: "24px !important",
-            minWidth: "110px",
+            minWidth: "120px",
             flexShrink: 0,
             gap: "10px",
             borderRadius: { xs: 0, md: "44px" },
@@ -277,7 +277,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             padding: "4px !important",
             color: active ? "#FFFFFF" : "#000000",
 
-            fontFamily: "Delight, sans-serif",
+            fontFamily: "Source Serif 4",
             fontWeight: 300,
             fontStyle: "normal",
             fontSize: "12px",
@@ -298,7 +298,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
           {item.badge}
         </Box>
 
-        {/* Price and title */}
+
         <Box
           sx={{
             width: '100%',
@@ -317,9 +317,9 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             className="product-price"
             sx={{
               color: active ? "#FFFFFF" : "#2A2A2A",
-              fontSize: { xs: 14, md: 20 },
+              fontSize: { xs: 9, md: 16 },
               fontWeight: 300,
-              fontFamily: "Montserrat, sans-serif",
+              fontFamily: "Source Serif 4",
               fontStyle: "normal",
               lineHeight: "100%",
               letterSpacing: "0%",
@@ -335,12 +335,12 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               className="product-unit"
               sx={{
                 ml: "5px !important",
-                fontSize: { xs: 9, md: 14 },
+                fontSize: { xs: 9, md: 16 },
                 fontWeight: 400,
                 color: active
                   ? "rgba(255,255,255,0.8)"
                   : "#5E5E5E",
-                fontFamily: "Montserrat, sans-serif",
+                fontFamily: "Source Serif 4",
                 fontStyle: "normal",
                 lineHeight: "100%",
                 letterSpacing: "0%",
@@ -361,8 +361,8 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
           <Typography
             className="product-title"
             sx={{
-              fontFamily: 'Alga, serif',
-              fontWeight: 400,
+              fontFamily: 'Cormorant Garamond',
+              fontWeight: 500,
               fontStyle: 'normal',
               fontSize: {
                 xs: 17,
@@ -380,7 +380,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
           </Typography>
         </Box>
 
-        {/* Fixed action area: prevents content from shaking */}
+
         <Box
           sx={{
             position: 'relative',
@@ -503,7 +503,7 @@ export default function Section3() {
       sx={{
         width: '100%',
         overflow: 'hidden',
-        mt: '30px !important',
+
         py: '30px !important',
         my: '-30px !important',
 
@@ -609,24 +609,7 @@ export default function Section3() {
         mt: '20px !important',
       }}
     >
-      {/* Background flower */}
-      <Box
-        aria-hidden
-        sx={{
-          position: 'absolute',
-          top: { xs: -60, md: -350 },
-          left: { xs: -120, md: -10 },
-          width: { xs: 320, md: 620 },
-          height: { xs: 320, md: 620 },
-          backgroundImage: `url("${FLOWER_BG}")`,
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: 'contain',
-          backgroundPosition: 'top left',
-          opacity: 0.7,
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
+
 
       <Box
         sx={{
@@ -766,22 +749,29 @@ export default function Section3() {
             fullWidth
             disableElevation
             sx={{
+              width: "100%",
               height: {
                 xs: 38,
                 md: 52,
               },
-              borderRadius: '999px',
-              bgcolor: COLORS.exploreBg,
+              borderRadius: "999px",
+              bgcolor: "#ffffff",
               border: `1px solid ${COLORS.exploreBorder}`,
-              color: '#2A2A2A',
-              textTransform: 'none',
+              color: "#2A2A2A",
+              textTransform: "none",
               fontSize: {
                 xs: 12,
                 md: 16,
               },
-              fontFamily: 'Alga, serif',
-              '&:hover': {
-                bgcolor: '#F0EDE8',
+              fontFamily: "Alga, serif",
+              transition: "all 0.3s ease",
+
+              "&&:hover": {
+                bgcolor: "#4F1524",
+                border: "1px solid #4F1524",
+                color: "#FFFFFF !important",
+                transform: "translateY(-2px)",
+                boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
               },
             }}
           >

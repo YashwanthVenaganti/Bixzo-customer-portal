@@ -1,93 +1,121 @@
+"use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Box, Typography, Button } from "@mui/material";
-import { Phone, MessageSquare, MessageCircle, Mail } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 
 const galleryImages = [
   {
-    title: "Office Meetings",
-    image:
-      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000",
-    className: "office",
+    title: "Office Party",
+    image: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1000",
   },
   {
-    title: "",
-    image:
-      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800",
-    className: "celebration",
-  },
-  {
-    title: "",
-    image:
-      "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800",
-    className: "sports",
+    title: "Birthday Celebrations",
+    image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1000",
   },
   {
     title: "Kids Parties",
-    image:
-      "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800",
-    className: "kids",
+    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1000",
+  },
+  {
+    title: "Family Gathering",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000",
   },
   {
     title: "Festivals",
-    image:
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800",
-    className: "festivals",
+    image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1000",
   },
   {
     title: "Return Gifts",
-    image:
-      "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200",
-    className: "gifts",
+    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1000",
+  },
+  {
+    title: "Wedding Celebrations",
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1000",
+  },
+  {
+    title: "Corporate Events",
+    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1000",
+  },
+  {
+    title: "Dinner Parties",
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000",
+  },
+  {
+    title: "Special Occasions",
+    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1000",
   },
 ];
 
 export default function MadeForEveryMoment() {
-  const firstRow = galleryImages.slice(0, 3);
-  const secondRow = galleryImages.slice(3, 6);
+  const galleryRef = useRef(null);
+  const cardRefs = useRef([]);
+  const [activeIndex, setActiveIndex] = useState(2);
+
+  // Position the initial active image in the center.
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    const activeCard = cardRefs.current[2];
+
+    if (!gallery || !activeCard) return;
+
+    gallery.scrollLeft =
+      activeCard.offsetLeft +
+      activeCard.offsetWidth / 2 -
+      gallery.clientWidth / 2;
+  }, []);
+
+  // Find the image nearest to the gallery center while scrolling.
+  const handleGalleryScroll = () => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+
+    const galleryCenter =
+      gallery.getBoundingClientRect().left +
+      gallery.clientWidth / 2;
+
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    cardRefs.current.forEach((card, index) => {
+      if (!card) return;
+
+      const cardRect = card.getBoundingClientRect();
+      const cardCenter = cardRect.left + cardRect.width / 2;
+      const distance = Math.abs(galleryCenter - cardCenter);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActiveIndex((previous) =>
+      previous === closestIndex ? previous : closestIndex
+    );
+  };
 
   return (
     <Box
+      component="section"
       sx={{
         width: "100%",
-        height: "auto",
         minHeight: {
-          xs: "100vh",
-          md: "100vh",
+          xs: "auto",
+          md: "650px",
         },
-        "@supports (height: 100svh)": {
-          minHeight: "100svh",
-        },
-        backgroundColor: "#FAFAF8",
+        backgroundColor: "#FFFFFF",
         overflow: "hidden",
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
-
         pt: {
-          xs: "25px !important",
-          md: "32px !important",
+          xs: "35px !important",
+          md: "40px !important",
         },
         pb: {
-          xs: "25px !important",
-          md: "30px !important",
-        },
-
-        "@keyframes marqueeRight": {
-          from: {
-            transform: "translateX(-50%)",
-          },
-          to: {
-            transform: "translateX(0)",
-          },
-        },
-
-        "@keyframes marqueeLeft": {
-          from: {
-            transform: "translateX(0)",
-          },
-          to: {
-            transform: "translateX(-50%)",
-          },
+          xs: "30px !important",
+          md: "35px !important",
         },
       }}
     >
@@ -97,8 +125,8 @@ export default function MadeForEveryMoment() {
           textAlign: "center",
           flexShrink: 0,
           mb: {
-            xs: "24px !important",
-            md: "36px !important",
+            xs: "28px !important",
+            md: "35px !important",
           },
           px: {
             xs: "12px !important",
@@ -108,13 +136,13 @@ export default function MadeForEveryMoment() {
       >
         <Typography
           sx={{
-            fontFamily: "Alga, serif",
-            fontWeight: 400,
+            fontFamily: "'Cormorant Garamond', serif",
+            fontWeight: 500,
             fontStyle: "normal",
             fontSize: {
-              xs: "30px",
+              xs: "32px",
               sm: "48px",
-              md: "74px",
+              md: "64px",
             },
             lineHeight: "100%",
             letterSpacing: "0%",
@@ -128,206 +156,164 @@ export default function MadeForEveryMoment() {
 
         <Typography
           sx={{
-            fontFamily: "Montserrat, sans-serif",
+            fontFamily: "'Source Serif 4', serif",
             fontWeight: 300,
             fontStyle: "normal",
-            fontSize: {
-              xs: "12px",
-              sm: "16px",
-              md: "20px",
-            },
-            lineHeight: {
-              xs: "140%",
-              md: "100%",
-            },
+            fontSize: "16px",
+            lineHeight: "130%",
             letterSpacing: "0%",
             textAlign: "center",
-            color: "#292323",
-            mt: {
-              xs: "8px !important",
-              md: "6px !important",
-            },
+            color: "#000000",
+            mt: "10px !important",
+
           }}
         >
-          From a Tuesday stand-up to a Diwali evening, a BIXZO
+          From a Tuesday stand-up to a Diwali evening, a BIXZO box fits the
           <br />
-          box fits the occasion and lifts it a little.
+          occasion and lifts it a little.
         </Typography>
       </Box>
 
-      {/* IMAGE GALLERY */}
+      {/* HORIZONTAL SCROLLING GALLERY */}
       <Box
+        ref={galleryRef}
+        onScroll={handleGalleryScroll}
         sx={{
           width: "100%",
-          position: "relative",
-          overflow: "hidden",
-
-          flex: "none",
           height: {
-            xs: "auto",
-            md: "650px",
+            xs: "495px",
+            sm: "505px",
+            md: "515px",
           },
-          minHeight: {
-            xs: "auto",
-            md: "650px",
-          },
-
           display: "flex",
-
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            zIndex: 2,
-            pointerEvents: "none",
-            background:
-              "linear-gradient(90.04deg, #F5F5F1 0.89%, rgba(255, 255, 255, 0) 5.02%, rgba(255, 255, 255, 0) 94.66%, #F5F5F1 98.48%)",
-          },
-
-          "&:hover .marquee-track": {
-            animationPlayState: "paused",
+          alignItems: "center",
+          overflowX: "auto",
+          overflowY: "hidden",
+          scrollSnapType: "x mandatory",
+          scrollBehavior: "smooth",
+          scrollbarWidth: "none",
+          WebkitOverflowScrolling: "touch",
+          "&::-webkit-scrollbar": {
+            display: "none",
           },
         }}
       >
         <Box
           sx={{
             display: "flex",
-            flexDirection: "column",
+            alignItems: "center",
             gap: {
-              xs: "10px",
-              md: "11px",
+              xs: "12px",
+              sm: "14px",
+              md: "14px",
             },
-            width: "100%",
-            flex: 1,
-            minHeight: {
-              md: 0,
-            },
+            width: "max-content",
+            flexShrink: 0,
+            px: "calc((100vw - 330px) / 2) !important",
+            boxSizing: "content-box",
           }}
         >
-          {/* FIRST ROW - MOVES RIGHT */}
-          <Box
-            sx={{
-              display: "flex",
-              width: "200%",
-              flex: {
-                xs: "none",
-                md: 1,
-              },
-              minHeight: {
-                md: 0,
-              },
-              animation: "marqueeRight 22s linear infinite",
-              willChange: "transform",
-            }}
-            className="marquee-track"
-          >
-            {[...firstRow, ...firstRow].map((item, index) => (
-              <Box
-                key={`${item.className}-${index}`}
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "46.6fr 26.9fr 23.9fr",
-                  gap: {
-                    xs: "6px",
-                    md: "9px",
-                  },
-                  width: "50%",
-                  flexShrink: 0,
-                  height: {
-                    xs: "180px",
-                    sm: "228px",
-                    md: "100%",
-                  },
-                  pr: {
-                    xs: "6px !important",
-                    md: "9px !important",
-                  },
-                }}
-              >
-                {firstRow.map((card) => (
-                  <GalleryCard key={card.className} item={card} />
-                ))}
-              </Box>
-            ))}
-          </Box>
+          {galleryImages.map((item, index) => {
+            const isActive = activeIndex === index;
 
-          {/* SECOND ROW - MOVES LEFT */}
-          <Box
-            sx={{
-              display: "flex",
-              width: "200%",
-              flex: {
-                xs: "none",
-                md: 1,
-              },
-              minHeight: {
-                md: 0,
-              },
-              animation: "marqueeLeft 22s linear infinite",
-              willChange: "transform",
-            }}
-            className="marquee-track"
-          >
-            {[...secondRow, ...secondRow].map((item, index) => (
+            return (
               <Box
-                key={`${item.className}-${index}`}
+                key={item.title}
+                ref={(element) => {
+                  cardRefs.current[index] = element;
+                }}
                 sx={{
-                  display: "grid",
-                  gridTemplateColumns: "18.7fr 26.8fr 52.3fr",
-                  gap: {
-                    xs: "6px",
-                    md: "9px",
-                  },
-                  width: "50%",
+                  width: isActive ? "330px" : "291px",
                   flexShrink: 0,
-                  height: {
-                    xs: "204px",
-                    sm: "240px",
-                    md: "100%",
-                  },
-                  pr: {
-                    xs: "6px !important",
-                    md: "9px !important",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  scrollSnapAlign: "center",
+                  transition: "width 0.45s ease",
+                  "&:hover img": {
+                    transform: "scale(1.05)",
                   },
                 }}
               >
-                {secondRow.map((card) => (
-                  <GalleryCard key={card.className} item={card} />
-                ))}
+                {/* IMAGE CONTAINER */}
+                <Box
+                  sx={{
+                    width: "100%",
+                    height: isActive ? "429px" : "331px",
+                    position: "relative",
+                    overflow: "hidden",
+                    borderRadius: "44px",
+                    backgroundColor: "#E8E0D9",
+                    opacity: 1,
+                    transition: "height 0.45s ease",
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    sx={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                      borderRadius: "44px",
+                      transition: "transform 0.5s ease",
+                    }}
+                  />
+                </Box>
+
+
+                <Typography
+                  sx={{
+                    mt: {
+                      xs: "12px !important",
+                      md: "14px !important",
+                    },
+                    width: "100%",
+                    textAlign: "center",
+                    fontFamily: "'Cormorant Garamond', serif",
+                    fontSize: "20px",
+                    fontWeight: 400,
+                    fontStyle: "normal",
+                    lineHeight: "100%",
+                    letterSpacing: "0%",
+                    color: isActive ? "#650018" : "#292323",
+                    transition: "color 0.35s ease",
+                  }}
+                >
+                  {item.title}
+                </Typography>
               </Box>
-            ))}
-          </Box>
+            );
+          })}
         </Box>
       </Box>
 
-      {/* BOTTOM BUTTONS */}
+      {/* CONTACT BUTTONS */}
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           flexWrap: "wrap",
-          flexShrink: 0,
           gap: {
             xs: "10px",
-            md: "8px",
+            md: "10px",
           },
           mt: {
-            xs: "25px !important",
-            md: "48px !important",
+            xs: "30px !important",
+            md: "45px !important",
           },
           px: {
-            xs: "12px !important",
+            xs: "15px !important",
             md: "16px !important",
-          },
-          mb: {
-            xs: "25px !important",
-            md: "48px !important",
           },
         }}
       >
         <ContactButton
-          icon={<Phone size={12} />}
+          icon={<Phone size={15} />}
           label="Call Us Now"
         />
 
@@ -338,7 +324,7 @@ export default function MadeForEveryMoment() {
         />
 
         <ContactButton
-          icon={<WhatsAppIcon size={12} />}
+          icon={<WhatsAppIcon />}
           label="Whatsapp Us"
           whatsapp
         />
@@ -347,75 +333,7 @@ export default function MadeForEveryMoment() {
   );
 }
 
-function GalleryCard({ item }) {
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        height: "100%",
-        position: "relative",
-        overflow: "hidden",
-        borderRadius: {
-          xs: "0px",
-          md: "24px",
-        },
-        backgroundColor: "#ddd",
-      }}
-    >
-      <Box
-        component="img"
-        src={item.image}
-        alt={item.title || "Celebration moment"}
-        sx={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          display: "block",
-          borderRadius: {
-            xs: "0px",
-            md: "24px",
-          },
-        }}
-      />
-
-      {item.title && (
-        <>
-          <Box
-            sx={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.45) 100%)",
-            }}
-          />
-
-          <Typography
-            sx={{
-              position: "absolute",
-              bottom: {
-                xs: "8px",
-                md: "12px",
-              },
-              left: "0",
-              width: "100%",
-              textAlign: "center",
-              fontFamily: "Alga, serif",
-              fontSize: {
-                xs: "10px",
-                md: "20px",
-              },
-              fontWeight: 400,
-              color: "#FFFFFF",
-              zIndex: 1,
-            }}
-          >
-            {item.title}
-          </Typography>
-        </>
-      )}
-    </Box>
-  );
-}
+/* CONTACT BUTTON */
 
 function ContactButton({ icon, label, primary, whatsapp }) {
   return (
@@ -445,36 +363,33 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         width: {
           xs: "100%",
           sm: "220px",
-          md: "261px",
+          md: "195px",
         },
         minWidth: {
           xs: "0",
           sm: "220px",
-          md: "261px",
+          md: "195px",
         },
         maxWidth: {
           xs: "320px",
           sm: "220px",
-          md: "261px",
+          md: "195px",
         },
         height: {
-          xs: "50px",
-          md: "62px",
+          xs: "48px",
+          md: "50px",
         },
-        px: {
-          xs: "10px !important",
-          md: "14px !important",
-        },
+        px: "12px !important",
         borderRadius: "88px",
         border: primary
           ? "0.5px solid #650018"
           : "0.5px solid #D7D7D7",
         backgroundColor: primary ? "#650018" : "transparent",
         color: primary ? "#FFFFFF" : "#292323",
-        fontFamily: "Alga, serif",
+        fontFamily: "'Cormorant Garamond', serif",
         fontSize: {
-          xs: "13px",
-          md: "14px",
+          xs: "14px",
+          md: "15px",
         },
         fontWeight: 400,
         textTransform: "none",
@@ -488,8 +403,9 @@ function ContactButton({ icon, label, primary, whatsapp }) {
           alignItems: "center",
         },
 
-        "&:hover": {
-          backgroundColor: primary ? "#650018" : "#F0F0ED",
+        "&&:hover": {
+          backgroundColor: primary ? "#850022" : "#F0F0ED",
+          color: primary ? "#FFFFFF" : "#292323",
           boxShadow: "none",
         },
       }}
@@ -499,12 +415,13 @@ function ContactButton({ icon, label, primary, whatsapp }) {
   );
 }
 
+/* WHATSAPP ICON */
 
 function WhatsAppIcon() {
   return (
     <svg
-      width="40px"
-      height="40px"
+      width="18px"
+      height="18px"
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

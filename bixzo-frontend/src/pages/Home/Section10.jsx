@@ -56,7 +56,7 @@ export default function Section10() {
                     },
                 },
                 alignItems: "center",
-                backgroundImage: "url('/Frame 202.png')",
+                backgroundColor: "#FDF6F0",
                 backgroundSize: "cover",
                 backgroundPosition: "center center",
                 backgroundRepeat: "no-repeat",
@@ -93,20 +93,20 @@ export default function Section10() {
                 <Typography
                     component="h2"
                     sx={{
-                        fontFamily: "Alga, serif !important",
-                        fontWeight: "400 !important",
+                        fontFamily: "'Cormorant Garamond', serif !important",
+                        fontWeight: "500 !important",
                         fontStyle: "normal !important",
                         fontSize: {
                             xs: "34px !important",
                             sm: "52px !important",
-                            md: "74px !important",
+                            md: "64px !important",
                         },
                         lineHeight: "100% !important",
                         letterSpacing: "0% !important",
                         textAlign: "center !important",
                         color: "#550011 !important",
-                        textTransform: "uppercase",
-                        width: "100%",
+                        textTransform: "uppercase !important",
+                        width: "100% !important",
                     }}
                 >
                     FOLLOW THE UNBOXING.
@@ -114,26 +114,36 @@ export default function Section10() {
 
                 <Typography
                     sx={{
-                        fontFamily: "Delight, sans-serif !important",
+                        fontFamily: "'Source Serif 4', serif !important",
                         fontWeight: "300 !important",
                         fontStyle: "normal !important",
-                        fontSize: {
-                            xs: "14px !important",
-                            sm: "17px !important",
-                            md: "20px !important",
-                        },
-                        lineHeight: "120% !important",
+                        fontSize: "16px !important",
+                        lineHeight: "100% !important",
                         letterSpacing: "0% !important",
                         textAlign: "center !important",
-                        color: "#292323",
+                        color: "#292323 !important",
                         mt: {
                             xs: "12px !important",
                             md: "20px !important",
                         },
-                        width: "100%",
+                        width: "100% !important",
                     }}
                 >
-                    See what’s inside. Share the moment. Tag @BIXZO.
+                    See what’s inside. Share the moment.{" "}
+                    <Box
+                        component="span"
+                        sx={{
+                            fontFamily: "'Source Serif 4', serif !important",
+                            fontWeight: "800 !important",
+                            fontStyle: "normal !important",
+                            fontSize: "16px !important",
+                            lineHeight: "100% !important",
+                            letterSpacing: "0% !important",
+                            textAlign: "center !important",
+                        }}
+                    >
+                        Tag @BIXZO.
+                    </Box>
                 </Typography>
 
                 {/* BUTTONS */}

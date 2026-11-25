@@ -6,31 +6,37 @@ export default function Section8() {
         <Box
             sx={{
                 width: "100% !important",
-                height: {
-                    xs: "auto !important",
-                    md: "100vh !important",
-                },
-                minHeight: {
-                    xs: "auto !important",
-                    md: "100vh !important",
-                },
-                "@supports (height: 100svh)": {
-                    height: {
-                        xs: "auto !important",
-                        md: "100svh !important",
-                    },
-                    minHeight: {
-                        xs: "auto !important",
-                        md: "100svh !important",
-                    },
-                },
-                backgroundColor: "#F9F9F7 !important",
+                position: "relative !important",
                 boxSizing: "border-box !important",
-                overflow: "hidden",
-                display: "flex",
-                alignItems: "center",
+                overflow: "visible !important",
+                backgroundColor: "transparent !important",
+                pb: {
+                    xs: "60px !important",
+                    sm: "80px !important",
+                    md: "110px !important",
+                    lg: "130px !important",
+                },
             }}
         >
+            {/* Cream Background Layer (Stops higher so the image + outline drop cleanly below the #FDF6F0 background) */}
+            <Box
+                sx={{
+                    position: "absolute !important",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: {
+                        xs: "110px",
+                        sm: "140px",
+                        md: "160px",
+                        lg: "185px",
+                    },
+                    backgroundColor: "#FDF6F0 !important",
+                    zIndex: 0,
+                    pointerEvents: "none",
+                }}
+            />
+
             <Grid
                 container
                 columns={12}
@@ -38,6 +44,8 @@ export default function Section8() {
                 alignItems="center"
                 justifyContent="space-between"
                 sx={{
+                    position: "relative !important",
+                    zIndex: 1,
                     width: "100% !important",
                     px: {
                         xs: "20px !important",
@@ -45,20 +53,20 @@ export default function Section8() {
                         md: "4% !important",
                         lg: "5% !important",
                     },
-                    py: {
+                    pt: {
                         xs: "45px !important",
                         sm: "55px !important",
-                        md: "12px !important",
+                        md: "40px !important",
                     },
+                    pb: "0px !important",
                     boxSizing: "border-box !important",
                     flexWrap: {
                         xs: "wrap",
                         md: "nowrap",
                     },
-                    mt:"-10px !important"
                 }}
             >
-                {/* Left Image Section */}
+                {/* Left Image Section (Drops down past the bottom edge of the cream background) */}
                 <Grid
                     size={{ xs: 12, md: 5 }}
                     sx={{
@@ -95,6 +103,12 @@ export default function Section8() {
                             md: "24px !important",
                             lg: "28px !important",
                         },
+                        transform: {
+                            xs: "translateY(40px)",
+                            sm: "translateY(55px)",
+                            md: "translateY(75px)",
+                            lg: "translateY(90px)",
+                        },
                     }}
                 >
                     {/* Background Border */}
@@ -129,6 +143,7 @@ export default function Section8() {
                             boxSizing: "border-box !important",
                             zIndex: "0 !important",
                             pointerEvents: "none !important",
+                            borderRadius: "24px !important",
                         }}
                     />
 
@@ -144,13 +159,13 @@ export default function Section8() {
                             height: "100% !important",
                             objectFit: "cover !important",
                             objectPosition: "center !important",
-                            borderRadius: "6px !important",
+                            borderRadius: "24px",
                             display: "block !important",
                         }}
                     />
                 </Grid>
 
-                {/* Right Content Section */}
+                {/* Right Content Section (Stays centered inside the #FDF6F0 background area) */}
                 <Grid
                     size={{ xs: 12, md: 7 }}
                     sx={{
@@ -169,27 +184,31 @@ export default function Section8() {
                         },
                         width: "100% !important",
                         mt: {
-                            xs: "10px !important",
-                            sm: "15px !important",
-                            md: "0 !important",
+                            xs: "55px !important",
+                            sm: "70px !important",
+                            md: "-90px !important",
+                            lg: "-110px !important",
+                        },
+                        pb: {
+                            xs: "35px !important",
+                            md: "0px !important",
                         },
                     }}
                 >
-                    {/* Heading */}
                     <Typography
                         component="h2"
                         sx={{
-                            fontFamily: "Alga, serif !important",
+                            fontFamily: "'Cormorant Garamond', serif !important",
                             fontSize: {
                                 xs: "42px !important",
-                                sm: "60px !important",
-                                md: "96px !important",
-                                lg: "96px !important",
-                                xl: "90px !important",
+                                sm: "48px !important",
+                                md: "64px !important",
+                                lg: "64px !important",
+                                xl: "64px !important",
                             },
-                            fontWeight: "400 !important",
+                            fontWeight: "500 !important",
                             fontStyle: "normal !important",
-                            lineHeight: "105% !important",
+                            lineHeight: "100% !important",
                             letterSpacing: "0% !important",
                             color: "#550011 !important",
                             textTransform: "uppercase !important",
@@ -205,19 +224,18 @@ export default function Section8() {
                         A CROWD?
                     </Typography>
 
-                    {/* Description */}
                     <Typography
                         sx={{
-                            fontFamily: "Montserrat, sans-serif !important",
+                            fontFamily: "'Source Serif 4', serif !important",
                             fontSize: {
                                 xs: "13px !important",
                                 sm: "15px !important",
-                                md: "15px !important",
+                                md: "16px !important",
                                 lg: "16px !important",
                             },
                             fontWeight: "300 !important",
                             fontStyle: "normal !important",
-                            lineHeight: "145% !important",
+                            lineHeight: "130% !important",
                             letterSpacing: "0% !important",
                             color: "#000000 !important",
                             maxWidth: {
@@ -247,7 +265,6 @@ export default function Section8() {
                         delicious.
                     </Typography>
 
-                    {/* Buttons Container - Right-aligned on Laptop / MacBook / PC */}
                     <Box
                         sx={{
                             display: "flex !important",
@@ -267,7 +284,7 @@ export default function Section8() {
                         {/* Enquire Button */}
                         <Button
                             variant="contained"
-                            startIcon={<ArrowLeft size={18} />}
+                            startIcon={<ArrowLeft size={18} color="#550011" />}
                             sx={{
                                 width: {
                                     xs: "100% !important",
@@ -307,12 +324,25 @@ export default function Section8() {
                                     xs: "0 !important",
                                     md: "auto !important",
                                 },
+                                transition: "all 0.3s ease-in-out !important",
+
                                 "&:hover": {
                                     backgroundColor: "#6D0016 !important",
-                                    boxShadow: "none !important",
+                                    boxShadow: "0 6px 18px rgba(85, 0, 17, 0.25) !important",
+                                    transform: "translateY(-3px) !important",
                                 },
+
                                 "& .MuiButton-startIcon": {
+                                    width: "32px !important",
+                                    height: "32px !important",
+                                    minWidth: "32px !important",
+                                    borderRadius: "50% !important",
+                                    backgroundColor: "#FBEFDF !important",
+                                    display: "flex !important",
+                                    alignItems: "center !important",
+                                    justifyContent: "center !important",
                                     margin: "0 !important",
+                                    flexShrink: "0 !important",
                                 },
                             }}
                         >
@@ -361,10 +391,12 @@ export default function Section8() {
                                     md: "auto !important",
                                 },
                                 backgroundColor: "transparent !important",
+                                transition: "all 0.3s ease-in-out !important",
                                 "&:hover": {
                                     border: "0.5px solid #550011 !important",
-                                    backgroundColor:
-                                        "rgba(85, 0, 17, 0.05) !important",
+                                    backgroundColor: "rgba(85, 0, 17, 0.08) !important",
+                                    boxShadow: "0 6px 18px rgba(85, 0, 17, 0.12) !important",
+                                    transform: "translateY(-3px) !important",
                                 },
                                 "& .MuiButton-startIcon": {
                                     margin: "0 !important",

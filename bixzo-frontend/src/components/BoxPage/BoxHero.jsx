@@ -25,11 +25,11 @@ export default function BoxHero({
         },
         position: "relative",
         overflow: "hidden",
-        backgroundImage: "url('/boxhero.jpg')",
+        // backgroundImage: "url('/boxhero.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        backgroundColor: "#350006",
+        backgroundColor: "#4F1524",
         color: "#FFFFFF",
       }}
     >

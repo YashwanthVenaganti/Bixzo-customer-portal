@@ -18,7 +18,7 @@ export default function HomePage() {
       sx={{
         width: "100%",
         minHeight: "100vh",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "#FDF6F0",
       }}
     >
       <CitySelectorModal />

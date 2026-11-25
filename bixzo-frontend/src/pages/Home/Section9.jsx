@@ -42,11 +42,9 @@ export default function Section9() {
         display: "flex",
         alignItems: "center",
 
-        backgroundColor: "#FFFF",
-        backgroundImage: "url('/section9-bg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center center",
-        backgroundRepeat: "no-repeat",
+        background: "#FFFFFF !important",
+        backgroundColor: "#FFFF !important",
+        backgroundImage: "none !important",
         WebkitBackgroundSize: "cover",
         WebkitBackgroundPosition: "center center",
 
@@ -96,21 +94,21 @@ export default function Section9() {
           <Typography
             component="h2"
             sx={{
-              fontFamily: "Alga, serif !important",
+              fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
                 xs: "34px !important",
                 sm: "48px !important",
                 md: "56px !important",
                 lg: "64px !important",
               },
-              fontWeight: "400 !important",
+              fontWeight: "500 !important",
               fontStyle: "normal !important",
-              lineHeight: "105% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
               textAlign: "center !important",
               textTransform: "uppercase !important",
               color: "#550011 !important",
-              width: "100%",
+              width: "100% !important",
             }}
           >
             BOXES PEOPLE TALK ABOUT.
@@ -118,16 +116,16 @@ export default function Section9() {
 
           <Typography
             sx={{
-              fontFamily: "Montserrat, sans-serif !important",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
-                xs: "13px !important",
-                sm: "16px !important",
-                md: "18px !important",
+                xs: "16px !important",
+                sm: "18px !important",
+                md: "20px !important",
                 lg: "20px !important",
               },
               fontWeight: "300 !important",
               fontStyle: "normal !important",
-              lineHeight: "135% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
               color: "#292323 !important",
               textAlign: "center !important",
@@ -149,10 +147,10 @@ export default function Section9() {
         <Grid
           container
           spacing={{
-            xs: 2.5,
-            sm: 3,
-            md: 1,
-            lg: 1,
+            xs: 1.5,
+            sm: 2,
+            md: 0,
+            lg: 0,
           }}
           alignItems="stretch"
           justifyContent="center"
@@ -164,13 +162,22 @@ export default function Section9() {
             },
             py: {
               xs: "0px !important",
-              md: "28px !important",
-              lg: "36px !important",
+              md: "18px !important",
+              lg: "24px !important",
             },
             px: {
               xs: "0px !important",
-              sm: "12px !important",
+              sm: "6px !important",
               md: "0px !important",
+            },
+            columnGap: {
+              xs: "0px !important",
+              md: "0px !important",
+              lg: "0px !important",
+            },
+            rowGap: {
+              xs: "8px !important",
+              sm: "6px !important",
             },
             boxSizing: "border-box",
           }}
@@ -226,7 +233,7 @@ export default function Section9() {
                     xs: "22px !important",
                     sm: "26px !important",
                     md: "22px !important",
-                    lg: "26px !important",
+                    lg: "24px !important",
                   },
                   display: "flex",
                   flexDirection: "column",
@@ -288,24 +295,24 @@ export default function Section9() {
                     “
                   </Typography>
 
-                  {/* Quote */}
+
                   <Typography
                     sx={{
-                      fontFamily: "Alga, serif !important",
+                      fontFamily: "'Cormorant Garamond', serif !important",
                       fontSize: {
                         xs: "19px !important",
                         sm: "21px !important",
-                        md: "20px !important",
+                        md: "22px !important",
                         lg: "24px !important",
                       },
                       fontWeight: "400 !important",
                       fontStyle: "normal !important",
-                      lineHeight: "120% !important",
+                      lineHeight: "100% !important",
                       letterSpacing: "0% !important",
                       color:
                         item.variant === "dark"
-                          ? "#FFFFFF"
-                          : "#550011",
+                          ? "#FFFFFF !important"
+                          : "#550011 !important",
                     }}
                   >
                     “ {item.quote} ”
@@ -313,7 +320,7 @@ export default function Section9() {
                 </Box>
 
                 <Box sx={{ width: "100%" }}>
-                  {/* Divider */}
+
                   <Box
                     sx={{
                       width: "100%",
@@ -336,48 +343,48 @@ export default function Section9() {
                     }}
                   />
 
-                  {/* Name */}
+
                   <Typography
                     sx={{
-                      fontFamily: "Alga, serif !important",
+                      fontFamily: "'Cormorant Garamond', serif !important",
                       fontSize: {
                         xs: "20px !important",
                         sm: "22px !important",
-                        md: "21px !important",
+                        md: "22px !important",
                         lg: "24px !important",
                       },
-                      fontWeight: "400 !important",
+                      fontWeight: "300 !important",
                       fontStyle: "normal !important",
-                      lineHeight: "110% !important",
+                      lineHeight: "100% !important",
                       letterSpacing: "0% !important",
                       color:
                         item.variant === "dark"
-                          ? "#FFFFFF"
-                          : "#550011",
+                          ? "#FFFFFF !important"
+                          : "#550011 !important",
                       mb: "6px !important",
                     }}
                   >
                     {item.name}
                   </Typography>
 
-                  {/* Role */}
+
                   <Typography
                     sx={{
-                      fontFamily: "Montserrat, sans-serif !important",
+                      fontFamily: "'Source Serif 4', serif !important",
                       fontSize: {
                         xs: "12px !important",
                         sm: "14px !important",
-                        md: "13.5px !important",
+                        md: "14px !important",
                         lg: "16px !important",
                       },
-                      fontWeight: "400 !important",
+                      fontWeight: "300 !important",
                       fontStyle: "normal !important",
-                      lineHeight: "130% !important",
+                      lineHeight: "100% !important",
                       letterSpacing: "0% !important",
                       color:
                         item.variant === "dark"
-                          ? "#FFFFFF"
-                          : "#550011",
+                          ? "#FFFFFF !important"
+                          : "#550011 !important",
                     }}
                   >
                     {item.role}

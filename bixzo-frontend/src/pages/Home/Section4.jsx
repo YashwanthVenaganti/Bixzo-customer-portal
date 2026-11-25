@@ -24,7 +24,7 @@ export default function Section4() {
                 width: "100%",
                 flex: 1,
                 ...viewportHeight,
-                backgroundImage: "url('/section4.svg')",
+                backgroundColor: "#4F1524",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -43,7 +43,7 @@ export default function Section4() {
                     alignItems: "stretch",
                 }}
             >
-                {/* GRID 1 - LEFT CONTENT */}
+
                 <Grid
                     size={{ xs: 12, md: 6 }}
                     sx={{
@@ -56,8 +56,6 @@ export default function Section4() {
                         sx={{
                             width: "100%",
                             flex: 1,
-
-
                             px: {
                                 xs: "20px",
                                 sm: "30px",
@@ -71,6 +69,28 @@ export default function Section4() {
                             display: "flex",
                             flexDirection: "column",
                             justifyContent: "space-between",
+
+                            // Ellipse positioning
+                            position: "relative",
+                            overflow: "hidden",
+
+                            "&::before": {
+                                content: '""',
+                                position: "absolute",
+                                width: "152px",
+                                height: "212px",
+                                border: "1px solid rgba(255,255,255,0.13)",
+                                borderRadius: "50%",
+                                top: "-106px",
+                                right: "-76px",
+                                pointerEvents: "none",
+                                zIndex: 0,
+                            },
+
+                            "& > *": {
+                                position: "relative",
+                                zIndex: 1,
+                            },
                         }}
                     >
                         {/* TOP CONTENT */}
@@ -81,12 +101,13 @@ export default function Section4() {
                                     sm: "10px",
                                     md: "20px !important",
                                 },
+                                mt: "40px !important"
                             }}
                         >
                             <Typography
                                 sx={{
                                     fontFamily: "Montserrat, sans-serif",
-                                    fontWeight: 300,
+                                    fontWeight: 400,
                                     fontStyle: "normal",
                                     fontSize: {
                                         xs: "10px",
@@ -113,15 +134,17 @@ export default function Section4() {
 
                             <Typography
                                 sx={{
-                                    fontFamily: "Alga, serif",
-                                    fontWeight: 400,
+                                    fontFamily: "'Cormorant Garamond', serif",
+                                    fontWeight: 500,
                                     fontStyle: "normal",
                                     fontSize: {
                                         xs: "clamp(38px, 10vw, 48px)",
                                         sm: "clamp(52px, 7vw, 72px)",
-                                        md: "clamp(64px, 6.5vw, 96px)",
+                                        md: "64px",
                                     },
-                                    lineHeight: 1,
+                                    lineHeight: "100%",
+                                    letterSpacing: "0%",
+                                    textTransform: "uppercase",
                                     color: "#FFFFFF",
                                     mt: {
                                         xs: "18px !important",
@@ -138,7 +161,7 @@ export default function Section4() {
 
                             <Typography
                                 sx={{
-                                    fontFamily: "Montserrat, sans-serif",
+                                    fontFamily: "'Source Serif 4', serif",
                                     fontWeight: 300,
                                     fontStyle: "normal",
                                     fontSize: {
@@ -146,21 +169,17 @@ export default function Section4() {
                                         sm: "14px",
                                         md: "16px",
                                     },
-                                    lineHeight: {
-                                        xs: "150%",
-                                        sm: "145%",
-                                        md: "130%",
-                                    },
+                                    lineHeight: "140%",
                                     letterSpacing: "0%",
                                     mt: {
                                         xs: "16px !important",
                                         sm: "14px !important",
-                                        md: "8px !important",
+                                        md: "28px !important",
                                     },
                                     maxWidth: {
                                         xs: "100%",
-                                        sm: "420px",
-                                        md: "390px",
+                                        sm: "600px",
+
                                     },
                                     color: "#FFFFFF",
                                 }}
@@ -175,49 +194,61 @@ export default function Section4() {
                                     <ArrowForwardIcon
                                         sx={{
                                             fontSize: {
-                                                xs: "16px",
-                                                md: "18px",
+                                                xs: "16px !important",
+                                                md: "18px !important",
                                             },
+                                            color: "#4F1524 !important",
+                                            margin: "0 !important",
                                         }}
                                     />
                                 }
                                 sx={{
                                     mt: {
                                         xs: "22px !important",
-                                        md: "17px !important",
+                                        md: "50px !important",
                                     },
                                     width: {
-                                        xs: "200px",
-                                        sm: "220px",
-                                        md: "246px",
+                                        xs: "200px !important",
+                                        sm: "220px !important",
+                                        md: "246px !important",
                                     },
                                     height: {
-                                        xs: "46px",
-                                        sm: "50px",
-                                        md: "54px",
+                                        xs: "46px !important",
+                                        sm: "50px !important",
+                                        md: "54px !important",
                                     },
-                                    border: "0.5px solid #A58B83",
-                                    borderRadius: 0,
-                                    color: "#FFFFFF",
-                                    fontFamily: "Alga, serif",
-                                    fontWeight: 400,
-                                    fontStyle: "normal",
-                                    fontSize: {
-                                        xs: "16px",
-                                        sm: "18px",
-                                        md: "20px",
+                                    border: "0.5px solid #FFFFFF !important",
+                                    borderRadius: "44px !important",
+                                    backgroundColor: "#FDF6F0 !important",
+                                    color: "#4F1524 !important",
+                                    fontFamily: "'Cormorant Garamond', serif !important",
+                                    fontWeight: "400 !important",
+                                    fontStyle: "normal !important",
+                                    fontSize: "20px !important",
+                                    lineHeight: "100% !important",
+                                    letterSpacing: "0% !important",
+                                    textTransform: "none !important",
+                                    justifyContent: "space-between !important",
+                                    textAlign: "center !important",
+                                    px: "18px !important",
+                                    whiteSpace: "nowrap !important",
+                                    transition: "all 0.3s ease !important",
+
+                                    "& .MuiButton-endIcon": {
+                                        margin: "0 !important",
+                                        marginLeft: "auto !important",
+                                        display: "flex !important",
+                                        alignItems: "center !important",
                                     },
-                                    lineHeight: "100%",
-                                    letterSpacing: "0%",
-                                    textTransform: "none",
-                                    justifyContent: "center",
-                                    textAlign: "center",
-                                    px: "16px",
-                                    whiteSpace: "nowrap",
+
                                     "&:hover": {
-                                        backgroundColor:
-                                            "rgba(255,255,255,0.1)",
-                                        borderColor: "#FFFFFF",
+                                        backgroundColor: "#4F1524 !important",
+                                        border: "0.5px solid #FFFFFF !important",
+                                        color: "#FFFFFF !important",
+
+                                        "& .MuiButton-endIcon svg": {
+                                            color: "#FFFFFF !important",
+                                        },
                                     },
                                 }}
                             >
@@ -241,7 +272,7 @@ export default function Section4() {
                                 },
                                 mt: {
                                     xs: "36px !important",
-                                    md: 0,
+                                    md: "50px !important",
                                 },
                                 mb: {
                                     xs: 0,
@@ -275,19 +306,20 @@ export default function Section4() {
                         >
                             {steps.map((step, index) => (
                                 <Box key={step} sx={{ minWidth: 0 }}>
-                                    {/* STEP HEADING */}
+
                                     <Typography
                                         sx={{
-                                            fontFamily: "Alga, serif",
-                                            fontWeight: 400,
+                                            fontFamily: "'Source Serif 4', serif",
+                                            fontWeight: 300,
                                             fontStyle: "normal",
                                             fontSize: {
                                                 xs: "16px",
-                                                sm: "16px",
+                                                sm: "18px",
                                                 md: "20px",
                                             },
                                             lineHeight: "100%",
                                             letterSpacing: "0%",
+                                            textTransform: "uppercase",
                                             color: "#FFFFFF",
                                             mb: {
                                                 xs: "12px !important",
@@ -299,7 +331,7 @@ export default function Section4() {
                                         Step 0{index + 1}
                                     </Typography>
 
-                                    {/* STEP BOX */}
+
                                     <Box
                                         sx={{
                                             width: {
@@ -323,10 +355,12 @@ export default function Section4() {
                                             alignItems: "flex-start",
                                             justifyContent: "space-between",
                                             backgroundColor:
-                                                index === 1 || index === 3 ? "#550011" : "transparent",
+                                                index === 1 || index === 3
+                                                    ? "#550011"
+                                                    : "transparent",
                                         }}
                                     >
-                                        {/* CHECK ICON */}
+
                                         <Typography
                                             sx={{
                                                 fontFamily: "Montserrat, sans-serif",
@@ -338,24 +372,24 @@ export default function Section4() {
                                                 lineHeight: 1,
                                                 color: "#FFFFFF",
                                                 textAlign: "left",
-                                                mt:"10px !important"
+                                                mt: "10px !important",
                                             }}
                                         >
                                             ✓
                                         </Typography>
 
-                                        {/* STEP DESCRIPTION */}
+
                                         <Typography
                                             sx={{
-                                                fontFamily: "Montserrat, sans-serif",
+                                                fontFamily: "'Source Serif 4', serif",
                                                 fontWeight: 300,
                                                 fontStyle: "normal",
                                                 fontSize: {
-                                                    xs: "12px",
-                                                    sm: "13px",
-                                                    md: "14px",
+                                                    xs: "14px",
+                                                    sm: "15px",
+                                                    md: "16px",
                                                 },
-                                                lineHeight: "115%",
+                                                lineHeight: "100%",
                                                 letterSpacing: "0%",
                                                 color: "#FFFFFF",
                                                 textAlign: "left",
@@ -371,7 +405,7 @@ export default function Section4() {
                     </Box>
                 </Grid>
 
-                {/* GRID 2 - IMAGE */}
+
                 <Grid
                     size={{ xs: 12, md: 6 }}
                     sx={{

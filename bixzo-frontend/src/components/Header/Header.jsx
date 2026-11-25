@@ -253,9 +253,9 @@ export default function Header() {
               },
 
               "&:hover .city-dropdown-image, &.Mui-selected .city-dropdown-image":
-                {
-                  filter: "brightness(0) invert(1)",
-                },
+              {
+                filter: "brightness(0) invert(1)",
+              },
             }}
           >
             <Box
@@ -295,8 +295,8 @@ export default function Header() {
         position="fixed"
         elevation={isScrolled ? 4 : 0}
         sx={{
-          backgroundColor: "#350006",
-          backgroundImage: "url('/header.jpg')",
+          backgroundColor: "#5C1628",
+
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -320,10 +320,10 @@ export default function Header() {
           sx={{
             minHeight: isScrolled
               ? {
-                  xs: "62px !important",
-                  sm: "66px !important",
-                  md: "70px !important",
-                }
+                xs: "62px !important",
+                sm: "66px !important",
+                md: "70px !important",
+              }
               : "100px !important",
             height: isScrolled
               ? { xs: "62px", sm: "66px", md: "70px" }
@@ -389,6 +389,7 @@ export default function Header() {
           </Box>
 
           {/* Desktop City Selector (Hover Dropdown) */}
+
           <Box
             onMouseEnter={handleDesktopCityEnter}
             onMouseLeave={handleDesktopCityLeave}
@@ -411,6 +412,7 @@ export default function Header() {
                 maxWidth: `${CITY_SELECTOR_WIDTH} !important`,
                 height: isScrolled ? "38px" : "44px",
                 color: "#FFFFFF",
+                backgroundColor: "transparent !important",
                 textTransform: "none",
                 fontFamily: "Alga, serif",
                 fontWeight: 400,
@@ -424,7 +426,7 @@ export default function Header() {
                 transition: "height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
 
                 "&:hover": {
-                  backgroundColor: "rgba(255,255,255,0.08)",
+                  backgroundColor: "transparent !important",
                 },
               }}
             >
@@ -462,7 +464,7 @@ export default function Header() {
                   color: "#FFFFFF",
                   fontSize: "24px",
                   flexShrink: 0,
-                  marginLeft: "80px !important",
+                  marginLeft: "70px !important",
                   transform: cityHoverOpen
                     ? "rotate(180deg)"
                     : "rotate(0deg)",
@@ -471,7 +473,6 @@ export default function Header() {
               />
             </Button>
 
-            {/* Hover Dropdown Panel for City */}
             {cityHoverOpen && (
               <Box
                 sx={{
@@ -480,6 +481,7 @@ export default function Header() {
                   left: 0,
                   pt: "8px",
                   zIndex: 1300,
+                  width: CITY_SELECTOR_WIDTH,
                 }}
               >
                 <Paper
@@ -489,7 +491,7 @@ export default function Header() {
                     minWidth: CITY_SELECTOR_WIDTH,
                     maxWidth: CITY_SELECTOR_WIDTH,
                     boxSizing: "border-box",
-                    backgroundColor: "#FFFFFF",
+                    backgroundColor: "#FFFFFF !important",
                     borderRadius: "6px",
                     boxShadow: "0px 4px 15px rgba(0,0,0,0.18)",
                     overflow: "hidden",
@@ -512,22 +514,28 @@ export default function Header() {
                             minHeight: "48px",
                             px: "16px !important",
                             py: "10px !important",
-                            color: "#000000",
-                            backgroundColor: "#FFFFFF",
+                            color: "#000000 !important",
+                            backgroundColor: "#FFFFFF !important",
                             fontFamily: "Alga, serif",
                             fontSize: "18px",
                             fontWeight: 400,
                             whiteSpace: "nowrap",
+                            cursor: "pointer",
 
-                            "&.Mui-selected, &.Mui-selected:hover, &:hover": {
-                              backgroundColor: "#5A0111",
-                              color: "#FFFFFF",
+                            "&:hover": {
+                              backgroundColor: "#FFFFFF !important",
+                              color: "#000000 !important",
                             },
 
-                            "&:hover .city-dropdown-image, &.Mui-selected .city-dropdown-image":
-                              {
-                                filter: "brightness(0) invert(1)",
-                              },
+                            "&.Mui-selected": {
+                              backgroundColor: "#FFFFFF !important",
+                              color: "#000000 !important",
+                            },
+
+                            "&.Mui-selected:hover": {
+                              backgroundColor: "#FFFFFF !important",
+                              color: "#000000 !important",
+                            },
                           }}
                         >
                           <Box
@@ -563,6 +571,7 @@ export default function Header() {
               </Box>
             )}
           </Box>
+
 
           {/* Desktop Navigation */}
           <Box
@@ -745,7 +754,6 @@ export default function Header() {
             ))}
           </Box>
 
-          {/* Desktop Actions */}
           <Box
             onMouseEnter={closeAllDesktopDropdowns}
             sx={{
@@ -789,15 +797,15 @@ export default function Header() {
                 width: "111px",
                 height: isScrolled ? "36px" : "40px",
                 minWidth: "111px",
-                padding: 0,
-                color: "#F5E6D0",
-                backgroundColor: "#550313",
+                padding: "0 !important",
+                color: "#000000 !important",
+                backgroundColor: "#FDF6F0",
                 borderRadius: "44px",
-                fontFamily: "Alga, serif",
+                fontFamily: "Cormorant Garamond, serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "20px",
-                lineHeight: 1,
+                lineHeight: "100%",
                 letterSpacing: "0%",
                 textTransform: "none",
                 whiteSpace: "nowrap",
@@ -805,11 +813,27 @@ export default function Header() {
                   "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
 
                 "&:hover": {
-                  backgroundColor: "#751024",
+                  backgroundColor: "#FDF6F0",
+                  color: "#000000 !important",
+                },
+
+                "& .MuiButton-startIcon, & .MuiButton-endIcon": {
+                  color: "#000000 !important",
                 },
               }}
             >
-              Login
+              <Box
+                component="span"
+                sx={{
+                  color: "#000000 !important",
+                  fontFamily: "Cormorant Garamond, serif",
+                  fontWeight: 400,
+                  fontSize: "20px",
+                  lineHeight: "100%",
+                }}
+              >
+                Login
+              </Box>
             </Button>
 
             <Button
@@ -820,16 +844,16 @@ export default function Header() {
                 width: "111px",
                 height: isScrolled ? "36px" : "40px",
                 minWidth: "111px",
-                padding: 0,
-                color: "#F5E6D0",
+                padding: "0 !important",
+                color: "#FFFFFF !important",
                 backgroundColor: "transparent",
-                border: "0.5px solid #FFAF34",
+                border: "0.5px solid #FFFFFF",
                 borderRadius: "44px",
-                fontFamily: "Alga, serif",
+                fontFamily: "Cormorant Garamond, serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "20px",
-                lineHeight: 1,
+                lineHeight: "100%",
                 letterSpacing: "0%",
                 textTransform: "none",
                 whiteSpace: "nowrap",
@@ -837,8 +861,9 @@ export default function Header() {
                   "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease",
 
                 "&:hover": {
-                  border: "0.5px solid #FFAF34",
-                  backgroundColor: "rgba(255,175,52,0.08)",
+                  color: "#FFFFFF !important",
+                  backgroundColor: "transparent",
+                  border: "0.5px solid #FFFFFF",
                 },
               }}
             >
@@ -846,7 +871,7 @@ export default function Header() {
             </Button>
           </Box>
 
-          {/* Mobile Menu Button */}
+
           <IconButton
             onClick={toggleDrawer}
             aria-label="Open navigation menu"
