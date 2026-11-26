@@ -411,6 +411,19 @@ export default function HealthyPage() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   IconComponent={KeyboardArrowDownIcon}
+                  renderValue={(selected) => (
+                    <Box
+                      sx={{
+                        width: "100%",
+                        textAlign: "center",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {selected === "low" ? "Low to High" : "High to Low"}
+                    </Box>
+                  )}
                   sx={{
                     width: {
                       xs: "112px",
@@ -457,7 +470,10 @@ export default function HealthyPage() {
                       alignItems: "center !important",
                       justifyContent: "center !important",
                       textAlign: "center !important",
-                      padding: "0px 30px !important",
+                      paddingLeft: "26px !important",
+                      paddingRight: "26px !important",
+                      paddingTop: "0px !important",
+                      paddingBottom: "0px !important",
                       width: "100% !important",
                       boxSizing: "border-box !important",
                     },
@@ -470,20 +486,64 @@ export default function HealthyPage() {
                     },
                   }}
                   MenuProps={{
+                    anchorOrigin: {
+                      vertical: "bottom",
+                      horizontal: "center",
+                    },
+                    transformOrigin: {
+                      vertical: "top",
+                      horizontal: "center",
+                    },
                     PaperProps: {
                       sx: {
+                        mt: "6px",
                         borderRadius: "16px",
-                        fontFamily: "'Cormorant Garamond', serif",
+                        minWidth: {
+                          xs: "112px",
+                          sm: "120px",
+                          md: "140px",
+                        },
+                        "& .MuiList-root": {
+                          padding: "4px !important",
+                        },
                         "& .MuiMenuItem-root": {
+                          display: "flex !important",
+                          alignItems: "center !important",
                           justifyContent: "center !important",
                           textAlign: "center !important",
+                          width: "100% !important",
+                          px: "12px !important",
+                          py: "8px !important",
+                          borderRadius: "12px",
+                          fontFamily: "'Cormorant Garamond', serif !important",
+                          fontSize: {
+                            xs: "13px",
+                            sm: "15px",
+                            md: "16px",
+                          },
                         },
                       },
                     },
                   }}
                 >
-                  <MenuItem value="low">Low to High</MenuItem>
-                  <MenuItem value="high">High to Low</MenuItem>
+                  <MenuItem
+                    value="low"
+                    sx={{
+                      justifyContent: "center !important",
+                      textAlign: "center !important",
+                    }}
+                  >
+                    Low to High
+                  </MenuItem>
+                  <MenuItem
+                    value="high"
+                    sx={{
+                      justifyContent: "center !important",
+                      textAlign: "center !important",
+                    }}
+                  >
+                    High to Low
+                  </MenuItem>
                 </Select>
               </FormControl>
             </Box>

@@ -19,7 +19,7 @@ const COLORS = {
   maroon: '#4F1524',
   maroonText: '#7A1626',
   pillBorder: '#E6B3B8',
-  plusBg: '#F3F3EF',
+  plusBg: '#FDF6F0',
   exploreBg: '#F9F9F7',
   exploreBorder: '#D9D6D0',
 };
@@ -434,6 +434,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                 pointerEvents: active ? 'auto' : 'none',
               }}
             >
+
               <Button
                 onClick={onAdd}
                 disableElevation
@@ -451,7 +452,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                     xs: '36px !important',
                     md: '48px !important',
                   },
-                  bgcolor: '#fff',
+                  bgcolor: '#FDF6F0 !important',
                   color: '#1E1E1E',
                   textTransform: 'none',
                   borderRadius: '44px !important',
@@ -472,12 +473,13 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                     },
                   },
                   '&:hover': {
-                    bgcolor: '#FDF6F0',
+                    bgcolor: '#FDF6F0 !important',
                   },
                 }}
               >
                 Add To Cart
               </Button>
+
             </motion.div>
 
             {/* Default plus button */}
@@ -552,9 +554,8 @@ export default function Section3() {
           width: 'max-content',
           flexWrap: 'nowrap',
           willChange: 'transform',
-          animation: `${
-            direction === 'right' ? moveRight : moveLeft
-          } ${duration} linear infinite`,
+          animation: `${direction === 'right' ? moveRight : moveLeft
+            } ${duration} linear infinite`,
 
           '@media (prefers-reduced-motion: reduce)': {
             animation: 'none',
@@ -679,63 +680,57 @@ export default function Section3() {
                     whileTap={{ scale: 0.96 }}
                     transition={{ duration: 0.2 }}
                   >
+
                     <Button
                       onClick={() => setTab(t)}
                       disableElevation
                       disableRipple
                       sx={{
-                        flex: '0 0 auto',
+                        flex: "0 0 auto",
                         minWidth: {
-                          xs: '72px !important',
-                          sm: '100px !important',
-                          md: '132px !important',
+                          xs: "72px !important",
+                          sm: "100px !important",
+                          md: "132px !important",
                         },
                         width: {
-                          xs: '72px !important',
-                          sm: '100px !important',
-                          md: '132px !important',
+                          xs: "72px !important",
+                          sm: "100px !important",
+                          md: "132px !important",
                         },
                         height: {
-                          xs: '30px !important',
-                          md: '35px !important',
+                          xs: "30px !important",
+                          md: "35px !important",
                         },
                         minHeight: {
-                          xs: '30px !important',
-                          md: '35px !important',
+                          xs: "30px !important",
+                          md: "35px !important",
                         },
-                        p: '0 !important',
-                        borderRadius: '44px !important',
-                        border: `1px solid ${
-                          selected
-                            ? COLORS.maroon
-                            : COLORS.pillBorder
-                        }`,
-                        bgcolor: selected
-                          ? COLORS.maroon
-                          : 'transparent',
-                        color: selected
-                          ? '#FFFFFF'
-                          : COLORS.maroonText,
-                        fontFamily: 'Alga, serif',
+                        p: "0 !important",
+                        borderRadius: "44px !important",
+                        border: "0.5px solid #4F1524 !important",
+                        bgcolor: selected ? COLORS.maroon : "transparent",
+                        color: selected ? "#FFFFFF" : COLORS.maroonText,
+                        fontFamily: "Alga, serif",
                         fontSize: {
-                          xs: '11px',
-                          md: '14px',
+                          xs: "11px",
+                          md: "14px",
                         },
                         fontWeight: 400,
-                        lineHeight: '100%',
-                        textTransform: 'none',
-                        whiteSpace: 'nowrap',
+                        lineHeight: "100%",
+                        textTransform: "none",
+                        whiteSpace: "nowrap",
                         transition:
-                          'background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease',
-                        '&:hover': {
+                          "background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease",
+                        "&:hover": {
                           bgcolor: selected
                             ? COLORS.maroon
-                            : 'rgba(92,0,19,0.04)',
+                            : "rgba(92,0,19,0.04)",
                         },
                       }}
                     >
                       {t}
                     </Button>
+
                   </motion.div>
                 );
               })}

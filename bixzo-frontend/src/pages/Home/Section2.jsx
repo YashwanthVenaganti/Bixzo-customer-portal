@@ -126,9 +126,9 @@ function CollectionCard({ item }) {
                     },
 
                     "&:hover .collection-card-inner, &:focus-within .collection-card-inner":
-                        {
-                            transform: "rotateY(180deg)",
-                        },
+                    {
+                        transform: "rotateY(180deg)",
+                    },
                 }}
             >
                 <Box
@@ -144,6 +144,7 @@ function CollectionCard({ item }) {
                     }}
                 >
                     {/* FRONT SIDE */}
+
                     <Box
                         sx={{
                             position: "absolute",
@@ -225,15 +226,13 @@ function CollectionCard({ item }) {
                                 display: "flex !important",
                                 flexDirection: "column !important",
                                 alignItems: "center !important",
-                                mb: "28px !important",
                                 flexShrink: 0,
                             }}
                         >
                             <Typography
                                 sx={{
                                     width: "fit-content !important",
-                                    fontFamily:
-                                        "'Source Serif 4', serif !important",
+                                    fontFamily: "'Source Serif 4', serif !important",
                                     fontWeight: 400,
                                     fontStyle: "normal",
                                     fontSize: "20px",
@@ -243,6 +242,7 @@ function CollectionCard({ item }) {
                                     textTransform: "uppercase",
                                     color: "#550014",
                                     display: "inline-block !important",
+
                                     "&::after": {
                                         content: '""',
                                         display: "block",
@@ -257,22 +257,24 @@ function CollectionCard({ item }) {
                             </Typography>
                         </Box>
 
-                        {/* TITLE AND DESCRIPTION */}
+                        {/* TITLE AND DESCRIPTION - BOTTOM (20px ABOVE BUTTON) */}
                         <Box
                             sx={{
                                 width: "100%",
+                                mt: "auto !important",
+                                mb: "50px !important",
                                 display: "flex",
                                 flexDirection: "column",
                                 alignItems: "center",
-                                justifyContent: "flex-start",
                                 textAlign: "center",
+                                boxSizing: "border-box",
                             }}
                         >
+                            {/* TITLE */}
                             <Typography
                                 sx={{
                                     width: "100%",
-                                    fontFamily:
-                                        "'Cormorant Garamond', serif !important",
+                                    fontFamily: "'Cormorant Garamond', serif !important",
                                     fontSize: "24px",
                                     fontWeight: 550,
                                     fontStyle: "normal",
@@ -286,13 +288,13 @@ function CollectionCard({ item }) {
                                 {item.title}
                             </Typography>
 
-                            {/* DESCRIPTION */}
+                            {/* DESCRIPTION - FIXED 3-LINE HEIGHT SO TITLE & DESCRIPTION ALIGN HORIZONTALLY ACROSS ALL CARDS */}
                             <Typography
                                 sx={{
                                     width: "100%",
                                     maxWidth: "245px",
-                                    fontFamily:
-                                        "'Source Serif 4', serif !important",
+                                    minHeight: "60px",
+                                    fontFamily: "'Source Serif 4', serif !important",
                                     fontSize: "16px",
                                     fontWeight: 300,
                                     fontStyle: "normal",
@@ -312,12 +314,10 @@ function CollectionCard({ item }) {
                             href={item.href}
                             variant="outlined"
                             sx={{
-                                position: "absolute",
-                                bottom: "14px",
-                                left: "18px",
-                                width: "calc(100% - 36px)",
+                                width: "100%",
                                 height: "42px",
                                 minHeight: "42px",
+                                flexShrink: 0,
                                 borderRadius: "44px",
                                 border: "1px solid #B8B2AD !important",
                                 backgroundColor: "transparent !important",
@@ -340,6 +340,7 @@ function CollectionCard({ item }) {
                             Explore Collection
                         </Button>
                     </Box>
+
 
                     {/* BACK SIDE */}
                     <Box

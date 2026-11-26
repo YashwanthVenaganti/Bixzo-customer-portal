@@ -425,9 +425,7 @@ export default function Footer() {
                     },
                   }}
                 >
-                  Delivery Cities: Hyderabad,
-
-                  Bengaluru
+                  Delivery Cities: Bengaluru, Chennai, Hyderabad
                 </Typography>
               </Box>
             </Box>
@@ -481,7 +479,7 @@ export default function Footer() {
             >
               <Box
                 component="img"
-                src="/Logo.svg"
+                src="/logo.png"
                 alt="BIXZO"
                 sx={{
                   width: "100% !important",

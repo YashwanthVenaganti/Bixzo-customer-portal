@@ -48,17 +48,17 @@ const boxCategories = [
 
 const cities = [
   {
-    name: "Hyderabad",
-    image: "/Hyderabad.svg",
+    name: "Bengaluru",
+    image: "/Banglore.svg",
   },
   {
     name: "Chennai",
     image: "/Chennai.svg",
   },
   {
-    name:"Bengaluru",
-    image:"/Banglore.svg"
-  }
+    name: "Hyderabad",
+    image: "/Hyderabad.svg",
+  },
 ];
 
 const CITY_SELECTOR_WIDTH = "150px";
@@ -402,6 +402,7 @@ export default function Header() {
 
           {/* Desktop City Selector (Hover Dropdown) */}
 
+
           <Box
             onMouseEnter={handleDesktopCityEnter}
             onMouseLeave={handleDesktopCityLeave}
@@ -535,8 +536,8 @@ export default function Header() {
                             cursor: "pointer",
 
                             "&:hover": {
-                              backgroundColor: "#FFFFFF !important",
-                              color: "#000000 !important",
+                              backgroundColor: "#5A0111 !important",
+                              color: "#FFFFFF !important",
                             },
 
                             "&.Mui-selected": {
@@ -545,8 +546,12 @@ export default function Header() {
                             },
 
                             "&.Mui-selected:hover": {
-                              backgroundColor: "#FFFFFF !important",
-                              color: "#000000 !important",
+                              backgroundColor: "#5A0111 !important",
+                              color: "#FFFFFF !important",
+                            },
+
+                            "&:hover .city-dropdown-image": {
+                              filter: "brightness(0) invert(1)",
                             },
                           }}
                         >
@@ -583,6 +588,7 @@ export default function Header() {
               </Box>
             )}
           </Box>
+
 
 
           {/* Desktop Navigation */}
