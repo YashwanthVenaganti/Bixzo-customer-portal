@@ -28,7 +28,7 @@ export default function OrderCompleteView({
                 },
                 py: { xs: "25px !important", md: "40px !important" },
                 boxSizing: "border-box",
-                mt: { xs: "65px !important", sm: "80px !important", md: "100px !important" },
+                mt: { xs: "70px !important", md: "100px !important" },
             }}
         >
             {/* SUCCESS ICON */}

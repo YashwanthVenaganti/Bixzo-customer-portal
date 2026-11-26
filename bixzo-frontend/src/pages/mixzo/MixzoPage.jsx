@@ -1,19 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   Box,
   Container,
   Typography,
   Button,
-  Stack,
   TextField,
   IconButton,
   InputAdornment,
 } from "@mui/material";
 
-import StarBorderOutlinedIcon from "@mui/icons-material/StarBorderOutlined";
-import ShoppingBasketOutlinedIcon from "@mui/icons-material/ShoppingBasketOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
@@ -50,7 +47,6 @@ const categories = [
   "Dry Fruits & Nuts",
   "Donuts",
   "Glass Desserts",
-
 ];
 
 const products = [
@@ -111,10 +107,6 @@ const products = [
     image: "/section2.1.svg",
   },
 ];
-const categoryRows = [
-  categories.slice(0, 10),
-  categories.slice(10),
-];
 
 export default function MixzoPage({ onStartBuilding }) {
   const [activeCategories, setActiveCategories] = useState([
@@ -122,9 +114,7 @@ export default function MixzoPage({ onStartBuilding }) {
     "Mini Pizzas",
   ]);
 
-  const [selectedProducts, setSelectedProducts] = useState([
-    2, 3, 3,
-  ]);
+  const [selectedProducts, setSelectedProducts] = useState([2, 3, 3]);
 
   const [search, setSearch] = useState("");
 
@@ -132,6 +122,13 @@ export default function MixzoPage({ onStartBuilding }) {
     Sandwiches: false,
     "Mini Pizzas": false,
   });
+
+  // Tracks active flying card animations from left menu to right box slots
+  const [flyingItems, setFlyingItems] = useState([]);
+  const [landingSlotIndex, setLandingSlotIndex] = useState(null);
+
+  const productImgRefs = useRef({});
+  const slotRefs = useRef([]);
 
   const maxItems = 6;
 
@@ -143,13 +140,73 @@ export default function MixzoPage({ onStartBuilding }) {
     );
   };
 
+  const triggerFlyAnimation = (productId, targetSlotIndex) => {
+    const product = products.find((item) => item.id === productId);
+    const sourceEl = productImgRefs.current[productId];
+    const targetEl = slotRefs.current[targetSlotIndex];
+
+    if (!product || !sourceEl || !targetEl) return;
+
+    const sourceRect = sourceEl.getBoundingClientRect();
+    const targetRect = targetEl.getBoundingClientRect();
+
+    const startX = sourceRect.left + sourceRect.width / 2;
+    const startY = sourceRect.top + sourceRect.height / 2;
+    const endX = targetRect.left + targetRect.width / 2;
+    const endY = targetRect.top + targetRect.height / 2;
+
+    const flyId = `${productId}-${Date.now()}-${Math.random()}`;
+
+    setFlyingItems((prev) => [
+      ...prev,
+      {
+        id: flyId,
+        image: product.image,
+        name: product.name,
+        startX,
+        startY,
+        deltaX: endX - startX,
+        deltaY: endY - startY,
+        width: Math.min(sourceRect.width, 130),
+        height: Math.min(sourceRect.height, 130),
+        active: false,
+      },
+    ]);
+
+    // Trigger transition on next animation frame
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setFlyingItems((prev) =>
+          prev.map((item) =>
+            item.id === flyId ? { ...item, active: true } : item
+          )
+        );
+      });
+    });
+
+    // Pulse the target slot right as the product arrives
+    setTimeout(() => {
+      setLandingSlotIndex(targetSlotIndex);
+      setTimeout(() => {
+        setLandingSlotIndex((current) =>
+          current === targetSlotIndex ? null : current
+        );
+      }, 350);
+    }, 520);
+
+    // Clean up flying clone after animation completes
+    setTimeout(() => {
+      setFlyingItems((prev) => prev.filter((item) => item.id !== flyId));
+    }, 680);
+  };
+
   const addProduct = (productId) => {
     if (selectedProducts.length >= maxItems) return;
 
-    setSelectedProducts((previous) => [
-      ...previous,
-      productId,
-    ]);
+    const targetSlotIndex = selectedProducts.length;
+    triggerFlyAnimation(productId, targetSlotIndex);
+
+    setSelectedProducts((previous) => [...previous, productId]);
   };
 
   const removeProduct = (indexToRemove) => {
@@ -162,9 +219,7 @@ export default function MixzoPage({ onStartBuilding }) {
     .map((id, index) => {
       const product = products.find((item) => item.id === id);
 
-      return product
-        ? { ...product, selectionIndex: index }
-        : null;
+      return product ? { ...product, selectionIndex: index } : null;
     })
     .filter(Boolean);
 
@@ -188,13 +243,51 @@ export default function MixzoPage({ onStartBuilding }) {
 
   return (
     <>
-
       <MixzoHero />
 
+      {/* FLYING PRODUCT OVERLAY LAYER */}
+      {flyingItems.map((fly) => (
+        <Box
+          key={fly.id}
+          sx={{
+            position: "fixed",
+            left: `${fly.startX}px`,
+            top: `${fly.startY}px`,
+            width: `${fly.width}px`,
+            height: `${fly.height}px`,
+            zIndex: 9999,
+            pointerEvents: "none",
+            borderRadius: "16px",
+            backgroundColor: "#FFFFFF",
+            boxShadow: "0px 14px 32px rgba(101, 0, 21, 0.32)",
+            border: "1.5px solid #FF597A",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "8px",
+            boxSizing: "border-box",
+            transform: fly.active
+              ? `translate(calc(-50% + ${fly.deltaX}px), calc(-50% + ${fly.deltaY}px)) scale(0.42) rotate(8deg)`
+              : "translate(-50%, -50%) scale(1.08) rotate(0deg)",
+            opacity: fly.active ? 0.15 : 1,
+            transition:
+              "transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease-in",
+          }}
+        >
+          <Box
+            component="img"
+            src={fly.image}
+            alt={fly.name}
+            sx={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+            }}
+          />
+        </Box>
+      ))}
 
-
-      {/* OUTER SECTION: always at least the full screen height,
-          and the content area stretches to fill it */}
+      {/* OUTER SECTION */}
       <Box
         sx={{
           width: "100%",
@@ -219,21 +312,14 @@ export default function MixzoPage({ onStartBuilding }) {
           sx={{
             width: "100%",
             flexGrow: 1,
-
             padding: {
-              // xs: "8px !important",
               sm: "14px !important",
               md: "20px !important",
             },
             margin: "0 auto !important",
           }}
         >
-
-
-
-
-
-          {/* CATEGORY BUTTONS: 2 per row on mobile, fixed 120px from tablet up */}
+          {/* CATEGORY BUTTONS */}
           <Box
             sx={{
               width: "100%",
@@ -256,6 +342,7 @@ export default function MixzoPage({ onStartBuilding }) {
                 <Button
                   key={category}
                   onClick={() => toggleCategory(category)}
+                  aria-pressed={active}
                   sx={{
                     width: {
                       xs: "calc(50% - 3px) !important",
@@ -269,11 +356,9 @@ export default function MixzoPage({ onStartBuilding }) {
                       xs: "calc(50% - 3px) !important",
                       sm: "120px !important",
                     },
-
                     height: "44px !important",
                     minHeight: "44px !important",
                     maxHeight: "44px !important",
-
                     flex: {
                       xs: "0 0 calc(50% - 3px) !important",
                       sm: "0 0 120px !important",
@@ -283,46 +368,35 @@ export default function MixzoPage({ onStartBuilding }) {
                       sm: "4px 10px !important",
                     },
                     margin: "0px !important",
-
                     borderRadius: "44px !important",
-                    border: "0.5px solid #FFFFFF !important",
-
-                    backgroundColor: active ? burgundy : "#FFFFFF",
-                    backgroundImage: active
-                      ? "url('/header.jpg')"
-                      : "none",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
-
-                    color: active ? "#FFFFFF" : "#444444",
-
+                    border: active
+                      ? "0.5px solid #4F1524 !important"
+                      : "0.5px solid #FFFFFF !important",
+                    backgroundColor: active ? "#4F1524 !important" : "#FFFFFF",
+                    backgroundImage: "none !important",
+                    color: active ? "#FFFFFF !important" : "#444444",
                     fontFamily: "Alga, serif",
                     fontWeight: 400,
                     fontStyle: "normal",
                     fontSize: { xs: "12px", sm: "13px" },
                     lineHeight: "100%",
                     letterSpacing: "0%",
-
                     textTransform: "none",
                     whiteSpace: "nowrap",
                     overflow: "hidden",
-
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     gap: "4px",
+                    transition: "all 0.25s ease",
 
-                    "&:hover": {
-                      backgroundColor: active ? burgundy : "#FFFFFF",
-                      backgroundImage: active
-                        ? "url('/header.jpg')"
-                        : "none",
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      color: active ? "#FFFFFF" : "#444444",
-                      border: "0.5px solid #FFFFFF !important",
-                    },
+                    "&:hover, &:active, &.Mui-selected, &[aria-pressed='true']":
+                      {
+                        backgroundColor: "#4F1524 !important",
+                        backgroundImage: "none !important",
+                        color: "#FFFFFF !important",
+                        border: "0.5px solid #4F1524 !important",
+                      },
                   }}
                 >
                   {category}
@@ -333,6 +407,7 @@ export default function MixzoPage({ onStartBuilding }) {
                         fontSize: "12px",
                         marginLeft: "3px !important",
                         flexShrink: 0,
+                        color: "#FFFFFF",
                       }}
                     />
                   )}
@@ -341,11 +416,7 @@ export default function MixzoPage({ onStartBuilding }) {
             })}
           </Box>
 
-
-
-
-
-          {/* MAIN GRID: stacked on mobile / tablet, 2 columns from md up */}
+          {/* MAIN GRID */}
           <Box
             sx={{
               width: "100%",
@@ -361,8 +432,6 @@ export default function MixzoPage({ onStartBuilding }) {
               alignItems: "start",
             }}
           >
-
-
             {/* LEFT PRODUCT PANEL */}
             <Box
               sx={{
@@ -379,7 +448,6 @@ export default function MixzoPage({ onStartBuilding }) {
               }}
             >
               {/* STEP 01 */}
-
               <Box
                 sx={{
                   display: "flex",
@@ -389,32 +457,24 @@ export default function MixzoPage({ onStartBuilding }) {
                   marginBottom: "12px !important",
                 }}
               >
-                <StepLabel>Step 01</StepLabel>
+                <StepLabel bgColor="#4F1524">STEP 1</StepLabel>
 
                 <Typography
                   sx={{
-                    fontFamily: "Alga, serif",
-                    fontWeight: 400,
-                    fontStyle: "normal",
-                    fontSize: {
-                      xs: "14px",
-                      sm: "16px",
-                      md: "15px",
-                      lg: "18px",
-                      xl: "20px",
-                    },
+                    fontFamily: "'Cormorant Garamond', serif !important",
+                    fontWeight: "400 !important",
+                    fontStyle: "normal !important",
+                    fontSize: "20px !important",
                     color: "#292020",
-                    lineHeight: "100%",
-                    letterSpacing: "0%",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
                   }}
                 >
                   Choose any 6 items from our MIXZO menu.
                 </Typography>
               </Box>
 
-
-
-
+              {/* SEARCH BAR */}
               <TextField
                 fullWidth
                 value={search}
@@ -490,9 +550,7 @@ export default function MixzoPage({ onStartBuilding }) {
                 }}
               />
 
-
-
-
+              {/* CATEGORY PRODUCT LISTS */}
               <Box
                 sx={{
                   display: "flex",
@@ -504,12 +562,9 @@ export default function MixzoPage({ onStartBuilding }) {
                 }}
               >
                 {categories
-                  .filter((category) =>
-                    activeCategories.includes(category)
-                  )
+                  .filter((category) => activeCategories.includes(category))
                   .map((category) => {
-                    const categoryProducts =
-                      getCategoryProducts(category);
+                    const categoryProducts = getCategoryProducts(category);
 
                     if (!categoryProducts.length) return null;
 
@@ -523,25 +578,18 @@ export default function MixzoPage({ onStartBuilding }) {
                       <Box key={category}>
                         <Typography
                           sx={{
-                            fontFamily: "Alga, serif",
-                            fontSize: {
-                              xs: "16px",
-                              sm: "18px",
-                              md: "17px",
-                              lg: "20px",
-                            },
-                            fontWeight: 400,
-                            fontStyle: "normal",
+                            fontFamily: "'Cormorant Garamond', serif !important",
+                            fontWeight: "400 !important",
+                            fontStyle: "normal !important",
+                            fontSize: "20px !important",
                             color: "#282020",
-                            lineHeight: "100%",
-                            letterSpacing: "0%",
+                            lineHeight: "100% !important",
+                            letterSpacing: "0% !important",
                             marginBottom: "9px !important",
                           }}
                         >
                           {category}
                         </Typography>
-
-
 
                         <Box
                           sx={{
@@ -562,6 +610,16 @@ export default function MixzoPage({ onStartBuilding }) {
                             return (
                               <Box
                                 key={product.id}
+                                onClick={() => {
+                                  if (selected) {
+                                    const index = selectedProducts.indexOf(
+                                      product.id
+                                    );
+                                    removeProduct(index);
+                                  } else {
+                                    addProduct(product.id);
+                                  }
+                                }}
                                 sx={{
                                   width: "100%",
                                   maxWidth: "250px !important",
@@ -574,7 +632,9 @@ export default function MixzoPage({ onStartBuilding }) {
                                   display: "flex",
                                   flexDirection: "column",
                                   justifyContent: "space-between",
-                                  backgroundColor: selected ? "#ECFFF3" : "#F7F7F7",
+                                  backgroundColor: selected
+                                    ? "#ECFFF3"
+                                    : "#F7F7F7",
                                   border: selected
                                     ? "1px solid #9BE7B5"
                                     : "1px solid transparent",
@@ -585,9 +645,22 @@ export default function MixzoPage({ onStartBuilding }) {
                                   },
                                   boxSizing: "border-box",
                                   overflow: "hidden",
+                                  cursor:
+                                    !selected &&
+                                    selectedProducts.length >= maxItems
+                                      ? "not-allowed"
+                                      : "pointer",
+                                  transition:
+                                    "transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease",
+                                  "&:hover": {
+                                    transform: "translateY(-3px)",
+                                  },
                                 }}
                               >
                                 <Box
+                                  ref={(el) => {
+                                    productImgRefs.current[product.id] = el;
+                                  }}
                                   sx={{
                                     width: "100%",
                                     height: {
@@ -620,19 +693,14 @@ export default function MixzoPage({ onStartBuilding }) {
                                 >
                                   <Typography
                                     sx={{
-                                      fontFamily: "Alga, serif",
-                                      fontSize: {
-                                        xs: "12px",
-                                        sm: "15px",
-                                        md: "13px",
-                                        lg: "15px",
-                                        xl: "16px",
-                                      },
-                                      fontWeight: 400,
-                                      fontStyle: "normal",
+                                      fontFamily:
+                                        "'Cormorant Garamond', serif !important",
+                                      fontWeight: "400 !important",
+                                      fontStyle: "normal !important",
+                                      fontSize: "16px !important",
                                       color: "#292020",
-                                      lineHeight: "100%",
-                                      letterSpacing: "0%",
+                                      lineHeight: "100% !important",
+                                      letterSpacing: "0% !important",
                                       marginBottom: "5px !important",
                                     }}
                                   >
@@ -641,19 +709,14 @@ export default function MixzoPage({ onStartBuilding }) {
 
                                   <Typography
                                     sx={{
-                                      fontFamily: "Montserrat, sans-serif",
-                                      fontSize: {
-                                        xs: "12px",
-                                        sm: "14px",
-                                        md: "12px",
-                                        lg: "14px",
-                                        xl: "16px",
-                                      },
-                                      fontWeight: 300,
-                                      fontStyle: "normal",
+                                      fontFamily:
+                                        "'Source Serif 4', serif !important",
+                                      fontSize: "16px !important",
+                                      fontWeight: "300 !important",
+                                      fontStyle: "normal !important",
                                       color: "#333333",
-                                      lineHeight: "100%",
-                                      letterSpacing: "0%",
+                                      lineHeight: "100% !important",
+                                      letterSpacing: "0% !important",
                                       textTransform: "uppercase",
                                     }}
                                   >
@@ -661,20 +724,21 @@ export default function MixzoPage({ onStartBuilding }) {
                                   </Typography>
                                 </Box>
 
-
-
                                 <IconButton
-                                  onClick={() => {
+                                  onClick={(e) => {
+                                    e.stopPropagation();
                                     if (selected) {
-                                      const index = selectedProducts.indexOf(product.id);
-
+                                      const index = selectedProducts.indexOf(
+                                        product.id
+                                      );
                                       removeProduct(index);
                                     } else {
                                       addProduct(product.id);
                                     }
                                   }}
                                   disabled={
-                                    !selected && selectedProducts.length >= maxItems
+                                    !selected &&
+                                    selectedProducts.length >= maxItems
                                   }
                                   sx={{
                                     position: "absolute",
@@ -683,10 +747,17 @@ export default function MixzoPage({ onStartBuilding }) {
                                     width: "24px !important",
                                     height: "24px !important",
                                     padding: "0px !important",
-                                    backgroundColor: selected ? "#00A94F" : burgundy,
+                                    backgroundColor: selected
+                                      ? "#00A94F"
+                                      : burgundy,
                                     color: "#FFFFFF",
+                                    transition:
+                                      "transform 0.2s ease, background-color 0.2s ease",
                                     "&:hover": {
-                                      backgroundColor: selected ? "#008D42" : "#85001D",
+                                      backgroundColor: selected
+                                        ? "#008D42"
+                                        : "#85001D",
+                                      transform: "scale(1.1)",
                                     },
                                     "&.Mui-disabled": {
                                       backgroundColor: "#AAAAAA",
@@ -710,8 +781,6 @@ export default function MixzoPage({ onStartBuilding }) {
                             );
                           })}
                         </Box>
-
-
 
                         {categoryProducts.length > 3 && (
                           <Button
@@ -759,27 +828,26 @@ export default function MixzoPage({ onStartBuilding }) {
               {activeCategories.every(
                 (category) => !getCategoryProducts(category).length
               ) && (
-                  <Typography
-                    sx={{
-                      fontFamily: "Delight, sans-serif",
-                      fontSize: "13px",
-                      color: "#777777",
-                      textAlign: "center",
-                      padding: "25px !important",
-                    }}
-                  >
-                    No products found. Select a category to explore.
-                  </Typography>
-                )}
+                <Typography
+                  sx={{
+                    fontFamily: "Delight, sans-serif",
+                    fontSize: "13px",
+                    color: "#777777",
+                    textAlign: "center",
+                    padding: "25px !important",
+                  }}
+                >
+                  No products found. Select a category to explore.
+                </Typography>
+              )}
             </Box>
 
             {/* RIGHT SELECTED BOX PANEL */}
-
             <Box
               sx={{
                 width: "100%",
                 minWidth: 0,
-                backgroundColor: "#650015",
+                backgroundColor: "#4F1524",
                 borderRadius: "13px",
                 padding: {
                   xs: "14px !important",
@@ -789,9 +857,7 @@ export default function MixzoPage({ onStartBuilding }) {
                 boxShadow: "0px 5px 25px rgba(60,0,10,0.08)",
               }}
             >
-
-
-              {/* STEP 02 HEADER: wraps onto a second line on narrow screens */}
+              {/* STEP 02 HEADER */}
               <Box
                 sx={{
                   display: "flex",
@@ -811,23 +877,19 @@ export default function MixzoPage({ onStartBuilding }) {
                     minWidth: 0,
                   }}
                 >
-                  <StepLabel>Step 02</StepLabel>
+                  <StepLabel bgColor="#FBF4EE" textColor="#000000">
+                    Step 02
+                  </StepLabel>
 
                   <Typography
                     sx={{
-                      fontFamily: "Alga, serif",
-                      fontSize: {
-                        xs: "14px",
-                        sm: "18px",
-                        md: "15px",
-                        lg: "18px",
-                        xl: "20px",
-                      },
-                      fontWeight: 400,
-                      fontStyle: "normal",
+                      fontFamily: "'Cormorant Garamond', serif !important",
+                      fontWeight: "300 !important",
+                      fontStyle: "normal !important",
+                      fontSize: "20px !important",
                       color: "#FFFFFF",
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
+                      lineHeight: "100% !important",
+                      letterSpacing: "0% !important",
                     }}
                   >
                     Add 6 favourites to build your box.
@@ -846,7 +908,7 @@ export default function MixzoPage({ onStartBuilding }) {
                     alignItems: "center",
                     justifyContent: "center",
                     boxSizing: "border-box",
-                    width: "88px"
+                    width: "88px",
                   }}
                 >
                   <Typography
@@ -864,207 +926,209 @@ export default function MixzoPage({ onStartBuilding }) {
                 </Box>
               </Box>
 
-
-
+              {/* 6 BOX SLOTS */}
               <Box
                 sx={{
                   display: "grid",
-                  gridTemplateColumns:
-                    "repeat(2, minmax(0, 1fr))",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                   gap: "8px !important",
                 }}
               >
-                {Array.from({ length: maxItems }).map(
-                  (_, index) => {
-                    const product = selectedItems[index];
+                {Array.from({ length: maxItems }).map((_, index) => {
+                  const product = selectedItems[index];
+                  const isLanding = landingSlotIndex === index;
 
-                    return (
-                      <Box
-                        key={index}
-                        sx={{
-                          width: "100%",
-                          maxWidth: "244px !important",
-                          minWidth: 0,
-                          height: {
-                            xs: "158px !important",
-                            sm: "169px !important",
-                          },
-                          position: "relative",
-                          borderRadius: { xs: "0px", md: "18px !important" },
-                          border: "0.5px solid #FF597A !important",
-                          backgroundColor: product
-                            ? "#F5F5F5"
-                            : "#F1F1F10F",
-                          display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          padding: "7px !important",
-                          boxSizing: "border-box",
-                          overflow: "hidden",
-                        }}
-                      >
-                        {product ? (
-                          <>
-                            <IconButton
-                              onClick={() =>
-                                removeProduct(product.selectionIndex)
-                              }
-                              sx={{
-                                position: "absolute",
-                                top: { xs: "-2px", md: "7px" },
-                                right: "10px",
-                                width: "25px !important",
-                                height: "25px !important",
-                                padding: "0px !important",
-                                color: "#555555",
-                                zIndex: 1,
-                              }}
-                            >
-                              <CloseIcon
-                                sx={{ fontSize: "19px" }}
-                              />
-                            </IconButton>
-
-                            <Box
-                              sx={{
-                                width: "100%",
-                                height: {
-                                  xs: "90px",
-                                  sm: "105px",
-                                },
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                              }}
-                            >
-                              <Box
-                                component="img"
-                                src={product.image}
-                                alt={product.name}
-                                loading="lazy"
-                                sx={{
-                                  width: "100%",
-                                  height: "100%",
-                                  objectFit: "contain",
-                                }}
-                              />
-                            </Box>
-
-                            <Box
-                              sx={{
-                                width: "100%",
-                                alignSelf: "flex-start",
-                                mt: "5px !important",
-                                ml: "10px !important"
-                              }}
-                            >
-                              <Typography
-                                sx={{
-                                  fontFamily: "Alga, serif",
-                                  fontSize: {
-                                    xs: "12px",
-                                    sm: "15px",
-                                    md: "12px",
-                                    lg: "15px",
-                                    xl: "16px",
-                                  },
-                                  fontWeight: 400,
-                                  fontStyle: "normal",
-                                  color: "#333333",
-                                  lineHeight: "100%",
-                                  letterSpacing: "0%",
-                                }}
-                              >
-                                {product.name}
-                              </Typography>
-
-                              <Typography
-                                sx={{
-                                  fontFamily: "Montserrat, sans-serif",
-                                  fontSize: {
-                                    xs: "11px",
-                                    sm: "13px",
-                                    md: "11px",
-                                    lg: "13px",
-                                    xl: "14px",
-                                  },
-                                  fontWeight: 300,
-                                  fontStyle: "normal",
-                                  color: "#555555",
-                                  marginTop: "3px !important",
-                                  lineHeight: "100%",
-                                  letterSpacing: "0%",
-                                  textTransform: "uppercase",
-                                }}
-                              >
-                                ₹{product.price} / Pack
-                              </Typography>
-                            </Box>
-                          </>
-                        ) : (
-                          <Button
-                            disabled={
-                              selectedProducts.length >= maxItems
-                            }
-                            onClick={() => {
-                              const availableProduct = products.find(
-                                (item) => !isProductSelected(item.id)
-                              );
-
-                              if (availableProduct) {
-                                addProduct(availableProduct.id);
-                              }
-                            }}
-                            startIcon={
-                              <AddIcon
-                                sx={{ fontSize: "12px" }}
-                              />
+                  return (
+                    <Box
+                      key={index}
+                      ref={(el) => {
+                        slotRefs.current[index] = el;
+                      }}
+                      sx={{
+                        width: "100%",
+                        maxWidth: "244px !important",
+                        minWidth: 0,
+                        height: {
+                          xs: "158px !important",
+                          sm: "169px !important",
+                        },
+                        position: "relative",
+                        borderRadius: { xs: "0px", md: "18px !important" },
+                        border: isLanding
+                          ? "1.5px solid #9BE7B5 !important"
+                          : "0.5px solid #FF597A !important",
+                        backgroundColor: product ? "#F5F5F5" : "#F1F1F10F",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: "7px !important",
+                        boxSizing: "border-box",
+                        overflow: "hidden",
+                        transform: isLanding ? "scale(1.04)" : "scale(1)",
+                        transition:
+                          "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease",
+                      }}
+                    >
+                      {product ? (
+                        <Box
+                          sx={{
+                            width: "100%",
+                            height: "100%",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            animation: "slotPopIn 0.35s ease-out",
+                            "@keyframes slotPopIn": {
+                              "0%": {
+                                opacity: 0.3,
+                                transform: "scale(0.85)",
+                              },
+                              "100%": {
+                                opacity: 1,
+                                transform: "scale(1)",
+                              },
+                            },
+                          }}
+                        >
+                          <IconButton
+                            onClick={() =>
+                              removeProduct(product.selectionIndex)
                             }
                             sx={{
-                              minWidth: "55px",
-                              height: "23px !important",
-                              minHeight: "23px !important",
-                              padding: "2px 9px !important",
-                              border: "1px solid rgba(255,255,255,0.4)",
-                              borderRadius: "20px",
-                              color: "#FFFFFF",
-                              fontFamily: "Delight, sans-serif",
-                              fontSize: "10px",
-                              fontWeight: 400,
-                              textTransform: "none",
-                              "& .MuiButton-startIcon": {
-                                marginRight: "2px !important",
-                                marginLeft: "0px !important",
-                              },
-                              "&:hover": {
-                                backgroundColor: "rgba(255,255,255,0.1)",
-                              },
-                              "&.Mui-disabled": {
-                                color: "rgba(255,255,255,0.4)",
-                                borderColor: "rgba(255,255,255,0.15)",
-                              },
+                              position: "absolute",
+                              top: { xs: "-2px", md: "7px" },
+                              right: "10px",
+                              width: "25px !important",
+                              height: "25px !important",
+                              padding: "0px !important",
+                              color: "#555555",
+                              zIndex: 1,
                             }}
                           >
-                            Add
-                          </Button>
-                        )}
-                      </Box>
-                    );
-                  }
-                )}
+                            <CloseIcon sx={{ fontSize: "19px" }} />
+                          </IconButton>
+
+                          <Box
+                            sx={{
+                              width: "100%",
+                              height: {
+                                xs: "90px",
+                                sm: "105px",
+                              },
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            }}
+                          >
+                            <Box
+                              component="img"
+                              src={product.image}
+                              alt={product.name}
+                              loading="lazy"
+                              sx={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "contain",
+                              }}
+                            />
+                          </Box>
+
+                          <Box
+                            sx={{
+                              width: "100%",
+                              alignSelf: "flex-start",
+                              mt: "5px !important",
+                              ml: "10px !important",
+                            }}
+                          >
+                            <Typography
+                              sx={{
+                                fontFamily:
+                                  "'Cormorant Garamond', serif !important",
+                                fontWeight: "400 !important",
+                                fontStyle: "normal !important",
+                                fontSize: "16px !important",
+                                color: "#333333",
+                                lineHeight: "100% !important",
+                                letterSpacing: "0% !important",
+                              }}
+                            >
+                              {product.name}
+                            </Typography>
+
+                            <Typography
+                              sx={{
+                                fontFamily:
+                                  "'Source Serif 4', serif !important",
+                                fontSize: "16px !important",
+                                fontWeight: "300 !important",
+                                fontStyle: "normal !important",
+                                color: "#555555",
+                                marginTop: "3px !important",
+                                lineHeight: "100% !important",
+                                letterSpacing: "0% !important",
+                                textTransform: "uppercase",
+                              }}
+                            >
+                              ₹{product.price} / Pack
+                            </Typography>
+                          </Box>
+                        </Box>
+                      ) : (
+                        <Button
+                          disabled={selectedProducts.length >= maxItems}
+                          onClick={() => {
+                            const availableProduct = products.find(
+                              (item) => !isProductSelected(item.id)
+                            );
+
+                            if (availableProduct) {
+                              addProduct(availableProduct.id);
+                            }
+                          }}
+                          startIcon={<AddIcon sx={{ fontSize: "12px" }} />}
+                          sx={{
+                            minWidth: "55px",
+                            height: "23px !important",
+                            minHeight: "23px !important",
+                            padding: "2px 9px !important",
+                            border: "1px solid rgba(255,255,255,0.4)",
+                            borderRadius: "20px",
+                            color: "#FFFFFF",
+                            fontFamily: "Delight, sans-serif",
+                            fontSize: "10px",
+                            fontWeight: 400,
+                            textTransform: "none",
+                            "& .MuiButton-startIcon": {
+                              marginRight: "2px !important",
+                              marginLeft: "0px !important",
+                            },
+                            "&:hover": {
+                              backgroundColor: "rgba(255,255,255,0.1)",
+                            },
+                            "&.Mui-disabled": {
+                              color: "rgba(255,255,255,0.4)",
+                              borderColor: "rgba(255,255,255,0.15)",
+                            },
+                          }}
+                        >
+                          Add
+                        </Button>
+                      )}
+                    </Box>
+                  );
+                })}
               </Box>
 
               {/* CONTINUE BUTTON */}
-
               <Button
                 fullWidth
                 disabled={selectedProducts.length !== maxItems}
                 onClick={handleContinue}
                 endIcon={
-                  <ArrowForwardIcon
-                    sx={{ fontSize: "14px !important" }}
-                  />
+                  <ArrowForwardIcon sx={{ fontSize: "14px !important" }} />
                 }
                 sx={{
                   width: "100%",
@@ -1098,9 +1162,7 @@ export default function MixzoPage({ onStartBuilding }) {
   );
 }
 
-
-
-function StepLabel({ children }) {
+function StepLabel({ children, bgColor, textColor = "#FFFFFF" }) {
   return (
     <Box
       sx={{
@@ -1121,8 +1183,7 @@ function StepLabel({ children }) {
           sm: "34px !important",
         },
         boxSizing: "border-box",
-        backgroundColor: "#650015",
-        backgroundImage: "url('/header.jpg')",
+        backgroundColor: bgColor,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -1141,7 +1202,7 @@ function StepLabel({ children }) {
           fontSize: { xs: "10px", sm: "11px" },
           fontWeight: 400,
           lineHeight: "100%",
-          color: "#FFFFFF",
+          color: textColor,
           whiteSpace: "nowrap",
         }}
       >

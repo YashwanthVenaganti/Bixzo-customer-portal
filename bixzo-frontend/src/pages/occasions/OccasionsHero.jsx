@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -9,7 +10,11 @@ export default function OccasionsHero() {
       component="section"
       sx={{
         width: "100%",
-        mt: "100px !important",
+        backgroundColor: "#5C1628",
+        pt: {
+          xs: "70px !important",
+          md: "100px !important",
+        },
       }}
     >
       <Box
@@ -52,25 +57,27 @@ export default function OccasionsHero() {
                 xs: "65%",
                 sm: "55%",
                 md: "48%",
-                lg: "43%",
+                lg: "50%",
               },
               position: "relative",
               zIndex: 2,
             }}
           >
+            {/* Main Heading */}
             <Typography
               component="h1"
               sx={{
-                fontFamily: "Alga, serif",
-                fontWeight: 400,
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontWeight: "400 !important",
+                fontStyle: "normal !important",
                 fontSize: {
                   xs: "36px",
                   sm: "48px",
                   md: "66px",
                   lg: "76px",
                 },
-                lineHeight: "100%",
-                letterSpacing: "0%",
+                lineHeight: "100% !important",
+                letterSpacing: "0% !important",
                 color: "#FFFFFF",
                 textTransform: "uppercase",
                 mb: "10px !important",
@@ -81,17 +88,20 @@ export default function OccasionsHero() {
               EVERY MOMENT.
             </Typography>
 
+            {/* Description */}
             <Typography
               sx={{
-                fontFamily: "Delight, sans-serif",
-                fontWeight: 400,
+                fontFamily: "'Source Serif 4', serif !important",
+                fontWeight: "300 !important",
+                fontStyle: "normal !important",
                 fontSize: {
-                  xs: "10px",
-                  sm: "12px",
-                  md: "13px",
-                  lg: "14px",
+                  xs: "14px",
+                  sm: "15px",
+                  md: "16px",
+                  lg: "16px",
                 },
-                lineHeight: "140%",
+                lineHeight: "140% !important",
+                letterSpacing: "0% !important",
                 color: "rgba(255,255,255,0.85)",
                 maxWidth: "340px",
               }}
@@ -102,7 +112,7 @@ export default function OccasionsHero() {
           </Box>
         </Container>
 
-        {/* Foreground image */}
+        {/* Foreground Image */}
         <Box
           component="img"
           src="/occasions.svg"

@@ -188,7 +188,7 @@ export default function CheckoutPage() {
         backgroundColor: BG,
         pb: "35px !important",
         boxSizing: "border-box",
-        mt: "100px !important",
+        mt: { xs: "70px !important", md: "100px !important" },
         mb: "20px !important",
       }}
     >

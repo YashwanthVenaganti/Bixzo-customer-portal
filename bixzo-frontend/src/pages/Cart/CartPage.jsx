@@ -239,7 +239,11 @@ export default function CartPage() {
     <Box
       sx={{
         width: "100%",
-        backgroundColor: "#FFFFFF",
+        display: "flow-root",
+        background: {
+          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFFFF 70px)",
+          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFFFF 100px)",
+        },
         minHeight: "100vh",
         fontFamily: "Delight, sans-serif",
         overflowX: "hidden",
@@ -264,7 +268,7 @@ export default function CartPage() {
           flexDirection: "column",
           textAlign: "center",
           mt: {
-            xs: "76px !important",
+            xs: "70px !important",
             md: "100px !important",
           },
           px: "12px !important",

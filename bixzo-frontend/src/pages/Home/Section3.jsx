@@ -1,7 +1,7 @@
-
 'use client';
 
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 
 import {
   Box,
@@ -16,15 +16,13 @@ import AddIcon from '@mui/icons-material/Add';
 
 const COLORS = {
   bg: '#ffffff',
-  maroon: '#5C0013',
+  maroon: '#4F1524',
   maroonText: '#7A1626',
   pillBorder: '#E6B3B8',
   plusBg: '#F3F3EF',
   exploreBg: '#F9F9F7',
   exploreBorder: '#D9D6D0',
 };
-
-const FLOWER_BG = '/flower-design.svg';
 
 const SPLASH_IMAGES = [
   '/home1.svg',
@@ -147,344 +145,379 @@ const PRODUCTS_BY_TAB = {
   Normal: { row1: ROW_1, row2: ROW_2 },
 };
 
+const sectionFadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 function ProductCard({ item, active, onHover, onLeave, onAdd }) {
   const imageLeft = item.imageSide === 'left';
 
   return (
-    <Box
+    <motion.div
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
-      sx={{
-        position: 'relative',
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      style={{
         flex: '0 0 var(--w)',
         width: 'var(--w)',
         minWidth: 'var(--w)',
         height: 'var(--h)',
-        borderRadius: { xs: 0, md: '44px' },
-        bgcolor: active ? COLORS.maroon : '#FFFFFF',
-        boxShadow: active
-          ? 'none'
-          : '0 14px 40px rgba(0,0,0,0.08)',
-        overflow: 'hidden',
-        transition: 'background-color .3s ease',
-        cursor: 'pointer',
-
-        '&:hover': {
-          backgroundColor: `${COLORS.maroon} !important`,
-          boxShadow: 'none',
-        },
-
-        '&:hover .product-badge': {
-          color: '#FFFFFF !important',
-          borderColor: '#FFFFFF !important',
-        },
-
-        '&:hover .product-price': {
-          color: '#FFFFFF !important',
-        },
-
-        '&:hover .product-unit': {
-          color: 'rgba(255,255,255,0.8) !important',
-        },
-
-        '&:hover .product-title': {
-          color: '#FFFFFF !important',
-        },
       }}
     >
-      {/* Product image */}
       <Box
         sx={{
-          position: 'absolute',
-          top: 0,
-          bottom: 0,
-          left: imageLeft ? 0 : 'auto',
-          right: imageLeft ? 'auto' : 0,
-          width: {
-            xs: '42%',
-            sm: '47%',
-            md: '43%',
-          },
+          position: 'relative',
+          width: '100%',
+          height: '100%',
           borderRadius: { xs: 0, md: '44px' },
+          bgcolor: active ? COLORS.maroon : '#FFFFFF',
+          boxShadow: active
+            ? '0 18px 36px rgba(79, 21, 36, 0.22)'
+            : '0 14px 40px rgba(0,0,0,0.08)',
           overflow: 'hidden',
-          bgcolor: item.imgBg,
+          transition: 'background-color 0.3s ease, box-shadow 0.3s ease',
+          cursor: 'pointer',
+
+          '&:hover': {
+            backgroundColor: `${COLORS.maroon} !important`,
+          },
+
+          '&:hover .product-badge': {
+            color: '#FFFFFF !important',
+            borderColor: '#FFFFFF !important',
+          },
+
+          '&:hover .product-price': {
+            color: '#FFFFFF !important',
+          },
+
+          '&:hover .product-unit': {
+            color: 'rgba(255,255,255,0.8) !important',
+          },
+
+          '&:hover .product-title': {
+            color: '#FFFFFF !important',
+          },
+
+          '&:hover .product-card-img': {
+            transform: 'scale(1.06)',
+          },
         }}
       >
+        {/* Product image */}
         <Box
-          component="img"
-          src={item.img}
-          alt={item.title}
           sx={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-          }}
-        />
-      </Box>
-
-      {/* Product information */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          bottom: 0,
-          left: imageLeft
-            ? { xs: '42%', sm: '47%', md: '47%' }
-            : 0,
-          right: imageLeft
-            ? 0
-            : { xs: '42%', sm: '47%', md: '47%' },
-          boxSizing: 'border-box',
-          px: {
-            xs: '8px',
-            sm: '14px',
-            md: '20px',
-          },
-          pt: {
-            xs: '10px',
-            sm: '16px',
-            md: '20px',
-          },
-          pb: {
-            xs: '10px',
-            sm: '14px',
-            md: '20px',
-          },
-          zIndex: 2,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          textAlign: 'left',
-        }}
-      >
-        {/* Badge */}
-        <Box
-          component="span"
-          className="product-badge"
-          sx={{
-            boxSizing: "border-box",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "120px !important",
-            height: "24px !important",
-            minWidth: "120px",
-            flexShrink: 0,
-            gap: "10px",
-            borderRadius: { xs: 0, md: "44px" },
-            border: "0.5px solid #000000",
-            padding: "4px !important",
-            color: active ? "#FFFFFF" : "#000000",
-
-            fontFamily: "Source Serif 4",
-            fontWeight: 300,
-            fontStyle: "normal",
-            fontSize: "12px",
-            lineHeight: "100%",
-            letterSpacing: "15%",
-            textAlign: "center",
-            textTransform: "uppercase",
-
-            whiteSpace: "nowrap",
-            marginTop: {
-              xs: "12px !important",
-              md: "20px !important",
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: imageLeft ? 0 : 'auto',
+            right: imageLeft ? 'auto' : 0,
+            width: {
+              xs: '42%',
+              sm: '47%',
+              md: '43%',
             },
-            marginLeft: "20px !important",
-            transition: "color .3s ease, border-color .3s ease",
+            borderRadius: { xs: 0, md: '44px' },
+            overflow: 'hidden',
+            bgcolor: item.imgBg,
           }}
         >
-          {item.badge}
+          <Box
+            component="img"
+            className="product-card-img"
+            src={item.img}
+            alt={item.title}
+            sx={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+              transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
         </Box>
 
-
+        {/* Product information */}
         <Box
           sx={{
-            width: '100%',
-            flex: 1,
-            minHeight: 0,
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: imageLeft
+              ? { xs: '42%', sm: '47%', md: '47%' }
+              : 0,
+            right: imageLeft
+              ? 0
+              : { xs: '42%', sm: '47%', md: '47%' },
+            boxSizing: 'border-box',
+            px: {
+              xs: '8px',
+              sm: '14px',
+              md: '20px',
+            },
+            pt: {
+              xs: '10px',
+              sm: '16px',
+              md: '20px',
+            },
+            pb: {
+              xs: '10px',
+              sm: '14px',
+              md: '20px',
+            },
+            zIndex: 2,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-start',
-            justifyContent: 'center',
             textAlign: 'left',
-            marginLeft: '20px !important',
           }}
         >
-          <Typography
-            component="div"
-            className="product-price"
+          {/* Badge */}
+          <Box
+            component="span"
+            className="product-badge"
             sx={{
-              color: active ? "#FFFFFF" : "#2A2A2A",
-              fontSize: { xs: 9, md: 16 },
+              boxSizing: 'border-box',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '120px !important',
+              height: '24px !important',
+              minWidth: '120px',
+              flexShrink: 0,
+              gap: '10px',
+              borderRadius: { xs: 0, md: '44px' },
+              border: active ? '0.5px solid #FFFFFF' : '0.5px solid #000000',
+              padding: '4px !important',
+              color: active ? '#FFFFFF' : '#000000',
+              fontFamily: 'Source Serif 4',
               fontWeight: 300,
-              fontFamily: "Source Serif 4",
-              fontStyle: "normal",
-              lineHeight: "100%",
-              letterSpacing: "0%",
-              textTransform: "uppercase",
-              textAlign: "left",
-              transition: "color .3s ease",
+              fontStyle: 'normal',
+              fontSize: '12px',
+              lineHeight: '100%',
+              letterSpacing: '15%',
+              textAlign: 'center',
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              marginTop: {
+                xs: '12px !important',
+                md: '20px !important',
+              },
+              marginLeft: '20px !important',
+              transition: 'color 0.3s ease, border-color 0.3s ease',
             }}
           >
-            ₹{item.price}
+            {item.badge}
+          </Box>
 
-            <Box
-              component="span"
-              className="product-unit"
+          <Box
+            sx={{
+              width: '100%',
+              flex: 1,
+              minHeight: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              justifyContent: 'center',
+              textAlign: 'left',
+              marginLeft: '20px !important',
+            }}
+          >
+            <Typography
+              component="div"
+              className="product-price"
               sx={{
-                ml: "5px !important",
+                color: active ? '#FFFFFF' : '#2A2A2A',
                 fontSize: { xs: 9, md: 16 },
-                fontWeight: 400,
-                color: active
-                  ? "rgba(255,255,255,0.8)"
-                  : "#5E5E5E",
-                fontFamily: "Source Serif 4",
-                fontStyle: "normal",
-                lineHeight: "100%",
-                letterSpacing: "0%",
-                textTransform: "none",
-                transition: "color .3s ease",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "4px",
+                fontWeight: 300,
+                fontFamily: 'Source Serif 4',
+                fontStyle: 'normal',
+                lineHeight: '100%',
+                letterSpacing: '0%',
+                textTransform: 'uppercase',
+                textAlign: 'left',
+                transition: 'color 0.3s ease',
               }}
             >
-              <Box component="span">-</Box>
-              <Box component="span">
-                {item.unit} · Minimum 10 cups
+              ₹{item.price}
+              <Box
+                component="span"
+                className="product-unit"
+                sx={{
+                  ml: '5px !important',
+                  fontSize: { xs: 9, md: 16 },
+                  fontWeight: 400,
+                  color: active
+                    ? 'rgba(255,255,255,0.8)'
+                    : '#5E5E5E',
+                  fontFamily: 'Source Serif 4',
+                  fontStyle: 'normal',
+                  lineHeight: '100%',
+                  letterSpacing: '0%',
+                  textTransform: 'none',
+                  transition: 'color 0.3s ease',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                <Box component="span">-</Box>
+                <Box component="span">
+                  {item.unit} · Minimum 10 cups
+                </Box>
               </Box>
-            </Box>
-          </Typography>
+            </Typography>
 
-          <Typography
-            className="product-title"
+            <Typography
+              className="product-title"
+              sx={{
+                fontFamily: 'Cormorant Garamond',
+                fontWeight: 500,
+                fontStyle: 'normal',
+                fontSize: {
+                  xs: 17,
+                  md: 24,
+                },
+                lineHeight: '100%',
+                letterSpacing: '0%',
+                textAlign: 'left',
+                color: active ? '#FFFFFF' : '#2A2A2A',
+                mt: '8px !important',
+                transition: 'color 0.3s ease',
+              }}
+            >
+              {item.title}
+            </Typography>
+          </Box>
+
+          <Box
             sx={{
-              fontFamily: 'Cormorant Garamond',
-              fontWeight: 500,
-              fontStyle: 'normal',
-              fontSize: {
-                xs: 17,
-                md: 24,
-              },
-              lineHeight: '100%',
-              letterSpacing: '0%',
-              textAlign: 'left',
-              color: active ? '#FFFFFF' : '#2A2A2A',
-              mt: '8px !important',
-              transition: 'color .3s ease',
-            }}
-          >
-            {item.title}
-          </Typography>
-        </Box>
-
-
-        <Box
-          sx={{
-            position: 'relative',
-            flex: '0 0 auto',
-            width: {
-              xs: '162px',
-              md: '162px',
-            },
-            height: {
-              xs: '36px',
-              md: '48px',
-            },
-            marginLeft: '20px !important',
-            marginBottom: {
-              xs: '10px !important',
-              md: '20px !important',
-            },
-          }}
-        >
-          {/* Add To Cart button: visible on hover */}
-          <Button
-            onClick={onAdd}
-            disableElevation
-            endIcon={<AddIcon />}
-            sx={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
+              position: 'relative',
+              flex: '0 0 auto',
               width: {
-                xs: '125px !important',
-                md: '162px !important',
-              },
-              minWidth: {
-                xs: '125px !important',
-                md: '162px !important',
+                xs: '162px',
+                md: '162px',
               },
               height: {
-                xs: '36px !important',
-                md: '48px !important',
+                xs: '36px',
+                md: '48px',
               },
-              bgcolor: '#fff',
-              color: '#1E1E1E',
-              textTransform: 'none',
-              borderRadius: '44px !important',
-              px: {
-                xs: '10px',
-                md: '18px',
-              },
-              fontSize: {
-                xs: '12px',
-                md: '14px',
-              },
-              fontFamily: 'Alga, serif',
-              whiteSpace: 'nowrap',
-              opacity: active ? 1 : 0,
-              visibility: active ? 'visible' : 'hidden',
-              pointerEvents: active ? 'auto' : 'none',
-              transition: 'opacity .2s ease, visibility .2s ease',
-              '& .MuiButton-endIcon': {
-                marginLeft: {
-                  xs: "12px !important",
-                  md: "20px !important",
-                },
-
-
-
-              },
-              '&:hover': {
-                bgcolor: '#fff',
+              marginLeft: '20px !important',
+              marginBottom: {
+                xs: '10px !important',
+                md: '20px !important',
               },
             }}
           >
-            Add To Cart
-          </Button>
-
-
-          <IconButton
-            onClick={onAdd}
-            sx={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: { xs: 24, md: 32 },
-              height: { xs: 24, md: 32 },
-              bgcolor: COLORS.plusBg,
-              color: COLORS.maroonText,
-              opacity: active ? 0 : 1,
-              visibility: active ? 'hidden' : 'visible',
-              pointerEvents: active ? 'none' : 'auto',
-              transition: 'opacity .2s ease, visibility .2s ease',
-              '&:hover': {
-                bgcolor: '#EAE4DC',
-              },
-            }}
-          >
-            <AddIcon
-              sx={{
-                fontSize: { xs: 13, md: 18 },
+            {/* Add To Cart button: slides & fades in on hover */}
+            <motion.div
+              initial={false}
+              animate={{
+                opacity: active ? 1 : 0,
+                scale: active ? 1 : 0.92,
+                x: active ? 0 : -6,
               }}
-            />
-          </IconButton>
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                pointerEvents: active ? 'auto' : 'none',
+              }}
+            >
+              <Button
+                onClick={onAdd}
+                disableElevation
+                endIcon={<AddIcon />}
+                sx={{
+                  width: {
+                    xs: '125px !important',
+                    md: '162px !important',
+                  },
+                  minWidth: {
+                    xs: '125px !important',
+                    md: '162px !important',
+                  },
+                  height: {
+                    xs: '36px !important',
+                    md: '48px !important',
+                  },
+                  bgcolor: '#fff',
+                  color: '#1E1E1E',
+                  textTransform: 'none',
+                  borderRadius: '44px !important',
+                  px: {
+                    xs: '10px',
+                    md: '18px',
+                  },
+                  fontSize: {
+                    xs: '12px',
+                    md: '14px',
+                  },
+                  fontFamily: 'Alga, serif',
+                  whiteSpace: 'nowrap',
+                  '& .MuiButton-endIcon': {
+                    marginLeft: {
+                      xs: '12px !important',
+                      md: '20px !important',
+                    },
+                  },
+                  '&:hover': {
+                    bgcolor: '#FDF6F0',
+                  },
+                }}
+              >
+                Add To Cart
+              </Button>
+            </motion.div>
+
+            {/* Default plus button */}
+            <motion.div
+              initial={false}
+              animate={{
+                opacity: active ? 0 : 1,
+                scale: active ? 0.8 : 1,
+              }}
+              transition={{ duration: 0.2 }}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                pointerEvents: active ? 'none' : 'auto',
+              }}
+            >
+              <IconButton
+                onClick={onAdd}
+                sx={{
+                  width: { xs: 24, md: 32 },
+                  height: { xs: 24, md: 32 },
+                  bgcolor: COLORS.plusBg,
+                  color: COLORS.maroonText,
+                  '&:hover': {
+                    bgcolor: '#EAE4DC',
+                  },
+                }}
+              >
+                <AddIcon
+                  sx={{
+                    fontSize: { xs: 13, md: 18 },
+                  }}
+                />
+              </IconButton>
+            </motion.div>
+          </Box>
         </Box>
       </Box>
-    </Box>
+    </motion.div>
   );
 }
 
@@ -503,7 +536,6 @@ export default function Section3() {
       sx={{
         width: '100%',
         overflow: 'hidden',
-
         py: '30px !important',
         my: '-30px !important',
 
@@ -520,9 +552,9 @@ export default function Section3() {
           width: 'max-content',
           flexWrap: 'nowrap',
           willChange: 'transform',
-
-          animation: `${direction === 'right' ? moveRight : moveLeft
-            } ${duration} linear infinite`,
+          animation: `${
+            direction === 'right' ? moveRight : moveLeft
+          } ${duration} linear infinite`,
 
           '@media (prefers-reduced-motion: reduce)': {
             animation: 'none',
@@ -566,13 +598,11 @@ export default function Section3() {
       sx={{
         position: 'relative',
         width: '100%',
-        minHeight: '100vh',
         minHeight: '100svh',
         height: 'auto',
         boxSizing: 'border-box',
         overflow: 'hidden',
         bgcolor: COLORS.bg,
-
         display: 'flex',
         flexDirection: 'column',
 
@@ -594,23 +624,9 @@ export default function Section3() {
           md: '30px',
         },
 
-        pt: {
-          xs: '35px !important',
-          sm: '45px !important',
-          md: '55px !important',
-        },
-
-        pb: {
-          xs: '40px !important',
-          sm: '50px !important',
-          md: '65px !important',
-        },
-
         mt: '20px !important',
       }}
     >
-
-
       <Box
         sx={{
           position: 'relative',
@@ -618,166 +634,197 @@ export default function Section3() {
           width: '100%',
         }}
       >
-        {/* Tabs */}
-        <Box
-          sx={{
-            width: '100%',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            textAlign: 'center',
-            mx: 'auto !important',
-            px: '0 !important',
-            mt: '40px !important',
-          }}
+        {/* Tabs with smooth entrance and spring press */}
+        <motion.div
+          variants={sectionFadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.4 }}
         >
-          <Stack
-            direction="row"
-            justifyContent="center"
-            alignItems="center"
-            flexWrap="nowrap"
+          <Box
             sx={{
-              width: 'fit-content',
-              gap: {
-                xs: '6px !important',
-                md: '9px !important',
-              },
+              width: '100%',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              textAlign: 'center',
               mx: 'auto !important',
-              p: '0 !important',
+              px: '0 !important',
+              mt: '40px !important',
+            }}
+          >
+            <Stack
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+              flexWrap="nowrap"
+              sx={{
+                width: 'fit-content',
+                gap: {
+                  xs: '6px !important',
+                  md: '9px !important',
+                },
+                mx: 'auto !important',
+                p: '0 !important',
+                mb: '20px !important',
+              }}
+            >
+              {TABS.map((t) => {
+                const selected = tab === t;
+
+                return (
+                  <motion.div
+                    key={t}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Button
+                      onClick={() => setTab(t)}
+                      disableElevation
+                      disableRipple
+                      sx={{
+                        flex: '0 0 auto',
+                        minWidth: {
+                          xs: '72px !important',
+                          sm: '100px !important',
+                          md: '132px !important',
+                        },
+                        width: {
+                          xs: '72px !important',
+                          sm: '100px !important',
+                          md: '132px !important',
+                        },
+                        height: {
+                          xs: '30px !important',
+                          md: '35px !important',
+                        },
+                        minHeight: {
+                          xs: '30px !important',
+                          md: '35px !important',
+                        },
+                        p: '0 !important',
+                        borderRadius: '44px !important',
+                        border: `1px solid ${
+                          selected
+                            ? COLORS.maroon
+                            : COLORS.pillBorder
+                        }`,
+                        bgcolor: selected
+                          ? COLORS.maroon
+                          : 'transparent',
+                        color: selected
+                          ? '#FFFFFF'
+                          : COLORS.maroonText,
+                        fontFamily: 'Alga, serif',
+                        fontSize: {
+                          xs: '11px',
+                          md: '14px',
+                        },
+                        fontWeight: 400,
+                        lineHeight: '100%',
+                        textTransform: 'none',
+                        whiteSpace: 'nowrap',
+                        transition:
+                          'background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease',
+                        '&:hover': {
+                          bgcolor: selected
+                            ? COLORS.maroon
+                            : 'rgba(92,0,19,0.04)',
+                        },
+                      }}
+                    >
+                      {t}
+                    </Button>
+                  </motion.div>
+                );
+              })}
+            </Stack>
+          </Box>
+        </motion.div>
+
+        {/* Product rows with crossfade transition on tab switch */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Stack
+              sx={{
+                mt: {
+                  xs: '28px !important',
+                  md: '55px !important',
+                },
+                gap: {
+                  xs: '20px',
+                  md: '40px',
+                },
+              }}
+            >
+              {renderRow(row1, 'right', '45s')}
+              {renderRow(row2, 'left', '45s')}
+            </Stack>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Explore all products */}
+        <motion.div
+          variants={sectionFadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.4 }}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.99 }}
+        >
+          <Box
+            sx={{
+              px: {
+                xs: 2,
+                md: '54px !important',
+              },
+              mt: {
+                xs: '32px !important',
+                md: '65px !important',
+              },
               mb: '20px !important',
             }}
           >
-            {TABS.map((t) => {
-              const selected = tab === t;
+            <Button
+              fullWidth
+              disableElevation
+              sx={{
+                width: '100%',
+                height: {
+                  xs: 38,
+                  md: 52,
+                },
+                borderRadius: '999px',
+                bgcolor: '#ffffff',
+                border: `1px solid ${COLORS.exploreBorder}`,
+                color: '#2A2A2A',
+                textTransform: 'none',
+                fontSize: {
+                  xs: 12,
+                  md: 16,
+                },
+                fontFamily: 'Alga, serif',
+                transition: 'all 0.3s ease',
 
-              return (
-                <Button
-                  key={t}
-                  onClick={() => setTab(t)}
-                  disableElevation
-                  disableRipple
-                  sx={{
-                    flex: '0 0 auto',
-                    minWidth: {
-                      xs: '72px !important',
-                      sm: '100px !important',
-                      md: '132px !important',
-                    },
-                    width: {
-                      xs: '72px !important',
-                      sm: '100px !important',
-                      md: '132px !important',
-                    },
-                    height: {
-                      xs: '30px !important',
-                      md: '35px !important',
-                    },
-                    minHeight: {
-                      xs: '30px !important',
-                      md: '35px !important',
-                    },
-                    p: '0 !important',
-                    borderRadius: '44px !important',
-                    border: `1px solid ${selected
-                      ? COLORS.maroon
-                      : COLORS.pillBorder
-                      }`,
-                    bgcolor: selected
-                      ? COLORS.maroon
-                      : 'transparent',
-                    color: selected
-                      ? '#FFFFFF'
-                      : COLORS.maroonText,
-                    fontFamily: 'Alga, serif',
-                    fontSize: {
-                      xs: '11px',
-                      md: '14px',
-                    },
-                    fontWeight: 400,
-                    lineHeight: '100%',
-                    textTransform: 'none',
-                    whiteSpace: 'nowrap',
-                    '&:hover': {
-                      bgcolor: selected
-                        ? COLORS.maroon
-                        : 'rgba(92,0,19,0.04)',
-                    },
-                  }}
-                >
-                  {t}
-                </Button>
-              );
-            })}
-          </Stack>
-        </Box>
-
-        {/* Product rows */}
-        <Stack
-          sx={{
-            mt: {
-              xs: '28px !important',
-              md: '55px !important',
-            },
-            gap: {
-              xs: '20px',
-              md: '40px',
-            },
-          }}
-        >
-          {renderRow(row1, 'right', '45s')}
-          {renderRow(row2, 'left', '45s')}
-        </Stack>
-
-        {/* Explore all products */}
-        <Box
-          sx={{
-            px: {
-              xs: 2,
-              md: '54px !important',
-            },
-            mt: {
-              xs: '32px !important',
-              md: '65px !important',
-            },
-            mb: {
-              xs: '20px !important',
-              md: '40px !important',
-            },
-          }}
-        >
-          <Button
-            fullWidth
-            disableElevation
-            sx={{
-              width: "100%",
-              height: {
-                xs: 38,
-                md: 52,
-              },
-              borderRadius: "999px",
-              bgcolor: "#ffffff",
-              border: `1px solid ${COLORS.exploreBorder}`,
-              color: "#2A2A2A",
-              textTransform: "none",
-              fontSize: {
-                xs: 12,
-                md: 16,
-              },
-              fontFamily: "Alga, serif",
-              transition: "all 0.3s ease",
-
-              "&&:hover": {
-                bgcolor: "#4F1524",
-                border: "1px solid #4F1524",
-                color: "#FFFFFF !important",
-                transform: "translateY(-2px)",
-                boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
-              },
-            }}
-          >
-            Explore All Products
-          </Button>
-        </Box>
+                '&&:hover': {
+                  bgcolor: '#4F1524',
+                  border: '1px solid #4F1524',
+                  color: '#FFFFFF !important',
+                  boxShadow: '0px 4px 12px rgba(79,21,36,0.20)',
+                },
+              }}
+            >
+              Explore All Products
+            </Button>
+          </Box>
+        </motion.div>
       </Box>
     </Box>
   );

@@ -1,25 +1,48 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 
 import { Box, Button, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-import { keyframes } from "@emotion/react";
-
-const rotateDecoration = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`;
-
-
 const images = ["/home1.svg", "/home2.svg", "/home3.svg"];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.16,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const fadeUpItem = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const lineReveal = {
+  hidden: { scaleX: 0, opacity: 0 },
+  visible: {
+    scaleX: 1,
+    opacity: 1,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export default function Section1() {
   const [activeImage, setActiveImage] = useState(0);
@@ -45,15 +68,13 @@ export default function Section1() {
           xl: "calc(100svh - 80px)",
         },
         minHeight: {
-          xs: "calc(100svh - 80px)",
-          sm: "calc(100svh - 80px)",
+          xs: "calc(100svh - 70px)",
+          sm: "calc(100svh - 70px)",
           md: "calc(100svh - 80px)",
           lg: "calc(100svh - 80px)",
           xl: "calc(100svh - 80px)",
         },
-
         backgroundColor: "#4F1524",
-
         display: "grid",
         gridTemplateColumns: {
           xs: "minmax(0, 1fr)",
@@ -62,15 +83,14 @@ export default function Section1() {
           lg: "minmax(0, 6.5fr) minmax(0, 5.5fr)",
           xl: "minmax(0, 6.5fr) minmax(0, 5.5fr)",
         },
-
         position: "relative",
         overflow: "hidden",
-        mt: "80px !important",
+        mt: { xs: "70px !important", md: "80px !important" },
         ml: "calc(50% - 50vw) !important",
         boxSizing: "border-box",
       }}
     >
-      {/* LEFT SECTION - IMAGE SLIDER */}
+      {/* LEFT SECTION - SMOOTH CROSSFADE & KEN BURNS IMAGE SLIDER */}
       <Box
         sx={{
           position: "relative",
@@ -91,20 +111,32 @@ export default function Section1() {
           },
           overflow: "hidden",
           boxSizing: "border-box",
+          backgroundColor: "#3D0E1B",
         }}
       >
-        <Box
-          component="img"
-          src={images[activeImage]}
-          alt={`BIXZO Snack Box ${activeImage + 1}`}
-          sx={{
-            display: "block",
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center",
-          }}
-        />
+        <AnimatePresence mode="popLayout">
+          <motion.img
+            key={images[activeImage]}
+            src={images[activeImage]}
+            alt={`BIXZO Snack Box ${activeImage + 1}`}
+            initial={{ opacity: 0, scale: 1.07 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              opacity: { duration: 0.85, ease: "easeInOut" },
+              scale: { duration: 4.2, ease: "easeOut" },
+            }}
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "block",
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
+          />
+        </AnimatePresence>
 
         {/* IMAGE SLIDER INDICATORS */}
         <Box
@@ -120,29 +152,33 @@ export default function Section1() {
             zIndex: 2,
           }}
         >
-          {images.map((image, index) => (
-            <Box
-              key={image}
-              onClick={() => setActiveImage(index)}
-              sx={{
-                width: activeImage === index ? "7px" : "5px",
-                height: activeImage === index ? "7px" : "5px",
-                borderRadius: "50%",
-                backgroundColor:
-                  activeImage === index
+          {images.map((image, index) => {
+            const isCurrent = activeImage === index;
+            return (
+              <motion.div
+                key={image}
+                onClick={() => setActiveImage(index)}
+                animate={{
+                  width: isCurrent ? 20 : 6,
+                  backgroundColor: isCurrent
                     ? "#FFFFFF"
                     : "rgba(255,255,255,0.55)",
-                cursor: "pointer",
-                transition: "all 0.3s ease",
-              }}
-            />
-          ))}
+                }}
+                whileHover={{ scale: 1.25 }}
+                whileTap={{ scale: 0.9 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  height: "6px",
+                  borderRadius: "999px",
+                  cursor: "pointer",
+                }}
+              />
+            );
+          })}
         </Box>
       </Box>
 
-
-
-
+      {/* RIGHT SECTION - HERO CONTENT */}
       <Box
         sx={{
           position: "relative",
@@ -179,12 +215,17 @@ export default function Section1() {
         }}
       >
         {/* BOTTOM RIGHT ROTATING DECORATIVE IMAGE */}
-        <Box
-          component="img"
+        <motion.img
           src="/gold.png"
           alt=""
           aria-hidden="true"
-          sx={{
+          animate={{ rotate: 360 }}
+          transition={{
+            repeat: Infinity,
+            duration: 24,
+            ease: "linear",
+          }}
+          style={{
             position: "absolute",
             width: "600px",
             height: "300px",
@@ -192,16 +233,18 @@ export default function Section1() {
             right: "-250px",
             bottom: "-85px",
             transformOrigin: "center center",
-            animation: `${rotateDecoration} 20s linear infinite`,
             opacity: 0.5,
             pointerEvents: "none",
             zIndex: 0,
           }}
         />
 
-        {/* CONTENT */}
-        <Box
-          sx={{
+        {/* STAGGERED CONTENT CONTAINER */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          style={{
             position: "relative",
             zIndex: 1,
             width: "100%",
@@ -211,237 +254,227 @@ export default function Section1() {
           }}
         >
           {/* TOP DECORATIVE LINE */}
-          <Box
-            sx={{
+          <motion.div
+            variants={lineReveal}
+            style={{
               width: "44.5px",
               height: 0,
               borderTop: "4px solid #D7B791",
-              opacity: 1,
-              mb: "10px !important",
+              transformOrigin: "left center",
+              marginBottom: "10px",
             }}
           />
 
+          {/* HEADING */}
+          <motion.div variants={fadeUpItem}>
+            <Typography
+              component="h1"
+              sx={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: 500,
+                fontStyle: "normal",
+                fontSize: {
+                  xs: "38px",
+                  sm: "50px",
+                  md: "58px",
+                  lg: "74px",
+                  xl: "74px",
+                },
+                lineHeight: "100%",
+                letterSpacing: "0%",
+                textTransform: "uppercase",
+                color: "#FFFFFF",
+                mb: "5px !important",
+              }}
+            >
+              CREATE
+              <br />
+              HAPPINESS
+              <br />
+              THAT LASTS.
+            </Typography>
+          </motion.div>
 
+          {/* SUBTITLE */}
+          <motion.div variants={fadeUpItem}>
+            <Typography
+              sx={{
+                fontFamily: "'Source Serif 4', serif",
+                fontWeight: 300,
+                fontStyle: "normal",
+                fontSize: "16px",
+                lineHeight: "130%",
+                letterSpacing: "0%",
+                color: "#FFFFFF",
+                maxWidth: {
+                  xs: "340px",
+                  sm: "380px",
+                  md: "420px",
+                  lg: "460px",
+                  xl: "500px",
+                },
+                mt: "5px !important",
+                mb: {
+                  xs: "35px !important",
+                  sm: "45px !important",
+                  md: "45px !important",
+                  lg: "70px !important",
+                  xl: "85px !important",
+                },
+              }}
+            >
+              Curated snack boxes made for little moments, big celebrations,
+              thoughtful gifting and everything in between.
+            </Typography>
+          </motion.div>
 
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontWeight: 500,
-              fontStyle: "normal",
-              fontSize: {
-                xs: "38px",
-                sm: "50px",
-                md: "58px",
-                lg: "74px",
-                xl: "74px",
-              },
-              lineHeight: "100%",
-              letterSpacing: "0%",
-              textTransform: "uppercase",
-              color: "#FFFFFF",
-              mb: "5px !important",
-            }}
-          >
-            CREATE
-            <br />
-            HAPPINESS
-            <br />
-            THAT LASTS.
-          </Typography>
-
-
-
-
-          <Typography
-            sx={{
-              fontFamily: "'Source Serif 4', serif",
-              fontWeight: 300,
-              fontStyle: "normal",
-              fontSize: "16px",
-              lineHeight: "130%",
-              letterSpacing: "0%",
-              color: "#FFFFFF",
-              maxWidth: {
-                xs: "340px",
-                sm: "380px",
-                md: "420px",
-                lg: "460px",
-                xl: "500px",
-              },
-              mt: "5px !important",
-              mb: {
-                xs: "35px !important",
-                sm: "45px !important",
-                md: "45px !important",
-                lg: "70px !important",
-                xl: "85px !important",
-              },
-            }}
-          >
-            Curated snack boxes made for little moments,
-            big celebrations, thoughtful gifting and
-            everything in between.
-          </Typography>
-
-
-
-
-
-
-
-          <Box
-            sx={{
+          {/* CTA BUTTONS */}
+          <motion.div
+            variants={fadeUpItem}
+            style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-start",
-              gap: "8px !important",
+              gap: "8px",
               width: "100%",
             }}
           >
-            
-            <Button
-              component={Link}
-              href="/boxes"
-              endIcon={
-                <Box
-                  sx={{
-                    width: "20px",
-                    height: "20px",
-                    minWidth: "20px",
-                    borderRadius: "50%",
-                    backgroundColor: "#8B001B",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    transition: "all 0.3s ease",
-                  }}
-                >
-                  <ArrowForwardIcon
+            <motion.div
+              whileHover={{ y: -3, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+            >
+              <Button
+                component={Link}
+                href="/boxes"
+                endIcon={
+                  <Box
                     sx={{
-                      fontSize: "14px",
-                      color: "#FFFFFF !important",
-                      transition: "transform 0.3s ease",
+                      width: "20px",
+                      height: "20px",
+                      minWidth: "20px",
+                      borderRadius: "50%",
+                      backgroundColor: "#8B001B",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      transition: "all 0.3s ease",
                     }}
-                  />
-                </Box>
-              }
-              sx={{
-                width: "315px !important",
-                height: "54px !important",
-                minWidth: "315px !important",
-                minHeight: "54px !important",
-                borderRadius: "44px",
-                backgroundColor: "#F7F0E5",
-                color: "#4F1524 !important",
-                fontFamily: "'Cormorant Garamond', serif",
-                fontWeight: 400,
-                fontStyle: "normal",
-                fontSize: "16px",
-                lineHeight: "100%",
-                letterSpacing: "0%",
-                textTransform: "none",
-                justifyContent: "space-between",
-                padding: "0px 16px !important",
-                whiteSpace: "nowrap",
-                transition:
-                  "background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease",
+                  >
+                    <ArrowForwardIcon
+                      sx={{
+                        fontSize: "14px",
+                        color: "#FFFFFF !important",
+                        transition: "transform 0.3s ease",
+                      }}
+                    />
+                  </Box>
+                }
+                sx={{
+                  width: "315px !important",
+                  height: "54px !important",
+                  minWidth: "315px !important",
+                  minHeight: "54px !important",
+                  borderRadius: "44px",
+                  backgroundColor: "#F7F0E5",
+                  color: "#4F1524 !important",
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  fontSize: "16px",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  textTransform: "none",
+                  justifyContent: "space-between",
+                  padding: "0px 16px !important",
+                  whiteSpace: "nowrap",
+                  transition:
+                    "background-color 0.3s ease, box-shadow 0.3s ease",
 
-                "& .MuiButton-endIcon": {
-                  marginLeft: "4px !important",
-                  marginRight: "0px !important",
-                },
+                  "& .MuiButton-endIcon": {
+                    marginLeft: "4px !important",
+                    marginRight: "0px !important",
+                  },
 
-                "&:hover": {
-                  backgroundColor: "#EADCC8",
-                  transform: "translateY(-3px)",
-                  boxShadow: "0px 6px 18px rgba(0,0,0,0.18)",
+                  "&:hover": {
+                    backgroundColor: "#EADCC8",
+                    boxShadow: "0px 6px 18px rgba(0,0,0,0.18)",
 
-                  "& .MuiButton-endIcon > div": {
-                    backgroundColor: "#5C0015",
+                    "& .MuiButton-endIcon > div": {
+                      backgroundColor: "#5C0015",
+                    },
+
+                    "& .MuiSvgIcon-root": {
+                      transform: "translateX(2px)",
+                    },
+                  },
+                }}
+              >
+                Explore BIXZO Boxes
+              </Button>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -3, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+            >
+              <Button
+                component={Link}
+                href="/mixzo"
+                endIcon={<ArrowForwardIcon />}
+                variant="outlined"
+                sx={{
+                  width: "315px",
+                  height: "54px",
+                  minWidth: "315px",
+                  minHeight: "54px",
+                  borderRadius: "44px",
+                  border: "0.7px solid rgba(255,255,255,0.65)",
+                  backgroundColor: "transparent",
+                  color: "#FFFFFF !important",
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  fontSize: "16px",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  textTransform: "none",
+                  justifyContent: "space-between",
+                  padding: "0px 16px !important",
+                  whiteSpace: "nowrap",
+                  transition:
+                    "background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
+
+                  "& .MuiButton-endIcon": {
+                    marginLeft: "4px !important",
+                    marginRight: "0px !important",
+                    transition: "transform 0.3s ease",
                   },
 
                   "& .MuiSvgIcon-root": {
-                    transform: "translateX(2px)",
+                    fontSize: "16px",
+                    color: "#FFFFFF !important",
                   },
-                },
 
-                "&:active": {
-                  transform: "translateY(-1px)",
-                  boxShadow: "0px 2px 8px rgba(0,0,0,0.15)",
-                },
-              }}
-            >
-              Explore BIXZO Boxes
-            </Button>
+                  "&:hover": {
+                    border: "0.7px solid #D7B791",
+                    backgroundColor: "rgba(215,183,145,0.12)",
+                    color: "#FFFFFF !important",
+                    boxShadow: "0px 6px 18px rgba(0,0,0,0.16)",
 
-           
-            <Button
-              component={Link}
-              href="/mixzo"
-              endIcon={<ArrowForwardIcon />}
-              variant="outlined"
-              sx={{
-                width: "315px",
-                height: "54px",
-                minWidth: "315px",
-                minHeight: "54px",
-                borderRadius: "44px",
-                border: "0.7px solid rgba(255,255,255,0.65)",
-                backgroundColor: "transparent",
-                color: "#FFFFFF !important",
-                fontFamily: "'Cormorant Garamond', serif",
-                fontWeight: 400,
-                fontStyle: "normal",
-                fontSize: "16px",
-                lineHeight: "100%",
-                letterSpacing: "0%",
-                textTransform: "none",
-                justifyContent: "space-between",
-                padding: "0px 16px !important",
-                whiteSpace: "nowrap",
-                transition:
-                  "background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease",
-
-                "& .MuiButton-endIcon": {
-                  marginLeft: "4px !important",
-                  marginRight: "0px !important",
-                  transition: "transform 0.3s ease",
-                },
-
-                "& .MuiSvgIcon-root": {
-                  fontSize: "16px",
-                  color: "#FFFFFF !important",
-                },
-
-                "&:hover": {
-                  border: "0.7px solid #D7B791",
-                  backgroundColor: "rgba(215,183,145,0.12)",
-                  color: "#FFFFFF !important",
-                  transform: "translateY(-3px)",
-                  boxShadow: "0px 6px 18px rgba(0,0,0,0.16)",
-
-                  "& .MuiButton-endIcon": {
-                    transform: "translateX(4px)",
+                    "& .MuiButton-endIcon": {
+                      transform: "translateX(4px)",
+                    },
                   },
-                },
-
-                "&:active": {
-                  transform: "translateY(-1px)",
-                  boxShadow: "0px 2px 8px rgba(0,0,0,0.12)",
-                },
-              }}
-            >
-              Build Your Own Box
-            </Button>
-          </Box>
-
-
-
-        </Box>
+                }}
+              >
+                Build Your Own Box
+              </Button>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </Box>
-
-
     </Box>
   );
 }

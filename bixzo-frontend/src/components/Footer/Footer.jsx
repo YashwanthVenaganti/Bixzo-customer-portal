@@ -151,15 +151,12 @@ export default function Footer() {
       component="footer"
       sx={{
         width: "100%",
-        minHeight: "90vh",
-        "@supports (min-height: 90svh)": {
-          minHeight: "90svh",
-        },
+        height: "auto",
+        minHeight: "unset",
         display: "flex",
         flexDirection: "column",
         color: "#FFFFFF",
         backgroundColor: "#4F1524",
-
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -216,7 +213,7 @@ export default function Footer() {
 
               <Stack
                 spacing="8px"
-                
+
               >
                 {section.links.map((item) => (
                   <Typography
@@ -240,7 +237,7 @@ export default function Footer() {
             <Stack
               spacing="16px"
               sx={{
-               
+
                 width: "100%",
                 maxWidth: "155px",
               }}
@@ -568,18 +565,17 @@ export default function Footer() {
       <Box
         component="div"
         sx={{
-          width: "100%",
+          width: "100% !important",
           backgroundColor: "#4F1524",
           minHeight: "40px",
           display: "flex",
           alignItems: "center",
           boxSizing: "border-box",
           px: {
-            xs: "16px !important",
+            xs: "12px !important",
             md: "20px !important",
           },
           borderTop: "0.5px solid #FFFFFF !important",
-          width: "100% !important",
           py: {
             xs: "12px",
             md: 0,
@@ -592,26 +588,32 @@ export default function Footer() {
           alignItems="center"
           justifyContent="space-between"
           columnSpacing={0}
+          wrap="nowrap"
           sx={{
             width: "100%",
             minHeight: "40px",
           }}
         >
-          {/* Copyright */}
+          {/* Copyright - Left */}
           <Grid
-            size={{ xs: 12, sm: 6 }}
+            size={{ xs: "auto", sm: 6 }}
             sx={{
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-start",
+              minWidth: 0,
             }}
           >
             <Typography
               sx={{
-                fontFamily: "Source Serif 4', serif !important",
+                fontFamily: "'Source Serif 4', serif !important",
                 fontWeight: 300,
                 fontStyle: "normal",
-                fontSize: "16px",
+                fontSize: {
+                  xs: "11px",
+                  sm: "14px",
+                  md: "16px",
+                },
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 color: "#FFFFFF",
@@ -622,29 +624,32 @@ export default function Footer() {
             </Typography>
           </Grid>
 
-          {/* Developer Credit */}
+          {/* Developer Credit - Right */}
           <Grid
-            size={{ xs: 12, sm: 6 }}
+            size={{ xs: "auto", sm: 6 }}
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: {
-                xs: "flex-start",
-                sm: "flex-end",
-              },
+              justifyContent: "flex-end",
+              minWidth: 0,
+              ml: "auto !important",
             }}
           >
             <Typography
               sx={{
-                fontFamily: "Source Serif 4', serif !important",
+                fontFamily: "'Source Serif 4', serif !important",
                 fontWeight: 300,
                 fontStyle: "normal",
-                fontSize: "16px",
+                fontSize: {
+                  xs: "11px",
+                  sm: "14px",
+                  md: "16px",
+                },
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 color: "#FFFFFF",
                 whiteSpace: "nowrap",
-
+                textAlign: "right",
               }}
             >
               Developed By Waytowebs

@@ -8,64 +8,20 @@ import {
   TextField,
   Button,
   Checkbox,
-  Radio,
   FormControlLabel,
   Select,
   MenuItem,
-  Grid,
 } from "@mui/material";
 
-const burgundy = "#550011";
-
-const occasionTypes = [
-  "Office Meetings",
-  "Corporate Gifting",
-  "Birthday Celebrations",
-  "Kids Parties",
-  "Festivals",
-  "Return Gifts",
-  "Client Gifting",
-  "Employee Gifting",
-  "Personal Gifting",
-  "Daily Office Snacks",
-  "Other",
-];
-
-const quantities = [
-  "10–25 Boxes",
-  "26–50 Boxes",
-  "51–100 Boxes",
-  "101–250 Boxes",
-  "251–500 Boxes",
-  "500+ Boxes",
-];
-
-const boxTypes = [
-  "Kids",
-  "Healthy",
-  "Premium",
-  "Normal",
-  "MIXZO – Build Your Own Box",
-  "Need Assistance Choosing",
-];
-
-const budgets = [
-  "Below ₹250",
-  "₹250–₹500",
-  "₹501–₹800",
-  "₹801–₹1000",
-  "₹1001–₹1500",
-  "Above ₹1000",
-  "Flexible / Need Suggestions",
-];
+const burgundy = "#4F1524";
 
 const fieldStyle = {
   "& .MuiOutlinedInput-root": {
     borderRadius: "4px",
     backgroundColor: "#FFFFFF",
-    fontFamily: "Delight, sans-serif",
-    fontSize: { xs: "11px", md: "12px" },
-    height: { xs: "34px", md: "35px" },
+    fontFamily: "'Source Serif 4', serif !important",
+    fontSize: { xs: "12px", md: "14px" },
+    height: { xs: "36px", md: "38px" },
     "& fieldset": {
       border: "0.5px solid #A7A7A7",
     },
@@ -78,15 +34,17 @@ const fieldStyle = {
   },
   "& .MuiInputBase-input": {
     padding: { xs: "7px 9px !important", md: "9px 10px !important" },
+    fontFamily: "'Source Serif 4', serif !important",
   },
   "& .MuiInputBase-input::placeholder": {
     color: "#B8B8B8",
     opacity: 1,
+    fontFamily: "'Source Serif 4', serif !important",
   },
 };
 
 const labelStyle = {
-  fontFamily: "Delight, sans-serif",
+  fontFamily: "'Source Serif 4', serif !important",
   fontSize: {
     xs: "13px",
     sm: "14px",
@@ -122,8 +80,8 @@ function SectionHeader({ title }) {
     <Box
       sx={{
         backgroundColor: burgundy,
-        minHeight: { xs: "32px", md: "35px" },
-        px: { xs: "10px !important", md: "12px !important" },
+        minHeight: { xs: "36px", md: "40px" },
+        px: { xs: "12px !important", md: "16px !important" },
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -132,13 +90,13 @@ function SectionHeader({ title }) {
     >
       <Typography
         sx={{
-          fontFamily: "Alga, serif",
+          fontFamily: "'Cormorant Garamond', serif !important",
           fontSize: {
             xs: "18px",
             sm: "21px",
             md: "24px",
           },
-          fontWeight: 400,
+          fontWeight: 500,
           fontStyle: "normal",
           color: "#FFFFFF",
           lineHeight: "100%",
@@ -151,15 +109,16 @@ function SectionHeader({ title }) {
 
       <Box
         sx={{
-          width: { xs: "13px", md: "14px" },
-          height: { xs: "13px", md: "14px" },
+          width: { xs: "14px", md: "16px" },
+          height: { xs: "14px", md: "16px" },
           borderRadius: "50%",
           backgroundColor: "#FFFFFF",
           color: burgundy,
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          fontSize: "10px",
+          fontFamily: "'Source Serif 4', serif !important",
+          fontSize: "11px",
           fontWeight: 700,
         }}
       >
@@ -175,19 +134,19 @@ function SaveButton() {
       type="button"
       variant="contained"
       sx={{
-        width: { xs: "100%", sm: "135px", md: "142px" },
+        width: { xs: "100%", sm: "140px", md: "148px" },
         height: { xs: "40px", sm: "44px", md: "48px" },
-        minWidth: { xs: "100%", sm: "135px", md: "142px" },
+        minWidth: { xs: "100%", sm: "140px", md: "148px" },
         backgroundColor: "#550011",
         color: "#FFFFFF",
         borderRadius: "44px",
         textTransform: "none",
-        fontFamily: "Delight, sans-serif",
-        fontSize: { xs: "14px", sm: "15px", md: "16px" },
-        fontWeight: 400,
+        fontFamily: "'Cormorant Garamond', serif !important",
+        fontSize: { xs: "15px", sm: "16px", md: "18px" },
+        fontWeight: 500,
         boxShadow: "none",
         "&:hover": {
-          backgroundColor: "#550011",
+          backgroundColor: "#6E0016",
           boxShadow: "none",
         },
       }}
@@ -204,15 +163,7 @@ export default function Enquiry() {
     organization: "",
     phone: "",
     email: "",
-    eventDate: "",
-    eventLocation: "",
     deliveryCity: "Hyderabad",
-    occasion: "Corporate Gifting",
-    quantity: "26–50 Boxes",
-    boxTypes: ["Premium"],
-    budget: "₹250–₹500",
-    customizedPackaging: "",
-    branding: "",
     message: "",
     agreed: false,
   });
@@ -222,28 +173,6 @@ export default function Enquiry() {
       ...prev,
       [field]: value,
     }));
-  };
-
-  const toggleBoxType = (type) => {
-    setFormData((prev) => ({
-      ...prev,
-      boxTypes: prev.boxTypes.includes(type)
-        ? prev.boxTypes.filter((item) => item !== type)
-        : [...prev.boxTypes, type],
-    }));
-  };
-
-  const radioStyle = {
-    width: { xs: "26px", sm: "30px", md: "33px" },
-    height: { xs: "26px", sm: "30px", md: "33px" },
-    padding: "2px !important",
-    color: "#C0C0C0",
-    "&.Mui-checked": {
-      color: burgundy,
-    },
-    "& .MuiSvgIcon-root": {
-      fontSize: { xs: "22px", sm: "26px", md: "29px" },
-    },
   };
 
   const checkboxStyle = {
@@ -260,7 +189,7 @@ export default function Enquiry() {
   };
 
   const optionLabelStyle = {
-    fontFamily: "Delight, sans-serif",
+    fontFamily: "'Source Serif 4', serif !important",
     fontSize: {
       xs: "13px",
       sm: "14px",
@@ -273,34 +202,19 @@ export default function Enquiry() {
     letterSpacing: "0%",
     mr: "0px !important",
     ml: "0px !important",
-  };
-
-  const chipStyle = (selected) => ({
-    width: { xs: "calc(50% - 4px)", sm: "165px", md: "183px" },
-    height: { xs: "36px", md: "39px" },
-    minWidth: { xs: "unset", sm: "165px", md: "183px" },
-    px: { xs: "6px !important", md: "10px !important" },
-    border: selected ? "0.5px solid #550011" : "0.5px solid #A7A7A7",
-    backgroundColor: selected ? "#550011" : "#FFFFFF",
-    color: selected ? "#FFFFFF" : "#444444",
-    borderRadius: "8px",
-    fontFamily: "Delight, sans-serif",
-    fontSize: { xs: "12px", sm: "14px", md: "16px" },
-    fontWeight: 400,
-    lineHeight: "115%",
-    textTransform: "none",
-    whiteSpace: "normal",
-    boxShadow: "none",
-    "&:hover": {
-      backgroundColor: selected ? "#550011" : "#FFF5F5",
-      border: "0.5px solid #550011",
-      boxShadow: "none",
+    "& .MuiFormControlLabel-label": {
+      fontFamily: "'Source Serif 4', serif !important",
+      fontSize: {
+        xs: "13px",
+        sm: "14px",
+        md: "16px",
+      },
     },
-  });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Occasion enquiry:", formData);
+    console.log("Enquiry submitted:", formData);
     router.push("/enquiry-success");
   };
 
@@ -312,9 +226,8 @@ export default function Enquiry() {
         mx: "auto !important",
         px: { xs: "12px !important", sm: "20px !important", md: "20px !important" },
         py: { xs: "12px !important", md: "10px !important" },
-
-        fontFamily: "Delight, sans-serif",
-        mb: "50px !important"
+        fontFamily: "'Source Serif 4', serif !important",
+        mb: "50px !important",
       }}
     >
       <Box component="form" onSubmit={handleSubmit}>
@@ -324,9 +237,9 @@ export default function Enquiry() {
             position: "relative",
             width: "100%",
             height: {
-              xs: "100px",
-              sm: "110px",
-              md: "119px",
+              xs: "105px",
+              sm: "115px",
+              md: "125px",
             },
             borderRadius: "10px",
             overflow: "hidden",
@@ -348,13 +261,13 @@ export default function Enquiry() {
           {/* SUBTITLE */}
           <Typography
             sx={{
-              fontFamily: "Alga, serif",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
-                xs: "16px",
+                xs: "15px",
                 sm: "18px",
                 md: "20px",
               },
-              fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
+              fontWeight: 400,
               fontStyle: "normal",
               color: "#550011",
               lineHeight: "100%",
@@ -363,20 +276,20 @@ export default function Enquiry() {
               mb: "10px !important",
             }}
           >
-            Bulk &amp; Occasion Enquiry Form
+            Get In Touch With Us
           </Typography>
 
-
+          {/* MAIN HEADING */}
           <Typography
             sx={{
-              fontFamily: "Alga, serif",
+              fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
                 xs: "32px",
                 sm: "48px",
                 md: "62px",
                 lg: "74px",
               },
-              fontWeight: 400, 
+              fontWeight: 500,
               fontStyle: "normal",
               color: "#000000",
               lineHeight: "100%",
@@ -390,28 +303,29 @@ export default function Enquiry() {
           </Typography>
         </Box>
 
-
+        {/* PERSONAL DETAILS + DELIVERY CITY */}
         <Box
           sx={{
             backgroundColor: "#FFFFFF",
-            borderRadius: "9px",
+            borderRadius: { xs: "16px", md: "24px" },
             boxShadow: "0px 2px 12px rgba(0,0,0,0.04)",
-            mb: { xs: "14px !important", md: "18px !important" },
-            mt:"50px !important"
+            mb: { xs: "16px !important", md: "20px !important" },
+            mt: "50px !important",
+            overflow: "hidden",
           }}
         >
           <SectionHeader title="Personal Details" />
 
           <Box
             sx={{
-              p: { xs: "12px !important", sm: "15px !important", md: "18px !important" },
+              p: { xs: "14px !important", sm: "18px !important", md: "22px !important" },
               display: "grid",
               gridTemplateColumns: {
                 xs: "1fr",
                 sm: "repeat(2, minmax(0, 1fr))",
               },
               columnGap: { xs: "12px", md: "18px" },
-              rowGap: { xs: "12px", md: "15px" },
+              rowGap: { xs: "14px", md: "16px" },
             }}
           >
             <FormField
@@ -442,326 +356,53 @@ export default function Enquiry() {
               onChange={(e) => updateField("email", e.target.value)}
             />
 
+            {/* DELIVERY CITY */}
+            <Box sx={{ width: "100%", minWidth: 0 }}>
+              <Typography sx={labelStyle}>Delivery City</Typography>
+
+              <Select
+                fullWidth
+                size="small"
+                value={formData.deliveryCity}
+                onChange={(e) => updateField("deliveryCity", e.target.value)}
+                sx={{
+                  height: { xs: "36px", md: "38px" },
+                  borderRadius: "4px",
+                  backgroundColor: "#FFFFFF",
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontSize: { xs: "12px", md: "14px" },
+                  "& .MuiSelect-select": {
+                    fontFamily: "'Source Serif 4', serif !important",
+                    padding: { xs: "7px 9px !important", md: "9px 10px !important" },
+                  },
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    border: "0.5px solid #A7A7A7",
+                  },
+                  "&:hover .MuiOutlinedInput-notchedOutline": {
+                    border: "0.5px solid #A7A7A7",
+                  },
+                  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                    border: `0.5px solid ${burgundy}`,
+                  },
+                }}
+              >
+                <MenuItem
+                  value="Hyderabad"
+                  sx={{ fontFamily: "'Source Serif 4', serif !important" }}
+                >
+                  Hyderabad
+                </MenuItem>
+                <MenuItem
+                  value="Bengaluru"
+                  sx={{ fontFamily: "'Source Serif 4', serif !important" }}
+                >
+                  Bengaluru
+                </MenuItem>
+              </Select>
+            </Box>
+
+            {/* ADDITIONAL MESSAGE */}
             <Box sx={{ gridColumn: { xs: "1", sm: "1 / -1" } }}>
-              <SaveButton />
-            </Box>
-          </Box>
-        </Box>
-
-        {/* OCCASION DETAILS */}
-        <Box
-          sx={{
-            backgroundColor: "#FFFFFF",
-            borderRadius: "9px",
-            boxShadow: "0px 2px 12px rgba(0,0,0,0.04)",
-            mb: { xs: "14px !important", md: "18px !important" },
-          }}
-        >
-          <SectionHeader title="Occasion Details" />
-
-          <Box sx={{ p: { xs: "12px !important", sm: "15px !important", md: "18px !important" } }}>
-            <Typography sx={labelStyle}>
-              Select Occasion Type*
-            </Typography>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: { xs: "8px", md: "7px" },
-                mb: { xs: "16px !important", md: "20px !important" },
-              }}
-            >
-              {occasionTypes.map((type) => (
-                <Button
-                  key={type}
-                  type="button"
-                  onClick={() => updateField("occasion", type)}
-                  sx={chipStyle(formData.occasion === type)}
-                >
-                  {type}
-                </Button>
-              ))}
-            </Box>
-
-            <Box
-              sx={{
-                borderTop: "1px solid #EEEEEE",
-                pt: { xs: "14px !important", md: "18px !important" },
-                display: "grid",
-                gridTemplateColumns: {
-                  xs: "1fr",
-                  sm: "1fr 1.7fr 1fr",
-                },
-                gap: { xs: "12px", md: "15px" },
-                alignItems: "start",
-              }}
-            >
-              <FormField
-                label="Event Date*"
-                type="date"
-                value={formData.eventDate}
-                onChange={(e) => updateField("eventDate", e.target.value)}
-              />
-
-              <Box>
-                <Typography sx={labelStyle}>
-                  Event Location*
-                </Typography>
-                <TextField
-                  fullWidth
-                  multiline
-                  minRows={2}
-                  placeholder="Enter event location..."
-                  value={formData.eventLocation}
-                  onChange={(e) =>
-                    updateField("eventLocation", e.target.value)
-                  }
-                  sx={{
-                    "& .MuiOutlinedInput-root": {
-                      backgroundColor: "#FFFFFF",
-                      borderRadius: "5px",
-                      fontFamily: "Delight, sans-serif",
-                      fontSize: { xs: "11px", md: "12px" },
-                      alignItems: "flex-start",
-                      boxShadow: "0px 4px 25px 0px #FFE1E1",
-                      "& fieldset": {
-                        border: "none",
-                      },
-                      "&:hover fieldset": {
-                        border: "none",
-                      },
-                      "&.Mui-focused fieldset": {
-                        border: "none",
-                      },
-                    },
-                    "& .MuiInputBase-input": {
-                      padding: "9px 10px !important",
-                    },
-                    "& .MuiInputBase-input::placeholder": {
-                      color: "#B8B8B8",
-                      opacity: 1,
-                    },
-                  }}
-                />
-              </Box>
-
-              <Box>
-                <Typography sx={labelStyle}>
-                  Delivery City
-                </Typography>
-
-                <Select
-                  fullWidth
-                  size="small"
-                  value={formData.deliveryCity}
-                  onChange={(e) =>
-                    updateField("deliveryCity", e.target.value)
-                  }
-                  sx={{
-                    height: { xs: "34px", md: "35px" },
-                    borderRadius: "4px",
-                    fontFamily: "Delight, sans-serif",
-                    fontSize: { xs: "11px", md: "12px" },
-                    "& .MuiOutlinedInput-notchedOutline": {
-                      borderColor: "#E5E5E5",
-                    },
-                  }}
-                >
-                  <MenuItem value="Hyderabad">Hyderabad</MenuItem>
-                  <MenuItem value="Bangalore">Bangalore</MenuItem>
-                  <MenuItem value="Mumbai">Mumbai</MenuItem>
-                  <MenuItem value="Chennai">Chennai</MenuItem>
-                  <MenuItem value="Delhi">Delhi</MenuItem>
-                </Select>
-              </Box>
-            </Box>
-
-            <Box sx={{ mt: { xs: "12px !important", md: "15px !important" } }}>
-              <SaveButton />
-            </Box>
-          </Box>
-        </Box>
-
-        {/* ORDER REQUIREMENTS */}
-        <Box
-          sx={{
-            backgroundColor: "#FFFFFF",
-            borderRadius: "9px",
-            boxShadow: "0px 2px 12px rgba(0,0,0,0.04)",
-            mb: { xs: "12px !important", md: "15px !important" },
-          }}
-        >
-          <SectionHeader title="Order Requirements" />
-
-          <Box sx={{ p: { xs: "12px !important", sm: "15px !important", md: "18px !important" } }}>
-            {/* APPROXIMATE QUANTITY */}
-            <Box sx={{ mb: { xs: "14px !important", md: "17px !important" } }}>
-              <Typography sx={labelStyle}>
-                Approximate Quantity
-              </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: { xs: "8px", md: "7px" },
-                }}
-              >
-                {quantities.map((quantity) => (
-                  <Button
-                    key={quantity}
-                    type="button"
-                    onClick={() => updateField("quantity", quantity)}
-                    sx={chipStyle(formData.quantity === quantity)}
-                  >
-                    {quantity}
-                  </Button>
-                ))}
-              </Box>
-            </Box>
-
-            <Box sx={{ borderTop: "1px solid #EEEEEE", my: { xs: "12px !important", md: "16px !important" } }} />
-
-            {/* PREFERRED BOX TYPE */}
-            <Box sx={{ mb: { xs: "14px !important", md: "17px !important" } }}>
-              <Typography sx={labelStyle}>
-                Preferred Box Type*
-              </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  columnGap: { xs: "10px", sm: "16px" },
-                  rowGap: "7px",
-                }}
-              >
-                {boxTypes.map((type) => (
-                  <FormControlLabel
-                    key={type}
-                    control={
-                      <Checkbox
-                        size="small"
-                        checked={formData.boxTypes.includes(type)}
-                        onChange={() => toggleBoxType(type)}
-                        sx={checkboxStyle}
-                      />
-                    }
-                    label={type}
-                    sx={optionLabelStyle}
-                  />
-                ))}
-              </Box>
-            </Box>
-
-            <Box sx={{ borderTop: "1px solid #EEEEEE", my: { xs: "12px !important", md: "16px !important" } }} />
-
-            {/* BUDGET PER BOX */}
-            <Box sx={{ mb: { xs: "14px !important", md: "17px !important" } }}>
-              <Typography sx={labelStyle}>
-                Budget Per Box
-              </Typography>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  columnGap: { xs: "10px", sm: "15px" },
-                  rowGap: "7px",
-                }}
-              >
-                {budgets.map((budget) => (
-                  <FormControlLabel
-                    key={budget}
-                    control={
-                      <Radio
-                        size="small"
-                        checked={formData.budget === budget}
-                        onChange={() => updateField("budget", budget)}
-                        sx={radioStyle}
-                      />
-                    }
-                    label={budget}
-                    sx={optionLabelStyle}
-                  />
-                ))}
-              </Box>
-            </Box>
-
-            <Box sx={{ borderTop: "1px solid #EEEEEE", my: { xs: "12px !important", md: "16px !important" } }} />
-
-            {/* CUSTOMIZATION REQUIREMENTS */}
-            <Box sx={{ mb: { xs: "14px !important", md: "17px !important" } }}>
-              <Typography sx={labelStyle}>
-                Customization Requirements
-              </Typography>
-
-              <Grid
-                container
-                spacing={2}
-                sx={{
-                  rowGap: { xs: "12px", md: "15px" },
-                  columnGap: { xs: "12px", md: "15px" },
-                  mt: { xs: "12px !important", md: "20px !important" },
-                }}
-              >
-                <Grid size={{ xs: 12, sm: 4 }}>
-                  <Typography sx={{ ...labelStyle, fontSize: { xs: "13px", sm: "14px", md: "16px" } }}>
-                    Do you require customized packaging?
-                  </Typography>
-
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                    {["Yes", "No", "Need to discuss"].map((option) => (
-                      <FormControlLabel
-                        key={option}
-                        control={
-                          <Radio
-                            size="small"
-                            checked={formData.customizedPackaging === option}
-                            onChange={() =>
-                              updateField("customizedPackaging", option)
-                            }
-                            sx={radioStyle}
-                          />
-                        }
-                        label={option}
-                        sx={optionLabelStyle}
-                      />
-                    ))}
-                  </Box>
-                </Grid>
-
-                <Grid size={{ xs: 12, sm: 5 }}>
-                  <Typography sx={{ ...labelStyle, fontSize: { xs: "13px", sm: "14px", md: "16px" } }}>
-                    Do you require branding (logo printing)?
-                  </Typography>
-
-                  <Box sx={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                    {["Yes", "No", "Need to discuss"].map((option) => (
-                      <FormControlLabel
-                        key={option}
-                        control={
-                          <Radio
-                            size="small"
-                            checked={formData.branding === option}
-                            onChange={() => updateField("branding", option)}
-                            sx={radioStyle}
-                          />
-                        }
-                        label={option}
-                        sx={optionLabelStyle}
-                      />
-                    ))}
-                  </Box>
-                </Grid>
-              </Grid>
-            </Box>
-
-            <Box sx={{ borderTop: "1px solid #EEEEEE", my: { xs: "12px !important", md: "16px !important" } }} />
-
-            {/* ADDITIONAL REQUIREMENTS */}
-            <Box>
               <Typography sx={labelStyle}>
                 Additional Requirements / Message
               </Typography>
@@ -777,8 +418,8 @@ export default function Enquiry() {
                   "& .MuiOutlinedInput-root": {
                     backgroundColor: "#F7F7F7",
                     borderRadius: "5px",
-                    fontFamily: "Delight, sans-serif",
-                    fontSize: { xs: "11px", md: "12px" },
+                    fontFamily: "'Source Serif 4', serif !important",
+                    fontSize: { xs: "12px", md: "14px" },
                     "& fieldset": {
                       borderColor: "transparent",
                     },
@@ -786,14 +427,22 @@ export default function Enquiry() {
                       borderColor: burgundy,
                     },
                   },
+                  "& .MuiInputBase-input": {
+                    fontFamily: "'Source Serif 4', serif !important",
+                  },
+                  "& .MuiInputBase-input::placeholder": {
+                    fontFamily: "'Source Serif 4', serif !important",
+                  },
                 }}
               />
             </Box>
+
+            
           </Box>
         </Box>
 
         {/* TERMS AND SUBMIT */}
-        <Box sx={{ mb: { xs: "12px !important", md: "10px !important" } }}>
+        <Box sx={{ mb: { xs: "14px !important", md: "14px !important" } }}>
           <FormControlLabel
             control={
               <Checkbox
@@ -804,12 +453,7 @@ export default function Enquiry() {
               />
             }
             label="I agree to be contacted by BIXZO regarding my enquiry."
-            sx={{
-              ...optionLabelStyle,
-              "& .MuiFormControlLabel-label": {
-                fontSize: { xs: "13px", sm: "14px", md: "16px" },
-              },
-            }}
+            sx={optionLabelStyle}
           />
         </Box>
 
@@ -819,14 +463,14 @@ export default function Enquiry() {
           disabled={!formData.agreed}
           sx={{
             width: { xs: "100%", sm: "auto" },
-            height: { xs: "40px", md: "auto" },
+            height: { xs: "44px", md: "46px" },
             backgroundColor: burgundy,
             color: "#FFFFFF",
-            borderRadius: "20px",
-            px: { xs: "16px !important", md: "18px !important" },
-            py: { xs: "8px !important", md: "7px !important" },
-            fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "13px", md: "11px" },
+            borderRadius: "44px",
+            px: { xs: "22px !important", md: "26px !important" },
+            py: { xs: "8px !important", md: "8px !important" },
+            fontFamily: "'Cormorant Garamond', serif !important",
+            fontSize: { xs: "16px", md: "18px" },
             fontWeight: 500,
             textTransform: "none",
             boxShadow: "none",

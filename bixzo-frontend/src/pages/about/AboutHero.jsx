@@ -44,7 +44,7 @@ const AboutHero = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     textAlign: "center",
-                    mt:"100px !important"
+                    mt: { xs: "70px !important", md: "100px !important" }
                 }}
             >
 

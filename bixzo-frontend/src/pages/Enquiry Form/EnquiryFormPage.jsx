@@ -312,7 +312,11 @@ export default function EnquiryFormPage() {
         mx: "auto !important",
         px: { xs: "12px !important", sm: "20px !important", md: "30px !important" },
         py: { xs: "12px !important", md: "20px !important" },
-        backgroundColor: "#FFFDFD",
+        display: "flow-root",
+        background: {
+          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFDFD 70px)",
+          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFDFD 100px)",
+        },
         fontFamily: "Delight, sans-serif",
       }}
     >
@@ -334,7 +338,7 @@ export default function EnquiryFormPage() {
             backgroundImage: `url('/enquiry.jpg')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
-            mt: { xs: "100px !important", sm: "80px !important", md: "100px !important" },
+            mt: { xs: "70px !important", md: "100px !important" },
           }}
         >
           {/* FOREGROUND IMAGE */}

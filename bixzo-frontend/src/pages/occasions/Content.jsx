@@ -90,8 +90,6 @@ export default function OccasionsContent() {
           sm: "20px !important",
           md: "30px !important",
         },
-        // backgroundColor: "#FAF6F3",
-        // backgroundImage: 'url("/Frame 606.png")',
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",
@@ -101,11 +99,9 @@ export default function OccasionsContent() {
       <Container
         maxWidth={false}
         sx={{
-          maxWidth: "1400px",
           px: "0 !important",
         }}
       >
-        {/* SECTION HEADING */}
         <Box
           sx={{
             textAlign: "center",
@@ -119,7 +115,7 @@ export default function OccasionsContent() {
           <Typography
             component="h1"
             sx={{
-              fontFamily: "Alga, serif",
+              fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
                 xs: "32px",
                 sm: "48px",
@@ -127,9 +123,10 @@ export default function OccasionsContent() {
                 lg: "74px",
               },
               color: "#350006",
-              fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
-              lineHeight: "100%",
-              letterSpacing: "0%",
+              fontWeight: "400 !important",
+              fontStyle: "normal !important",
+              lineHeight: "100% !important",
+              letterSpacing: "0% !important",
               textAlign: "center",
               textTransform: "uppercase",
               mb: "8px !important",
@@ -140,16 +137,18 @@ export default function OccasionsContent() {
 
           <Typography
             sx={{
-              fontFamily: "Delight, sans-serif",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
-                xs: "12px",
-                sm: "13px",
+                xs: "14px",
+                sm: "15px",
                 md: "16px",
               },
               color: "#000000",
-              fontWeight: 300,
-              lineHeight: "140%",
-              maxWidth: "650px",
+              fontWeight: "300 !important",
+              fontStyle: "normal !important",
+              lineHeight: "140% !important",
+              letterSpacing: "0% !important",
+              textAlign: "center",
               mx: "auto",
             }}
           >
@@ -158,7 +157,6 @@ export default function OccasionsContent() {
           </Typography>
         </Box>
 
-        {/* OCCASION IMAGE CARDS */}
         <Grid
           container
           spacing={{
@@ -189,7 +187,6 @@ export default function OccasionsContent() {
                   display: "flex",
                   alignItems: "flex-end",
                   justifyContent: "center",
-                  transition: "all 0.35s ease",
 
                   "&:hover .occasion-image": {
                     transform: "scale(1.06)",
@@ -200,32 +197,23 @@ export default function OccasionsContent() {
                   },
 
                   "&:hover .occasion-content": {
-                    top: "50%",
-                    bottom: "auto",
-                    transform: "translate(-50%, -50%)",
-                  },
-
-                  "&:hover .occasion-title": {
-                    color: "#FFFFFF",
-                  },
-
-                  "&:hover .occasion-description": {
-                    color: "#FFFFFF",
+                    transform: "translate(-50%, -95px)",
                   },
 
                   "&:hover .occasion-button": {
-                    backgroundColor: "#F1F1F1",
-                    color: "#350006",
-                    borderColor: "#F1F1F1",
+                    backgroundColor: "#F1F1F1 !important",
+                    color: "#350006 !important",
+                    borderColor: "#F1F1F1 !important",
                   },
 
                   "&:hover .occasion-button-icon": {
-                    backgroundColor: "#350006",
-                    color: "#FFFFFF",
+                    backgroundColor: "#350006 !important",
+                    color: "#FFFFFF !important",
+                    transform: "rotate(-45deg)",
                   },
                 }}
               >
-                {/* Background image */}
+                {/* Background Image */}
                 <Box
                   component="img"
                   src={occasion.image}
@@ -244,7 +232,7 @@ export default function OccasionsContent() {
                   }}
                 />
 
-                {/* Image overlay */}
+                {/* Image Overlay */}
                 <Box
                   className="occasion-overlay"
                   sx={{
@@ -257,55 +245,69 @@ export default function OccasionsContent() {
                   }}
                 />
 
+                {/* Content - Visible Immediately */}
                 <Box
                   className="occasion-content"
                   sx={{
                     position: "absolute",
                     left: "50%",
-                    bottom: "14px",
-                    transform: "translateX(-50%)",
+                    bottom: "16px",
+                    transform: "translate(-50%, 0)",
                     width: "90%",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
                     textAlign: "center",
                     zIndex: 2,
-                    transition: "all 0.4s ease",
+                    opacity: 1,
+                    visibility: "visible",
+                    transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
+                  {/* Occasion Title */}
                   <Typography
                     className="occasion-title"
                     sx={{
-                      fontFamily: "Alga, serif",
-                      fontSize: { xs: "18px", sm: "19px", md: "20px" },
-                      fontWeight: 400,
-                      color: "#FFFFFF",
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
+                      fontFamily: "'Cormorant Garamond', serif !important",
+                      fontSize: {
+                        xs: "18px",
+                        sm: "19px",
+                        md: "20px",
+                      },
+                      fontWeight: "400 !important",
+                      fontStyle: "normal !important",
+                      color: "#FFFFFF !important",
+                      lineHeight: "100% !important",
+                      letterSpacing: "0% !important",
                       textTransform: "uppercase",
                       mb: "8px !important",
-                      transition: "color 0.3s ease",
                     }}
                   >
                     {occasion.title}
                   </Typography>
 
+                  {/* Occasion Description */}
                   <Typography
                     className="occasion-description"
                     sx={{
-                      fontFamily: "Montserrat, sans-serif",
-                      fontSize: { xs: "14px", sm: "15px", md: "16px" },
-                      fontWeight: 300,
-                      color: "rgba(255,255,255,0.85)",
-                      lineHeight: "110%",
-                      letterSpacing: "0%",
+                      fontFamily: "'Source Serif 4', serif !important",
+                      fontSize: {
+                        xs: "14px",
+                        sm: "15px",
+                        md: "16px",
+                      },
+                      fontWeight: "300 !important",
+                      fontStyle: "normal !important",
+                      color: "rgba(255,255,255,0.85) !important",
+                      lineHeight: "110% !important",
+                      letterSpacing: "0% !important",
                       mb: "16px !important",
-                      transition: "color 0.3s ease",
                     }}
                   >
                     {occasion.description}
                   </Typography>
 
+                  {/* Explore Button */}
                   <Button
                     component={Link}
                     href="/boxes"
@@ -315,36 +317,51 @@ export default function OccasionsContent() {
                       width: "100%",
                       maxWidth: "297px",
                       minWidth: 0,
-                      height: { xs: "40px", md: "42px" },
-                      minHeight: { xs: "40px", md: "42px" },
+                      height: {
+                        xs: "40px",
+                        md: "42px",
+                      },
+                      minHeight: {
+                        xs: "40px",
+                        md: "42px",
+                      },
                       borderRadius: "44px",
-                      border: "0.5px solid #FFFFFF",
-                      backgroundColor: "transparent",
-                      color: "#FFFFFF",
+                      border: "0.5px solid #FFFFFF !important",
+                      backgroundColor: "transparent !important",
+                      color: "#FFFFFF !important",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
-                      px: "12px !important",
+                      px: "14px !important",
                       textTransform: "none",
-                      fontFamily: "Delight, sans-serif",
-                      fontSize: { xs: "12.5px", md: "13px" },
-                      fontWeight: 400,
-                      transition: "all 0.3s ease",
+                      fontFamily: "Delight, sans-serif !important",
+                      fontSize: {
+                        xs: "12.5px",
+                        md: "13px",
+                      },
+                      fontWeight: "400 !important",
+                      textDecoration: "none !important",
+                      opacity: "1 !important",
+                      visibility: "visible !important",
+                      transition:
+                        "background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease",
 
                       "&:hover": {
-                        backgroundColor: "rgba(255, 255, 255, 0.15)",
-                        color: "#000000",
-                        borderColor: "#F1F1F1",
-                      },
-
-                      "&:hover .occasion-button-icon": {
-                        backgroundColor: "#350006",
-                        color: "#FFFFFF",
-                        transform: "rotate(-45deg)",
+                        backgroundColor: "#F1F1F1 !important",
+                        color: "#350006 !important",
+                        borderColor: "#F1F1F1 !important",
                       },
                     }}
                   >
-                    Explore Boxes
+                    <Box
+                      component="span"
+                      sx={{
+                        color: "inherit !important",
+                        lineHeight: 1,
+                      }}
+                    >
+                      Explore Boxes
+                    </Box>
 
                     <Box
                       component="span"
@@ -354,7 +371,7 @@ export default function OccasionsContent() {
                         height: "22px",
                         borderRadius: "50%",
                         backgroundColor: "#850015",
-                        color: "#FFFFFF",
+                        color: "#FFFFFF !important",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",

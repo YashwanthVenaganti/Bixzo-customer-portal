@@ -3,6 +3,7 @@ import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "@/app/globals.css";
+import Head from "next/head";
 
 const NO_HEADER_FOOTER_PATHS = [
   "/login",
@@ -44,8 +45,18 @@ export default function MyApp({ Component, pageProps }) {
 
   return (
     <Providers>
+      <Head>
+        <link rel="icon" href="/icon.svg" />
+      </Head>
       <Header />
-      <main style={{ minHeight: isNoFooterPage ? "100vh" : "calc(100vh - 100px)" }}>
+      <main
+        style={{
+          minHeight: isNoFooterPage ? "100vh" : "calc(100vh - 100px)",
+          display: "flow-root",
+          background:
+            "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, transparent 100px)",
+        }}
+      >
         <Component {...pageProps} />
       </main>
       {!isNoFooterPage && <Footer />}

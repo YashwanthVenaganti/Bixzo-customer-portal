@@ -256,7 +256,11 @@ export default function ProductPage() {
         sx={{
           width: "100%",
           minHeight: "100vh",
-          backgroundColor: PAGE_BACKGROUND,
+          display: "flow-root",
+          background: {
+            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFF3F3 70px)",
+            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFF3F3 100px)",
+          },
           py: {
             xs: "14px !important",
             sm: "20px !important",
@@ -272,7 +276,7 @@ export default function ProductPage() {
               sm: "22px !important",
               md: "35px !important",
             },
-            mt: "100px !important"
+            mt: { xs: "70px !important", md: "100px !important" }
           }}
         >
           {/* HEADER / BREADCRUMB */}

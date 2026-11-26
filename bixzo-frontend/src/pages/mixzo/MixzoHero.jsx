@@ -15,120 +15,109 @@ export default function MixzoHero({ onStartBuilding }) {
   return (
     <Box
       sx={{
-        width: "100%",
-        position: "relative",
-        mt: {
+        backgroundColor: "#5C1628",
+        pt: {
           xs: "70px !important",
           md: "100px !important",
         },
-        minHeight: {
-          xs: "390px",
-          sm: "430px",
-        },
-        display: "flex",
-        alignItems: "center",
-        overflow: "hidden",
-        backgroundImage: "url('/mixzo-header.png')",
-        backgroundSize: "cover",
-        backgroundPosition: {
-          xs: "65% center",
-          sm: "center center",
-        },
-        backgroundRepeat: "no-repeat",
-
-        "&::before": {
-          content: '""',
-          position: "absolute",
-          inset: 0,
-          background: {
-            xs: "linear-gradient(90deg, rgba(48,0,9,0.95) 0%, rgba(48,0,9,0.78) 55%, rgba(48,0,9,0.15) 100%)",
-            sm: "linear-gradient(90deg, rgba(48,0,9,0.55) 0%, rgba(48,0,9,0.15) 55%, transparent 100%)",
-          },
-          zIndex: 0,
-        },
       }}
     >
-      <Container
-        maxWidth={false}
+      <Box
         sx={{
           width: "100%",
-          maxWidth: "1440px",
+          position: "relative",
+          backgroundColor: "#4F1524",
+        display: "flex",
+        flexDirection: {
+          xs: "column",
+          md: "row",
+        },
+        minHeight: {
+          xs: "auto",
+          md: "335px",
+          lg: "400px",
+        },
+        overflow: "hidden",
+      }}
+    >
+      {/* LEFT CONTENT - 60% */}
+      <Box
+        sx={{
+          width: {
+            xs: "100%",
+            md: "60%",
+          },
+          minHeight: {
+            xs: "310px",
+            md: "335px",
+            lg: "400px",
+          },
+          boxSizing: "border-box",
+          backgroundColor: "#4F1524",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           px: {
             xs: "22px !important",
             sm: "40px !important",
-            md: "70px !important",
-            lg: "100px !important",
+            md: "35px !important",
+            lg: "55px !important",
+            xl: "75px !important",
           },
-          position: "relative",
-          zIndex: 1,
+          py: {
+            xs: "35px !important",
+            sm: "40px !important",
+            md: "30px !important",
+          },
         }}
       >
         <Box
           sx={{
-            width: {
-              xs: "100%",
-              sm: "65%",
-              md: "62%",
-              lg: "58%",
-            },
+            width: "100%",
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-start",
             justifyContent: "center",
-            py: {
-              xs: "35px !important",
-              sm: "40px !important",
-              md: "45px !important",
-            },
           }}
         >
 
           <Typography
             sx={{
-              fontFamily: "Alga, serif",
-              fontSize: {
-                xs: "15px",
-                sm: "17px",
-                md: "19px",
-                lg: "20px",
-              },
-              fontWeight: 400,
-              fontStyle: "normal",
-              background: "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
+              fontFamily: "'Source Serif 4', serif !important",
+              fontWeight: "300 !important",
+              fontStyle: "normal !important",
+              fontSize: "20px !important",
+              background:
+                "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
               color: "transparent",
-              lineHeight: "100%",
-              letterSpacing: "0%",
-              marginBottom: "12px !important",
+              lineHeight: "100% !important",
+              letterSpacing: "0% !important",
+              mb: "12px !important",
             }}
           >
             MIXZO - Build Your Own Box
           </Typography>
 
 
-
           <Typography
             sx={{
-              fontFamily: "Alga, serif",
-              fontSize: {
-                xs: "36px",
-                sm: "48px",
-                md: "62px",
-                lg: "74px",
-              },
-              fontWeight: 400,
-              fontStyle: "normal",
+              width: "100%",
+              fontFamily: "'Cormorant Garamond', serif !important",
+              fontWeight: "400 !important",
+              fontStyle: "normal !important",
+              fontSize: "64px !important",
               color: "#FFFFFF",
-              lineHeight: "100%",
-              letterSpacing: "0%",
+              lineHeight: "100% !important",
+              letterSpacing: "0% !important",
               textTransform: "uppercase",
               whiteSpace: {
                 xs: "normal",
                 sm: "nowrap",
               },
-              marginBottom: "18px !important",
+              mb: "20px !important",
             }}
           >
             Your Box. Your Way.
@@ -137,50 +126,51 @@ export default function MixzoHero({ onStartBuilding }) {
 
 
           <Stack
-            direction={{
-              xs: "column",
-              sm: "row",
-            }}
-            spacing={{
-              xs: 1.2,
-              sm: 1.5,
-            }}
+            direction={{ xs: "column", sm: "row" }}
             sx={{
               width: "100%",
+              display: "flex",
+              flexDirection: {
+                xs: "column",
+                sm: "row",
+              },
               alignItems: "flex-start",
-              marginBottom: "36px !important",
+              gap: {
+                xs: "12px !important",
+                sm: "12px !important",
+                md: "12px !important",
+              },
             }}
           >
             {/* Favourites Badge */}
             <Box
               sx={{
-                width: "100%",
+                width: {
+                  xs: "100%",
+                  sm: "331px",
+                },
                 maxWidth: "331px",
-                height: "48px !important",
-                minHeight: "48px !important",
+                minWidth: 0,
+                height: "48px",
+                minHeight: "48px",
                 boxSizing: "border-box",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "12px !important",
-                padding: "5px 7px !important",
-                borderRadius: "44px !important",
-                backgroundImage:
-                  "url('/header.jpg')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
+                gap: "8px !important",
+                px: "8px !important",
+                borderRadius: "44px",
+                backgroundColor: "#FDF6F0",
                 flexShrink: 0,
               }}
             >
-              {/* Star Icon Circle */}
               <Box
                 sx={{
-                  width: "36px !important",
-                  height: "36px !important",
-                  minWidth: "36px",
+                  width: "32px",
+                  height: "32px",
+                  minWidth: "32px",
                   borderRadius: "50%",
-                  backgroundColor: "rgba(190, 35, 39, 0.65)",
+                  backgroundColor: "#4F1524",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -189,25 +179,21 @@ export default function MixzoHero({ onStartBuilding }) {
               >
                 <StarBorderOutlinedIcon
                   sx={{
-                    fontSize: "23px",
-                    color: "#F5DDAA",
+                    fontSize: "20px",
+                    color: "#FDF6F0",
                   }}
                 />
               </Box>
 
               <Typography
                 sx={{
-                  fontFamily: "Alga, serif",
-                  fontSize: {
-                    xs: "16px",
-                    sm: "18px",
-                    md: "20px",
-                  },
-                  fontWeight: 400,
-                  fontStyle: "normal",
-                  color: "#FFF0CF",
-                  lineHeight: "100%",
-                  letterSpacing: "0%",
+                  fontFamily: "Alga, serif !important",
+                  fontWeight: "400 !important",
+                  fontStyle: "normal !important",
+                  fontSize: "20px !important",
+                  color: "#4F1524",
+                  lineHeight: "100% !important",
+                  letterSpacing: "0% !important",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -218,33 +204,32 @@ export default function MixzoHero({ onStartBuilding }) {
             {/* Minimum Order Badge */}
             <Box
               sx={{
-                width: "100%",
+                width: {
+                  xs: "100%",
+                  sm: "331px",
+                },
                 maxWidth: "331px",
-                height: "48px !important",
-                minHeight: "48px !important",
+                minWidth: 0,
+                height: "48px",
+                minHeight: "48px",
                 boxSizing: "border-box",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "12px !important",
-                padding: "5px 7px !important",
-                borderRadius: "44px !important",
-                backgroundImage:
-                  "url('/header.jpg')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
+                gap: "8px !important",
+                px: "8px !important",
+                borderRadius: "44px",
+                backgroundColor: "#FDF6F0",
                 flexShrink: 0,
               }}
             >
-              {/* Shopping Basket Icon Circle */}
               <Box
                 sx={{
-                  width: "36px !important",
-                  height: "36px !important",
-                  minWidth: "36px",
+                  width: "32px",
+                  height: "32px",
+                  minWidth: "32px",
                   borderRadius: "50%",
-                  backgroundColor: "rgba(190, 35, 39, 0.65)",
+                  backgroundColor: "#4F1524",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -253,25 +238,21 @@ export default function MixzoHero({ onStartBuilding }) {
               >
                 <ShoppingBasketOutlinedIcon
                   sx={{
-                    fontSize: "22px",
-                    color: "#F5DDAA",
+                    fontSize: "19px",
+                    color: "#FDF6F0",
                   }}
                 />
               </Box>
 
               <Typography
                 sx={{
-                  fontFamily: "Alga, serif",
-                  fontSize: {
-                    xs: "16px",
-                    sm: "18px",
-                    md: "20px",
-                  },
-                  fontWeight: 400,
-                  fontStyle: "normal",
-                  color: "#FFF0CF",
-                  lineHeight: "100%",
-                  letterSpacing: "0%",
+                  fontFamily: "Alga, serif !important",
+                  fontWeight: "400 !important",
+                  fontStyle: "normal !important",
+                  fontSize: "20px !important",
+                  color: "#4F1524",
+                  lineHeight: "100% !important",
+                  letterSpacing: "0% !important",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -279,8 +260,41 @@ export default function MixzoHero({ onStartBuilding }) {
               </Typography>
             </Box>
           </Stack>
+
         </Box>
-      </Container>
+      </Box>
+
+      {/* RIGHT IMAGE - 40% */}
+      <Box
+        sx={{
+          width: {
+            xs: "100%",
+            md: "40%",
+          },
+          height: {
+            xs: "220px",
+            sm: "260px",
+            md: "335px",
+            lg: "400px",
+          },
+          flexShrink: 0,
+          overflow: "hidden",
+        }}
+      >
+        <Box
+          component="img"
+          src="/mixzo.svg"
+          alt="MIXZO Build Your Own Box"
+          sx={{
+            width: "100%",
+            height: "100%",
+            display: "block",
+            objectFit: "cover",
+            objectPosition: "center",
+          }}
+        />
+      </Box>
+      </Box>
     </Box>
   );
 }

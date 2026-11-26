@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { Box, Typography, Button } from "@mui/material";
 import { Phone, Mail } from "lucide-react";
 
@@ -47,15 +48,64 @@ const galleryImages = [
   },
 ];
 
+// Triple the list so scrolling past the start or end wraps seamlessly
+const loopedGalleryImages = [
+  ...galleryImages,
+  ...galleryImages,
+  ...galleryImages,
+];
+
+const TOTAL_ITEMS = galleryImages.length;
+
+const headingVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const buttonsContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const buttonItemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function MadeForEveryMoment() {
   const galleryRef = useRef(null);
+  const trackRef = useRef(null);
   const cardRefs = useRef([]);
-  const [activeIndex, setActiveIndex] = useState(2);
+  const isAdjustingRef = useRef(false);
 
-  // Position the initial active image in the center.
+  // Start on item index 2 inside the middle copy (TOTAL_ITEMS + 2)
+  const initialIndex = TOTAL_ITEMS + 2;
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
+
+  // Center the initial active card in the middle set
   useEffect(() => {
     const gallery = galleryRef.current;
-    const activeCard = cardRefs.current[2];
+    const activeCard = cardRefs.current[initialIndex];
 
     if (!gallery || !activeCard) return;
 
@@ -63,18 +113,59 @@ export default function MadeForEveryMoment() {
       activeCard.offsetLeft +
       activeCard.offsetWidth / 2 -
       gallery.clientWidth / 2;
-  }, []);
+  }, [initialIndex]);
 
-  // Find the image nearest to the gallery center while scrolling.
-  const handleGalleryScroll = () => {
+  const handleCardClick = (index) => {
     const gallery = galleryRef.current;
-    if (!gallery) return;
+    const targetCard = cardRefs.current[index];
+    if (!gallery || !targetCard) return;
 
-    const galleryCenter =
-      gallery.getBoundingClientRect().left +
+    const targetScrollLeft =
+      targetCard.offsetLeft +
+      targetCard.offsetWidth / 2 -
       gallery.clientWidth / 2;
 
-    let closestIndex = 0;
+    gallery.scrollTo({
+      left: targetScrollLeft,
+      behavior: "smooth",
+    });
+  };
+
+  const handleGalleryScroll = () => {
+    const gallery = galleryRef.current;
+    const track = trackRef.current;
+    if (!gallery || !track || isAdjustingRef.current) return;
+
+    const singleSetWidth = track.scrollWidth / 3;
+
+    // Seamless wrap when scrolling into the first or third clone set
+    if (singleSetWidth > 0) {
+      if (gallery.scrollLeft < singleSetWidth * 0.5) {
+        isAdjustingRef.current = true;
+        gallery.scrollLeft += singleSetWidth;
+        setActiveIndex((prev) => prev + TOTAL_ITEMS);
+        requestAnimationFrame(() => {
+          isAdjustingRef.current = false;
+        });
+        return;
+      }
+
+      if (gallery.scrollLeft >= singleSetWidth * 1.5) {
+        isAdjustingRef.current = true;
+        gallery.scrollLeft -= singleSetWidth;
+        setActiveIndex((prev) => prev - TOTAL_ITEMS);
+        requestAnimationFrame(() => {
+          isAdjustingRef.current = false;
+        });
+        return;
+      }
+    }
+
+    // Highlight the card closest to the horizontal center of the viewport
+    const galleryCenter =
+      gallery.getBoundingClientRect().left + gallery.clientWidth / 2;
+
+    let closestIndex = initialIndex;
     let closestDistance = Infinity;
 
     cardRefs.current.forEach((card, index) => {
@@ -120,215 +211,272 @@ export default function MadeForEveryMoment() {
       }}
     >
       {/* HEADING */}
-      <Box
-        sx={{
-          textAlign: "center",
-          flexShrink: 0,
-          mb: {
-            xs: "28px !important",
-            md: "35px !important",
-          },
-          px: {
-            xs: "12px !important",
-            md: "16px !important",
-          },
-        }}
+      <motion.div
+        variants={headingVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
       >
-        <Typography
+        <Box
           sx={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontWeight: 500,
-            fontStyle: "normal",
-            fontSize: {
-              xs: "32px",
-              sm: "48px",
-              md: "64px",
+            textAlign: "center",
+            flexShrink: 0,
+            mb: {
+              xs: "28px !important",
+              md: "35px !important",
             },
-            lineHeight: "100%",
-            letterSpacing: "0%",
-            textAlign: "center",
-            textTransform: "uppercase",
-            color: "#650018",
+            px: {
+              xs: "12px !important",
+              md: "16px !important",
+            },
           }}
         >
-          MADE FOR EVERY MOMENT.
-        </Typography>
+          <Typography
+            sx={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontWeight: 500,
+              fontStyle: "normal",
+              fontSize: {
+                xs: "32px",
+                sm: "48px",
+                md: "64px",
+              },
+              lineHeight: "100%",
+              letterSpacing: "0%",
+              textAlign: "center",
+              textTransform: "uppercase",
+              color: "#650018",
+            }}
+          >
+            MADE FOR EVERY MOMENT.
+          </Typography>
 
-        <Typography
+          <Typography
+            sx={{
+              fontFamily: "'Source Serif 4', serif",
+              fontWeight: 300,
+              fontStyle: "normal",
+              fontSize: "16px",
+              lineHeight: "130%",
+              letterSpacing: "0%",
+              textAlign: "center",
+              color: "#000000",
+              mt: "10px !important",
+            }}
+          >
+            From a Tuesday stand-up to a Diwali evening, a BIXZO box fits the
+            <br />
+            occasion and lifts it a little.
+          </Typography>
+        </Box>
+      </motion.div>
+
+      {/* INFINITE HORIZONTAL SCROLLING GALLERY */}
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Box
+          ref={galleryRef}
+          onScroll={handleGalleryScroll}
           sx={{
-            fontFamily: "'Source Serif 4', serif",
-            fontWeight: 300,
-            fontStyle: "normal",
-            fontSize: "16px",
-            lineHeight: "130%",
-            letterSpacing: "0%",
-            textAlign: "center",
-            color: "#000000",
-            mt: "10px !important",
-
+            width: "100%",
+            height: {
+              xs: "495px",
+              sm: "505px",
+              md: "515px",
+            },
+            display: "flex",
+            alignItems: "center",
+            overflowX: "auto",
+            overflowY: "hidden",
+            scrollSnapType: "x mandatory",
+            scrollbarWidth: "none",
+            WebkitOverflowScrolling: "touch",
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },
           }}
         >
-          From a Tuesday stand-up to a Diwali evening, a BIXZO box fits the
-          <br />
-          occasion and lifts it a little.
-        </Typography>
-      </Box>
+          <Box
+            ref={trackRef}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: {
+                xs: "12px",
+                sm: "14px",
+                md: "14px",
+              },
+              width: "max-content",
+              flexShrink: 0,
+              boxSizing: "content-box",
+            }}
+          >
+            {loopedGalleryImages.map((item, index) => {
+              const isActive =
+                index % TOTAL_ITEMS === activeIndex % TOTAL_ITEMS &&
+                Math.abs(index - activeIndex) <= 1;
 
-      {/* HORIZONTAL SCROLLING GALLERY */}
-      <Box
-        ref={galleryRef}
-        onScroll={handleGalleryScroll}
-        sx={{
-          width: "100%",
-          height: {
-            xs: "495px",
-            sm: "505px",
-            md: "515px",
-          },
-          display: "flex",
-          alignItems: "center",
-          overflowX: "auto",
-          overflowY: "hidden",
-          scrollSnapType: "x mandatory",
-          scrollBehavior: "smooth",
-          scrollbarWidth: "none",
-          WebkitOverflowScrolling: "touch",
-          "&::-webkit-scrollbar": {
-            display: "none",
-          },
-        }}
+              return (
+                <motion.div
+                  key={`${item.title}-${index}`}
+                  ref={(element) => {
+                    cardRefs.current[index] = element;
+                  }}
+                  onClick={() => handleCardClick(index)}
+                  animate={{
+                    width: isActive ? 330 : 291,
+                    y: isActive ? -6 : 0,
+                  }}
+                  whileHover={{ y: isActive ? -10 : -5 }}
+                  transition={{
+                    duration: 0.45,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{
+                    flexShrink: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    scrollSnapAlign: "center",
+                    cursor: "pointer",
+                  }}
+                >
+                  {/* IMAGE CONTAINER */}
+                  <motion.div
+                    animate={{
+                      height: isActive ? 429 : 331,
+                    }}
+                    transition={{
+                      duration: 0.45,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{
+                      width: "100%",
+                      position: "relative",
+                      overflow: "hidden",
+                      borderRadius: "44px",
+                      backgroundColor: "#E8E0D9",
+                      boxShadow: isActive
+                        ? "0px 18px 36px rgba(101, 0, 24, 0.16)"
+                        : "none",
+                    }}
+                  >
+                    <motion.img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      animate={{
+                        scale: isActive ? 1.03 : 1,
+                      }}
+                      whileHover={{ scale: 1.07 }}
+                      transition={{
+                        duration: 0.55,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        display: "block",
+                        borderRadius: "44px",
+                      }}
+                    />
+                  </motion.div>
+
+                  <Typography
+                    sx={{
+                      mt: {
+                        xs: "12px !important",
+                        md: "14px !important",
+                      },
+                      width: "100%",
+                      textAlign: "center",
+                      fontFamily: "'Cormorant Garamond', serif",
+                      fontSize: "20px",
+                      fontWeight: isActive ? 500 : 400,
+                      fontStyle: "normal",
+                      lineHeight: "100%",
+                      letterSpacing: "0%",
+                      color: isActive ? "#650018" : "#292323",
+                      transition: "color 0.35s ease, font-weight 0.35s ease",
+                    }}
+                  >
+                    {item.title}
+                  </Typography>
+                </motion.div>
+              );
+            })}
+          </Box>
+        </Box>
+      </motion.div>
+
+      {/* CONTACT BUTTONS */}
+      <motion.div
+        variants={buttonsContainerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.4 }}
       >
         <Box
           sx={{
             display: "flex",
+            justifyContent: "center",
             alignItems: "center",
+            flexWrap: "wrap",
             gap: {
-              xs: "12px",
-              sm: "14px",
-              md: "14px",
+              xs: "10px",
+              md: "10px",
             },
-            width: "max-content",
-            flexShrink: 0,
-            px: "calc((100vw - 330px) / 2) !important",
-            boxSizing: "content-box",
+            mt: {
+              xs: "30px !important",
+              md: "45px !important",
+            },
+            px: {
+              xs: "15px !important",
+              md: "16px !important",
+            },
           }}
         >
-          {galleryImages.map((item, index) => {
-            const isActive = activeIndex === index;
+          <motion.div
+            variants={buttonItemVariants}
+            whileHover={{ y: -3, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+          >
+            <ContactButton icon={<Phone size={15} />} label="Call Us Now" />
+          </motion.div>
 
-            return (
-              <Box
-                key={item.title}
-                ref={(element) => {
-                  cardRefs.current[index] = element;
-                }}
-                sx={{
-                  width: isActive ? "330px" : "291px",
-                  flexShrink: 0,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  scrollSnapAlign: "center",
-                  transition: "width 0.45s ease",
-                  "&:hover img": {
-                    transform: "scale(1.05)",
-                  },
-                }}
-              >
-                {/* IMAGE CONTAINER */}
-                <Box
-                  sx={{
-                    width: "100%",
-                    height: isActive ? "429px" : "331px",
-                    position: "relative",
-                    overflow: "hidden",
-                    borderRadius: "44px",
-                    backgroundColor: "#E8E0D9",
-                    opacity: 1,
-                    transition: "height 0.45s ease",
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    sx={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                      borderRadius: "44px",
-                      transition: "transform 0.5s ease",
-                    }}
-                  />
-                </Box>
+          <motion.div
+            variants={buttonItemVariants}
+            whileHover={{ y: -3, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+          >
+            <ContactButton
+              icon={<Mail size={16} />}
+              label="Send Enquiry Form"
+              primary
+            />
+          </motion.div>
 
-
-                <Typography
-                  sx={{
-                    mt: {
-                      xs: "12px !important",
-                      md: "14px !important",
-                    },
-                    width: "100%",
-                    textAlign: "center",
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: "20px",
-                    fontWeight: 400,
-                    fontStyle: "normal",
-                    lineHeight: "100%",
-                    letterSpacing: "0%",
-                    color: isActive ? "#650018" : "#292323",
-                    transition: "color 0.35s ease",
-                  }}
-                >
-                  {item.title}
-                </Typography>
-              </Box>
-            );
-          })}
+          <motion.div
+            variants={buttonItemVariants}
+            whileHover={{ y: -3, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+          >
+            <ContactButton
+              icon={<WhatsAppIcon />}
+              label="Whatsapp Us"
+              whatsapp
+            />
+          </motion.div>
         </Box>
-      </Box>
-
-      {/* CONTACT BUTTONS */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: {
-            xs: "10px",
-            md: "10px",
-          },
-          mt: {
-            xs: "30px !important",
-            md: "45px !important",
-          },
-          px: {
-            xs: "15px !important",
-            md: "16px !important",
-          },
-        }}
-      >
-        <ContactButton
-          icon={<Phone size={15} />}
-          label="Call Us Now"
-        />
-
-        <ContactButton
-          icon={<Mail size={16} />}
-          label="Send Enquiry Form"
-          primary
-        />
-
-        <ContactButton
-          icon={<WhatsAppIcon />}
-          label="Whatsapp Us"
-          whatsapp
-        />
-      </Box>
+      </motion.div>
     </Box>
   );
 }
@@ -381,9 +529,7 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         },
         px: "12px !important",
         borderRadius: "88px",
-        border: primary
-          ? "0.5px solid #650018"
-          : "0.5px solid #D7D7D7",
+        border: primary ? "0.5px solid #650018" : "0.5px solid #D7D7D7",
         backgroundColor: primary ? "#650018" : "transparent",
         color: primary ? "#FFFFFF" : "#292323",
         fontFamily: "'Cormorant Garamond', serif",
@@ -395,6 +541,7 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         textTransform: "none",
         boxShadow: "none",
         whiteSpace: "nowrap",
+        transition: "background-color 0.3s ease, box-shadow 0.3s ease",
 
         "& .MuiButton-startIcon": {
           marginLeft: "0 !important",
@@ -406,7 +553,9 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         "&&:hover": {
           backgroundColor: primary ? "#850022" : "#F0F0ED",
           color: primary ? "#FFFFFF" : "#292323",
-          boxShadow: "none",
+          boxShadow: primary
+            ? "0px 6px 18px rgba(101, 0, 24, 0.22)"
+            : "0px 4px 12px rgba(0, 0, 0, 0.06)",
         },
       }}
     >

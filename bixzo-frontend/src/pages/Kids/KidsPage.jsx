@@ -76,6 +76,24 @@ const products = [
     category: "Cookies",
     type: "Veg",
   },
+  {
+    id: 7,
+    name: "Red Velvet Cookies",
+    price: 99,
+    image:
+      "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600",
+    category: "Cookies",
+    type: "Veg",
+  },
+  {
+    id: 8,
+    name: "Classic Salted Popcorn",
+    price: 59,
+    image:
+      "https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=600",
+    category: "Rolls & More",
+    type: "Veg",
+  },
 ];
 
 const categories = [
@@ -128,7 +146,7 @@ export default function KidsPage() {
       <Box
         sx={{
           width: "100%",
-          backgroundImage: "#FDF6F0",
+          backgroundColor: "#FDF6F0",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -472,6 +490,7 @@ export default function KidsPage() {
           </Box>
 
 
+
           <Box
             sx={{
               width: {
@@ -524,35 +543,6 @@ export default function KidsPage() {
                   onClick={() =>
                     setSelectedCategory(active ? "" : category.name)
                   }
-                  icon={
-                    <Box
-                      component="span"
-                      sx={{
-                        width: {
-                          xs: "30px",
-                          md: "35px",
-                        },
-                        height: {
-                          xs: "30px",
-                          md: "35px",
-                        },
-                        minWidth: {
-                          xs: "30px",
-                          md: "35px",
-                        },
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: {
-                          xs: "28px",
-                          md: "35px",
-                        },
-                        ml: "5px !important",
-                      }}
-                    >
-                      {category.icon}
-                    </Box>
-                  }
                   label={category.name}
                   sx={{
                     height: {
@@ -574,16 +564,14 @@ export default function KidsPage() {
                     lineHeight: "100%",
                     letterSpacing: "0%",
                     boxSizing: "border-box",
+
                     "& .MuiChip-label": {
                       padding: {
-                        xs: "0px 10px 0px 5px !important",
-                        md: "0px 15px 0px 8px !important",
+                        xs: "0px 15px !important",
+                        md: "0px 20px !important",
                       },
                     },
-                    "& .MuiChip-icon": {
-                      marginLeft: "5px !important",
-                      marginRight: "0px !important",
-                    },
+
                     "&:hover": {
                       backgroundColor: "#550011",
                       color: "#FFFFFF",
@@ -593,6 +581,7 @@ export default function KidsPage() {
               );
             })}
           </Box>
+
 
           {/* Product Grid */}
           <Box
@@ -642,7 +631,7 @@ export default function KidsPage() {
                     width: "100%",
                     maxWidth: {
                       xs: "100%",
-                      md: "419px",
+                      md: "316px",
                     },
                     height: {
                       xs: "310px",
@@ -656,7 +645,7 @@ export default function KidsPage() {
                     },
                     opacity: 1,
                     backgroundColor: active ? "#550011" : "#FFFFFF",
-                    borderRadius: "16px",
+                    borderRadius: "24px",
                     padding: {
                       xs: "12px 12px 16px !important",
                       sm: "14px 14px 18px !important",
@@ -667,7 +656,7 @@ export default function KidsPage() {
                     flexDirection: "column",
                     alignItems: "center",
                     cursor: "pointer",
-                    boxShadow: "0px 5px 22px rgba(60,0,10,0.08)",
+                    boxShadow: "0px 4px 55px 0px #8C8C8C40",
                     transition: "background-color 0.2s ease",
                   }}
                 >
@@ -677,11 +666,11 @@ export default function KidsPage() {
                     src={product.image}
                     alt={product.name}
                     sx={{
-                      width: "100%",
-                      maxWidth: {
+                      width: {
                         xs: "100%",
-                        md: "384px",
+                        md: "285px",
                       },
+                      maxWidth: "100%",
                       height: {
                         xs: "160px",
                         sm: "175px",
@@ -693,7 +682,7 @@ export default function KidsPage() {
                         md: "187px",
                       },
                       opacity: 1,
-                      borderRadius: { xs: "0px", md: "44px" },
+                      borderRadius: "24px",
                       objectFit: "cover",
                       display: "block",
                       flexShrink: 0,
@@ -705,17 +694,13 @@ export default function KidsPage() {
                     sx={{
                       width: "100%",
                       textAlign: "center",
-                      fontFamily: "Alga, serif",
-                      fontSize: {
-                        xs: "21px",
-                        sm: "22px",
-                        md: "24px",
-                      },
-                      fontWeight: 400,
-                      fontStyle: "normal",
-                      color: active ? "#FFFFFF" : "#171313",
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
+                      fontFamily: "'Cormorant Garamond', serif !important",
+                      fontWeight: "400 !important",
+                      fontStyle: "normal !important",
+                      fontSize: "24px !important",
+                      color: active ? "#FFFFFF" : "#000000",
+                      lineHeight: "100% !important",
+                      letterSpacing: "0% !important",
                       mt: { xs: "10px !important", md: "40px !important" },
                       mb: "12px !important",
                       whiteSpace: "nowrap",
@@ -726,7 +711,7 @@ export default function KidsPage() {
                     {product.name}
                   </Typography>
 
-                  {/* Price + Pack Details */}
+
                   <Box
                     sx={{
                       width: "100%",
@@ -743,20 +728,18 @@ export default function KidsPage() {
                       overflow: "hidden",
                     }}
                   >
-                    {/* Price */}
+
                     <Typography
                       component="span"
                       sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontWeight: 400,
-                        fontStyle: "normal",
-                        fontSize: {
-                          xs: "14px",
-                          md: "20px",
-                        },
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
+                        fontFamily: "'Source Serif 4', serif !important",
+                        fontWeight: "300 !important",
+                        fontStyle: "normal !important",
+                        fontSize: "16px !important",
+                        lineHeight: "100% !important",
+                        letterSpacing: "0% !important",
                         textAlign: "center",
+                        textTransform: "uppercase",
                         color: active ? "#FFFFFF" : "#555555",
                         flexShrink: 0,
                       }}
@@ -764,20 +747,16 @@ export default function KidsPage() {
                       ₹{product.price}
                     </Typography>
 
-                    {/* Pack Details */}
+
                     <Typography
                       component="span"
                       sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontWeight: 300,
-                        fontStyle: "normal",
-                        fontSize: {
-                          xs: "10px",
-                          sm: "13px",
-                          md: "16px",
-                        },
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
+                        fontFamily: "'Source Serif 4', serif !important",
+                        fontWeight: "300 !important",
+                        fontStyle: "normal !important",
+                        fontSize: "14px !important",
+                        lineHeight: "100% !important",
+                        letterSpacing: "0% !important",
                         textAlign: "center",
                         textTransform: "uppercase",
                         color: active ? "#FFFFFF" : "#555555",
@@ -789,7 +768,6 @@ export default function KidsPage() {
                     </Typography>
                   </Box>
 
-                  {/* Add To Cart Button */}
                   <Button
                     fullWidth
                     onClick={(event) => {
@@ -812,18 +790,14 @@ export default function KidsPage() {
                       },
                       padding: "0px 10px !important",
                       borderRadius: "44px",
-                      backgroundColor: active ? "#FFFFFF" : "#550011",
+                      backgroundColor: active ? "#FDF6F0" : "#550011",
                       color: active ? "#550011" : "#FFFFFF",
-                      fontFamily: "Alga, serif",
-                      fontSize: {
-                        xs: "17px",
-                        sm: "18px",
-                        md: "20px",
-                      },
-                      fontWeight: 400,
-                      fontStyle: "normal",
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
+                      fontFamily: "'Cormorant Garamond', serif !important",
+                      fontSize: "20px !important",
+                      fontWeight: "300 !important",
+                      fontStyle: "normal !important",
+                      lineHeight: "100% !important",
+                      letterSpacing: "0% !important",
                       textTransform: "none",
                       boxShadow: "none",
                       mt: "16px !important",
@@ -835,8 +809,8 @@ export default function KidsPage() {
                         },
                       },
                       "&:hover": {
-                        backgroundColor: active ? "#FFFFFF" : "#550011",
-                        color: active ? "#550011" : "#FFFFFF",
+                        backgroundColor: "#FDF6F0",
+                        color: "#550011",
                         boxShadow: "none",
                       },
                     }}

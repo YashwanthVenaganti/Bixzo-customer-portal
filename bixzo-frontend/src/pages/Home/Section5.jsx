@@ -1,5 +1,8 @@
-import { Box, Typography, Button, Grid } from "@mui/material";
+"use client";
+
 import { Fragment } from "react";
+import { motion } from "motion/react";
+import { Box, Typography, Button, Grid } from "@mui/material";
 
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
@@ -43,6 +46,42 @@ const favourites = [
     },
 ];
 
+const headingVariants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.7,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
+const gridContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.14,
+            delayChildren: 0.1,
+        },
+    },
+};
+
+const cardRevealVariants = {
+    hidden: { opacity: 0, y: 36, scale: 0.97 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: {
+            duration: 0.65,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
 /* -------------------------------------------------------
    CURATED FAVOURITE CARD
 ------------------------------------------------------- */
@@ -59,485 +98,517 @@ function FavouriteCard({ item }) {
     ];
 
     return (
-        <Box
-            sx={{
-                width: "100% !important",
+        <motion.div
+            variants={cardRevealVariants}
+            style={{
+                width: "100%",
                 maxWidth: "443px",
-                height: {
-                    xs: "440px",
-                    sm: "480px",
-                    lg: "511px",
-                },
-                position: "relative",
-                boxSizing: "border-box",
-                borderRadius: {
-                    xs: "18px",
-                    md: "24px",
-                },
-                border: "1px solid #F0D6D9",
-                backgroundColor: "#F5F5F1",
-                overflow: "visible",
-                cursor: "pointer",
-                transition:
-                    "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease",
-
-                "&:hover": {
-                    transform: "translateY(-24px)",
-                    borderColor: "transparent",
-                    boxShadow: "0px 18px 36px rgba(85, 0, 17, 0.16)",
-                },
-
-                "&:hover .default-card-view": {
-                    opacity: 0,
-                    visibility: "hidden",
-                },
-
-                "&:hover .hover-card-view": {
-                    opacity: 1,
-                    visibility: "visible",
-                },
+                margin: "0 auto",
             }}
         >
-            {/* =====================================================
-                DEFAULT STATE
-            ====================================================== */}
             <Box
-                className="default-card-view"
                 sx={{
-                    position: "absolute",
-                    inset: 0,
-                    opacity: 1,
-                    visibility: "visible",
-                    transition: "opacity 0.35s ease, visibility 0.35s ease",
-                }}
-            >
-                {/* TOP SNACK IMAGE */}
-                <Box
-                    sx={{
-                        position: "absolute",
-                        top: {
-                            xs: "16px",
-                            sm: "22px",
-                            lg: "28px",
-                        },
-                        left: {
-                            xs: "16px",
-                            sm: "22px",
-                            lg: "30px",
-                        },
-                        right: {
-                            xs: "16px",
-                            sm: "22px",
-                            lg: "30px",
-                        },
-                        height: {
-                            xs: "160px",
-                            sm: "180px",
-                            lg: "198px",
-                        },
-                        borderRadius: {
-                            xs: "12px",
-                            md: "20px",
-                        },
-                        backgroundImage: `url("${item.image}")`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        backgroundRepeat: "no-repeat",
-                    }}
-                />
-
-                {/* CARD CONTENT */}
-                <Box
-                    sx={{
-                        position: "absolute",
-                        top: {
-                            xs: "194px",
-                            sm: "220px",
-                            lg: "256px",
-                        },
-                        left: {
-                            xs: "10px",
-                            sm: "15px",
-                            lg: "15px",
-                        },
-                        right: {
-                            xs: "10px",
-                            sm: "15px",
-                            lg: "15px",
-                        },
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        textAlign: "center",
-                    }}
-                >
-                    <Typography
-                        sx={{
-                            fontFamily: "'Cormorant Garamond', serif",
-                            fontWeight: 300,
-                            fontStyle: "normal",
-                            fontSize: {
-                                xs: "25px",
-                                sm: "29px",
-                                lg: "32px",
-                            },
-                            lineHeight: "100%",
-                            letterSpacing: "0%",
-                            textAlign: "center",
-                            color: "#000000",
-                            px: {
-                                xs: "4px !important",
-                                md: "0px !important",
-                            },
-                        }}
-                    >
-                        {item.title}
-                    </Typography>
-
-                    <Typography
-                        sx={{
-                            fontFamily: "'Source Serif 4', serif",
-                            fontWeight: 400,
-                            fontStyle: "normal",
-                            fontSize: "14px",
-                            lineHeight: "100%",
-                            letterSpacing: "0.30em",
-                            textAlign: "center",
-                            textTransform: "uppercase",
-                            color: "#00000080",
-                            mt: {
-                                xs: "10px !important",
-                                md: "12px !important",
-                            },
-                            maxWidth: "360px",
-                            px: {
-                                xs: "4px !important",
-                                md: "0px !important",
-                            },
-                            whiteSpace: "pre-line",
-                        }}
-                    >
-                        {item.subtitle}
-                    </Typography>
-
-                    {/* DETAILS ROW */}
-                    <Box
-                        sx={{
-                            width: "100%",
-                            boxSizing: "border-box",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            px: {
-                                xs: "4px !important",
-                                sm: "8px !important",
-                            },
-                            mt: {
-                                xs: "24px !important",
-                                sm: "30px !important",
-                                lg: "39px !important",
-                            },
-                            gap: {
-                                xs: "5px",
-                                sm: "8px",
-                            },
-                        }}
-                    >
-                        {details.map(({ Icon, label, value }, i) => (
-                            <Fragment key={label}>
-                                {i !== 0 && (
-                                    <Box
-                                        sx={{
-                                            width: "1px",
-                                            height: {
-                                                xs: "34px",
-                                                md: "40px",
-                                            },
-                                            backgroundColor: "#D5D0D0",
-                                            flexShrink: 0,
-                                        }}
-                                    />
-                                )}
-
-                                <Box
-                                    sx={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: {
-                                            xs: "5px",
-                                            sm: "8px",
-                                            lg: "14px",
-                                        },
-                                        minWidth: 0,
-                                    }}
-                                >
-                                    <Box
-                                        sx={{
-                                            width: {
-                                                xs: "20px",
-                                                sm: "22px",
-                                                lg: "24px",
-                                            },
-                                            height: {
-                                                xs: "20px",
-                                                sm: "22px",
-                                                lg: "24px",
-                                            },
-                                            minWidth: {
-                                                xs: "20px",
-                                                sm: "22px",
-                                                lg: "24px",
-                                            },
-                                            borderRadius: "50%",
-                                            backgroundColor: "#650018",
-                                            display: "flex",
-                                            alignItems: "center",
-                                            justifyContent: "center",
-                                        }}
-                                    >
-                                        <Icon
-                                            sx={{
-                                                fontSize: {
-                                                    xs: "11px",
-                                                    md: "13px",
-                                                },
-                                                color: "#FFFFFF",
-                                            }}
-                                        />
-                                    </Box>
-
-                                    <Box
-                                        sx={{
-                                            textAlign: "left",
-                                            minWidth: 0,
-                                        }}
-                                    >
-                                        <Typography
-                                            sx={{
-                                                fontFamily:
-                                                    "'Source Serif 4', serif",
-                                                fontWeight: 300,
-                                                fontStyle: "normal",
-                                                fontSize: "12px",
-                                                lineHeight: "100%",
-                                                letterSpacing: "0.30em",
-                                                textTransform: "uppercase",
-                                                color: "#333333",
-                                            }}
-                                        >
-                                            {label}
-                                        </Typography>
-
-                                        <Typography
-                                            sx={{
-                                                fontFamily:
-                                                    "'Source Serif 4', serif",
-                                                fontWeight: 300,
-                                                fontStyle: "normal",
-                                                fontSize: {
-                                                    xs: "15px",
-                                                    sm: "18px",
-                                                    lg: "20px",
-                                                },
-                                                lineHeight: "100%",
-                                                letterSpacing: "0%",
-                                                color: "#292323",
-                                                mt: {
-                                                    xs: "6px !important",
-                                                    md: "10px !important",
-                                                },
-                                                whiteSpace: "nowrap",
-                                            }}
-                                        >
-                                            {value}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            </Fragment>
-                        ))}
-                    </Box>
-                </Box>
-
-                {/* DEFAULT BOTTOM PILL BUTTON */}
-                <Button
-                    sx={{
-                        position: "absolute",
-                        bottom: {
-                            xs: "-17px",
-                            md: "-19px",
-                        },
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                        width: {
-                            xs: "155px",
-                            sm: "175px",
-                            lg: "190px",
-                        },
-                        height: {
-                            xs: "44px",
-                            sm: "48px",
-                            lg: "54px",
-                        },
-                        borderRadius: "30px",
-                        backgroundColor: "#4F1524",
-                        color: "#FFFFFF",
-                        fontFamily: "'Cormorant Garamond', serif",
-                        fontSize: {
-                            xs: "15px",
-                            sm: "16px",
-                            lg: "18px",
-                        },
-                        fontWeight: 400,
-                        textTransform: "none",
-                        whiteSpace: "nowrap",
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                            backgroundColor: "#850022 !important",
-                            color: "#FFFFFF !important",
-                        },
-                    }}
-                >
-                    Add To Cart
-                </Button>
-            </Box>
-
-            {/* =====================================================
-                HOVER STATE
-            ====================================================== */}
-            <Box
-                className="hover-card-view"
-                sx={{
-                    position: "absolute",
-                    inset: 0,
+                    width: "100% !important",
+                    maxWidth: "443px",
+                    height: {
+                        xs: "440px",
+                        sm: "480px",
+                        lg: "511px",
+                    },
+                    position: "relative",
+                    boxSizing: "border-box",
                     borderRadius: {
                         xs: "18px",
                         md: "24px",
                     },
-                    overflow: "hidden",
-                    opacity: 0,
-                    visibility: "hidden",
-                    transition: "opacity 0.35s ease, visibility 0.35s ease",
+                    border: "1px solid #F0D6D9",
+                    backgroundColor: "#F5F5F1",
+                    overflow: "visible",
+                    cursor: "pointer",
+                    transition:
+                        "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease",
+
+                    "&:hover": {
+                        transform: "translateY(-24px)",
+                        borderColor: "transparent",
+                        boxShadow: "0px 18px 36px rgba(85, 0, 17, 0.16)",
+                    },
+
+                    "&:hover .default-card-view": {
+                        opacity: 0,
+                        visibility: "hidden",
+                        transform: "scale(0.98)",
+                    },
+
+                    "&:hover .hover-card-view": {
+                        opacity: 1,
+                        visibility: "visible",
+                    },
+
+                    "&:hover .hover-bg-layer": {
+                        transform: "scale(1.06)",
+                    },
+
+                    "&:hover .hover-content-layer": {
+                        opacity: 1,
+                        transform: "translateY(-50%)",
+                    },
                 }}
             >
-                {/* SAME FULL-BLEED BACKGROUND IMAGE FOR ALL CARDS ON HOVER */}
+                {/* =====================================================
+                    DEFAULT STATE
+                ====================================================== */}
                 <Box
+                    className="default-card-view"
                     sx={{
                         position: "absolute",
                         inset: 0,
-                        backgroundImage: `url("${HOVER_BG_IMAGE}")`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        backgroundRepeat: "no-repeat",
-                    }}
-                />
-
-                {/* CENTERED WHITE TYPOGRAPHY & CREAM BUTTON */}
-                <Box
-                    sx={{
-                        position: "absolute",
-                        left: {
-                            xs: "12px",
-                            md: "15px",
-                        },
-                        right: {
-                            xs: "12px",
-                            md: "15px",
-                        },
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        textAlign: "center",
+                        opacity: 1,
+                        visibility: "visible",
+                        transform: "scale(1)",
+                        transition:
+                            "opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease",
                     }}
                 >
-                    <Typography
+                    {/* TOP SNACK IMAGE */}
+                    <Box
                         sx={{
-                            fontFamily: "'Cormorant Garamond', serif",
-                            fontWeight: 500,
-                            fontStyle: "normal",
-                            fontSize: {
-                                xs: "26px",
-                                sm: "28px",
-                                lg: "32px",
+                            position: "absolute",
+                            top: {
+                                xs: "16px",
+                                sm: "22px",
+                                lg: "28px",
                             },
-                            lineHeight: "100%",
-                            letterSpacing: "0%",
-                            textAlign: "center",
-                            color: "#FFFFFF",
+                            left: {
+                                xs: "16px",
+                                sm: "22px",
+                                lg: "30px",
+                            },
+                            right: {
+                                xs: "16px",
+                                sm: "22px",
+                                lg: "30px",
+                            },
+                            height: {
+                                xs: "160px",
+                                sm: "180px",
+                                lg: "198px",
+                            },
+                            borderRadius: {
+                                xs: "12px",
+                                md: "20px",
+                            },
+                            backgroundImage: `url("${item.image}")`,
+                            backgroundSize: "cover",
+                            backgroundPosition: "center",
+                            backgroundRepeat: "no-repeat",
                         }}
-                    >
-                        {item.title}
-                    </Typography>
+                    />
 
-                    <Typography
+                    {/* CARD CONTENT */}
+                    <Box
                         sx={{
-                            fontFamily: "'Source Serif 4', serif",
-                            fontWeight: 300,
-                            fontStyle: "normal",
-                            fontSize: {
-                                xs: "14px",
+                            position: "absolute",
+                            top: {
+                                xs: "194px",
+                                sm: "220px",
+                                lg: "256px",
+                            },
+                            left: {
+                                xs: "10px",
                                 sm: "15px",
-                                lg: "16px",
+                                lg: "15px",
                             },
-                            lineHeight: "130%",
-                            letterSpacing: "0%",
+                            right: {
+                                xs: "10px",
+                                sm: "15px",
+                                lg: "15px",
+                            },
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
                             textAlign: "center",
-                            color: "#FFFFFF",
-                            mt: {
-                                xs: "12px !important",
-                                md: "15px !important",
-                            },
-                            whiteSpace: "pre-line",
-                            maxWidth: "100%",
                         }}
                     >
-                        {item.hoverSubtitle}
-                    </Typography>
+                        <Typography
+                            sx={{
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontWeight: 300,
+                                fontStyle: "normal",
+                                fontSize: {
+                                    xs: "25px",
+                                    sm: "29px",
+                                    lg: "32px",
+                                },
+                                lineHeight: "100%",
+                                letterSpacing: "0%",
+                                textAlign: "center",
+                                color: "#000000",
+                                px: {
+                                    xs: "4px !important",
+                                    md: "0px !important",
+                                },
+                            }}
+                        >
+                            {item.title}
+                        </Typography>
 
+                        <Typography
+                            sx={{
+                                fontFamily: "'Source Serif 4', serif",
+                                fontWeight: 400,
+                                fontStyle: "normal",
+                                fontSize: "14px",
+                                lineHeight: "100%",
+                                letterSpacing: "0.30em",
+                                textAlign: "center",
+                                textTransform: "uppercase",
+                                color: "#00000080",
+                                mt: {
+                                    xs: "10px !important",
+                                    md: "12px !important",
+                                },
+                                maxWidth: "360px",
+                                px: {
+                                    xs: "4px !important",
+                                    md: "0px !important",
+                                },
+                                whiteSpace: "pre-line",
+                            }}
+                        >
+                            {item.subtitle}
+                        </Typography>
+
+                        {/* DETAILS ROW */}
+                        <Box
+                            sx={{
+                                width: "100%",
+                                boxSizing: "border-box",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                px: {
+                                    xs: "4px !important",
+                                    sm: "8px !important",
+                                },
+                                mt: {
+                                    xs: "24px !important",
+                                    sm: "30px !important",
+                                    lg: "39px !important",
+                                },
+                                gap: {
+                                    xs: "5px",
+                                    sm: "8px",
+                                },
+                            }}
+                        >
+                            {details.map(({ Icon, label, value }, i) => (
+                                <Fragment key={label}>
+                                    {i !== 0 && (
+                                        <Box
+                                            sx={{
+                                                width: "1px",
+                                                height: {
+                                                    xs: "34px",
+                                                    md: "40px",
+                                                },
+                                                backgroundColor: "#D5D0D0",
+                                                flexShrink: 0,
+                                            }}
+                                        />
+                                    )}
+
+                                    <Box
+                                        sx={{
+                                            display: "flex",
+                                            alignItems: "center",
+                                            gap: {
+                                                xs: "5px",
+                                                sm: "8px",
+                                                lg: "14px",
+                                            },
+                                            minWidth: 0,
+                                        }}
+                                    >
+                                        <Box
+                                            sx={{
+                                                width: {
+                                                    xs: "20px",
+                                                    sm: "22px",
+                                                    lg: "24px",
+                                                },
+                                                height: {
+                                                    xs: "20px",
+                                                    sm: "22px",
+                                                    lg: "24px",
+                                                },
+                                                minWidth: {
+                                                    xs: "20px",
+                                                    sm: "22px",
+                                                    lg: "24px",
+                                                },
+                                                borderRadius: "50%",
+                                                backgroundColor: "#650018",
+                                                display: "flex",
+                                                alignItems: "center",
+                                                justifyContent: "center",
+                                            }}
+                                        >
+                                            <Icon
+                                                sx={{
+                                                    fontSize: {
+                                                        xs: "11px",
+                                                        md: "13px",
+                                                    },
+                                                    color: "#FFFFFF",
+                                                }}
+                                            />
+                                        </Box>
+
+                                        <Box
+                                            sx={{
+                                                textAlign: "left",
+                                                minWidth: 0,
+                                            }}
+                                        >
+                                            <Typography
+                                                sx={{
+                                                    fontFamily:
+                                                        "'Source Serif 4', serif",
+                                                    fontWeight: 300,
+                                                    fontStyle: "normal",
+                                                    fontSize: "12px",
+                                                    lineHeight: "100%",
+                                                    letterSpacing: "0.30em",
+                                                    textTransform: "uppercase",
+                                                    color: "#333333",
+                                                }}
+                                            >
+                                                {label}
+                                            </Typography>
+
+                                            <Typography
+                                                sx={{
+                                                    fontFamily:
+                                                        "'Source Serif 4', serif",
+                                                    fontWeight: 300,
+                                                    fontStyle: "normal",
+                                                    fontSize: {
+                                                        xs: "15px",
+                                                        sm: "18px",
+                                                        lg: "20px",
+                                                    },
+                                                    lineHeight: "100%",
+                                                    letterSpacing: "0%",
+                                                    color: "#292323",
+                                                    mt: {
+                                                        xs: "6px !important",
+                                                        md: "10px !important",
+                                                    },
+                                                    whiteSpace: "nowrap",
+                                                }}
+                                            >
+                                                {value}
+                                            </Typography>
+                                        </Box>
+                                    </Box>
+                                </Fragment>
+                            ))}
+                        </Box>
+                    </Box>
+
+                    {/* DEFAULT BOTTOM PILL BUTTON */}
                     <Button
                         sx={{
-                            position: {
-                                xs: "relative",
-                                md: "absolute",
+                            position: "absolute",
+                            bottom: {
+                                xs: "-17px",
+                                md: "-19px",
                             },
-                            top: {
-                                xs: "auto",
-                                md: "100px",
-                            },
-                            mt: {
-                                xs: "24px !important",
-                                md: "0px !important",
-                            },
+                            left: "50%",
+                            transform: "translateX(-50%)",
                             width: {
-                                xs: "85%",
-                                sm: "90%",
+                                xs: "155px",
+                                sm: "175px",
+                                lg: "190px",
                             },
-                            maxWidth: "320px",
                             height: {
-                                xs: "46px",
-                                md: "54px",
+                                xs: "44px",
+                                sm: "48px",
+                                lg: "54px",
                             },
                             borderRadius: "30px",
-                            backgroundColor: "#FDF6F0",
-                            color: "#292323",
-                            fontFamily: "Alga, serif",
+                            backgroundColor: "#4F1524",
+                            color: "#FFFFFF",
+                            fontFamily: "'Cormorant Garamond', serif",
                             fontSize: {
                                 xs: "15px",
-                                md: "16px",
+                                sm: "16px",
+                                lg: "18px",
                             },
                             fontWeight: 400,
                             textTransform: "none",
+                            whiteSpace: "nowrap",
+                            transition: "all 0.3s ease",
                             "&:hover": {
-                                backgroundColor: "#F2EAEA",
+                                backgroundColor: "#850022 !important",
+                                color: "#FFFFFF !important",
                             },
                         }}
                     >
                         Add To Cart
                     </Button>
                 </Box>
+
+                {/* =====================================================
+                    HOVER STATE
+                ====================================================== */}
+                <Box
+                    className="hover-card-view"
+                    sx={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: {
+                            xs: "18px",
+                            md: "24px",
+                        },
+                        overflow: "hidden",
+                        opacity: 0,
+                        visibility: "hidden",
+                        transition: "opacity 0.4s ease, visibility 0.4s ease",
+                    }}
+                >
+                    {/* FULL-BLEED BACKGROUND IMAGE WITH SUBTLE ZOOM */}
+                    <Box
+                        className="hover-bg-layer"
+                        sx={{
+                            position: "absolute",
+                            inset: 0,
+                            backgroundImage: `url("${HOVER_BG_IMAGE}")`,
+                            backgroundSize: "cover",
+                            backgroundPosition: "center",
+                            backgroundRepeat: "no-repeat",
+                            transform: "scale(1)",
+                            transition:
+                                "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+                        }}
+                    />
+
+                    {/* CENTERED WHITE TYPOGRAPHY & CREAM BUTTON */}
+                    <Box
+                        className="hover-content-layer"
+                        sx={{
+                            position: "absolute",
+                            left: {
+                                xs: "12px",
+                                md: "15px",
+                            },
+                            right: {
+                                xs: "12px",
+                                md: "15px",
+                            },
+                            top: "50%",
+                            opacity: 0,
+                            transform: "translateY(calc(-50% + 14px))",
+                            transition:
+                                "opacity 0.4s ease 0.06s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            textAlign: "center",
+                        }}
+                    >
+                        <Typography
+                            sx={{
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontWeight: 500,
+                                fontStyle: "normal",
+                                fontSize: {
+                                    xs: "26px",
+                                    sm: "28px",
+                                    lg: "32px",
+                                },
+                                lineHeight: "100%",
+                                letterSpacing: "0%",
+                                textAlign: "center",
+                                color: "#FFFFFF",
+                            }}
+                        >
+                            {item.title}
+                        </Typography>
+
+                        <Typography
+                            sx={{
+                                fontFamily: "'Source Serif 4', serif",
+                                fontWeight: 300,
+                                fontStyle: "normal",
+                                fontSize: {
+                                    xs: "14px",
+                                    sm: "15px",
+                                    lg: "16px",
+                                },
+                                lineHeight: "130%",
+                                letterSpacing: "0%",
+                                textAlign: "center",
+                                color: "#FFFFFF",
+                                mt: {
+                                    xs: "12px !important",
+                                    md: "15px !important",
+                                },
+                                whiteSpace: "pre-line",
+                                maxWidth: "100%",
+                            }}
+                        >
+                            {item.hoverSubtitle}
+                        </Typography>
+
+                        <Button
+                            sx={{
+                                position: {
+                                    xs: "relative",
+                                    md: "absolute",
+                                },
+                                top: {
+                                    xs: "auto",
+                                    md: "100px",
+                                },
+                                mt: {
+                                    xs: "24px !important",
+                                    md: "0px !important",
+                                },
+                                width: {
+                                    xs: "85%",
+                                    sm: "90%",
+                                },
+                                maxWidth: "320px",
+                                height: {
+                                    xs: "46px",
+                                    md: "54px",
+                                },
+                                borderRadius: "30px",
+                                backgroundColor: "#FDF6F0",
+                                color: "#292323",
+                                fontFamily: "Alga, serif",
+                                fontSize: {
+                                    xs: "15px",
+                                    md: "16px",
+                                },
+                                fontWeight: 400,
+                                textTransform: "none",
+                                transition:
+                                    "background-color 0.25s ease, transform 0.25s ease",
+                                "&:hover": {
+                                    backgroundColor: "#F2EAEA",
+                                    transform: "scale(1.02)",
+                                },
+                            }}
+                        >
+                            Add To Cart
+                        </Button>
+                    </Box>
+                </Box>
             </Box>
-        </Box>
+        </motion.div>
     );
 }
 
@@ -573,144 +644,172 @@ export default function Section5() {
             }}
         >
             {/* SECTION HEADING */}
-            <Box
-                sx={{
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    textAlign: "center",
-                    mb: {
-                        xs: "20px !important",
-                        md: "0px !important",
-                    },
-                }}
+            <motion.div
+                variants={headingVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
             >
-                <Typography
+                <Box
                     sx={{
-                        fontFamily: "'Cormorant Garamond', serif",
-                        fontWeight: 500,
-                        fontStyle: "normal",
-                        fontSize: {
-                            xs: "34px",
-                            sm: "50px",
-                            md: "64px",
-                        },
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                        color: "#550011",
-                        textTransform: "uppercase",
-                        mt: {
-                            xs: "20px !important",
-                            sm: "30px !important",
-                            md: "40px !important",
-                        },
-                        mb: {
-                            xs: "12px !important",
-                            md: "20px !important",
-                        },
-                        textAlign: "center",
-                    }}
-                >
-                    CURATED FAVOURITES
-                </Typography>
-
-                <Typography
-                    sx={{
-                        fontFamily: "'Source Serif 4', serif",
-                        fontWeight: 300,
-                        fontStyle: "normal",
-                        fontSize: "16px",
-                        lineHeight: "130%",
-                        letterSpacing: "0%",
-                        color: "#333333",
-                        maxWidth: "800px",
                         width: "100%",
-                        mx: "auto !important",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
                         textAlign: "center",
-                        display: "block",
                         mb: {
-                            xs: "15px !important",
-                            sm: "25px !important",
-                            md: "65px !important",
-                        },
-                        px: {
-                            xs: "5px !important",
+                            xs: "20px !important",
                             md: "0px !important",
                         },
                     }}
                 >
-                    Six boxes we return to again and again. Each is assembled
-                    by hand, packed for freshness and finished with a gold-edged lid.
-                </Typography>
-            </Box>
-
-            <Grid
-                container
-                spacing={{
-                    xs: 3,
-                    sm: 3,
-                    lg: 3,
-                }}
-                sx={{
-                    width: "100%",
-                    maxWidth: "1500px",
-                    mx: "auto !important",
-                    alignItems: "stretch",
-                    justifyContent: "center",
-                }}
-            >
-                {favourites.map((item) => (
-                    <Grid
-                        key={item.title}
-                        size={{ xs: 12, sm: 6, lg: 4 }}
+                    <Typography
                         sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            mt: "0px !important",
+                            fontFamily: "'Cormorant Garamond', serif",
+                            fontWeight: 500,
+                            fontStyle: "normal",
+                            fontSize: {
+                                xs: "34px",
+                                sm: "50px",
+                                md: "64px",
+                            },
+                            lineHeight: "100%",
+                            letterSpacing: "0%",
+                            color: "#550011",
+                            textTransform: "uppercase",
+                            mt: {
+                                xs: "20px !important",
+                                sm: "30px !important",
+                                md: "40px !important",
+                            },
+                            mb: {
+                                xs: "12px !important",
+                                md: "20px !important",
+                            },
+                            textAlign: "center",
                         }}
                     >
-                        <FavouriteCard item={item} />
-                    </Grid>
-                ))}
-            </Grid>
+                        CURATED FAVOURITES
+                    </Typography>
+
+                    <Typography
+                        sx={{
+                            fontFamily: "'Source Serif 4', serif",
+                            fontWeight: 300,
+                            fontStyle: "normal",
+                            fontSize: "16px",
+                            lineHeight: "130%",
+                            letterSpacing: "0%",
+                            color: "#333333",
+                            maxWidth: "800px",
+                            width: "100%",
+                            mx: "auto !important",
+                            textAlign: "center",
+                            display: "block",
+                            mb: {
+                                xs: "15px !important",
+                                sm: "25px !important",
+                                md: "65px !important",
+                            },
+                            px: {
+                                xs: "5px !important",
+                                md: "0px !important",
+                            },
+                        }}
+                    >
+                        Six boxes we return to again and again. Each is
+                        assembled by hand, packed for freshness and finished with
+                        a gold-edged lid.
+                    </Typography>
+                </Box>
+            </motion.div>
+
+            {/* CARDS GRID */}
+            <motion.div
+                variants={gridContainerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+            >
+                <Grid
+                    container
+                    spacing={{
+                        xs: 3,
+                        sm: 3,
+                        lg: 3,
+                    }}
+                    sx={{
+                        width: "100%",
+                        maxWidth: "1500px",
+                        mx: "auto !important",
+                        alignItems: "stretch",
+                        justifyContent: "center",
+                    }}
+                >
+                    {favourites.map((item) => (
+                        <Grid
+                            key={item.title}
+                            size={{ xs: 12, sm: 6, lg: 4 }}
+                            sx={{
+                                display: "flex",
+                                justifyContent: "center",
+                                mt: "0px !important",
+                            }}
+                        >
+                            <FavouriteCard item={item} />
+                        </Grid>
+                    ))}
+                </Grid>
+            </motion.div>
 
             {/* VIEW ALL BUTTON */}
-            <Button
-                fullWidth
-                sx={{
-                    mt: {
-                        xs: "35px !important",
-                        sm: "40px !important",
-                        md: "45px !important",
-                    },
-                    height: {
-                        xs: "46px",
-                        md: "54px",
-                    },
-                    border: "1px solid #E4DCDC",
-                    borderRadius: "30px",
-                    color: "#292323",
-                    fontFamily: "Alga, serif",
-                    fontWeight: 400,
-                    fontSize: {
-                        xs: "14px",
-                        md: "16px",
-                    },
-                    textTransform: "none",
-                    backgroundColor: "rgba(255,255,255,0.5)",
-                    "&:hover": {
-                        backgroundColor: "#650018",
-                        color: "#FFFFFF",
-                    },
-                    mb: {
-                        xs: "25px !important",
-                        md: "40px !important",
-                    },
+            <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                    duration: 0.6,
+                    delay: 0.2,
+                    ease: [0.22, 1, 0.36, 1],
                 }}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.99 }}
             >
-                View All Curated Favourites
-            </Button>
+                <Button
+                    fullWidth
+                    sx={{
+                        mt: {
+                            xs: "35px !important",
+                            sm: "40px !important",
+                            md: "45px !important",
+                        },
+                        height: {
+                            xs: "46px",
+                            md: "54px",
+                        },
+                        border: "1px solid #E4DCDC",
+                        borderRadius: "30px",
+                        color: "#292323",
+                        fontFamily: "Alga, serif",
+                        fontWeight: 400,
+                        fontSize: {
+                            xs: "14px",
+                            md: "16px",
+                        },
+                        textTransform: "none",
+                        backgroundColor: "rgba(255,255,255,0.5)",
+                        transition: "all 0.3s ease",
+                        "&:hover": {
+                            backgroundColor: "#4F1524",
+                            borderColor: "#4F1524",
+                            color: "#FFFFFF",
+                            boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
+                        },
+                    }}
+                >
+                    View All Curated Favourites
+                </Button>
+            </motion.div>
         </Box>
     );
 }

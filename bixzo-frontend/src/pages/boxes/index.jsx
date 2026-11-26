@@ -100,12 +100,21 @@ export default function BoxesPage() {
         />
       </Head>
 
-      <Box sx={{ width: "100%", backgroundColor: "#FFFFFF" }}>
+      <Box
+        sx={{
+          width: "100%",
+          display: "flow-root",
+          background: {
+            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFFFF 70px)",
+            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFFFF 100px)",
+          },
+        }}
+      >
         {/* Hero Section */}
         <Box
           sx={{
             width: "100%",
-            mt: { xs: "80px", md: "100px" },
+            mt: { xs: "70px", md: "100px" },
             pt: { xs: "40px", md: "60px" },
             pb: { xs: "44px", md: "64px" },
             backgroundImage:

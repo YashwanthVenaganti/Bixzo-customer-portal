@@ -55,6 +55,10 @@ const cities = [
     name: "Chennai",
     image: "/Chennai.svg",
   },
+  {
+    name:"Bengaluru",
+    image:"/Banglore.svg"
+  }
 ];
 
 const CITY_SELECTOR_WIDTH = "150px";
@@ -77,15 +81,18 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY > 20;
+      const threshold = window.innerWidth < 900 ? 15 : 35;
+      const scrolled = window.scrollY > threshold;
       setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
 
@@ -306,13 +313,14 @@ export default function Header() {
           right: 0,
           zIndex: 1100,
           height: isScrolled
-            ? { xs: "62px", sm: "66px", md: "70px" }
-            : "100px",
+            ? { xs: "58px", sm: "62px", md: "70px" }
+            : { xs: "70px", md: "100px" },
           boxShadow: isScrolled
             ? "0 4px 20px rgba(0, 0, 0, 0.28)"
             : "none",
-          transition:
-            "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+          transition: isScrolled
+            ? "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+            : "height 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.08s ease",
         }}
       >
         <Toolbar
@@ -320,14 +328,17 @@ export default function Header() {
           sx={{
             minHeight: isScrolled
               ? {
-                xs: "62px !important",
-                sm: "66px !important",
+                xs: "58px !important",
+                sm: "62px !important",
                 md: "70px !important",
               }
-              : "100px !important",
+              : {
+                xs: "70px !important",
+                md: "100px !important",
+              },
             height: isScrolled
-              ? { xs: "62px", sm: "66px", md: "70px" }
-              : "100px",
+              ? { xs: "58px", sm: "62px", md: "70px" }
+              : { xs: "70px", md: "100px" },
             width: "100%",
             boxSizing: "border-box",
             paddingLeft: {
@@ -345,8 +356,9 @@ export default function Header() {
             alignItems: "center",
             justifyContent: "space-between",
             gap: { xs: 1, md: 2 },
-            transition:
-              "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+            transition: isScrolled
+              ? "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+              : "height 0.15s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
           }}
         >
           {/* Logo */}
@@ -364,12 +376,12 @@ export default function Header() {
             <Box
               sx={{
                 width: isScrolled
-                  ? { xs: "92px", sm: "98px", md: "104px" }
-                  : "130px",
+                  ? { xs: "88px", sm: "94px", md: "104px" }
+                  : { xs: "104px", md: "130px" },
                 height: "auto",
                 display: "flex",
                 alignItems: "center",
-                transition: "width 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                transition: "width 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
             >
               <Image
@@ -423,7 +435,7 @@ export default function Header() {
                 whiteSpace: "nowrap",
                 px: "8px !important",
                 overflow: "visible",
-                transition: "height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                transition: "height 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
 
                 "&:hover": {
                   backgroundColor: "transparent !important",
@@ -442,7 +454,7 @@ export default function Header() {
                   flexShrink: 0,
                   filter: "brightness(0) invert(1)",
                   transition:
-                    "width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                    "width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 }}
               />
 
@@ -774,7 +786,7 @@ export default function Header() {
                 padding: 0,
                 color: "#F5E6D0",
                 transition:
-                  "width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                  "width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
 
                 "&:hover": {
                   color: "#D9A441",
@@ -784,8 +796,7 @@ export default function Header() {
               <ShoppingCartOutlined
                 sx={{
                   fontSize: isScrolled ? 18 : 19,
-                  transition:
-                    "font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                  transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 }}
               />
             </IconButton>
@@ -810,7 +821,7 @@ export default function Header() {
                 textTransform: "none",
                 whiteSpace: "nowrap",
                 transition:
-                  "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
+                  "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
 
                 "&:hover": {
                   backgroundColor: "#FDF6F0",
@@ -858,7 +869,7 @@ export default function Header() {
                 textTransform: "none",
                 whiteSpace: "nowrap",
                 transition:
-                  "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease",
+                  "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease",
 
                 "&:hover": {
                   color: "#FFFFFF !important",
@@ -879,15 +890,13 @@ export default function Header() {
               display: { xs: "flex", lg: "none" },
               color: "#FFFFFF",
               padding: isScrolled ? "4px" : "8px",
-              transition:
-                "padding 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+              transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
             }}
           >
             <MenuIcon
               sx={{
                 fontSize: isScrolled ? "26px" : "28px",
-                transition:
-                  "font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
             />
           </IconButton>

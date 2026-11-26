@@ -22,12 +22,17 @@ export default function LegalHero({
   return (
     <Box
       sx={{
-        width: "100%",
-        mt: {
+        backgroundColor: "#5C1628",
+        pt: {
           xs: "70px !important",
           md: "100px !important",
         },
-        pt: {
+      }}
+    >
+      <Box
+        sx={{
+          width: "100%",
+          pt: {
           xs: "36px !important",
           sm: "48px !important",
           md: "60px !important",
@@ -237,6 +242,7 @@ export default function LegalHero({
           {heroDescription}
         </Typography>
       </Container>
+      </Box>
     </Box>
   );
 }
