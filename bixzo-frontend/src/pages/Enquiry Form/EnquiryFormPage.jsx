@@ -314,8 +314,8 @@ export default function EnquiryFormPage() {
         py: { xs: "12px !important", md: "20px !important" },
         display: "flow-root",
         background: {
-          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FFFDFD 62px)",
-          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FFFDFD 72px)",
+          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFDFD 70px)",
+          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFDFD 100px)",
         },
         fontFamily: "Delight, sans-serif",
       }}
@@ -379,9 +379,9 @@ export default function EnquiryFormPage() {
               sx={{
                 fontFamily: "Alga, serif",
                 fontSize: {
-                  xs: "20px",
-                  sm: "32px",
-                  md: "40px",
+                  xs: "18px",
+                  sm: "24px",
+                  md: "28px",
                 },
                 fontWeight: 400,
                 fontStyle: "normal",
@@ -399,8 +399,8 @@ export default function EnquiryFormPage() {
                 fontFamily: "Delight, sans-serif",
                 fontSize: {
                   xs: "11px",
-                  sm: "14px",
-                  md: "16px",
+                  sm: "13px",
+                  md: "14px",
                 },
                 fontWeight: 400,
                 fontStyle: "normal",

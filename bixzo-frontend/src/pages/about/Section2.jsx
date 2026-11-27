@@ -66,7 +66,7 @@ const BixzoDifference = () => {
                     position: "relative",
                     zIndex: 1,
                     width: "100%",
-                    maxWidth: "1050px",
+                    maxWidth: "1150px",
                     mx: "auto",
                     px: {
                         xs: "16px !important",
@@ -74,11 +74,11 @@ const BixzoDifference = () => {
                         md: "15px !important",
                     },
                     py: {
-                        xs: "28px !important",
-                        sm: "32px !important",
-                        md: "28px !important",
+                        xs: "35px !important",
+                        sm: "40px !important",
+                        md: "30px !important",
                     },
-                    mt:{xs:"6px !important",md:"24px !important"}
+                    mt:{xs:"10px !important",md:"50px !important"}
                 }}
             >
                 {/* SECTION HEADING */}
@@ -89,9 +89,9 @@ const BixzoDifference = () => {
                         alignItems: "center",
                         textAlign: "center",
                         mb: {
-                            xs: "20px !important",
-                            sm: "24px !important",
-                            md: "22px !important",
+                            xs: "25px !important",
+                            sm: "30px !important",
+                            md: "26px !important",
                         },
                     }}
                 >
@@ -102,12 +102,12 @@ const BixzoDifference = () => {
                             fontSize: {
                                 xs: "26px",
                                 sm: "34px",
-                                md: "42px",
-                                lg: "46px",
+                                md: "40px",
+                                lg: "44px",
                             },
                             fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
                             color: "#000000",
-                            lineHeight: "105%",
+                            lineHeight: "100%",
                             letterSpacing: "0%",
                             textAlign: "center",
                             textTransform: "uppercase",
@@ -120,9 +120,9 @@ const BixzoDifference = () => {
                         sx={{
                             fontFamily: "Montserrat, sans-serif",
                             fontSize: {
-                                xs: "13px",
+                                xs: "12.5px",
                                 sm: "13.5px",
-                                md: "14.5px",
+                                md: "14px",
                             },
                             fontWeight: 300,
                             color: "#000000",
@@ -160,19 +160,19 @@ const BixzoDifference = () => {
                             <Box
                                 sx={{
                                     width: "100%",
-                                    height: "120px",
+                                    height: "150px",
                                     boxSizing: "border-box",
                                     display: "flex",
                                     alignItems: "center",
                                     gap: {
-                                        xs: "14px",
-                                        sm: "16px",
-                                        md: "18px",
+                                        xs: "16px",
+                                        sm: "18px",
+                                        md: "20px",
                                     },
                                     px: {
-                                        xs: "16px !important",
-                                        sm: "18px !important",
-                                        md: "20px !important",
+                                        xs: "18px !important",
+                                        sm: "20px !important",
+                                        md: "24px !important",
                                     },
                                     borderRadius: "11px",
                                     border: "0.5px solid transparent",
@@ -194,9 +194,9 @@ const BixzoDifference = () => {
                                     src={item.icon}
                                     alt={item.title}
                                     sx={{
-                                        width: "58px",
-                                        height: "58px",
-                                        minWidth: "58px",
+                                        width: "80px",
+                                        height: "80px",
+                                        minWidth: "80px",
                                         objectFit: "contain",
                                     }}
                                 />
@@ -214,13 +214,13 @@ const BixzoDifference = () => {
                                         sx={{
                                             fontFamily: "Alga, serif",
                                             fontSize: {
-                                                xs: "16px",
-                                                sm: "17px",
-                                                md: "19px",
+                                                xs: "15px",
+                                                sm: "16.5px",
+                                                md: "18px",
                                             },
                                             fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
                                             color: item.dark ? "#FFFFFF" : "#241719",
-                                            lineHeight: "105%",
+                                            lineHeight: "100%",
                                             letterSpacing: "0%",
                                             textTransform: "uppercase",
                                         }}
@@ -232,9 +232,9 @@ const BixzoDifference = () => {
                                         sx={{
                                             fontFamily: "Montserrat, sans-serif",
                                             fontSize: {
-                                                xs: "12.5px",
+                                                xs: "12px",
                                                 sm: "13px",
-                                                md: "14px",
+                                                md: "13.5px",
                                             },
                                             fontWeight: 300,
                                             color: item.dark ? "#E9C7CD" : "#777070",

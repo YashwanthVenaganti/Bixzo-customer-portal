@@ -82,7 +82,7 @@ export default function DirectContactChannels() {
         variant="h2"
         sx={{
           fontFamily: "Alga, serif",
-          fontSize: { xs: "24px", sm: "30px", md: "34px" },
+          fontSize: { xs: "20px", sm: "24px", md: "26px" },
           fontWeight: 400,
           color: "#350006",
           lineHeight: 1.25,

@@ -46,11 +46,11 @@ export default function Section11() {
         width: "100% !important",
         minHeight: {
           xs: "auto",
-          md: "500px",
+          md: "570px",
         },
         height: {
           xs: "auto",
-          md: "500px",
+          md: "570px",
         },
         position: "relative",
         overflow: "hidden",
@@ -68,10 +68,10 @@ export default function Section11() {
         px: {
           xs: "20px !important",
           sm: "28px !important",
-          md: "48px !important",
+          md: "28px !important",
         },
         py: {
-          xs: "32px !important",
+          xs: "35px !important",
           md: "0px !important",
         },
       }}
@@ -94,12 +94,12 @@ export default function Section11() {
         <motion.div
           variants={lineReveal}
           style={{
-            width: "36px",
-            height: "3px",
-            minHeight: "3px",
+            width: "44.5px",
+            height: "4px",
+            minHeight: "4px",
             backgroundColor: "#4F1524",
             transformOrigin: "left center",
-            marginBottom: "8px",
+            marginBottom: "6px",
           }}
         />
 
@@ -112,17 +112,17 @@ export default function Section11() {
               fontWeight: "500 !important",
               fontStyle: "normal !important",
               fontSize: {
-                xs: "28px !important",
-                sm: "38px !important",
-                md: "44px !important",
-                lg: "46px !important",
+                xs: "26px !important",
+                sm: "32px !important",
+                md: "38px !important",
+                lg: "38px !important",
               },
-              lineHeight: "105% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
               color: "#000000 !important",
               textTransform: "uppercase !important",
               width: "100% !important",
-              mb: "8px !important",
+              mb: "10px !important",
             }}
           >
             LET’S CREATE
@@ -139,15 +139,15 @@ export default function Section11() {
               fontWeight: "300 !important",
               fontStyle: "normal !important",
               fontSize: {
-                xs: "13px !important",
-                sm: "14px !important",
-                md: "14.5px !important",
+                xs: "12.5px !important",
+                sm: "13.5px !important",
+                md: "14px !important",
               },
-              lineHeight: "130% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
               color: "#5A5149 !important",
               width: "100% !important",
-              mb: "14px !important",
+              mb: "18px !important",
             }}
           >
             Planning an event, gifting your team, or simply looking for the right
@@ -170,7 +170,7 @@ export default function Section11() {
               alignItems: "center !important",
               gap: "12px !important",
               width: "100% !important",
-              mt: "14px !important",
+              mt: "20px !important",
             }}
           >
             {/* GET IN TOUCH */}
@@ -180,7 +180,7 @@ export default function Section11() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               style={{
                 width: "100%",
-                maxWidth: "248px",
+                maxWidth: "311px",
               }}
             >
               <Button
@@ -189,9 +189,9 @@ export default function Section11() {
                   <Box
                     className="btn-arrow-circle"
                     sx={{
-                      width: "20px !important",
-                      height: "20px !important",
-                      minWidth: "20px !important",
+                      width: "22px !important",
+                      height: "22px !important",
+                      minWidth: "22px !important",
                       borderRadius: "50% !important",
                       backgroundColor: "#F9EBD9 !important",
                       display: "flex !important",
@@ -200,7 +200,7 @@ export default function Section11() {
                       transition: "transform 0.3s ease",
                     }}
                   >
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -215,21 +215,21 @@ export default function Section11() {
                   position: "relative !important",
                   width: {
                     xs: "100% !important",
-                    sm: "248px !important",
+                    sm: "311px !important",
                   },
-                  maxWidth: "248px !important",
+                  maxWidth: "311px !important",
                   minWidth: {
                     xs: "0 !important",
-                    sm: "248px !important",
+                    sm: "311px !important",
                   },
-                  height: "44px !important",
-                  minHeight: "44px !important",
+                  height: "54px !important",
+                  minHeight: "54px !important",
                   borderRadius: "44px !important",
                   backgroundColor: "#4F1524 !important",
                   color: "#FFFFFF !important",
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "15.5px !important",
+                  fontSize: "14.5px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -237,7 +237,7 @@ export default function Section11() {
                   boxShadow: "none !important",
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
-                  px: "20px !important",
+                  px: "24px !important",
                   transition: "background-color 0.3s ease, box-shadow 0.3s ease",
 
                   "&:hover": {
@@ -268,7 +268,7 @@ export default function Section11() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               style={{
                 width: "100%",
-                maxWidth: "248px",
+                maxWidth: "311px",
               }}
             >
               <Button
@@ -281,9 +281,12 @@ export default function Section11() {
                       alignItems: "center !important",
                       justifyContent: "center !important",
                       transition: "transform 0.3s ease",
+                      "& svg path": {
+                        transition: "stroke 0.3s ease",
+                      },
                     }}
                   >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -298,38 +301,44 @@ export default function Section11() {
                   position: "relative !important",
                   width: {
                     xs: "100% !important",
-                    sm: "248px !important",
+                    sm: "311px !important",
                   },
-                  maxWidth: "248px !important",
+                  maxWidth: "311px !important",
                   minWidth: {
                     xs: "0 !important",
-                    sm: "248px !important",
+                    sm: "311px !important",
                   },
-                  height: "44px !important",
-                  minHeight: "44px !important",
+                  height: "54px !important",
+                  minHeight: "54px !important",
                   borderRadius: "44px !important",
                   border: "1px solid #A99B8C !important",
                   color: "#4F1524 !important",
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "15.5px !important",
+                  fontSize: "14.5px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
                   textTransform: "none !important",
                   backgroundColor: "transparent !important",
+                  backgroundImage: "none !important",
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
-                  px: "20px !important",
+                  px: "24px !important",
                   transition:
-                    "border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease",
+                    "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
 
-                  "&:hover": {
+                  "&&:hover": {
                     border: "1px solid #4F1524 !important",
-                    backgroundColor: "rgba(79, 21, 36, 0.06) !important",
-                    boxShadow: "0 6px 16px rgba(79, 21, 36, 0.1) !important",
+                    backgroundColor: "#4F1524 !important",
+                    backgroundImage: "none !important",
+                    color: "#FFFFFF !important",
+                    boxShadow: "0 6px 16px rgba(79, 21, 36, 0.22) !important",
                     "& .btn-outline-arrow": {
                       transform: "translateX(4px)",
+                      "& svg path": {
+                        stroke: "#FFFFFF",
+                      },
                     },
                   },
 

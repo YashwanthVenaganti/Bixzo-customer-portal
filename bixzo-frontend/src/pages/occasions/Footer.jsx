@@ -92,9 +92,9 @@ function SectionHeader({ title }) {
         sx={{
           fontFamily: "'Cormorant Garamond', serif !important",
           fontSize: {
-            xs: "18px",
-            sm: "21px",
-            md: "24px",
+            xs: "16px",
+            sm: "17px",
+            md: "18px",
           },
           fontWeight: 500,
           fontStyle: "normal",
@@ -246,9 +246,9 @@ export default function Enquiry() {
             mb: { xs: "14px !important", md: "18px !important" },
             backgroundColor: "#FFF7F8",
             mt: {
-              xs: "68px !important",
-              sm: "70px !important",
-              md: "76px !important",
+              xs: "100px !important",
+              sm: "80px !important",
+              md: "100px !important",
             },
             display: "flex",
             flexDirection: "column",
@@ -264,8 +264,8 @@ export default function Enquiry() {
               fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
                 xs: "13px",
-                sm: "15px",
-                md: "16px",
+                sm: "14px",
+                md: "15px",
               },
               fontWeight: 400,
               fontStyle: "normal",
@@ -273,7 +273,7 @@ export default function Enquiry() {
               lineHeight: "100%",
               letterSpacing: "0%",
               textAlign: "center",
-              mb: "8px !important",
+              mb: "10px !important",
             }}
           >
             Get In Touch With Us
@@ -285,9 +285,9 @@ export default function Enquiry() {
               fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
                 xs: "26px",
-                sm: "36px",
-                md: "44px",
-                lg: "48px",
+                sm: "34px",
+                md: "40px",
+                lg: "44px",
               },
               fontWeight: 500,
               fontStyle: "normal",

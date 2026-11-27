@@ -1,8 +1,6 @@
-
 "use client";
 
-import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import Head from "next/head";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/router";
 
 import {
@@ -13,25 +11,20 @@ import {
   Paper,
   Chip,
   IconButton,
-  Divider,
   Grid,
+  Collapse,
 } from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import StarIcon from "@mui/icons-material/Star";
-import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
-import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
-import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 
 import { useCart } from "@/context/CartContext";
 
 const BURGUNDY = "#590018";
-const DARK_BURGUNDY = "#4D0013";
-const PAGE_BACKGROUND = "#FFF3F3";
+const DARK_BURGUNDY = "#4A000E";
 const TEXT_COLOR = "#302327";
 
 const DEFAULT_PRODUCT = {
@@ -40,9 +33,8 @@ const DEFAULT_PRODUCT = {
   price: 789,
   image: "/products/celebration-box.png",
   category: "Gift Boxes",
-  type: "Veg",
-  description:
-    "Truffles, baklava, biscotti, macarons and gilded almonds.",
+  type: "Non-Veg",
+  description: "Truffles, baklava, biscotti, macarons and gilded almonds.",
 };
 
 const SNACK_IMAGES = [
@@ -118,6 +110,20 @@ const BOX_THUMBNAILS = [
   "/products/celebration-box-3.png",
 ];
 
+const PRODUCT_INFO_ITEMS = [
+  "Freshly prepared using premium ingredients.",
+  "Shelf life: Best consumed within 24 hours.",
+  "Storage: Keep refrigerated at 4°C or below.",
+  "Packaging: Hygienically sealed gift box.",
+];
+
+const DELIVERY_INFO_ITEMS = [
+  "Minimum order: 10 boxes per item.",
+  "Advance ordering: 10 hours.",
+  "Delivery cities: Hyderabad and Bengaluru.",
+  "Delivery date and time: Subject to availability.",
+];
+
 function subscribe(callback) {
   if (typeof window === "undefined") return () => { };
 
@@ -139,6 +145,842 @@ function getServerSnapshot() {
   return "";
 }
 
+/* -------------------------------------------------------
+   1. HEADER / BREADCRUMB
+------------------------------------------------------- */
+function ProductHeader({ title, onBack }) {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
+        mb: { xs: "20px !important", md: "28px !important" },
+      }}
+    >
+      <Box
+        component="button"
+        onClick={onBack}
+        aria-label="Go back"
+        sx={{
+          width: "36px",
+          height: "26px",
+          minWidth: "36px",
+          border: "none",
+          borderRadius: "20px",
+          backgroundColor: BURGUNDY,
+          color: "#FFFFFF",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "pointer",
+          fontSize: "16px",
+          lineHeight: 1,
+          transition: "background-color 0.25s ease, transform 0.2s ease",
+          "&:hover": {
+            backgroundColor: "#75001F",
+            transform: "translateX(-2px)",
+          },
+        }}
+      >
+        ←
+      </Box>
+
+      <Typography
+        sx={{
+          fontFamily: "Alga, serif",
+          fontWeight: 400,
+          fontSize: { xs: "18px", sm: "21px", md: "24px" },
+          lineHeight: "100%",
+          textTransform: "uppercase",
+          color: TEXT_COLOR,
+        }}
+      >
+        {title}
+      </Typography>
+    </Box>
+  );
+}
+
+/* -------------------------------------------------------
+   2. LEFT GALLERY (MAIN SQUARE IMAGE + THUMBNAILS)
+------------------------------------------------------- */
+function ProductGallery({
+  images,
+  fallbackImage,
+  productName,
+  selectedImage,
+  onSelectImage,
+}) {
+  return (
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: { xs: "100%", md: "520px" },
+        mx: { xs: "auto", md: "0" },
+      }}
+    >
+      {/* Main Square Showcase */}
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          aspectRatio: "1 / 1",
+          overflow: "hidden",
+          borderRadius: "24px",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid #F0D9DD",
+          boxShadow: "0px 14px 34px rgba(89, 0, 24, 0.08)",
+        }}
+      >
+        <Chip
+          label="Best Seller"
+          sx={{
+            position: "absolute",
+            top: { xs: "14px", md: "18px" },
+            left: { xs: "14px", md: "18px" },
+            zIndex: 2,
+            height: { xs: "32px", md: "36px" },
+            px: "14px !important",
+            borderRadius: "44px",
+            background:
+              "linear-gradient(96.09deg, #80001A 8.82%, #E29C53 101.65%)",
+            color: "#FFFFFF",
+            fontFamily: "Delight, sans-serif",
+            fontSize: { xs: "11px", md: "12.5px" },
+            fontWeight: 400,
+            lineHeight: "100%",
+            boxShadow: "0 4px 12px rgba(128, 0, 26, 0.25)",
+            "& .MuiChip-label": {
+              padding: 0,
+              color: "#FFFFFF",
+            },
+          }}
+        />
+
+        <Box
+          component="img"
+          src={images[selectedImage] || fallbackImage}
+          alt={productName}
+          onError={(event) => {
+            event.currentTarget.src = fallbackImage;
+          }}
+          sx={{
+            display: "block",
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center",
+            transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+            "&:hover": {
+              transform: "scale(1.04)",
+            },
+          }}
+        />
+      </Box>
+
+      {/* Thumbnails Strip */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          gap: { xs: "10px", md: "14px" },
+          mt: { xs: "12px !important", md: "16px !important" },
+        }}
+      >
+        {images.map((image, index) => {
+          const isSelected = selectedImage === index;
+          return (
+            <Box
+              key={image + index}
+              onClick={() => onSelectImage(index)}
+              sx={{
+                width: "100%",
+                aspectRatio: "4 / 3",
+                boxSizing: "border-box",
+                borderRadius: "18px",
+                overflow: "hidden",
+                backgroundColor: "#FFFFFF",
+                border: isSelected
+                  ? "2px solid #590018"
+                  : "1px solid #EBD9DC",
+                boxShadow: isSelected
+                  ? "0 6px 16px rgba(89, 0, 24, 0.14)"
+                  : "none",
+                cursor: "pointer",
+                transition: "all 0.25s ease",
+                "&:hover": {
+                  borderColor: BURGUNDY,
+                  transform: "translateY(-2px)",
+                },
+              }}
+            >
+              <Box
+                component="img"
+                src={image}
+                alt={`${productName} view ${index + 1}`}
+                onError={(event) => {
+                  event.currentTarget.src = fallbackImage;
+                }}
+                sx={{
+                  display: "block",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "center",
+                }}
+              />
+            </Box>
+          );
+        })}
+      </Box>
+    </Box>
+  );
+}
+
+/* -------------------------------------------------------
+   3. DIETARY BADGE (VEG / NON-VEG)
+------------------------------------------------------- */
+function DietaryBadge({ type = "Non-Veg" }) {
+  const isVeg = type.toLowerCase() === "veg";
+  const accent = isVeg ? "#1E8E3E" : "#D10000";
+  const bg = isVeg ? "#DCF6E4" : "#FFD1DC";
+
+  return (
+    <Box
+      sx={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "8px",
+        height: "34px",
+        backgroundColor: bg,
+        borderRadius: "44px",
+        px: "14px !important",
+        width: "fit-content",
+      }}
+    >
+      <Box
+        sx={{
+          width: "14px",
+          height: "14px",
+          border: `1.4px solid ${accent}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexShrink: 0,
+        }}
+      >
+        {isVeg ? (
+          <Box
+            sx={{
+              width: "7px",
+              height: "7px",
+              borderRadius: "50%",
+              backgroundColor: accent,
+            }}
+          />
+        ) : (
+          <Box
+            sx={{
+              width: 0,
+              height: 0,
+              borderLeft: "4px solid transparent",
+              borderRight: "4px solid transparent",
+              borderBottom: `7px solid ${accent}`,
+            }}
+          />
+        )}
+      </Box>
+
+      <Typography
+        sx={{
+          fontFamily: "Delight, sans-serif",
+          fontSize: "12.5px",
+          fontWeight: 400,
+          color: "#241719",
+          lineHeight: 1,
+        }}
+      >
+        {isVeg ? "Veg" : "Non-Veg"}
+      </Typography>
+    </Box>
+  );
+}
+
+/* -------------------------------------------------------
+   4. EXPANDABLE INFO ACCORDION CARD
+------------------------------------------------------- */
+function InfoAccordion({ title, items, open, onToggle }) {
+  return (
+    <Paper
+      elevation={0}
+      sx={{
+        width: "100%",
+        p: {
+          xs: "16px 20px !important",
+          md: "20px 24px !important",
+        },
+        borderRadius: "20px",
+        backgroundColor: open ? "#4F1524" : "#FFFFFF",
+        border: open ? "1px solid #4F1524" : "1px solid #E5CFD3",
+        color: open ? "#FFFFFF" : "#160D0E",
+        transition: "background-color 0.25s ease, border-color 0.25s ease",
+      }}
+    >
+      <Box
+        onClick={onToggle}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          cursor: "pointer",
+          userSelect: "none",
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "Alga, serif",
+            fontSize: { xs: "16px", md: "18px" },
+            fontWeight: 400,
+            color: open ? "#FFFFFF" : "#160D0E",
+            lineHeight: 1,
+          }}
+        >
+          {title}
+        </Typography>
+
+        <IconButton
+          size="small"
+          sx={{
+            color: open ? "#FFFFFF" : "#160D0E",
+            p: 0,
+          }}
+        >
+          {open ? (
+            <RemoveIcon sx={{ fontSize: "18px" }} />
+          ) : (
+            <AddIcon sx={{ fontSize: "18px" }} />
+          )}
+        </IconButton>
+      </Box>
+
+      <Collapse in={open} timeout="auto">
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "12px",
+            mt: "16px !important",
+          }}
+        >
+          {items.map((text) => (
+            <Box
+              key={text}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+              }}
+            >
+              <Box
+                sx={{
+                  width: "10px",
+                  height: "10px",
+                  borderRadius: "50%",
+                  border: "2.5px solid #FFA1B4",
+                  backgroundColor: "transparent",
+                  flexShrink: 0,
+                }}
+              />
+
+              <Typography
+                sx={{
+                  fontFamily: "Montserrat, sans-serif",
+                  fontSize: { xs: "12.5px", md: "14px" },
+                  fontWeight: 300,
+                  color: "#F7E8EB",
+                  lineHeight: "135%",
+                }}
+              >
+                {text}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      </Collapse>
+    </Paper>
+  );
+}
+
+/* -------------------------------------------------------
+   5. RIGHT COLUMN: PRODUCT DETAILS & ACTIONS
+------------------------------------------------------- */
+function ProductDetails({
+  productName,
+  productType,
+  productDescription,
+  productPrice,
+  quantity,
+  onDecrement,
+  onIncrement,
+  isAdded,
+  onAddToCart,
+  onGoToCart,
+  productInfoOpen,
+  onToggleProductInfo,
+  deliveryOpen,
+  onToggleDelivery,
+}) {
+  return (
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: { xs: "100%", md: "100%" },
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <DietaryBadge type={productType} />
+
+      <Typography
+        component="h1"
+        sx={{
+          fontFamily: "Alga, serif",
+          fontSize: { xs: "24px", sm: "28px", md: "32px" },
+          fontWeight: 400,
+          color: TEXT_COLOR,
+          lineHeight: "110%",
+          textTransform: "uppercase",
+          mt: "14px !important",
+        }}
+      >
+        {productName}
+      </Typography>
+
+      <Typography
+        sx={{
+          fontFamily: "Montserrat, sans-serif",
+          fontSize: { xs: "13px", md: "14.5px" },
+          fontWeight: 300,
+          color: "#3A2E31",
+          lineHeight: "150%",
+          mt: "10px !important",
+        }}
+      >
+        {productDescription}
+      </Typography>
+
+      {/* Price & Minimum Order Row */}
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "12px",
+          mt: "22px !important",
+        }}
+      >
+        <Box sx={{ display: "inline-flex", alignItems: "baseline", gap: "5px" }}>
+          <Typography
+            sx={{
+              fontFamily: "Montserrat, sans-serif",
+              fontSize: { xs: "24px", md: "28px" },
+              fontWeight: 600,
+              color: "#000000",
+              lineHeight: 1,
+            }}
+          >
+            ₹{productPrice}
+          </Typography>
+
+          <Typography
+            sx={{
+              fontFamily: "Montserrat, sans-serif",
+              fontSize: { xs: "13px", md: "15px" },
+              fontWeight: 300,
+              color: "#160D0E",
+              lineHeight: 1,
+            }}
+          >
+            / Pack
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            height: "34px",
+            px: "14px !important",
+            borderRadius: "44px",
+            border: "0.5px solid #780018",
+            backgroundColor: "rgba(255, 255, 255, 0.6)",
+          }}
+        >
+          <Box
+            sx={{
+              width: "14px",
+              height: "14px",
+              borderRadius: "50%",
+              backgroundColor: "#F9C5D1",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
+          >
+            <Box
+              sx={{
+                width: "5px",
+                height: "5px",
+                borderRadius: "50%",
+                backgroundColor: DARK_BURGUNDY,
+              }}
+            />
+          </Box>
+
+          <Typography
+            sx={{
+              fontFamily: "Montserrat, sans-serif",
+              fontSize: "12px",
+              color: "#160D0E",
+              lineHeight: 1,
+            }}
+          >
+            <Box component="span" sx={{ fontWeight: 700 }}>
+              Minimum Order:
+            </Box>{" "}
+            <Box component="span" sx={{ fontWeight: 400 }}>
+              10 Boxes
+            </Box>
+          </Typography>
+        </Box>
+      </Box>
+
+      {/* Subtle Divider */}
+      <Box
+        sx={{
+          width: "100%",
+          borderTop: "0.5px solid #FFA1B4",
+          my: "24px !important",
+        }}
+      />
+
+      {/* Compact Quantity Stepper */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          width: "144px",
+          height: "44px",
+          border: "1px solid #E5D4D7",
+          borderRadius: "44px",
+          backgroundColor: "#FFFFFF",
+          px: "10px !important",
+        }}
+      >
+        <IconButton
+          size="small"
+          onClick={onDecrement}
+          sx={{ width: "28px", height: "28px", color: BURGUNDY }}
+        >
+          <RemoveIcon sx={{ fontSize: "17px" }} />
+        </IconButton>
+
+        <Typography
+          sx={{
+            fontFamily: "Montserrat, sans-serif",
+            fontSize: "15px",
+            fontWeight: 500,
+            minWidth: "24px",
+            textAlign: "center",
+            color: BURGUNDY,
+          }}
+        >
+          {quantity}
+        </Typography>
+
+        <IconButton
+          size="small"
+          onClick={onIncrement}
+          sx={{ width: "28px", height: "28px", color: BURGUNDY }}
+        >
+          <AddIcon sx={{ fontSize: "17px" }} />
+        </IconButton>
+      </Box>
+
+      {/* EQUAL-WIDTH COMPACT ACTION BUTTONS */}
+      <Box
+        sx={{
+          width: "100%",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: "12px",
+          mt: "16px !important",
+        }}
+      >
+        <Button
+          fullWidth
+          onClick={onAddToCart}
+          startIcon={
+            isAdded ? (
+              <CheckCircleOutlineIcon sx={{ fontSize: "17px !important" }} />
+            ) : (
+              <ShoppingCartOutlinedIcon sx={{ fontSize: "17px !important" }} />
+            )
+          }
+          sx={{
+            width: "100%",
+            height: { xs: "44px", md: "46px" },
+            borderRadius: "44px",
+            backgroundColor: isAdded ? "#287A43" : BURGUNDY,
+            color: "#FFFFFF",
+            fontFamily: "Delight, sans-serif",
+            fontSize: { xs: "13px", md: "14px" },
+            fontWeight: 400,
+            lineHeight: "100%",
+            textTransform: "none",
+            whiteSpace: "nowrap",
+            px: "16px !important",
+            boxShadow: "0 4px 14px rgba(89, 0, 24, 0.18)",
+            transition: "all 0.25s ease",
+            "&:hover": {
+              backgroundColor: isAdded ? "#216638" : "#75001F",
+              transform: "translateY(-1px)",
+            },
+          }}
+        >
+          {isAdded ? "Added to Cart" : "Add To Cart"}
+        </Button>
+
+        <Button
+          fullWidth
+          onClick={onGoToCart}
+          variant="outlined"
+          sx={{
+            width: "100%",
+            height: { xs: "44px", md: "46px" },
+            borderRadius: "44px",
+            border: "1px solid #590018 !important",
+            color: "#590018 !important",
+            backgroundColor: "#FFFFFF",
+            fontFamily: "Alga, serif",
+            fontSize: { xs: "13.5px", md: "14.5px" },
+            fontWeight: 400,
+            lineHeight: "100%",
+            textTransform: "none",
+            whiteSpace: "nowrap",
+            px: "16px !important",
+            transition: "all 0.25s ease",
+            "&:hover": {
+              backgroundColor: "#590018 !important",
+              color: "#FFFFFF !important",
+              transform: "translateY(-1px)",
+            },
+          }}
+        >
+          Go To Cart
+        </Button>
+      </Box>
+
+      {/* Accordions */}
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "12px",
+          mt: "20px !important",
+        }}
+      >
+        <InfoAccordion
+          title="Product Information"
+          items={PRODUCT_INFO_ITEMS}
+          open={productInfoOpen}
+          onToggle={onToggleProductInfo}
+        />
+
+        <InfoAccordion
+          title="Delivery Information"
+          items={DELIVERY_INFO_ITEMS}
+          open={deliveryOpen}
+          onToggle={onToggleDelivery}
+        />
+      </Box>
+    </Box>
+  );
+}
+
+/* -------------------------------------------------------
+   6. SNACK ITEM CARD & GRID SECTION
+------------------------------------------------------- */
+function SnackCard({ snack, selectable = false, selected = false, onClick }) {
+  return (
+    <Paper
+      elevation={0}
+      onClick={onClick}
+      sx={{
+        position: "relative",
+        width: "100%",
+        pt: { xs: "0px !important", md: "0px !important" },
+        pb: { xs: "12px !important", md: "12px !important" },
+        pl: { xs: "0px !important", md: "0px !important" },
+        pr: { xs: "0px !important", md: "0px !important" },
+        borderRadius: "22px",
+        backgroundColor: "#FFFFFF",
+        border: selected ? `1.5px solid ${BURGUNDY}` : "1px solid #F0E2E4",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        textAlign: "center",
+        cursor: selectable ? "pointer" : "default",
+        transition:
+          "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
+        "&:hover": {
+          transform: "translateY(-4px)",
+          borderColor: selectable ? BURGUNDY : "#E4C4CA",
+          boxShadow: "0px 10px 24px rgba(89, 0, 24, 0.08)",
+        },
+      }}
+    >
+      {selectable && (
+        <Box
+          sx={{
+            position: "absolute",
+            top: "16px",
+            right: "16px",
+            width: "24px",
+            height: "24px",
+            borderRadius: "50%",
+            backgroundColor: selected ? "#287A43" : BURGUNDY,
+            color: "#FFFFFF",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1,
+            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.18)",
+          }}
+        >
+          {selected ? (
+            <CheckCircleOutlineIcon sx={{ fontSize: "15px" }} />
+          ) : (
+            <AddIcon sx={{ fontSize: "15px" }} />
+          )}
+        </Box>
+      )}
+
+      <Box
+        component="img"
+        src={snack.image}
+        alt={snack.name}
+        loading="lazy"
+        sx={{
+          width: "100%",
+          height: { xs: "115px", sm: "130px", md: "145px" },
+          objectFit: "cover",
+          borderTopLeftRadius: "16px",
+          borderTopRightRadius: "16px",
+          borderBottomLeftRadius: 0,
+          borderBottomRightRadius: 0,
+          display: "block",
+          flexShrink: 0,
+        }}
+      />
+
+      <Typography
+        sx={{
+          fontFamily: "Alga, serif",
+          fontSize: { xs: "13.5px", md: "15px" },
+          fontWeight: 400,
+          color: TEXT_COLOR,
+          lineHeight: "115%",
+          textAlign: "center",
+          mt: "12px !important",
+        }}
+      >
+        {snack.name}
+      </Typography>
+
+      <Typography
+        sx={{
+          fontFamily: "Montserrat, sans-serif",
+          fontSize: { xs: "11.5px", md: "12.5px" },
+          fontWeight: 400,
+          color: "#5A4D50",
+          lineHeight: "100%",
+          mt: "5px !important",
+        }}
+      >
+        ₹{snack.price}
+      </Typography>
+    </Paper>
+  );
+}
+
+function SnackSection({
+  title,
+  items,
+  selectable = false,
+  selectedIds = [],
+  onSelectItem,
+  actionButton,
+}) {
+  return (
+    <Box
+      sx={{
+        mt: { xs: "36px !important", md: "56px !important" },
+      }}
+    >
+      <Typography
+        component="h2"
+        sx={{
+          fontFamily: "Alga, serif",
+          fontSize: { xs: "20px", sm: "24px", md: "26px" },
+          fontWeight: 400,
+          color: TEXT_COLOR,
+          lineHeight: "110%",
+          textTransform: "uppercase",
+          mb: { xs: "14px !important", md: "20px !important" },
+        }}
+      >
+        {title}
+      </Typography>
+
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "repeat(2, minmax(0, 1fr))",
+            sm: "repeat(3, minmax(0, 1fr))",
+            md: "repeat(5, minmax(0, 1fr))",
+          },
+          gap: { xs: "12px", md: "16px" },
+        }}
+      >
+        {items.map((snack) => (
+          <SnackCard
+            key={snack.id}
+            snack={snack}
+            selectable={selectable}
+            selected={selectedIds.includes(snack.id)}
+            onClick={selectable ? () => onSelectItem(snack) : undefined}
+          />
+        ))}
+      </Box>
+
+      {actionButton}
+    </Box>
+  );
+}
+
+/* -------------------------------------------------------
+   MAIN PAGE COMPONENT
+------------------------------------------------------- */
 export default function ProductPage() {
   const router = useRouter();
   const { addToCart } = useCart();
@@ -149,21 +991,17 @@ export default function ProductPage() {
     getServerSnapshot
   );
 
-  const [selectedOverride, setSelectedOverride] = useState(null);
   const [quantity, setQuantity] = useState(12);
   const [selectedImage, setSelectedImage] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
-  const [randomSnacks] = useState(SNACK_IMAGES);
   const [selectedSnacks, setSelectedSnacks] = useState([]);
   const [productInfoOpen, setProductInfoOpen] = useState(false);
   const [deliveryOpen, setDeliveryOpen] = useState(true);
-  const product = useMemo(() => {
-    if (selectedOverride) return selectedOverride;
 
+  const product = useMemo(() => {
     if (storedJson) {
       try {
         const parsed = JSON.parse(storedJson);
-
         if (parsed && (parsed.name || parsed.title)) {
           return { ...DEFAULT_PRODUCT, ...parsed };
         }
@@ -171,9 +1009,8 @@ export default function ProductPage() {
         console.error("Error reading selected product:", error);
       }
     }
-
     return DEFAULT_PRODUCT;
-  }, [storedJson, selectedOverride]);
+  }, [storedJson]);
 
   const productName = product.name || product.title || DEFAULT_PRODUCT.name;
   const productPrice = product.price || DEFAULT_PRODUCT.price;
@@ -181,53 +1018,24 @@ export default function ProductPage() {
   const productDescription =
     product.description || DEFAULT_PRODUCT.description;
 
-  const handleSelectRelated = (item) => {
-    const selectedProduct = {
-      ...item,
-      title: item.name,
-      type: "Veg",
-    };
-
-    setSelectedOverride(selectedProduct);
-    setQuantity(1);
-    setSelectedImage(0);
-
-    if (typeof window !== "undefined") {
-      localStorage.setItem(
-        "selectedProduct",
-        JSON.stringify(selectedProduct)
-      );
-
-      sessionStorage.setItem(
-        "selectedProduct",
-        JSON.stringify(selectedProduct)
-      );
-
-      window.dispatchEvent(new Event("bixzo_product_selected"));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
   const handleAddToCart = () => {
-    const itemToAdd = {
-      id: product.id,
-      title: productName,
-      name: productName,
-      price: productPrice,
-      image: productImage,
-      category: product.category || "Snacks",
-      type: product.type || "Veg",
-    };
-
-    addToCart(itemToAdd, quantity);
+    addToCart(
+      {
+        id: product.id,
+        title: productName,
+        name: productName,
+        price: productPrice,
+        image: productImage,
+        category: product.category || "Snacks",
+        type: product.type || "Non-Veg",
+      },
+      quantity
+    );
     setIsAdded(true);
-
-    setTimeout(() => {
-      setIsAdded(false);
-    }, 2500);
+    setTimeout(() => setIsAdded(false), 2500);
   };
 
-  const handleBuyNow = () => {
+  const handleGoToCart = () => {
     handleAddToCart();
     router.push("/cart");
   };
@@ -240,8 +1048,8 @@ export default function ProductPage() {
     );
   };
 
-  const insideBox = randomSnacks.slice(0, 5);
-  const recommendedSnacks = randomSnacks.slice(3, 8);
+  const insideBox = SNACK_IMAGES.slice(0, 5);
+  const recommendedSnacks = SNACK_IMAGES.slice(3, 8);
 
   const productImages = [
     productImage,
@@ -249,1207 +1057,102 @@ export default function ProductPage() {
   ].slice(0, 3);
 
   return (
-    <>
-
-
-      <Box
+    <Box
+      sx={{
+        width: "100%",
+        minHeight: "100vh",
+        display: "flow-root",
+        background: "#FBEFDF",
+        py: { xs: "16px !important", md: "28px !important" },
+      }}
+    >
+      <Container
+        maxWidth="lg"
         sx={{
-          width: "100%",
-          minHeight: "100vh",
-          display: "flow-root",
-          background: {
-            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FFF3F3 62px)",
-            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FFF3F3 72px)",
-          },
-          py: {
-            xs: "14px !important",
-            sm: "20px !important",
-            md: "25px !important",
-          },
+          px: { xs: "14px !important", sm: "24px !important", md: "32px !important" },
+          mt: { xs: "70px !important", md: "100px !important" },
+          pb: "40px !important",
         }}
       >
-        <Container
-          maxWidth="xl"
-          sx={{
-            px: {
-              xs: "12px !important",
-              sm: "22px !important",
-              md: "35px !important",
-            },
-            mt: { xs: "62px !important", md: "72px !important" }
-          }}
+        <ProductHeader title={productName} onBack={() => router.back()} />
+
+        {/* TOP PRODUCT SPLIT GRID */}
+        <Grid
+          container
+          spacing={{ xs: 3, md: 5 }}
+          alignItems="flex-start"
+          justifyContent="space-between"
         >
-          {/* HEADER / BREADCRUMB */}
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              mb: "24px !important",
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-              }}
-            >
-              <Box
-                component="button"
-                onClick={() => router.back()}
-                sx={{
-                  width: "32px",
-                  height: "23px",
-                  minWidth: "32px",
-                  border: "none",
-                  borderRadius: "20px",
-                  backgroundColor: BURGUNDY,
-                  color: "#FFFFFF",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  fontSize: "17px",
-                  lineHeight: 1,
-                }}
-              >
-                ←
-              </Box>
-
-              <Typography
-                sx={{
-                  fontFamily: "Alga, serif",
-                  fontWeight: 400,
-                  fontStyle: "normal",
-                  fontSize: "24px",
-                  lineHeight: "100%",
-                  letterSpacing: "0%",
-                  textTransform: "uppercase",
-                  color: "#302327",
-                }}
-              >
-                THE CELEBRATION BOX
-              </Typography>
-            </Box>
-
-
-          </Box>
-
-
-          <Grid
-            container
-            spacing={{
-              xs: "16px",
-              md: "22px",
-            }}
-            alignItems="flex-start"
-          >
-
-            <Grid size={{ xs: 12, md: 7 }}>
-              <Box
-                sx={{
-                  position: "relative",
-                  width: "100%",
-                  maxWidth: {
-                    xs: "100%",
-                    lg: "773px",
-                  },
-                  height: {
-                    xs: "280px",
-                    sm: "380px",
-                    md: "480px",
-                    lg: "571px",
-                  },
-                  opacity: 1,
-                  overflow: "hidden",
-                  borderRadius: "24px",
-                }}
-              >
-                <Chip
-                  label="Best Seller"
-                  sx={{
-                    position: "absolute",
-                    top: { xs: "12px", md: "18px" },
-                    left: { xs: "12px", md: "19px" },
-                    zIndex: 2,
-                    width: { xs: "102px", md: "117px" },
-                    height: { xs: "34px", md: "41px" },
-                    opacity: 1,
-                    borderRadius: "44px",
-                    background: "linear-gradient(96.09deg, #80001A 8.82%, #E29C53 101.65%)",
-                    color: "#FFFFFF",
-                    fontFamily: "Delight, sans-serif",
-                    fontSize: { xs: "11px", md: "13px" },
-                    fontWeight: 400,
-                    lineHeight: "100%",
-                    padding: { xs: "8px 10px", md: "11px 12px" },
-                    "& .MuiChip-label": {
-                      padding: 0,
-                      color: "#FFFFFF",
-                    },
-                  }}
-                />
-
-                <Box
-                  component="img"
-                  src={productImages[selectedImage] || productImage}
-                  alt={productName}
-                  onError={(event) => {
-                    event.currentTarget.src = productImage;
-                  }}
-                  sx={{
-                    display: "block",
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "center",
-                    transition: "transform 0.4s ease",
-                    "&:hover": {
-                      transform: "scale(1.04)",
-                    },
-                  }}
-                />
-              </Box>
-
-
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(3, 250px)",
-                  gap: "7px",
-                  mt: "20px !important",
-                }}
-              >
-                {productImages.map((image, index) => (
-                  <Box
-                    key={image + index}
-                    onClick={() => setSelectedImage(index)}
-                    sx={{
-                      width: "100%",
-                      maxWidth: { xs: "100%", md: "250px" },
-                      height: { xs: "85px", sm: "120px", md: "151px" },
-                      boxSizing: "border-box",
-                      borderRadius: "24px",
-                      overflow: "hidden",
-                      backgroundColor: "#FFFFFF",
-                      border:
-                        selectedImage === index
-                          ? "1.5px solid #550011"
-                          : "1px solid #EBD9DC",
-                      opacity: 1,
-                      cursor: "pointer",
-                    }}
-                  >
-                    <Box
-                      component="img"
-                      src={image}
-                      alt={`${productName} view ${index + 1}`}
-                      onError={(event) => {
-                        event.currentTarget.src = productImage;
-                      }}
-                      sx={{
-                        display: "block",
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: "center",
-                      }}
-                    />
-                  </Box>
-                ))}
-              </Box>
-            </Grid>
-
-            {/* RIGHT: PRODUCT INFORMATION */}
-            <Grid size={{ xs: 12, md: 5 }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  pt: {
-                    xs: "0px",
-                    md: "5px",
-                  },
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 1,
-                    mb: "8px !important",
-                  }}
-                >
-
-
-                  <Box
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: { xs: "8px", md: "10px" },
-                      minWidth: { xs: "105px", md: "120px" },
-                      height: { xs: "36px", md: "42px" },
-                      backgroundColor: "#FFD1DC",
-                      borderRadius: "44px",
-                      px: { xs: "16px", md: "20px" },
-                      py: { xs: "8px", md: "10px" },
-                    }}
-                  >
-                    {/* Indian Non-Veg Symbol (Red Square + Red Upward Triangle) */}
-                    <Box
-                      sx={{
-                        width: { xs: "15px", md: "17px" },
-                        height: { xs: "15px", md: "17px" },
-                        border: "1.4px solid #D10000",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: 0,
-                          height: 0,
-                          borderLeft: "4.5px solid transparent",
-                          borderRight: "4.5px solid transparent",
-                          borderBottom: "8px solid #D10000",
-                        }}
-                      />
-                    </Box>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "Delight, sans-serif",
-                        fontSize: { xs: "12px", md: "14px" },
-                        fontWeight: 400,
-                        color: "#241719",
-                        lineHeight: 1,
-                      }}
-                    >
-                      Non-Veg
-                    </Typography>
-                  </Box>
-                </Box>
-
-                <Typography
-                  component="h1"
-                  sx={{
-                    fontFamily: "Alga, serif",
-                    fontSize: {
-                      xs: "26px",
-                      sm: "30px",
-                      md: "33px",
-                      lg: "36px",
-                    },
-                    fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
-                    fontStyle: "normal",
-                    color: TEXT_COLOR,
-                    lineHeight: {
-                      xs: "110%",
-                      md: "100%",
-                    },
-                    letterSpacing: "0%",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {productName}
-                </Typography>
-
-                <Typography
-                  sx={{
-                    fontFamily: "Montserrat, sans-serif",
-                    fontSize: {
-                      xs: "13px",
-                      sm: "14px",
-                      md: "16px",
-                    },
-                    fontWeight: 300,
-                    color: "#000000",
-                    lineHeight: {
-                      xs: "120%",
-                      md: "100%",
-                    },
-                    letterSpacing: "0%",
-                    mt: "15px !important",
-                  }}
-                >
-                  {productDescription}
-                </Typography>
-
-
-                <Box
-                  sx={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "flex-start",
-                    flexWrap: "wrap",
-                    gap: { xs: "12px", md: "30px" },
-                    mt: "30px !important",
-                  }}
-                >
-                  {/* PRICE & UNIT */}
-                  <Box
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "baseline",
-                      gap: "6px",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontSize: {
-                          xs: "26px",
-                          sm: "30px",
-                          md: "34px",
-                          lg: "36px",
-                        },
-                        fontWeight: 600,
-                        fontStyle: "normal",
-                        color: "#000000",
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      ₹{productPrice}
-                    </Typography>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontSize: {
-                          xs: "15px",
-                          sm: "17px",
-                          md: "24px",
-                        },
-                        fontWeight: 300,
-                        color: "#160D0E",
-                        lineHeight: 1,
-                      }}
-                    >
-                      / Pack
-                    </Typography>
-                  </Box>
-
-                  {/* MINIMUM ORDER PILL BADGE */}
-                  <Box
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: { xs: "8px", md: "10px" },
-                      height: { xs: "34px", md: "38px" },
-                      px: { xs: "14px !important", md: "18px !important" },
-                      borderRadius: "44px",
-                      border: "0.5px solid #780018",
-                      backgroundColor: "transparent",
-                    }}
-                  >
-                    {/* Concentric Dot Indicator */}
-                    <Box
-                      sx={{
-                        width: "16px",
-                        height: "16px",
-                        borderRadius: "50%",
-                        backgroundColor: "#F9C5D1",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: "6px",
-                          height: "6px",
-                          borderRadius: "50%",
-                          backgroundColor: "#4A000E",
-                        }}
-                      />
-                    </Box>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontSize: { xs: "11px", md: "13px" },
-                        color: "#160D0E",
-                        lineHeight: 1,
-                      }}
-                    >
-                      <Box component="span" sx={{ fontWeight: 700 }}>
-                        Minimum Order:
-                      </Box>{" "}
-                      <Box component="span" sx={{ fontWeight: 400 }}>
-                        10 Boxes
-                      </Box>
-                    </Typography>
-                  </Box>
-                </Box>
-
-                <Box
-                  sx={{
-                    width: "100%",
-                    maxWidth: {
-                      xs: "100%",
-                      md: "512px",
-                    },
-                    height: "0px",
-                    opacity: 1,
-                    borderTop: "0.5px solid #FFA1B4",
-                    mt: "50px !important"
-                  }}
-                />
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    mt: "20px !important",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      width: {
-                        xs: "145px",
-                        sm: "160px",
-                        md: "177px",
-                      },
-                      height: {
-                        xs: "48px",
-                        sm: "54px",
-                        md: "60px",
-                      },
-                      opacity: 1,
-                      border: "1px solid #E5D4D7",
-                      borderRadius: "44px",
-                      backgroundColor: "#FFFFFF",
-                      px: {
-                        xs: "12px !important",
-                        md: "16px !important",
-                      },
-                    }}
-                  >
-                    <IconButton
-                      size="small"
-                      onClick={() => setQuantity((previous) => Math.max(1, previous - 1))}
-                      sx={{
-                        width: { xs: "30px", md: "34px" },
-                        height: { xs: "30px", md: "34px" },
-                        color: BURGUNDY,
-                      }}
-                    >
-                      <RemoveIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                    </IconButton>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontSize: {
-                          xs: "18px",
-                          sm: "21px",
-                          md: "24px",
-                        },
-                        fontWeight: 500,
-                        fontStyle: "normal",
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                        minWidth: "28px",
-                        textAlign: "center",
-                        color: BURGUNDY,
-                      }}
-                    >
-                      {quantity}
-                    </Typography>
-
-                    <IconButton
-                      size="small"
-                      onClick={() => setQuantity((previous) => previous + 1)}
-                      sx={{
-                        width: { xs: "30px", md: "34px" },
-                        height: { xs: "30px", md: "34px" },
-                        color: BURGUNDY,
-                      }}
-                    >
-                      <AddIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                    </IconButton>
-                  </Box>
-                </Box>
-
-
-                <Box
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "8px",
-                    mt: "20px !important",
-                  }}
-                >
-                  <Button
-                    onClick={handleAddToCart}
-                    startIcon={
-                      isAdded ? (
-                        <CheckCircleOutlineIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                      ) : (
-                        <ShoppingCartOutlinedIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                      )
-                    }
-                    sx={{
-                      width: "100%",
-                      maxWidth: {
-                        xs: "100%",
-                        md: "348px",
-                      },
-                      height: {
-                        xs: "48px",
-                        sm: "54px",
-                        md: "60px",
-                      },
-                      opacity: 1,
-                      borderRadius: "44px",
-                      backgroundColor: isAdded ? "#287A43" : BURGUNDY,
-                      color: "#FFFFFF",
-                      fontFamily: "Delight, sans-serif",
-                      fontSize: {
-                        xs: "13px",
-                        sm: "14px",
-                        md: "16px",
-                      },
-                      fontWeight: 400,
-                      lineHeight: "100%",
-                      textTransform: "none",
-                      px: { xs: "18px !important", md: "24px !important" },
-                      "&:hover": {
-                        backgroundColor: isAdded ? "#216638" : "#75001F",
-                      },
-                    }}
-                  >
-                    {isAdded ? "Added to Cart" : "Add To Cart"}
-                  </Button>
-
-                  <Button
-                    onClick={handleBuyNow}
-                    variant="outlined"
-                    sx={{
-                      width: {
-                        xs: "130px",
-                        sm: "145px",
-                        md: "158px",
-                      },
-                      height: {
-                        xs: "48px",
-                        sm: "54px",
-                        md: "60px",
-                      },
-                      minWidth: 0,
-                      opacity: 1,
-                      borderRadius: "44px",
-                      border: "0.5px solid #550011",
-                      color: "#550011",
-                      backgroundColor: "#FFFFFF",
-                      fontFamily: "Alga, serif",
-                      fontSize: {
-                        xs: "15px",
-                        sm: "17px",
-                        md: "20px",
-                      },
-                      fontWeight: 400,
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
-                      textTransform: "none",
-                      whiteSpace: "nowrap",
-                      px: { xs: "14px !important", md: "18px !important" },
-                      "&:hover": {
-                        border: "0.5px solid #550011",
-                        backgroundColor: "#FFF0F2",
-                        color: "#550011",
-                      },
-                    }}
-                  >
-                    Go To Cart
-                  </Button>
-                </Box>
-
-
-
-                <Paper
-                  elevation={0}
-                  sx={{
-                    width: "100%",
-                    maxWidth: {
-                      xs: "100%",
-                      md: "512px",
-                    },
-                    mt: "16px !important",
-                    p: {
-                      xs: "20px 22px !important",
-                      md: "26px 32px !important",
-                    },
-                    borderRadius: "24px",
-                    backgroundColor: productInfoOpen ? "#4A000E" : "transparent",
-                    border: productInfoOpen ? "0.5px solid #4A000E" : "0.5px solid #550011",
-                    color: productInfoOpen ? "#FFFFFF" : "#160D0E",
-                    transition: "all 0.25s ease",
-                  }}
-                >
-
-                  <Box
-                    onClick={() => setProductInfoOpen((prev) => !prev)}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      cursor: "pointer",
-                      mb: productInfoOpen ? { xs: "16px", md: "20px" } : 0,
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: "Alga, serif",
-                        fontSize: {
-                          xs: "17px",
-                          sm: "18px",
-                          md: "20px",
-                        },
-                        fontWeight: 400,
-                        fontStyle: "normal",
-                        color: productInfoOpen ? "#FFFFFF" : "#160D0E",
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                        mb: productInfoOpen ? "20px !important" : "0px !important"
-                      }}
-                    >
-                      Product Information
-                    </Typography>
-
-                    <IconButton
-                      size="small"
-                      sx={{
-                        color: productInfoOpen ? "#FFFFFF" : "#160D0E",
-                        p: 0,
-                        mb: productInfoOpen ? "20px !important" : "0px !important"
-                      }}
-                    >
-                      {productInfoOpen ? (
-                        <RemoveIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                      ) : (
-                        <AddIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                      )}
-                    </IconButton>
-                  </Box>
-
-
-                  {productInfoOpen && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: { xs: "12px", md: "15px" },
-                      }}
-                    >
-                      {[
-                        "Freshly prepared using premium ingredients.",
-                        "Shelf life: Best consumed within 24 hours.",
-                        "Storage: Keep refrigerated at 4°C or below.",
-                        "Packaging: Hygienically sealed gift box.",
-                      ].map((text) => (
-                        <Box
-                          key={text}
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: { xs: "12px", md: "14px" },
-                          }}
-                        >
-
-                          <Box
-                            sx={{
-                              width: "12px",
-                              height: "12px",
-                              borderRadius: "50%",
-                              border: "3px solid #FFA1B4",
-                              backgroundColor: "transparent",
-                              flexShrink: 0,
-                            }}
-                          />
-
-                          <Typography
-                            sx={{
-                              fontFamily: "Montserrat, sans-serif",
-                              fontSize: {
-                                xs: "13px",
-                                sm: "14px",
-                                md: "16px",
-                              },
-                              fontWeight: 300,
-                              fontStyle: "normal",
-                              color: "#F7E8EB",
-                              lineHeight: {
-                                xs: "130%",
-                                md: "100%",
-                              },
-                              letterSpacing: "0%",
-                            }}
-                          >
-                            {text}
-                          </Typography>
-                        </Box>
-                      ))}
-                    </Box>
-                  )}
-                </Paper>
-
-
-                <Paper
-                  elevation={0}
-                  sx={{
-                    width: "100%",
-                    maxWidth: {
-                      xs: "100%",
-                      md: "512px",
-                    },
-                    mt: "16px !important",
-                    p: {
-                      xs: "20px 22px !important",
-                      md: "26px 32px !important",
-                    },
-                    borderRadius: "24px",
-                    backgroundColor: deliveryOpen ? "#4A000E" : "transparent",
-                    border: deliveryOpen ? "0.5px solid #4A000E" : "0.5px solid #550011",
-                    color: deliveryOpen ? "#FFFFFF" : "#160D0E",
-                    transition: "all 0.25s ease",
-                  }}
-                >
-
-                  <Box
-                    onClick={() => setDeliveryOpen((prev) => !prev)}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      cursor: "pointer",
-                      mb: deliveryOpen ? { xs: "16px", md: "20px" } : 0,
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: "Alga, serif",
-                        fontSize: {
-                          xs: "17px",
-                          sm: "18px",
-                          md: "20px",
-                        },
-                        fontWeight: 400,
-                        fontStyle: "normal",
-                        color: deliveryOpen ? "#FFFFFF" : "#160D0E",
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                        mb: deliveryOpen ? "20px !important" : "0px !important"
-                      }}
-                    >
-                      Delivery Information
-                    </Typography>
-
-                    <IconButton
-                      size="small"
-                      sx={{
-                        color: deliveryOpen ? "#FFFFFF" : "#160D0E",
-                        p: 0,
-                        mb: deliveryOpen ? "20px !important" : "0px !important"
-                      }}
-                    >
-                      {deliveryOpen ? (
-                        <RemoveIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                      ) : (
-                        <AddIcon sx={{ fontSize: { xs: "18px", md: "20px" } }} />
-                      )}
-                    </IconButton>
-                  </Box>
-
-
-                  {deliveryOpen && (
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: { xs: "12px", md: "15px" },
-                      }}
-                    >
-                      {[
-                        "Minimum order: 10 boxes per item.",
-                        "Advance ordering: 10 hours.",
-                        "Delivery cities: Hyderabad and Bengaluru.",
-                        "Delivery date and time: Subject to availability.",
-                      ].map((text) => (
-                        <Box
-                          key={text}
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: { xs: "12px", md: "14px" },
-                          }}
-                        >
-
-                          <Box
-                            sx={{
-                              width: "12px",
-                              height: "12px",
-                              borderRadius: "50%",
-                              border: "3px solid #FFA1B4",
-                              backgroundColor: "transparent",
-                              flexShrink: 0,
-                            }}
-                          />
-
-                          <Typography
-                            sx={{
-                              fontFamily: "Montserrat, sans-serif",
-                              fontSize: {
-                                xs: "13px",
-                                sm: "14px",
-                                md: "16px",
-                              },
-                              fontWeight: 300,
-                              fontStyle: "normal",
-                              color: "#F7E8EB",
-                              lineHeight: {
-                                xs: "130%",
-                                md: "100%",
-                              },
-                              letterSpacing: "0%",
-                            }}
-                          >
-                            {text}
-                          </Typography>
-                        </Box>
-                      ))}
-                    </Box>
-                  )}
-                </Paper>
-
-
-
-              </Box>
-            </Grid>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <ProductGallery
+              images={productImages}
+              fallbackImage={productImage}
+              productName={productName}
+              selectedImage={selectedImage}
+              onSelectImage={setSelectedImage}
+            />
           </Grid>
 
+          <Grid size={{ xs: 12, md: 6 }}>
+            <ProductDetails
+              productName={productName}
+              productType={product.type}
+              productDescription={productDescription}
+              productPrice={productPrice}
+              quantity={quantity}
+              onDecrement={() => setQuantity((prev) => Math.max(1, prev - 1))}
+              onIncrement={() => setQuantity((prev) => prev + 1)}
+              isAdded={isAdded}
+              onAddToCart={handleAddToCart}
+              onGoToCart={handleGoToCart}
+              productInfoOpen={productInfoOpen}
+              onToggleProductInfo={() => setProductInfoOpen((prev) => !prev)}
+              deliveryOpen={deliveryOpen}
+              onToggleDelivery={() => setDeliveryOpen((prev) => !prev)}
+            />
+          </Grid>
+        </Grid>
 
-          <Box
-            sx={{
-              mt: {
-                xs: "25px !important",
-                md: "60px !important",
-              },
-            }}
-          >
-            <Typography
-              component="h2"
-              sx={{
-                fontFamily: "Alga, serif",
-                fontSize: {
-                  xs: "26px",
-                  sm: "30px",
-                  md: "33px",
-                  lg: "36px",
-                },
-                fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
-                fontStyle: "normal",
-                color: TEXT_COLOR,
-                lineHeight: {
-                  xs: "110%",
-                  md: "100%",
-                },
-                letterSpacing: "0%",
-                textTransform: "uppercase",
-                mb: "10px !important",
-              }}
-            >
-              What&rsquo;s inside the box!
-            </Typography>
+        {/* WHAT'S INSIDE THE BOX */}
+        <SnackSection title="What’s inside the box!" items={insideBox} />
 
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: {
-                  xs: "repeat(2, minmax(0, 1fr))",
-                  sm: "repeat(3, minmax(0, 1fr))",
-                  md: "repeat(5, minmax(0, 1fr))",
-                },
-                gap: { xs: "12px", md: "16px" },
-              }}
-            >
-              {insideBox.map((snack) => (
-                <Paper
-                  key={snack.id}
-                  elevation={0}
-                  sx={{
-                    width: "100%",
-                    maxWidth: { xs: "100%", md: "244px" },
-                    height: { xs: "auto", md: "195px" },
-                    minWidth: 0,
-                    opacity: 1,
-                    p: { xs: "12px !important", md: "14px !important" },
-                    borderRadius: "24px",
-                    backgroundColor: "#FFFFFF",
-                    border: "1px solid #F0E2E4",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={snack.image}
-                    alt={snack.name}
-                    loading="lazy"
-                    sx={{
-                      width: { xs: "84px", sm: "92px", md: "120px" },
-                      height: { xs: "84px", sm: "92px", md: "120px" },
-                      aspectRatio: "1 / 1",
-                      objectFit: "cover",
-                      borderRadius: "14px",
-                      flexShrink: 0,
-                    }}
-                  />
-
-                  <Typography
-                    sx={{
-                      fontFamily: "Alga, serif",
-                      fontSize: {
-                        xs: "15px",
-                        sm: "17px",
-                        md: "20px",
-                      },
-                      fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
-                      fontStyle: "normal",
-                      color: TEXT_COLOR,
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
-                      textAlign: "center",
-                      mt: "10px !important",
-                    }}
-                  >
-                    {snack.name}
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontFamily: "Montserrat, sans-serif",
-                      fontSize: { xs: "11px", md: "12px" },
-                      fontWeight: 300,
-                      color: "#000000",
-                      lineHeight: "100%",
-                      mt: "4px !important",
-                    }}
-                  >
-                    ₹{snack.price}
-                  </Typography>
-                </Paper>
-              ))}
-            </Box>
-          </Box>
-
-
-          <Box
-            sx={{
-              mt: {
-                xs: "25px !important",
-                md: "50px !important",
-              },
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                mb: { xs: "14px !important", md: "20px !important" },
-              }}
-            >
-              <Typography
-                component="h2"
+        {/* YOU MIGHT ALSO LIKE */}
+        <SnackSection
+          title="YOU MIGHT ALSO LIKE"
+          items={recommendedSnacks}
+          selectable
+          selectedIds={selectedSnacks}
+          onSelectItem={handleSnackToggle}
+          actionButton={
+            <Box sx={{ display: "flex", justifyContent: "center", mt: "24px !important" }}>
+              <Button
+                onClick={() => router.push("/boxes")}
+                endIcon={<KeyboardArrowRightIcon sx={{ fontSize: "18px !important" }} />}
                 sx={{
-                  fontFamily: "Alga, serif",
-                  fontSize: {
-                    xs: "26px",
-                    sm: "30px",
-                    md: "33px",
-                    lg: "36px",
+                  width: "100%",
+                  maxWidth: "100%",
+                  height: "44px",
+                  borderRadius: "44px",
+                  border: "1px solid #590018 !important",
+                  color: `${BURGUNDY} !important`,
+                  backgroundColor: "transparent",
+                  fontFamily: "Delight, sans-serif",
+                  fontSize: "14px",
+                  fontWeight: 400,
+                  textTransform: "none",
+                  transition: "all 0.25s ease",
+                  "&:hover": {
+                    backgroundColor: `${BURGUNDY} !important`,
+                    color: "#FFFFFF !important",
                   },
-                  fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
-                  fontStyle: "normal",
-                  color: TEXT_COLOR,
-                  lineHeight: {
-                    xs: "110%",
-                    md: "100%",
-                  },
-                  letterSpacing: "0%",
-                  textTransform: "uppercase",
                 }}
               >
-                YOU MIGHT ALSO LIKE
-              </Typography>
-
-              
+                View All
+              </Button>
             </Box>
-
-            <Box
-              sx={{
-                display: "grid",
-                gridTemplateColumns: {
-                  xs: "repeat(2, minmax(0, 1fr))",
-                  sm: "repeat(3, minmax(0, 1fr))",
-                  md: "repeat(5, minmax(0, 1fr))",
-                },
-                gap: { xs: "12px", md: "16px" },
-              }}
-            >
-              {recommendedSnacks.map((snack) => {
-                const selected = selectedSnacks.includes(snack.id);
-
-                return (
-                  <Paper
-                    key={snack.id}
-                    elevation={0}
-                    onClick={() => handleSnackToggle(snack)}
-                    sx={{
-                      position: "relative",
-                      width: "100%",
-                      maxWidth: { xs: "100%", md: "244px" },
-                      height: { xs: "auto", md: "195px" },
-                      minWidth: 0,
-                      opacity: 1,
-                      p: { xs: "12px !important", md: "14px !important" },
-                      borderRadius: "24px",
-                      backgroundColor: "#FFFFFF",
-                      border: selected ? "1px solid #A0002A" : "1px solid #F0E2E4",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      textAlign: "center",
-                      cursor: "pointer",
-                      transition: "all 0.2s ease",
-                      "&:hover": {
-                        transform: "translateY(-3px)",
-                        borderColor: BURGUNDY,
-                      },
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        top: "12px",
-                        right: "12px",
-                        width: "22px",
-                        height: "22px",
-                        borderRadius: "50%",
-                        backgroundColor: selected ? "#287A43" : BURGUNDY,
-                        color: "#FFFFFF",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        zIndex: 1,
-                      }}
-                    >
-                      {selected ? (
-                        <CheckCircleOutlineIcon sx={{ fontSize: "14px" }} />
-                      ) : (
-                        <AddIcon sx={{ fontSize: "14px" }} />
-                      )}
-                    </Box>
-
-                    <Box
-                      component="img"
-                      src={snack.image}
-                      alt={snack.name}
-                      loading="lazy"
-                      sx={{
-                        width: { xs: "84px", sm: "92px", md: "120px" },
-                        height: { xs: "84px", sm: "92px", md: "120px" },
-                        aspectRatio: "1 / 1",
-                        objectFit: "cover",
-                        borderRadius: "14px",
-                        flexShrink: 0,
-                      }}
-                    />
-
-                    <Typography
-                      sx={{
-                        fontFamily: "Alga, serif",
-                        fontSize: {
-                          xs: "15px",
-                          sm: "17px",
-                          md: "20px",
-                        },
-                        fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
-                        fontStyle: "normal",
-                        color: TEXT_COLOR,
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                        textAlign: "center",
-                        mt: "10px !important",
-                      }}
-                    >
-                      {snack.name}
-                    </Typography>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "Montserrat, sans-serif",
-                        fontSize: { xs: "11px", md: "12px" },
-                        fontWeight: 300,
-                        color: "#000000",
-                        lineHeight: "100%",
-                        mt: "4px !important",
-                        textAlign: "center",
-                      }}
-                    >
-                      ₹{snack.price}
-                    </Typography>
-                  </Paper>
-                );
-              })}
-            </Box>
-
-            <Button
-              fullWidth
-              onClick={() => router.push("/boxes")}
-              endIcon={<KeyboardArrowRightIcon />}
-              sx={{
-                mt: { xs: "16px !important", md: "24px !important" },
-                height: { xs: "44px", md: "52px" },
-                borderRadius: "44px",
-                border: "0.5px solid #550011",
-                color: BURGUNDY,
-                backgroundColor: "transparent",
-                fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "13px", md: "20px" },
-                fontWeight: 400,
-                textTransform: "none",
-                "&:hover": {
-                  backgroundColor: "#FCE8EC",
-                  borderColor: BURGUNDY,
-                },
-              }}
-            >
-              View All
-            </Button>
-          </Box>
-
-
-        </Container>
-      </Box>
-    </>
+          }
+        />
+      </Container>
+    </Box>
   );
 }

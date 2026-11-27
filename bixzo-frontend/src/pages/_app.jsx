@@ -51,10 +51,10 @@ export default function MyApp({ Component, pageProps }) {
       <Header />
       <main
         style={{
-          minHeight: isNoFooterPage ? "100vh" : "calc(100vh - 72px)",
+          minHeight: isNoFooterPage ? "100vh" : "calc(100vh - 100px)",
           display: "flow-root",
           background:
-            "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, transparent 72px)",
+            "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, transparent 100px)",
         }}
       >
         <Component {...pageProps} />

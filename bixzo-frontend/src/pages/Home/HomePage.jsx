@@ -63,8 +63,8 @@ export default function HomePage() {
           minHeight: "100vh",
           display: "flow-root",
           background: {
-            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FDF6F0 62px)",
-            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FDF6F0 72px)",
+            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FDF6F0 70px)",
+            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 80px, #FDF6F0 80px)",
           },
         }}
       >

@@ -464,7 +464,7 @@ export default function MixzoPage({ onStartBuilding }) {
                     fontFamily: "'Cormorant Garamond', serif !important",
                     fontWeight: "400 !important",
                     fontStyle: "normal !important",
-                    fontSize: "20px !important",
+                    fontSize: "16px !important",
                     color: "#292020",
                     lineHeight: "100% !important",
                     letterSpacing: "0% !important",
@@ -512,7 +512,7 @@ export default function MixzoPage({ onStartBuilding }) {
                     backgroundColor: "#F7F7F7 !important",
                     fontFamily: "Alga, serif",
                     fontWeight: 400,
-                    fontSize: { xs: "14px", sm: "16px" },
+                    fontSize: { xs: "13px", sm: "14px" },
                     color: "#750015",
                     lineHeight: "100%",
                     letterSpacing: "0%",
@@ -539,7 +539,7 @@ export default function MixzoPage({ onStartBuilding }) {
                     padding: "8px 0px !important",
                     fontFamily: "Alga, serif",
                     fontWeight: 400,
-                    fontSize: { xs: "14px", sm: "16px" },
+                    fontSize: { xs: "13px", sm: "14px" },
                     color: "#750015",
 
                     "&::placeholder": {
@@ -581,7 +581,7 @@ export default function MixzoPage({ onStartBuilding }) {
                             fontFamily: "'Cormorant Garamond', serif !important",
                             fontWeight: "400 !important",
                             fontStyle: "normal !important",
-                            fontSize: "20px !important",
+                            fontSize: "16px !important",
                             color: "#282020",
                             lineHeight: "100% !important",
                             letterSpacing: "0% !important",
@@ -622,6 +622,7 @@ export default function MixzoPage({ onStartBuilding }) {
                                 }}
                                 sx={{
                                   width: "100%",
+                                  maxWidth: "250px !important",
                                   minWidth: 0,
                                   height: {
                                     xs: "216px !important",
@@ -696,7 +697,7 @@ export default function MixzoPage({ onStartBuilding }) {
                                         "'Cormorant Garamond', serif !important",
                                       fontWeight: "400 !important",
                                       fontStyle: "normal !important",
-                                      fontSize: "16px !important",
+                                      fontSize: "14px !important",
                                       color: "#292020",
                                       lineHeight: "100% !important",
                                       letterSpacing: "0% !important",
@@ -710,7 +711,7 @@ export default function MixzoPage({ onStartBuilding }) {
                                     sx={{
                                       fontFamily:
                                         "'Source Serif 4', serif !important",
-                                      fontSize: "16px !important",
+                                      fontSize: "12.5px !important",
                                       fontWeight: "300 !important",
                                       fontStyle: "normal !important",
                                       color: "#333333",
@@ -894,7 +895,7 @@ export default function MixzoPage({ onStartBuilding }) {
                       fontFamily: "'Cormorant Garamond', serif !important",
                       fontWeight: "300 !important",
                       fontStyle: "normal !important",
-                      fontSize: "20px !important",
+                      fontSize: "16px !important",
                       color: "#FFFFFF",
                       lineHeight: "100% !important",
                       letterSpacing: "0% !important",
@@ -954,6 +955,7 @@ export default function MixzoPage({ onStartBuilding }) {
                       }}
                       sx={{
                         width: "100%",
+                        maxWidth: "244px !important",
                         minWidth: 0,
                         height: {
                           xs: "158px !important",
@@ -1056,7 +1058,7 @@ export default function MixzoPage({ onStartBuilding }) {
                                   "'Cormorant Garamond', serif !important",
                                 fontWeight: "400 !important",
                                 fontStyle: "normal !important",
-                                fontSize: "16px !important",
+                                fontSize: "13.5px !important",
                                 color: "#333333",
                                 lineHeight: "100% !important",
                                 letterSpacing: "0% !important",
@@ -1069,7 +1071,7 @@ export default function MixzoPage({ onStartBuilding }) {
                               sx={{
                                 fontFamily:
                                   "'Source Serif 4', serif !important",
-                                fontSize: "16px !important",
+                                fontSize: "12.5px !important",
                                 fontWeight: "300 !important",
                                 fontStyle: "normal !important",
                                 color: "#555555",

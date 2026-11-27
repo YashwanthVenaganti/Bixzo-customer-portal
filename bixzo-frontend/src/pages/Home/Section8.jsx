@@ -94,13 +94,11 @@ export default function Section8() {
                     position: "relative !important",
                     zIndex: 1,
                     width: "100% !important",
-                    maxWidth: "1200px !important",
-                    mx: "auto !important",
                     px: {
-                        xs: "18px !important",
-                        sm: "28px !important",
-                        md: "32px !important",
-                        lg: "40px !important",
+                        xs: "20px !important",
+                        sm: "35px !important",
+                        md: "4% !important",
+                        lg: "5% !important",
                     },
                     pb: "0px !important",
                     boxSizing: "border-box !important",
@@ -117,18 +115,18 @@ export default function Section8() {
                         position: "relative !important",
                         width: "100% !important",
                         maxWidth: {
-                            xs: "280px !important",
-                            sm: "350px !important",
-                            md: "400px !important",
-                            lg: "440px !important",
-                            xl: "460px !important",
+                            xs: "340px !important",
+                            sm: "450px !important",
+                            md: "520px !important",
+                            lg: "600px !important",
+                            xl: "650px !important",
                         },
                         height: {
-                            xs: "315px !important",
-                            sm: "390px !important",
-                            md: "440px !important",
-                            lg: "485px !important",
-                            xl: "510px !important",
+                            xs: "400px !important",
+                            sm: "520px !important",
+                            md: "600px !important",
+                            lg: "690px !important",
+                            xl: "750px !important",
                         },
                         flexShrink: 0,
                         mx: {
@@ -142,10 +140,10 @@ export default function Section8() {
                             lg: "28px !important",
                         },
                         transform: {
-                            xs: "translateY(24px)",
-                            sm: "translateY(36px)",
-                            md: "translateY(48px)",
-                            lg: "translateY(56px)",
+                            xs: "translateY(40px)",
+                            sm: "translateY(55px)",
+                            md: "translateY(75px)",
+                            lg: "translateY(90px)",
                         },
                     }}
                 >
@@ -258,20 +256,20 @@ export default function Section8() {
                         width: "100% !important",
                         height: {
                             xs: "auto !important",
-                            md: "440px !important",
-                            lg: "485px !important",
-                            xl: "510px !important",
+                            md: "600px !important",
+                            lg: "690px !important",
+                            xl: "750px !important",
                         },
                         boxSizing: "border-box !important",
                         mt: {
-                            xs: "36px !important",
-                            sm: "48px !important",
-                            md: "56px !important",
-                            lg: "64px !important",
-                            xl: "64px !important",
+                            xs: "55px !important",
+                            sm: "70px !important",
+                            md: "101px !important",
+                            lg: "120px !important",
+                            xl: "120px !important",
                         },
                         pb: {
-                            xs: "30px !important",
+                            xs: "35px !important",
                             md: "0px !important",
                         },
                         textAlign: {
@@ -298,15 +296,15 @@ export default function Section8() {
                                     fontFamily:
                                         "'Cormorant Garamond', serif !important",
                                     fontSize: {
-                                        xs: "28px !important",
-                                        sm: "36px !important",
-                                        md: "44px !important",
-                                        lg: "44px !important",
-                                        xl: "46px !important",
+                                        xs: "26px !important",
+                                        sm: "32px !important",
+                                        md: "38px !important",
+                                        lg: "38px !important",
+                                        xl: "38px !important",
                                     },
                                     fontWeight: "500 !important",
                                     fontStyle: "normal !important",
-                                    lineHeight: "105% !important",
+                                    lineHeight: "100% !important",
                                     letterSpacing: "0% !important",
                                     color: "#550011 !important",
                                     textTransform: "uppercase !important",
@@ -329,31 +327,31 @@ export default function Section8() {
                                     fontFamily:
                                         "'Source Serif 4', serif !important",
                                     fontSize: {
-                                        xs: "13px !important",
-                                        sm: "14px !important",
-                                        md: "14.5px !important",
-                                        lg: "14.5px !important",
+                                        xs: "12.5px !important",
+                                        sm: "13.5px !important",
+                                        md: "14px !important",
+                                        lg: "14px !important",
                                     },
                                     fontWeight: "300 !important",
                                     fontStyle: "normal !important",
-                                    lineHeight: "135% !important",
+                                    lineHeight: "130% !important",
                                     letterSpacing: "0% !important",
                                     color: "#000000 !important",
                                     maxWidth: {
                                         xs: "100% !important",
-                                        sm: "400px !important",
-                                        md: "400px !important",
-                                        lg: "430px !important",
+                                        sm: "480px !important",
+                                        md: "440px !important",
+                                        lg: "500px !important",
                                     },
                                     width: "100% !important",
                                     textAlign: {
                                         xs: "left !important",
                                         md: "right !important",
                                     },
-                                    mt: "10px !important",
+                                    mt: "14px !important",
                                     mb: {
-                                        xs: "18px !important",
-                                        md: "22px !important",
+                                        xs: "22px !important",
+                                        md: "28px !important",
                                     },
                                     ml: {
                                         xs: "0 !important",
@@ -384,7 +382,7 @@ export default function Section8() {
                                         xs: "flex-start !important",
                                         md: "flex-end !important",
                                     },
-                                    gap: "10px !important",
+                                    gap: "12px !important",
                                     width: "100% !important",
                                 }}
                             >
@@ -398,40 +396,35 @@ export default function Section8() {
                                     }}
                                     style={{
                                         width: "100%",
-                                        maxWidth: "252px",
+                                        maxWidth: "305px",
                                     }}
                                 >
                                     <Button
                                         variant="contained"
-                                        startIcon={
-                                            <ArrowLeft
-                                                size={15}
-                                                color="#550011"
-                                            />
-                                        }
+                                        startIcon={<ArrowLeft size={18} color="#550011" />}
                                         sx={{
                                             width: {
                                                 xs: "100% !important",
-                                                sm: "252px !important",
+                                                sm: "305px !important",
                                             },
-                                            maxWidth: "252px !important",
+                                            maxWidth: "305px !important",
                                             minWidth: {
                                                 xs: "0 !important",
-                                                sm: "252px !important",
+                                                sm: "305px !important",
                                             },
                                             height: {
-                                                xs: "42px !important",
-                                                md: "44px !important",
+                                                xs: "50px !important",
+                                                md: "54px !important",
                                             },
                                             borderRadius: "44px !important",
-                                            backgroundColor:
-                                                "#550011 !important",
+                                            backgroundColor: "#550011 !important",
+                                            backgroundImage: "none !important",
                                             color: "#FFFFFF !important",
                                             fontFamily: "Alga, serif !important",
                                             fontSize: {
-                                                xs: "14px !important",
-                                                md: "15px !important",
-                                                lg: "15.5px !important",
+                                                xs: "13.5px !important",
+                                                md: "14.5px !important",
+                                                lg: "15px !important",
                                             },
                                             fontWeight: "400 !important",
                                             fontStyle: "normal !important",
@@ -440,44 +433,42 @@ export default function Section8() {
                                             textTransform: "none !important",
                                             boxShadow: "none !important",
                                             opacity: "1 !important",
-                                            justifyContent:
-                                                "space-between !important",
+                                            justifyContent: "space-between !important",
                                             px: {
-                                                xs: "16px !important",
-                                                md: "18px !important",
+                                                xs: "18px !important",
+                                                md: "25px !important",
                                             },
                                             ml: {
                                                 xs: "0 !important",
                                                 md: "auto !important",
                                             },
-                                            transition:
-                                                "all 0.3s ease-in-out !important",
-                                            "&:hover": {
-                                                backgroundColor:
-                                                    "#6D0016 !important",
-                                                boxShadow:
-                                                    "0 6px 18px rgba(85, 0, 17, 0.25) !important",
+                                            transition: "all 0.3s ease-in-out !important",
+                                            "&&:hover": {
+                                                backgroundColor: "#750018 !important",
+                                                backgroundImage: "none !important",
+                                                color: "#FFFFFF !important",
+                                                boxShadow: "0 6px 18px rgba(85, 0, 17, 0.25) !important",
+                                                "& .MuiButton-startIcon": {
+                                                    backgroundColor: "#FFFFFF !important",
+                                                },
                                                 "& .MuiButton-startIcon svg": {
-                                                    transform:
-                                                        "translateX(-3px)",
+                                                    transform: "translateX(-3px)",
                                                 },
                                             },
                                             "& .MuiButton-startIcon": {
-                                                width: "26px !important",
-                                                height: "26px !important",
-                                                minWidth: "26px !important",
+                                                width: "32px !important",
+                                                height: "32px !important",
+                                                minWidth: "32px !important",
                                                 borderRadius: "50% !important",
-                                                backgroundColor:
-                                                    "#FBEFDF !important",
+                                                backgroundColor: "#FBEFDF !important",
                                                 display: "flex !important",
                                                 alignItems: "center !important",
-                                                justifyContent:
-                                                    "center !important",
+                                                justifyContent: "center !important",
                                                 margin: "0 !important",
                                                 flexShrink: "0 !important",
+                                                transition: "background-color 0.3s ease",
                                                 "& svg": {
-                                                    transition:
-                                                        "transform 0.3s ease",
+                                                    transition: "transform 0.3s ease",
                                                 },
                                             },
                                         }}
@@ -496,70 +487,68 @@ export default function Section8() {
                                     }}
                                     style={{
                                         width: "100%",
-                                        maxWidth: "252px",
+                                        maxWidth: "305px",
                                     }}
                                 >
                                     <Button
                                         variant="outlined"
-                                        startIcon={<ArrowLeft size={15} />}
+                                        startIcon={<ArrowLeft size={18} />}
                                         sx={{
                                             width: {
                                                 xs: "100% !important",
-                                                sm: "252px !important",
+                                                sm: "305px !important",
                                             },
-                                            maxWidth: "252px !important",
+                                            maxWidth: "305px !important",
                                             minWidth: {
                                                 xs: "0 !important",
-                                                sm: "252px !important",
+                                                sm: "305px !important",
                                             },
                                             height: {
-                                                xs: "42px !important",
-                                                md: "44px !important",
+                                                xs: "50px !important",
+                                                md: "54px !important",
                                             },
                                             borderRadius: "88px !important",
                                             border: "0.5px solid #550011 !important",
                                             color: "#550011 !important",
                                             fontFamily: "Alga, serif !important",
                                             fontSize: {
-                                                xs: "14px !important",
-                                                md: "15px !important",
-                                                lg: "15.5px !important",
+                                                xs: "13.5px !important",
+                                                md: "14.5px !important",
+                                                lg: "15px !important",
                                             },
                                             fontWeight: "400 !important",
                                             fontStyle: "normal !important",
                                             lineHeight: "100% !important",
                                             letterSpacing: "0% !important",
                                             textTransform: "none !important",
-                                            justifyContent:
-                                                "space-between !important",
+                                            justifyContent: "space-between !important",
                                             px: {
-                                                xs: "16px !important",
-                                                md: "18px !important",
+                                                xs: "18px !important",
+                                                md: "25px !important",
                                             },
                                             ml: {
                                                 xs: "0 !important",
                                                 md: "auto !important",
                                             },
-                                            backgroundColor:
-                                                "transparent !important",
-                                            transition:
-                                                "all 0.3s ease-in-out !important",
-                                            "&:hover": {
+                                            backgroundColor: "transparent !important",
+                                            backgroundImage: "none !important",
+                                            transition: "all 0.3s ease-in-out !important",
+                                            "&&:hover": {
                                                 border: "0.5px solid #550011 !important",
-                                                backgroundColor:
-                                                    "rgba(85, 0, 17, 0.08) !important",
-                                                boxShadow:
-                                                    "0 6px 18px rgba(85, 0, 17, 0.12) !important",
+                                                backgroundColor: "#550011 !important",
+                                                backgroundImage: "none !important",
+                                                color: "#FFFFFF !important",
+                                                boxShadow: "0 6px 18px rgba(85, 0, 17, 0.22) !important",
                                                 "& .MuiButton-startIcon svg": {
-                                                    transform:
-                                                        "translateX(-3px)",
+                                                    color: "#FFFFFF !important",
+                                                    transform: "translateX(-3px)",
                                                 },
                                             },
                                             "& .MuiButton-startIcon": {
                                                 margin: "0 !important",
                                                 "& svg": {
-                                                    transition:
-                                                        "transform 0.3s ease",
+                                                    color: "#550011",
+                                                    transition: "transform 0.3s ease, color 0.3s ease",
                                                 },
                                             },
                                         }}

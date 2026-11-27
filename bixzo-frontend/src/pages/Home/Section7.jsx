@@ -103,10 +103,10 @@ export default function Section7() {
         boxSizing: "border-box !important",
         overflow: "hidden !important",
         pb: {
-          xs: "72px !important",
-          sm: "85px !important",
-          md: "92px !important",
-          lg: "105px !important",
+          xs: "95px !important",
+          sm: "115px !important",
+          md: "120px !important",
+          lg: "145px !important",
         },
       }}
     >
@@ -129,18 +129,18 @@ export default function Section7() {
             xs: "18px !important",
             sm: "28px !important",
             md: "3.5% !important",
-            lg: "5% !important",
+            lg: "4% !important",
           },
           pt: {
-            xs: "28px !important",
-            sm: "34px !important",
-            md: "36px !important",
-            lg: "42px !important",
+            xs: "38px !important",
+            sm: "45px !important",
+            md: "40px !important",
+            lg: "52px !important",
           },
           pb: {
-            xs: "130px !important",
-            sm: "155px !important",
-            md: "34px !important",
+            xs: "160px !important",
+            sm: "195px !important",
+            md: "35px !important",
           },
           boxSizing: "border-box !important",
         }}
@@ -153,9 +153,9 @@ export default function Section7() {
             width: {
               xs: "100% !important",
               md: "58% !important",
-              lg: "58% !important",
+              lg: "60% !important",
             },
-            maxWidth: "600px !important",
+            maxWidth: "740px !important",
           }}
         >
           <motion.div
@@ -168,20 +168,20 @@ export default function Section7() {
               sx={{
                 fontFamily: "'Cormorant Garamond', serif !important",
                 fontSize: {
-                  xs: "30px !important",
-                  sm: "38px !important",
-                  md: "44px !important",
-                  lg: "44px !important",
+                  xs: "26px !important",
+                  sm: "32px !important",
+                  md: "38px !important",
+                  lg: "38px !important",
                 },
                 fontWeight: "500 !important",
                 fontStyle: "normal !important",
-                lineHeight: "105% !important",
+                lineHeight: "100% !important",
                 letterSpacing: "0% !important",
                 textTransform: "uppercase",
                 color: "#FFFFFF !important",
                 mb: {
-                  xs: "6px !important",
-                  md: "8px !important",
+                  xs: "8px !important",
+                  md: "10px !important",
                 },
               }}
             >
@@ -192,22 +192,22 @@ export default function Section7() {
               sx={{
                 fontFamily: "'Source Serif 4', serif !important",
                 fontSize: {
-                  xs: "13px !important",
+                  xs: "12.5px !important",
                   sm: "13.5px !important",
-                  md: "14.5px !important",
-                  lg: "14.5px !important",
+                  md: "14px !important",
+                  lg: "14px !important",
                 },
                 fontWeight: "300 !important",
                 fontStyle: "normal !important",
-                lineHeight: "130% !important",
+                lineHeight: "100% !important",
                 letterSpacing: "0% !important",
                 textAlign: "left",
                 color: "#FFFFFF !important",
                 mb: {
-                  xs: "18px !important",
-                  sm: "20px !important",
-                  md: "22px !important",
-                  lg: "24px !important",
+                  xs: "22px !important",
+                  sm: "26px !important",
+                  md: "24px !important",
+                  lg: "30px !important",
                 },
               }}
             >
@@ -229,12 +229,12 @@ export default function Section7() {
                   sm: "1fr 1fr !important",
                 },
                 gap: {
-                  xs: "10px !important",
-                  sm: "12px !important",
-                  md: "14px !important",
-                  lg: "16px !important",
+                  xs: "12px !important",
+                  sm: "14px !important",
+                  md: "16px !important",
+                  lg: "20px !important",
                 },
-                maxWidth: "600px !important",
+                maxWidth: "740px !important",
                 width: "100% !important",
               }}
             >
@@ -251,30 +251,30 @@ export default function Section7() {
                       display: "flex !important",
                       alignItems: "center !important",
                       gap: {
-                        xs: "12px !important",
-                        sm: "12px !important",
-                        md: "14px !important",
-                        lg: "16px !important",
+                        xs: "14px !important",
+                        sm: "14px !important",
+                        md: "16px !important",
+                        lg: "22px !important",
                       },
                       width: "100% !important",
-                      borderRadius: "18px",
+                      borderRadius: "24px",
                       minHeight: {
-                        xs: "76px !important",
-                        sm: "86px !important",
-                        md: "92px !important",
-                        lg: "96px !important",
+                        xs: "88px !important",
+                        sm: "108px !important",
+                        md: "112px !important",
+                        lg: "125px !important",
                       },
                       height: {
                         xs: "auto !important",
-                        md: "92px !important",
-                        lg: "96px !important",
+                        md: "112px !important",
+                        lg: "125px !important",
                       },
                       boxSizing: "border-box !important",
                       p: {
-                        xs: "12px !important",
-                        sm: "14px !important",
-                        md: "14px !important",
-                        lg: "16px !important",
+                        xs: "13px !important",
+                        sm: "15px !important",
+                        md: "16px !important",
+                        lg: "20px !important",
                       },
                       background:
                         index === 0
@@ -297,11 +297,11 @@ export default function Section7() {
                         },
                         height: {
                           xs: "28px !important",
-                          lg: "32px !important",
+                          lg: "40px !important",
                         },
                         minWidth: {
                           xs: "28px !important",
-                          lg: "32px !important",
+                          lg: "40px !important",
                         },
                         borderRadius: "50% !important",
                         backgroundColor: "#FDF6F0 !important",
@@ -328,17 +328,17 @@ export default function Section7() {
                         sx={{
                           fontFamily: "'Cormorant Garamond', serif !important",
                           fontSize: {
-                            xs: "16px !important",
-                            sm: "17px !important",
-                            md: "18px !important",
-                            lg: "20px !important",
+                            xs: "15px !important",
+                            sm: "16px !important",
+                            md: "17px !important",
+                            lg: "18px !important",
                           },
                           fontWeight: "500 !important",
                           fontStyle: "normal !important",
-                          lineHeight: "105% !important",
+                          lineHeight: "100% !important",
                           letterSpacing: "0% !important",
                           color: "#FFFFFF !important",
-                          mb: "4px !important",
+                          mb: "6px !important",
                         }}
                       >
                         {item.title}
@@ -348,10 +348,10 @@ export default function Section7() {
                         sx={{
                           fontFamily: "'Source Serif 4', serif !important",
                           fontSize: {
-                            xs: "11.5px !important",
-                            sm: "12px !important",
-                            md: "12.5px !important",
-                            lg: "13px !important",
+                            xs: "12px !important",
+                            sm: "12.5px !important",
+                            md: "13px !important",
+                            lg: "14px !important",
                           },
                           fontWeight: "300 !important",
                           fontStyle: "normal !important",
@@ -379,26 +379,26 @@ export default function Section7() {
               md: "auto !important",
             },
             bottom: {
-              xs: "-58px !important",
-              sm: "-70px !important",
-              md: "-72px !important",
-              lg: "-84px !important",
+              xs: "-75px !important",
+              sm: "-95px !important",
+              md: "-95px !important",
+              lg: "-115px !important",
             },
             right: {
               xs: "0px !important",
-              md: "2.5% !important",
-              lg: "4% !important",
+              md: "2% !important",
+              lg: "3% !important",
             },
             zIndex: "3 !important",
             width: {
               xs: "100% !important",
-              md: "36% !important",
-              lg: "34% !important",
+              md: "38% !important",
+              lg: "36% !important",
             },
             maxWidth: {
               xs: "100% !important",
-              md: "340px !important",
-              lg: "390px !important",
+              md: "410px !important",
+              lg: "490px !important",
             },
             display: "flex !important",
             justifyContent: {
@@ -409,8 +409,8 @@ export default function Section7() {
             gap: {
               xs: "8px !important",
               sm: "10px !important",
-              md: "14px !important",
-              lg: "14px !important",
+              md: "17px !important",
+              lg: "17px !important",
             },
             pointerEvents: "none !important",
           }}
@@ -430,28 +430,28 @@ export default function Section7() {
               alt="Assorted snacks and pastries"
               sx={{
                 width: {
-                  xs: "42% !important",
-                  sm: "34% !important",
+                  xs: "43% !important",
+                  sm: "35% !important",
                   md: "48% !important",
-                  lg: "184px !important",
+                  lg: "239px !important",
                 },
                 maxWidth: {
-                  xs: "135px !important",
-                  sm: "155px !important",
-                  md: "165px !important",
-                  lg: "184px !important",
+                  xs: "160px !important",
+                  sm: "185px !important",
+                  md: "195px !important",
+                  lg: "239px !important",
                 },
                 height: {
-                  xs: "175px !important",
-                  sm: "215px !important",
-                  md: "260px !important",
-                  lg: "310px !important",
+                  xs: "220px !important",
+                  sm: "275px !important",
+                  md: "340px !important",
+                  lg: "431px !important",
                 },
                 flex: "0 0 auto !important",
                 objectFit: "cover !important",
-                borderRadius: "18px !important",
+                borderRadius: "24px !important",
                 overflow: "hidden !important",
-                clipPath: "inset(0 round 18px)",
+                clipPath: "inset(0 round 24px)",
                 display: "block !important",
               }}
             />
@@ -472,28 +472,28 @@ export default function Section7() {
               alt="Assorted snacks and pastries"
               sx={{
                 width: {
-                  xs: "42% !important",
-                  sm: "34% !important",
+                  xs: "43% !important",
+                  sm: "35% !important",
                   md: "48% !important",
-                  lg: "184px !important",
+                  lg: "239px !important",
                 },
                 maxWidth: {
-                  xs: "135px !important",
-                  sm: "155px !important",
-                  md: "165px !important",
-                  lg: "184px !important",
+                  xs: "160px !important",
+                  sm: "185px !important",
+                  md: "195px !important",
+                  lg: "239px !important",
                 },
                 height: {
-                  xs: "175px !important",
-                  sm: "215px !important",
-                  md: "260px !important",
-                  lg: "310px !important",
+                  xs: "220px !important",
+                  sm: "275px !important",
+                  md: "340px !important",
+                  lg: "431px !important",
                 },
                 flex: "0 0 auto !important",
                 objectFit: "cover !important",
-                borderRadius: "18px !important",
+                borderRadius: "24px !important",
                 overflow: "hidden !important",
-                clipPath: "inset(0 round 18px)",
+                clipPath: "inset(0 round 24px)",
                 display: "block !important",
               }}
             />

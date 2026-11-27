@@ -35,7 +35,7 @@ export default function CheckoutSlider({
           <Typography
             sx={{
               fontFamily: "Alga, serif",
-              fontSize: { xs: "24px", sm: "32px", md: "40px" },
+              fontSize: { xs: "20px", sm: "24px", md: "28px" },
               fontWeight: 300,
               fontStyle: "normal",
               lineHeight: { xs: "115%", md: "100%" },

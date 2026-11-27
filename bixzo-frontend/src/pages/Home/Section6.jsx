@@ -97,10 +97,14 @@ export default function MadeForEveryMoment() {
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
   const isAdjustingRef = useRef(false);
+  const activeIndexRef = useRef(TOTAL_ITEMS + 2);
 
   // Start on item index 2 inside the middle copy (TOTAL_ITEMS + 2)
   const initialIndex = TOTAL_ITEMS + 2;
   const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const [isPaused, setIsPaused] = useState(false);
+
+  activeIndexRef.current = activeIndex;
 
   // Center the initial active card in the middle set
   useEffect(() => {
@@ -114,6 +118,31 @@ export default function MadeForEveryMoment() {
       activeCard.offsetWidth / 2 -
       gallery.clientWidth / 2;
   }, [initialIndex]);
+
+  // Automatically advance to the next card every 3 seconds (pauses on hover/touch)
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      const gallery = galleryRef.current;
+      const nextIndex = activeIndexRef.current + 1;
+      const nextCard = cardRefs.current[nextIndex];
+
+      if (!gallery || !nextCard) return;
+
+      const targetScrollLeft =
+        nextCard.offsetLeft +
+        nextCard.offsetWidth / 2 -
+        gallery.clientWidth / 2;
+
+      gallery.scrollTo({
+        left: targetScrollLeft,
+        behavior: "smooth",
+      });
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
 
   const handleCardClick = (index) => {
     const gallery = galleryRef.current;
@@ -191,18 +220,22 @@ export default function MadeForEveryMoment() {
       component="section"
       sx={{
         width: "100%",
+        minHeight: {
+          xs: "auto",
+          md: "650px",
+        },
         backgroundColor: "#FFFFFF",
         overflow: "hidden",
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
         pt: {
-          xs: "32px !important",
-          md: "42px !important",
+          xs: "35px !important",
+          md: "40px !important",
         },
         pb: {
           xs: "30px !important",
-          md: "38px !important",
+          md: "35px !important",
         },
       }}
     >
@@ -218,8 +251,8 @@ export default function MadeForEveryMoment() {
             textAlign: "center",
             flexShrink: 0,
             mb: {
-              xs: "20px !important",
-              md: "26px !important",
+              xs: "28px !important",
+              md: "35px !important",
             },
             px: {
               xs: "12px !important",
@@ -233,11 +266,11 @@ export default function MadeForEveryMoment() {
               fontWeight: 500,
               fontStyle: "normal",
               fontSize: {
-                xs: "26px",
-                sm: "36px",
-                md: "44px",
+                xs: "24px",
+                sm: "32px",
+                md: "38px",
               },
-              lineHeight: "105%",
+              lineHeight: "100%",
               letterSpacing: "0%",
               textAlign: "center",
               textTransform: "uppercase",
@@ -252,8 +285,8 @@ export default function MadeForEveryMoment() {
               fontFamily: "'Source Serif 4', serif",
               fontWeight: 300,
               fontStyle: "normal",
-              fontSize: "14.5px",
-              lineHeight: "135%",
+              fontSize: "14px",
+              lineHeight: "130%",
               letterSpacing: "0%",
               textAlign: "center",
               color: "#000000",
@@ -277,12 +310,16 @@ export default function MadeForEveryMoment() {
         <Box
           ref={galleryRef}
           onScroll={handleGalleryScroll}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
           sx={{
             width: "100%",
             height: {
-              xs: "335px",
-              sm: "355px",
-              md: "375px",
+              xs: "495px",
+              sm: "505px",
+              md: "515px",
             },
             display: "flex",
             alignItems: "center",
@@ -324,10 +361,10 @@ export default function MadeForEveryMoment() {
                   }}
                   onClick={() => handleCardClick(index)}
                   animate={{
-                    width: isActive ? 245 : 210,
-                    y: isActive ? -4 : 0,
+                    width: isActive ? 330 : 291,
+                    y: isActive ? -6 : 0,
                   }}
-                  whileHover={{ y: isActive ? -8 : -4 }}
+                  whileHover={{ y: isActive ? -10 : -5 }}
                   transition={{
                     duration: 0.45,
                     ease: [0.22, 1, 0.36, 1],
@@ -344,7 +381,7 @@ export default function MadeForEveryMoment() {
                   {/* IMAGE CONTAINER */}
                   <motion.div
                     animate={{
-                      height: isActive ? 310 : 240,
+                      height: isActive ? 429 : 331,
                     }}
                     transition={{
                       duration: 0.45,
@@ -354,10 +391,10 @@ export default function MadeForEveryMoment() {
                       width: "100%",
                       position: "relative",
                       overflow: "hidden",
-                      borderRadius: "28px",
+                      borderRadius: "44px",
                       backgroundColor: "#E8E0D9",
                       boxShadow: isActive
-                        ? "0px 14px 28px rgba(101, 0, 24, 0.16)"
+                        ? "0px 18px 36px rgba(101, 0, 24, 0.16)"
                         : "none",
                     }}
                   >
@@ -378,7 +415,7 @@ export default function MadeForEveryMoment() {
                         height: "100%",
                         objectFit: "cover",
                         display: "block",
-                        borderRadius: "28px",
+                        borderRadius: "44px",
                       }}
                     />
                   </motion.div>
@@ -386,13 +423,13 @@ export default function MadeForEveryMoment() {
                   <Typography
                     sx={{
                       mt: {
-                        xs: "10px !important",
-                        md: "12px !important",
+                        xs: "12px !important",
+                        md: "14px !important",
                       },
                       width: "100%",
                       textAlign: "center",
                       fontFamily: "'Cormorant Garamond', serif",
-                      fontSize: "16.5px",
+                      fontSize: "16px",
                       fontWeight: isActive ? 500 : 400,
                       fontStyle: "normal",
                       lineHeight: "100%",
@@ -428,8 +465,8 @@ export default function MadeForEveryMoment() {
               md: "10px",
             },
             mt: {
-              xs: "20px !important",
-              md: "26px !important",
+              xs: "30px !important",
+              md: "45px !important",
             },
             px: {
               xs: "15px !important",
@@ -484,6 +521,7 @@ function ContactButton({ icon, label, primary, whatsapp }) {
     <Button
       startIcon={
         <Box
+          className="contact-btn-icon"
           sx={{
             display: "flex",
             alignItems: "center",
@@ -493,6 +531,7 @@ function ContactButton({ icon, label, primary, whatsapp }) {
               : primary
                 ? "#FFFFFF"
                 : "#292323",
+            transition: "color 0.3s ease",
             "& svg": {
               width: "17px",
               height: "17px",
@@ -506,38 +545,42 @@ function ContactButton({ icon, label, primary, whatsapp }) {
       sx={{
         width: {
           xs: "100%",
-          sm: "178px",
-          md: "168px",
+          sm: "220px",
+          md: "195px",
         },
         minWidth: {
           xs: "0",
-          sm: "178px",
-          md: "168px",
+          sm: "220px",
+          md: "195px",
         },
         maxWidth: {
-          xs: "260px",
-          sm: "178px",
-          md: "168px",
+          xs: "320px",
+          sm: "220px",
+          md: "195px",
         },
         height: {
-          xs: "40px",
-          md: "42px",
+          xs: "48px",
+          md: "50px",
         },
         px: "12px !important",
         borderRadius: "88px",
-        border: primary ? "0.5px solid #650018" : "0.5px solid #D7D7D7",
-        backgroundColor: primary ? "#650018" : "transparent",
-        color: primary ? "#FFFFFF" : "#292323",
+        border: primary
+          ? "0.5px solid #650018 !important"
+          : "0.5px solid #D7D7D7 !important",
+        backgroundColor: primary ? "#650018 !important" : "transparent !important",
+        backgroundImage: "none !important",
+        color: primary ? "#FFFFFF !important" : "#292323 !important",
         fontFamily: "'Cormorant Garamond', serif",
         fontSize: {
-          xs: "13.5px",
-          md: "14.5px",
+          xs: "14px",
+          md: "15px",
         },
         fontWeight: 400,
         textTransform: "none",
         boxShadow: "none",
         whiteSpace: "nowrap",
-        transition: "background-color 0.3s ease, box-shadow 0.3s ease",
+        transition:
+          "background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
 
         "& .MuiButton-startIcon": {
           marginLeft: "0 !important",
@@ -547,11 +590,15 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         },
 
         "&&:hover": {
-          backgroundColor: primary ? "#850022" : "#F0F0ED",
-          color: primary ? "#FFFFFF" : "#292323",
-          boxShadow: primary
-            ? "0px 6px 18px rgba(101, 0, 24, 0.22)"
-            : "0px 4px 12px rgba(0, 0, 0, 0.06)",
+          backgroundColor: primary ? "#850022 !important" : "#650018 !important",
+          backgroundImage: "none !important",
+          borderColor: primary ? "#850022 !important" : "#650018 !important",
+          color: "#FFFFFF !important",
+          boxShadow: "0px 6px 18px rgba(101, 0, 24, 0.22)",
+
+          "& .contact-btn-icon": {
+            color: whatsapp ? "#25D366" : "#FFFFFF",
+          },
         },
       }}
     >

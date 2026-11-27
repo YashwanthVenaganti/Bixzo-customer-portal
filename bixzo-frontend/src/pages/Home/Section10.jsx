@@ -83,6 +83,16 @@ export default function Section10() {
             component="section"
             sx={{
                 width: "100% !important",
+                minHeight: {
+                    xs: "auto !important",
+                    lg: "100vh !important",
+                },
+                "@supports (min-height: 100svh)": {
+                    minHeight: {
+                        xs: "auto !important",
+                        lg: "100svh !important",
+                    },
+                },
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "center",
@@ -96,10 +106,10 @@ export default function Section10() {
                 boxSizing: "border-box !important",
                 overflow: "hidden",
                 py: {
-                    xs: "36px !important",
-                    sm: "44px !important",
-                    md: "52px !important",
-                    lg: "56px !important",
+                    xs: "48px !important",
+                    sm: "60px !important",
+                    md: "75px !important",
+                    lg: "80px !important",
                 },
                 px: "0px !important",
             }}
@@ -134,11 +144,11 @@ export default function Section10() {
                                 fontWeight: "500 !important",
                                 fontStyle: "normal !important",
                                 fontSize: {
-                                    xs: "26px !important",
-                                    sm: "36px !important",
-                                    md: "44px !important",
+                                    xs: "24px !important",
+                                    sm: "32px !important",
+                                    md: "38px !important",
                                 },
-                                lineHeight: "105% !important",
+                                lineHeight: "100% !important",
                                 letterSpacing: "0% !important",
                                 textAlign: "center !important",
                                 color: "#550011 !important",
@@ -157,14 +167,14 @@ export default function Section10() {
                                     "'Source Serif 4', serif !important",
                                 fontWeight: "300 !important",
                                 fontStyle: "normal !important",
-                                fontSize: "14.5px !important",
-                                lineHeight: "130% !important",
+                                fontSize: "14px !important",
+                                lineHeight: "100% !important",
                                 letterSpacing: "0% !important",
                                 textAlign: "center !important",
                                 color: "#292323 !important",
                                 mt: {
-                                    xs: "8px !important",
-                                    md: "10px !important",
+                                    xs: "12px !important",
+                                    md: "20px !important",
                                 },
                                 width: "100% !important",
                             }}
@@ -177,7 +187,7 @@ export default function Section10() {
                                         "'Source Serif 4', serif !important",
                                     fontWeight: "800 !important",
                                     fontStyle: "normal !important",
-                                    fontSize: "14.5px !important",
+                                    fontSize: "14px !important",
                                     lineHeight: "100% !important",
                                     letterSpacing: "0% !important",
                                     textAlign: "center !important",
@@ -194,12 +204,12 @@ export default function Section10() {
                             sx={{
                                 width: "100%",
                                 mt: {
-                                    xs: "16px !important",
-                                    md: "18px !important",
+                                    xs: "18px !important",
+                                    md: "21px !important",
                                 },
                                 mb: {
-                                    xs: "8px !important",
-                                    md: "12px !important",
+                                    xs: "10px !important",
+                                    md: "20px !important",
                                 },
                                 display: "flex",
                                 justifyContent: "center",
@@ -224,12 +234,12 @@ export default function Section10() {
                                     sx={{
                                         width: {
                                             xs: "100%",
-                                            sm: "178px",
+                                            sm: "221px",
                                         },
-                                        maxWidth: "178px",
+                                        maxWidth: "221px",
                                         height: {
-                                            xs: "40px",
-                                            md: "42px",
+                                            xs: "48px",
+                                            md: "54px",
                                         },
                                         borderRadius: "44px",
                                         backgroundColor: "#550011",
@@ -238,7 +248,7 @@ export default function Section10() {
                                         fontWeight: 400,
                                         fontStyle: "normal",
                                         fontSize: {
-                                            xs: "14px",
+                                            xs: "13.5px",
                                             md: "15px",
                                         },
                                         lineHeight: "100%",
@@ -273,40 +283,50 @@ export default function Section10() {
                                     sx={{
                                         width: {
                                             xs: "100%",
-                                            sm: "194px",
+                                            sm: "235px",
                                         },
-                                        maxWidth: "194px",
+                                        maxWidth: "235px",
                                         height: {
-                                            xs: "40px",
-                                            md: "42px",
+                                            xs: "48px",
+                                            md: "54px",
                                         },
                                         borderRadius: "44px",
-                                        border: "0.5px solid #999999",
-                                        color: "#292323",
+                                        border: "0.5px solid #999999 !important",
+                                        color: "#292323 !important",
                                         fontFamily: "Alga, serif",
                                         fontWeight: 400,
                                         fontStyle: "normal",
                                         fontSize: {
-                                            xs: "14px",
+                                            xs: "13px",
                                             md: "15px",
                                         },
                                         lineHeight: "100%",
                                         letterSpacing: "0%",
                                         textAlign: "center",
                                         textTransform: "none",
-                                        backgroundColor: "transparent",
+                                        backgroundColor: "transparent !important",
+                                        backgroundImage: "none !important",
                                         whiteSpace: "nowrap",
                                         transition:
-                                            "border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease",
-                                        "&:hover": {
-                                            border: "0.5px solid #550011",
-                                            backgroundColor:
-                                                "rgba(85, 0, 17, 0.04)",
-                                            boxShadow:
-                                                "0 6px 16px rgba(85, 0, 17, 0.08)",
+                                            "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
+                                        "&&:hover": {
+                                            border: "0.5px solid #550011 !important",
+                                            backgroundColor: "#550011 !important",
+                                            backgroundImage: "none !important",
+                                            color: "#FFFFFF !important",
+                                            boxShadow: "0 6px 16px rgba(85, 0, 17, 0.22)",
+                                            "& .MuiButton-startIcon svg": {
+                                                stroke: "#FFFFFF",
+                                            },
+                                            "& .MuiButton-startIcon svg circle:last-of-type": {
+                                                fill: "#FFFFFF",
+                                            },
                                         },
                                         "& .MuiButton-startIcon": {
                                             marginRight: "7px !important",
+                                            "& svg, & svg circle": {
+                                                transition: "stroke 0.3s ease, fill 0.3s ease",
+                                            },
                                         },
                                     }}
                                 >
@@ -335,9 +355,9 @@ export default function Section10() {
                         overflow: "hidden",
                         position: "relative",
                         mt: {
-                            xs: "22px !important",
-                            sm: "28px !important",
-                            md: "34px !important",
+                            xs: "25px !important",
+                            sm: "40px !important",
+                            md: "50px !important",
                         },
                     }}
                 >
@@ -373,14 +393,14 @@ export default function Section10() {
                                     width: "max-content",
                                     boxSizing: "border-box",
                                     gap: {
-                                        xs: "12px",
-                                        sm: "16px",
-                                        md: "18px",
+                                        xs: "14px",
+                                        sm: "18px",
+                                        md: "24px",
                                     },
                                     paddingRight: {
-                                        xs: "12px !important",
-                                        sm: "16px !important",
-                                        md: "18px !important",
+                                        xs: "14px !important",
+                                        sm: "18px !important",
+                                        md: "24px !important",
                                     },
                                 }}
                             >
@@ -402,32 +422,32 @@ export default function Section10() {
                                                 sx={{
                                                     width: isCircle
                                                         ? {
-                                                              xs: "135px",
-                                                              sm: "175px",
-                                                              md: "238px",
-                                                          }
+                                                            xs: "165px",
+                                                            sm: "220px",
+                                                            md: "347px",
+                                                        }
                                                         : {
-                                                              xs: "128px",
-                                                              sm: "168px",
-                                                              md: "228px",
-                                                          },
+                                                            xs: "155px",
+                                                            sm: "210px",
+                                                            md: "330px",
+                                                        },
                                                     height: isCircle
                                                         ? {
-                                                              xs: "135px",
-                                                              sm: "175px",
-                                                              md: "238px",
-                                                          }
+                                                            xs: "165px",
+                                                            sm: "220px",
+                                                            md: "348px",
+                                                        }
                                                         : {
-                                                              xs: "155px",
-                                                              sm: "200px",
-                                                              md: "275px",
-                                                          },
+                                                            xs: "190px",
+                                                            sm: "255px",
+                                                            md: "400px",
+                                                        },
                                                     flexShrink: 0,
                                                     position: "relative",
                                                     overflow: "hidden",
                                                     borderRadius: isCircle
                                                         ? "50%"
-                                                        : "18px",
+                                                        : "24px",
                                                     opacity: 1,
                                                     transform: "rotate(0deg)",
                                                     transition:
@@ -444,13 +464,13 @@ export default function Section10() {
                                                     },
 
                                                     "&:hover .view-post-button":
-                                                        {
-                                                            opacity: 1,
-                                                            visibility:
-                                                                "visible",
-                                                            transform:
-                                                                "translate(-50%, -50%) scale(1)",
-                                                        },
+                                                    {
+                                                        opacity: 1,
+                                                        visibility:
+                                                            "visible",
+                                                        transform:
+                                                            "translate(-50%, -50%) scale(1)",
+                                                    },
                                                 }}
                                             >
                                                 <Box

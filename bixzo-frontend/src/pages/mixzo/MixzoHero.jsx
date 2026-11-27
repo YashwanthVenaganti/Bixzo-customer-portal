@@ -17,8 +17,8 @@ export default function MixzoHero({ onStartBuilding }) {
       sx={{
         backgroundColor: "#5C1628",
         pt: {
-          xs: "62px !important",
-          md: "72px !important",
+          xs: "70px !important",
+          md: "100px !important",
         },
       }}
     >
@@ -34,8 +34,8 @@ export default function MixzoHero({ onStartBuilding }) {
         },
         minHeight: {
           xs: "auto",
-          md: "260px",
-          lg: "295px",
+          md: "335px",
+          lg: "400px",
         },
         overflow: "hidden",
       }}
@@ -48,9 +48,9 @@ export default function MixzoHero({ onStartBuilding }) {
             md: "60%",
           },
           minHeight: {
-            xs: "230px",
-            md: "260px",
-            lg: "295px",
+            xs: "310px",
+            md: "335px",
+            lg: "400px",
           },
           boxSizing: "border-box",
           backgroundColor: "#4F1524",
@@ -58,16 +58,16 @@ export default function MixzoHero({ onStartBuilding }) {
           alignItems: "center",
           justifyContent: "center",
           px: {
-            xs: "20px !important",
-            sm: "32px !important",
-            md: "32px !important",
-            lg: "48px !important",
-            xl: "60px !important",
+            xs: "22px !important",
+            sm: "40px !important",
+            md: "35px !important",
+            lg: "55px !important",
+            xl: "75px !important",
           },
           py: {
-            xs: "26px !important",
-            sm: "30px !important",
-            md: "24px !important",
+            xs: "35px !important",
+            sm: "40px !important",
+            md: "30px !important",
           },
         }}
       >
@@ -86,16 +86,16 @@ export default function MixzoHero({ onStartBuilding }) {
               fontFamily: "'Source Serif 4', serif !important",
               fontWeight: "300 !important",
               fontStyle: "normal !important",
-              fontSize: { xs: "13px !important", md: "15.5px !important" },
+              fontSize: "15px !important",
               background:
                 "linear-gradient(180deg, #FCD878 16.3%, #DCA745 86.96%)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
               color: "transparent",
-              lineHeight: "110% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
-              mb: "10px !important",
+              mb: "12px !important",
             }}
           >
             MIXZO - Build Your Own Box
@@ -108,20 +108,16 @@ export default function MixzoHero({ onStartBuilding }) {
               fontFamily: "'Cormorant Garamond', serif !important",
               fontWeight: "400 !important",
               fontStyle: "normal !important",
-              fontSize: {
-                xs: "30px !important",
-                sm: "38px !important",
-                md: "44px !important",
-              },
+              fontSize: { xs: "28px !important", sm: "34px !important", md: "40px !important" },
               color: "#FFFFFF",
-              lineHeight: "105% !important",
+              lineHeight: "100% !important",
               letterSpacing: "0% !important",
               textTransform: "uppercase",
               whiteSpace: {
                 xs: "normal",
                 sm: "nowrap",
               },
-              mb: "16px !important",
+              mb: "20px !important",
             }}
           >
             Your Box. Your Way.
@@ -151,18 +147,18 @@ export default function MixzoHero({ onStartBuilding }) {
               sx={{
                 width: {
                   xs: "100%",
-                  sm: "260px",
+                  sm: "331px",
                 },
-                maxWidth: "260px",
+                maxWidth: "331px",
                 minWidth: 0,
-                height: "38px",
-                minHeight: "38px",
+                height: "48px",
+                minHeight: "48px",
                 boxSizing: "border-box",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
                 gap: "8px !important",
-                px: "6px !important",
+                px: "8px !important",
                 borderRadius: "44px",
                 backgroundColor: "#FDF6F0",
                 flexShrink: 0,
@@ -170,9 +166,9 @@ export default function MixzoHero({ onStartBuilding }) {
             >
               <Box
                 sx={{
-                  width: "26px",
-                  height: "26px",
-                  minWidth: "26px",
+                  width: "32px",
+                  height: "32px",
+                  minWidth: "32px",
                   borderRadius: "50%",
                   backgroundColor: "#4F1524",
                   display: "flex",
@@ -183,7 +179,7 @@ export default function MixzoHero({ onStartBuilding }) {
               >
                 <StarBorderOutlinedIcon
                   sx={{
-                    fontSize: "16px",
+                    fontSize: "20px",
                     color: "#FDF6F0",
                   }}
                 />
@@ -194,7 +190,7 @@ export default function MixzoHero({ onStartBuilding }) {
                   fontFamily: "Alga, serif !important",
                   fontWeight: "400 !important",
                   fontStyle: "normal !important",
-                  fontSize: "14.5px !important",
+                  fontSize: "15px !important",
                   color: "#4F1524",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -210,18 +206,18 @@ export default function MixzoHero({ onStartBuilding }) {
               sx={{
                 width: {
                   xs: "100%",
-                  sm: "250px",
+                  sm: "331px",
                 },
-                maxWidth: "250px",
+                maxWidth: "331px",
                 minWidth: 0,
-                height: "38px",
-                minHeight: "38px",
+                height: "48px",
+                minHeight: "48px",
                 boxSizing: "border-box",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
                 gap: "8px !important",
-                px: "6px !important",
+                px: "8px !important",
                 borderRadius: "44px",
                 backgroundColor: "#FDF6F0",
                 flexShrink: 0,
@@ -229,9 +225,9 @@ export default function MixzoHero({ onStartBuilding }) {
             >
               <Box
                 sx={{
-                  width: "26px",
-                  height: "26px",
-                  minWidth: "26px",
+                  width: "32px",
+                  height: "32px",
+                  minWidth: "32px",
                   borderRadius: "50%",
                   backgroundColor: "#4F1524",
                   display: "flex",
@@ -242,7 +238,7 @@ export default function MixzoHero({ onStartBuilding }) {
               >
                 <ShoppingBasketOutlinedIcon
                   sx={{
-                    fontSize: "15px",
+                    fontSize: "19px",
                     color: "#FDF6F0",
                   }}
                 />
@@ -253,7 +249,7 @@ export default function MixzoHero({ onStartBuilding }) {
                   fontFamily: "Alga, serif !important",
                   fontWeight: "400 !important",
                   fontStyle: "normal !important",
-                  fontSize: "14.5px !important",
+                  fontSize: "15px !important",
                   color: "#4F1524",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -276,10 +272,10 @@ export default function MixzoHero({ onStartBuilding }) {
             md: "40%",
           },
           height: {
-            xs: "190px",
-            sm: "220px",
-            md: "260px",
-            lg: "295px",
+            xs: "220px",
+            sm: "260px",
+            md: "335px",
+            lg: "400px",
           },
           flexShrink: 0,
           overflow: "hidden",

@@ -12,9 +12,9 @@ const AboutVideoHero = () => {
                 position: "relative",
                 width: "100%",
                 height: {
-                    xs: "200px",
-                    sm: "240px",
-                    md: "420px",
+                    xs: "220px",
+                    sm: "260px",
+                    md: "600px",
                 },
                 overflow: "hidden",
                 backgroundColor: "#350006",
@@ -97,8 +97,8 @@ const AboutVideoHero = () => {
                         fontSize: {
                             xs: "20px",
                             sm: "26px",
-                            md: "32px",
-                            lg: "36px",
+                            md: "30px",
+                            lg: "34px",
                         },
                         fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
                         fontStyle: "normal",

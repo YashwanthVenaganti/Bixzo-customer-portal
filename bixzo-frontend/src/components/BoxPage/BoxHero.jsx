@@ -15,8 +15,8 @@ export default function BoxHero({
       sx={{
         backgroundColor: "#5C1628",
         pt: {
-          xs: "62px !important",
-          md: "72px !important",
+          xs: "70px !important",
+          md: "100px !important",
         },
       }}
     >
@@ -24,9 +24,9 @@ export default function BoxHero({
         sx={{
           width: "100%",
           height: {
-            xs: "220px",
-            sm: "255px",
-            md: "290px",
+            xs: "300px",
+            sm: "350px",
+            md: "399px",
           },
           position: "relative",
           overflow: "hidden",
@@ -102,14 +102,14 @@ export default function BoxHero({
             sx={{
               fontFamily: "Alga, serif",
               fontSize: {
-                xs: "28px",
-                sm: "40px",
-                md: "50px",
+                xs: "26px",
+                sm: "34px",
+                md: "42px",
               },
               fontWeight: 400,
               fontStyle: "normal",
               color: "#FFFFFF",
-              lineHeight: "102%",
+              lineHeight: "100%",
               letterSpacing: "0%",
               textTransform: "uppercase",
               whiteSpace: "pre-line",
@@ -124,9 +124,9 @@ export default function BoxHero({
               sx={{
                 fontFamily: "Delight, sans-serif",
                 fontSize: {
-                  xs: "13px",
-                  sm: "14px",
-                  md: "15.5px",
+                  xs: "12px",
+                  sm: "13.5px",
+                  md: "15px",
                 },
                 fontWeight: 300,
                 fontStyle: "normal",

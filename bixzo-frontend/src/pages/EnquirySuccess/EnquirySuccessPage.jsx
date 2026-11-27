@@ -69,7 +69,7 @@ export default function EnquirySuccessPage() {
               fontFamily: "Alga, serif",
               fontWeight: 400,
               fontStyle: "normal",
-              fontSize: { xs: "24px", sm: "32px", md: "40px" },
+              fontSize: { xs: "20px", sm: "24px", md: "28px" },
               lineHeight: "100%",
               letterSpacing: "0%",
               textAlign: "center",

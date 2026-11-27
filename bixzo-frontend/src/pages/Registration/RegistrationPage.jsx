@@ -454,10 +454,10 @@ export default function RegistrationPage() {
                   sx={{
                     fontFamily: "Alga, serif",
                     fontSize: {
-                      xs: "32px",
-                      sm: "40px",
-                      md: "42px",
-                      lg: "52px",
+                      xs: "22px",
+                      sm: "28px",
+                      md: "30px",
+                      lg: "34px",
                     },
                     fontWeight: 400,
                     fontStyle: "normal",

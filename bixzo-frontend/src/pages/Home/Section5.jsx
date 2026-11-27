@@ -102,16 +102,18 @@ function FavouriteCard({ item }) {
             variants={cardRevealVariants}
             style={{
                 width: "100%",
+                maxWidth: "360px",
                 margin: "0 auto",
             }}
         >
             <Box
                 sx={{
                     width: "100% !important",
+                    maxWidth: "360px",
                     height: {
-                        xs: "345px",
-                        sm: "375px",
-                        lg: "390px",
+                        xs: "340px",
+                        sm: "360px",
+                        lg: "380px",
                     },
                     position: "relative",
                     boxSizing: "border-box",
@@ -127,9 +129,9 @@ function FavouriteCard({ item }) {
                         "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease",
 
                     "&:hover": {
-                        transform: "translateY(-14px)",
+                        transform: "translateY(-24px)",
                         borderColor: "transparent",
-                        boxShadow: "0px 14px 30px rgba(85, 0, 17, 0.15)",
+                        boxShadow: "0px 18px 36px rgba(85, 0, 17, 0.16)",
                     },
 
                     "&:hover .default-card-view": {
@@ -174,23 +176,23 @@ function FavouriteCard({ item }) {
                             position: "absolute",
                             top: {
                                 xs: "14px",
-                                sm: "18px",
-                                lg: "20px",
+                                sm: "16px",
+                                lg: "18px",
                             },
                             left: {
                                 xs: "14px",
-                                sm: "18px",
+                                sm: "16px",
                                 lg: "20px",
                             },
                             right: {
                                 xs: "14px",
-                                sm: "18px",
+                                sm: "16px",
                                 lg: "20px",
                             },
                             height: {
-                                xs: "130px",
-                                sm: "146px",
-                                lg: "156px",
+                                xs: "125px",
+                                sm: "140px",
+                                lg: "152px",
                             },
                             borderRadius: {
                                 xs: "12px",
@@ -208,19 +210,19 @@ function FavouriteCard({ item }) {
                         sx={{
                             position: "absolute",
                             top: {
-                                xs: "156px",
-                                sm: "178px",
-                                lg: "190px",
+                                xs: "150px",
+                                sm: "170px",
+                                lg: "186px",
                             },
                             left: {
                                 xs: "10px",
-                                sm: "14px",
-                                lg: "14px",
+                                sm: "15px",
+                                lg: "15px",
                             },
                             right: {
                                 xs: "10px",
-                                sm: "14px",
-                                lg: "14px",
+                                sm: "15px",
+                                lg: "15px",
                             },
                             display: "flex",
                             flexDirection: "column",
@@ -231,14 +233,14 @@ function FavouriteCard({ item }) {
                         <Typography
                             sx={{
                                 fontFamily: "'Cormorant Garamond', serif",
-                                fontWeight: 400,
+                                fontWeight: 300,
                                 fontStyle: "normal",
                                 fontSize: {
-                                    xs: "21px",
-                                    sm: "23px",
-                                    lg: "25px",
+                                    xs: "17px",
+                                    sm: "18px",
+                                    lg: "20px",
                                 },
-                                lineHeight: "105%",
+                                lineHeight: "100%",
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#000000",
@@ -256,17 +258,17 @@ function FavouriteCard({ item }) {
                                 fontFamily: "'Source Serif 4', serif",
                                 fontWeight: 400,
                                 fontStyle: "normal",
-                                fontSize: "11px",
-                                lineHeight: "110%",
-                                letterSpacing: "0.22em",
+                                fontSize: "14px",
+                                lineHeight: "100%",
+                                letterSpacing: "0.30em",
                                 textAlign: "center",
                                 textTransform: "uppercase",
                                 color: "#00000080",
                                 mt: {
-                                    xs: "8px !important",
-                                    md: "10px !important",
+                                    xs: "6px !important",
+                                    md: "8px !important",
                                 },
-                                maxWidth: "300px",
+                                maxWidth: "320px",
                                 px: {
                                     xs: "4px !important",
                                     md: "0px !important",
@@ -287,16 +289,16 @@ function FavouriteCard({ item }) {
                                 justifyContent: "space-between",
                                 px: {
                                     xs: "4px !important",
-                                    sm: "6px !important",
+                                    sm: "8px !important",
                                 },
                                 mt: {
-                                    xs: "18px !important",
-                                    sm: "22px !important",
-                                    lg: "26px !important",
+                                    xs: "16px !important",
+                                    sm: "20px !important",
+                                    lg: "24px !important",
                                 },
                                 gap: {
-                                    xs: "4px",
-                                    sm: "6px",
+                                    xs: "5px",
+                                    sm: "8px",
                                 },
                             }}
                         >
@@ -307,7 +309,7 @@ function FavouriteCard({ item }) {
                                             sx={{
                                                 width: "1px",
                                                 height: {
-                                                    xs: "28px",
+                                                    xs: "26px",
                                                     md: "32px",
                                                 },
                                                 backgroundColor: "#D5D0D0",
@@ -323,7 +325,7 @@ function FavouriteCard({ item }) {
                                             gap: {
                                                 xs: "5px",
                                                 sm: "7px",
-                                                lg: "8px",
+                                                lg: "10px",
                                             },
                                             minWidth: 0,
                                         }}
@@ -333,17 +335,17 @@ function FavouriteCard({ item }) {
                                                 width: {
                                                     xs: "18px",
                                                     sm: "20px",
-                                                    lg: "20px",
+                                                    lg: "22px",
                                                 },
                                                 height: {
                                                     xs: "18px",
                                                     sm: "20px",
-                                                    lg: "20px",
+                                                    lg: "22px",
                                                 },
                                                 minWidth: {
                                                     xs: "18px",
                                                     sm: "20px",
-                                                    lg: "20px",
+                                                    lg: "22px",
                                                 },
                                                 borderRadius: "50%",
                                                 backgroundColor: "#650018",
@@ -355,8 +357,8 @@ function FavouriteCard({ item }) {
                                             <Icon
                                                 sx={{
                                                     fontSize: {
-                                                        xs: "10px",
-                                                        md: "11px",
+                                                        xs: "11px",
+                                                        md: "13px",
                                                     },
                                                     color: "#FFFFFF",
                                                 }}
@@ -375,9 +377,9 @@ function FavouriteCard({ item }) {
                                                         "'Source Serif 4', serif",
                                                     fontWeight: 300,
                                                     fontStyle: "normal",
-                                                    fontSize: "9.5px",
+                                                    fontSize: "12px",
                                                     lineHeight: "100%",
-                                                    letterSpacing: "0.2em",
+                                                    letterSpacing: "0.30em",
                                                     textTransform: "uppercase",
                                                     color: "#333333",
                                                 }}
@@ -393,15 +395,15 @@ function FavouriteCard({ item }) {
                                                     fontStyle: "normal",
                                                     fontSize: {
                                                         xs: "13px",
-                                                        sm: "14.5px",
-                                                        lg: "15.5px",
+                                                        sm: "14px",
+                                                        lg: "15px",
                                                     },
                                                     lineHeight: "100%",
                                                     letterSpacing: "0%",
                                                     color: "#292323",
                                                     mt: {
-                                                        xs: "4px !important",
-                                                        md: "6px !important",
+                                                        xs: "6px !important",
+                                                        md: "10px !important",
                                                     },
                                                     whiteSpace: "nowrap",
                                                 }}
@@ -421,26 +423,26 @@ function FavouriteCard({ item }) {
                             position: "absolute",
                             bottom: {
                                 xs: "-15px",
-                                md: "-17px",
+                                md: "-16px",
                             },
                             left: "50%",
                             transform: "translateX(-50%)",
                             width: {
-                                xs: "138px",
+                                xs: "135px",
                                 sm: "150px",
-                                lg: "158px",
+                                lg: "165px",
                             },
                             height: {
                                 xs: "36px",
-                                sm: "38px",
-                                lg: "40px",
+                                sm: "40px",
+                                lg: "42px",
                             },
                             borderRadius: "30px",
                             backgroundColor: "#4F1524",
                             color: "#FFFFFF",
                             fontFamily: "'Cormorant Garamond', serif",
                             fontSize: {
-                                xs: "13.5px",
+                                xs: "13px",
                                 sm: "14px",
                                 lg: "15px",
                             },
@@ -467,8 +469,8 @@ function FavouriteCard({ item }) {
                         position: "absolute",
                         inset: 0,
                         borderRadius: {
-                            xs: "18px",
-                            md: "24px",
+                            xs: "16px",
+                            md: "20px",
                         },
                         overflow: "hidden",
                         opacity: 0,
@@ -522,11 +524,11 @@ function FavouriteCard({ item }) {
                                 fontWeight: 500,
                                 fontStyle: "normal",
                                 fontSize: {
-                                    xs: "22px",
-                                    sm: "24px",
-                                    lg: "25px",
+                                    xs: "17px",
+                                    sm: "18px",
+                                    lg: "20px",
                                 },
-                                lineHeight: "105%",
+                                lineHeight: "100%",
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#FFFFFF",
@@ -545,13 +547,13 @@ function FavouriteCard({ item }) {
                                     sm: "13.5px",
                                     lg: "14px",
                                 },
-                                lineHeight: "135%",
+                                lineHeight: "130%",
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#FFFFFF",
                                 mt: {
-                                    xs: "10px !important",
-                                    md: "12px !important",
+                                    xs: "12px !important",
+                                    md: "15px !important",
                                 },
                                 whiteSpace: "pre-line",
                                 maxWidth: "100%",
@@ -568,17 +570,17 @@ function FavouriteCard({ item }) {
                                 },
                                 top: {
                                     xs: "auto",
-                                    md: "86px",
+                                    md: "84px",
                                 },
                                 mt: {
-                                    xs: "20px !important",
+                                    xs: "18px !important",
                                     md: "0px !important",
                                 },
                                 width: {
-                                    xs: "80%",
-                                    sm: "84%",
+                                    xs: "85%",
+                                    sm: "88%",
                                 },
-                                maxWidth: "230px",
+                                maxWidth: "260px",
                                 height: {
                                     xs: "38px",
                                     md: "42px",
@@ -588,8 +590,8 @@ function FavouriteCard({ item }) {
                                 color: "#292323",
                                 fontFamily: "Alga, serif",
                                 fontSize: {
-                                    xs: "13.5px",
-                                    md: "14px",
+                                    xs: "15px",
+                                    md: "16px",
                                 },
                                 fontWeight: 400,
                                 textTransform: "none",
@@ -667,22 +669,22 @@ export default function Section5() {
                             fontWeight: 500,
                             fontStyle: "normal",
                             fontSize: {
-                                xs: "26px",
-                                sm: "36px",
-                                md: "44px",
+                                xs: "24px",
+                                sm: "32px",
+                                md: "38px",
                             },
-                            lineHeight: "105%",
+                            lineHeight: "100%",
                             letterSpacing: "0%",
                             color: "#550011",
                             textTransform: "uppercase",
                             mt: {
                                 xs: "12px !important",
-                                sm: "16px !important",
+                                sm: "18px !important",
                                 md: "20px !important",
                             },
                             mb: {
                                 xs: "8px !important",
-                                md: "10px !important",
+                                md: "12px !important",
                             },
                             textAlign: "center",
                         }}
@@ -695,19 +697,19 @@ export default function Section5() {
                             fontFamily: "'Source Serif 4', serif",
                             fontWeight: 300,
                             fontStyle: "normal",
-                            fontSize: "14.5px",
-                            lineHeight: "135%",
+                            fontSize: "14px",
+                            lineHeight: "130%",
                             letterSpacing: "0%",
                             color: "#333333",
-                            maxWidth: "680px",
+                            maxWidth: "800px",
                             width: "100%",
                             mx: "auto !important",
                             textAlign: "center",
                             display: "block",
                             mb: {
-                                xs: "16px !important",
-                                sm: "24px !important",
-                                md: "38px !important",
+                                xs: "15px !important",
+                                sm: "22px !important",
+                                md: "36px !important",
                             },
                             px: {
                                 xs: "5px !important",
@@ -738,7 +740,7 @@ export default function Section5() {
                     }}
                     sx={{
                         width: "100%",
-                        maxWidth: "1140px",
+                        maxWidth: "1200px",
                         mx: "auto !important",
                         alignItems: "stretch",
                         justifyContent: "center",
@@ -776,16 +778,13 @@ export default function Section5() {
                 <Button
                     fullWidth
                     sx={{
-                        display: "flex",
-                        maxWidth: "1140px",
-                        mx: "auto !important",
                         mt: {
-                            xs: "28px !important",
-                            sm: "32px !important",
-                            md: "38px !important",
+                            xs: "26px !important",
+                            sm: "30px !important",
+                            md: "34px !important",
                         },
                         height: {
-                            xs: "40px",
+                            xs: "38px",
                             md: "44px",
                         },
                         border: "1px solid #E4DCDC",
@@ -794,8 +793,8 @@ export default function Section5() {
                         fontFamily: "Alga, serif",
                         fontWeight: 400,
                         fontSize: {
-                            xs: "13px",
-                            md: "14px",
+                            xs: "14px",
+                            md: "16px",
                         },
                         textTransform: "none",
                         backgroundColor: "rgba(255,255,255,0.5)",

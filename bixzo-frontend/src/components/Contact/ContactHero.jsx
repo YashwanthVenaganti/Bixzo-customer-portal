@@ -17,8 +17,8 @@ export default function ContactHero() {
       sx={{
         backgroundColor: "#5C1628",
         pt: {
-          xs: "62px !important",
-          md: "72px !important",
+          xs: "70px !important",
+          md: "100px !important",
         },
       }}
     >
@@ -26,14 +26,14 @@ export default function ContactHero() {
         sx={{
           width: "100%",
           pt: {
-          xs: "26px !important",
-          sm: "34px !important",
-          md: "42px !important",
+          xs: "36px !important",
+          sm: "48px !important",
+          md: "64px !important",
         },
         pb: {
-          xs: "32px !important",
-          sm: "40px !important",
-          md: "48px !important",
+          xs: "44px !important",
+          sm: "58px !important",
+          md: "76px !important",
         },
         background:
           "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
@@ -137,7 +137,7 @@ export default function ContactHero() {
           variant="h1"
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "26px", sm: "34px", md: "42px" },
+            fontSize: { xs: "24px", sm: "32px", md: "38px" },
             fontWeight: 400,
             lineHeight: 1.15,
             color: "#FFFFFF",
@@ -153,7 +153,7 @@ export default function ContactHero() {
         <Typography
           sx={{
             fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "15px", sm: "17px", md: "18.5px" },
+            fontSize: { xs: "13px", sm: "14px", md: "15px" },
             color: "rgba(255, 255, 255, 0.9)",
             lineHeight: 1.65,
             textAlign: "center !important",

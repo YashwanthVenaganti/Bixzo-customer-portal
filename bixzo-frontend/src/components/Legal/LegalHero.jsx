@@ -24,8 +24,8 @@ export default function LegalHero({
       sx={{
         backgroundColor: "#5C1628",
         pt: {
-          xs: "62px !important",
-          md: "72px !important",
+          xs: "70px !important",
+          md: "100px !important",
         },
       }}
     >
@@ -33,14 +33,14 @@ export default function LegalHero({
         sx={{
           width: "100%",
           pt: {
-          xs: "26px !important",
-          sm: "34px !important",
-          md: "40px !important",
+          xs: "36px !important",
+          sm: "48px !important",
+          md: "60px !important",
         },
         pb: {
-          xs: "30px !important",
-          sm: "38px !important",
-          md: "46px !important",
+          xs: "40px !important",
+          sm: "52px !important",
+          md: "68px !important",
         },
         background:
           "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
@@ -198,7 +198,7 @@ export default function LegalHero({
           variant="h1"
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "26px", sm: "34px", md: "40px" },
+            fontSize: { xs: "24px", sm: "30px", md: "36px" },
             fontWeight: 400,
             color: "#FFFFFF",
             lineHeight: 1.15,
@@ -215,7 +215,7 @@ export default function LegalHero({
         <Typography
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "15px", sm: "18px", md: "20px" },
+            fontSize: { xs: "15px", sm: "17px", md: "20px" },
             fontWeight: 400,
             color: "#FCD878",
             mb: { xs: "12px !important", md: "16px !important" },
@@ -231,7 +231,7 @@ export default function LegalHero({
         <Typography
           sx={{
             fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "14px", sm: "16px", md: "17px" },
+            fontSize: { xs: "13px", sm: "14px", md: "14.5px" },
             color: "rgba(255, 255, 255, 0.85)",
             lineHeight: 1.65,
             m: "0 auto !important",

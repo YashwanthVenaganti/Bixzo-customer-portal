@@ -110,7 +110,6 @@ export default function NormalPage() {
   const [selectedType, setSelectedType] = useState("Veg");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [sortBy, setSortBy] = useState("low");
-  const [activeProduct, setActiveProduct] = useState(2);
 
   const filteredProducts = useMemo(() => {
     const result = products.filter((product) => {
@@ -166,7 +165,6 @@ export default function NormalPage() {
         <Container
           maxWidth={false}
           sx={{
-            maxWidth: "1200px",
             px: {
               xs: "12px !important",
               sm: "22px !important",
@@ -181,9 +179,9 @@ export default function NormalPage() {
             sx={{
               width: "100% !important",
               height: {
-                xs: "44px !important",
-                sm: "46px !important",
-                md: "48px !important",
+                xs: "50px !important",
+                sm: "55px !important",
+                md: "60px !important",
               },
               display: "flex !important",
               alignItems: "center !important",
@@ -195,7 +193,7 @@ export default function NormalPage() {
                 sm: "12px !important",
                 md: "14px !important",
               },
-              mb: "10px !important",
+              mb: "12px !important",
               boxShadow: "0px 4px 35px 0px #D4D4D440 !important",
               boxSizing: "border-box",
             }}
@@ -206,9 +204,9 @@ export default function NormalPage() {
                 backgroundColor: "#550011 !important",
                 borderRadius: "50% !important",
                 fontSize: {
-                  xs: "21px",
-                  sm: "22px",
-                  md: "23px",
+                  xs: "19px",
+                  sm: "20px",
+                  md: "21px",
                 },
                 padding: "3px !important",
                 flexShrink: 0,
@@ -226,9 +224,9 @@ export default function NormalPage() {
                 fontWeight: "400 !important",
                 fontStyle: "normal !important",
                 fontSize: {
-                  xs: "14px !important",
-                  sm: "15px !important",
-                  md: "16px !important",
+                  xs: "13.5px !important",
+                  sm: "14.5px !important",
+                  md: "15.5px !important",
                 },
                 lineHeight: "100% !important",
                 letterSpacing: "0% !important",
@@ -238,9 +236,9 @@ export default function NormalPage() {
                   fontWeight: "400 !important",
                   fontStyle: "normal !important",
                   fontSize: {
-                    xs: "14px !important",
-                    sm: "15px !important",
-                    md: "16px !important",
+                    xs: "13.5px !important",
+                    sm: "14.5px !important",
+                    md: "15.5px !important",
                   },
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -257,10 +255,10 @@ export default function NormalPage() {
               width: "100% !important",
               minHeight: {
                 xs: "auto",
-                md: "60px",
+                md: "80px",
               },
               backgroundColor: "#4F1524 !important",
-              borderRadius: "18px !important",
+              borderRadius: "24px !important",
               display: "flex",
               flexDirection: {
                 xs: "column",
@@ -323,23 +321,23 @@ export default function NormalPage() {
                     sx={{
                       width: {
                         xs: "calc(50% - 4px)",
-                        sm: "96px",
-                        md: "100px",
+                        sm: "120px",
+                        md: "120px",
                       },
                       minWidth: {
                         xs: "0 !important",
-                        sm: "96px",
-                        md: "100px",
+                        sm: "120px",
+                        md: "120px",
                       },
                       height: {
-                        xs: "34px",
-                        sm: "36px",
-                        md: "36px",
+                        xs: "38px",
+                        sm: "42px",
+                        md: "42px",
                       },
                       padding: {
                         xs: "0px 8px !important",
-                        sm: "0px 14px !important",
-                        md: "0px 14px !important",
+                        sm: "0px 17px !important",
+                        md: "0px 17px !important",
                       },
                       borderRadius: "44px !important",
                       border: "0.5px solid #FFFFFF8C",
@@ -349,9 +347,9 @@ export default function NormalPage() {
                       fontWeight: 400,
                       fontStyle: "normal",
                       fontSize: {
-                        xs: "14px",
-                        sm: "15px",
-                        md: "15.5px",
+                        xs: "13px",
+                        sm: "14px",
+                        md: "15px",
                       },
                       lineHeight: "100%",
                       letterSpacing: "0%",
@@ -500,17 +498,17 @@ export default function NormalPage() {
                 md: "94%",
               },
               height: {
-                xs: "48px",
-                sm: "52px",
-                md: "54px",
+                xs: "60px",
+                sm: "64px",
+                md: "66px",
               },
               minHeight: {
-                xs: "48px",
-                sm: "52px",
-                md: "54px",
+                xs: "60px",
+                sm: "64px",
+                md: "66px",
               },
               backgroundColor: "#FFFFFF",
-              borderRadius: "0px 0px 22px 22px",
+              borderRadius: "0px 0px 30px 30px",
               display: "flex",
               alignItems: "center",
               gap: {
@@ -523,7 +521,7 @@ export default function NormalPage() {
                 sm: "13px !important",
                 md: "16px !important",
               },
-              py: "6px !important",
+              py: "7px !important",
               mx: "auto !important",
               overflowX: "auto",
               overflowY: "hidden",
@@ -547,8 +545,8 @@ export default function NormalPage() {
                   label={category.name}
                   sx={{
                     height: {
-                      xs: "36px",
-                      md: "40px",
+                      xs: "44px",
+                      md: "52px",
                     },
                     flexShrink: 0,
                     backgroundColor: active ? "#550011" : "#F5F5F5",
@@ -607,15 +605,11 @@ export default function NormalPage() {
               justifyItems: "center",
             }}
           >
-            {filteredProducts.map((product) => {
-              const active = activeProduct === product.id;
-
-              return (
+            {filteredProducts.map((product) => (
                 <Paper
                   key={product.id}
                   elevation={0}
                   onClick={() => {
-                    setActiveProduct(product.id);
                     if (typeof window !== "undefined") {
                       localStorage.setItem(
                         "selectedProduct",
@@ -630,31 +624,48 @@ export default function NormalPage() {
                   }}
                   sx={{
                     width: "100%",
+                    maxWidth: {
+                      xs: "100%",
+                      md: "316px",
+                    },
                     height: {
-                      xs: "275px",
-                      sm: "310px",
-                      md: "325px",
+                      xs: "310px",
+                      sm: "390px",
+                      md: "402px",
                     },
                     minHeight: {
-                      xs: "275px",
-                      sm: "310px",
-                      md: "325px",
+                      xs: "310px",
+                      sm: "390px",
+                      md: "402px",
                     },
                     opacity: 1,
-                    backgroundColor: active ? "#550011" : "#FFFFFF",
-                    borderRadius: "18px",
+                    backgroundColor: "#FFFFFF",
+                    borderRadius: "24px",
                     padding: {
-                      xs: "12px 12px 14px !important",
-                      sm: "12px 12px 16px !important",
-                      md: "14px 14px 16px !important",
+                      xs: "12px 12px 16px !important",
+                      sm: "14px 14px 18px !important",
+                      md: "16px 16px 20px !important",
                     },
                     boxSizing: "border-box",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
                     cursor: "pointer",
-                    boxShadow: "0px 4px 35px 0px #8C8C8C30",
+                    boxShadow: "0px 4px 55px 0px #8C8C8C40",
                     transition: "background-color 0.2s ease",
+                    "&:hover": {
+                      backgroundColor: "#550011",
+                    },
+                    "&:hover .box-product-title": {
+                      color: "#FFFFFF",
+                    },
+                    "&:hover .box-product-meta": {
+                      color: "#FFFFFF",
+                    },
+                    "&:hover .box-product-btn": {
+                      backgroundColor: "#FDF6F0",
+                      color: "#550011",
+                    },
                   }}
                 >
 
@@ -663,20 +674,23 @@ export default function NormalPage() {
                     src={product.image}
                     alt={product.name}
                     sx={{
-                      width: "100%",
+                      width: {
+                        xs: "100%",
+                        md: "285px",
+                      },
                       maxWidth: "100%",
                       height: {
-                        xs: "130px",
-                        sm: "145px",
-                        md: "152px",
+                        xs: "160px",
+                        sm: "175px",
+                        md: "187px",
                       },
                       minHeight: {
-                        xs: "130px",
-                        sm: "145px",
-                        md: "152px",
+                        xs: "160px",
+                        sm: "175px",
+                        md: "187px",
                       },
                       opacity: 1,
-                      borderRadius: "14px",
+                      borderRadius: "24px",
                       objectFit: "cover",
                       display: "block",
                       flexShrink: 0,
@@ -685,18 +699,20 @@ export default function NormalPage() {
 
                   {/* Product Name */}
                   <Typography
+                    className="box-product-title"
                     sx={{
                       width: "100%",
                       textAlign: "center",
                       fontFamily: "'Cormorant Garamond', serif !important",
-                      fontWeight: "500 !important",
+                      fontWeight: "400 !important",
                       fontStyle: "normal !important",
-                      fontSize: "19px !important",
-                      color: active ? "#FFFFFF" : "#000000",
-                      lineHeight: "110% !important",
+                      fontSize: "18px !important",
+                      color: "#000000",
+                      transition: "color 0.2s ease",
+                      lineHeight: "100% !important",
                       letterSpacing: "0% !important",
-                      mt: { xs: "10px !important", md: "18px !important" },
-                      mb: "8px !important",
+                      mt: { xs: "10px !important", md: "40px !important" },
+                      mb: "12px !important",
                       whiteSpace: "nowrap",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -725,16 +741,18 @@ export default function NormalPage() {
 
                     <Typography
                       component="span"
+                      className="box-product-meta"
                       sx={{
                         fontFamily: "'Source Serif 4', serif !important",
                         fontWeight: "300 !important",
                         fontStyle: "normal !important",
-                        fontSize: "14px !important",
+                        fontSize: "13.5px !important",
                         lineHeight: "100% !important",
                         letterSpacing: "0% !important",
                         textAlign: "center",
                         textTransform: "uppercase",
-                        color: active ? "#FFFFFF" : "#555555",
+                        color: "#555555",
+                        transition: "color 0.2s ease",
                         flexShrink: 0,
                       }}
                     >
@@ -744,16 +762,18 @@ export default function NormalPage() {
 
                     <Typography
                       component="span"
+                      className="box-product-meta"
                       sx={{
                         fontFamily: "'Source Serif 4', serif !important",
                         fontWeight: "300 !important",
                         fontStyle: "normal !important",
-                        fontSize: "11.5px !important",
+                        fontSize: "12px !important",
                         lineHeight: "100% !important",
                         letterSpacing: "0% !important",
                         textAlign: "center",
                         textTransform: "uppercase",
-                        color: active ? "#FFFFFF" : "#555555",
+                        color: "#555555",
+                        transition: "color 0.2s ease",
                         overflow: "hidden",
                         textOverflow: "clip",
                       }}
@@ -764,6 +784,7 @@ export default function NormalPage() {
 
                   <Button
                     fullWidth
+                    className="box-product-btn"
                     onClick={(event) => {
                       event.stopPropagation();
                       console.log("Added to cart:", product);
@@ -773,19 +794,19 @@ export default function NormalPage() {
                       width: "90%",
                       maxWidth: "100%",
                       height: {
-                        xs: "36px",
-                        sm: "38px",
-                        md: "40px",
+                        xs: "42px",
+                        sm: "45px",
+                        md: "48px",
                       },
                       minHeight: {
-                        xs: "36px",
-                        sm: "38px",
-                        md: "40px",
+                        xs: "42px",
+                        sm: "45px",
+                        md: "48px",
                       },
                       padding: "0px 10px !important",
                       borderRadius: "44px",
-                      backgroundColor: active ? "#FDF6F0" : "#550011",
-                      color: active ? "#550011" : "#FFFFFF",
+                      backgroundColor: "#550011",
+                      color: "#FFFFFF",
                       fontFamily: "'Cormorant Garamond', serif !important",
                       fontSize: "15px !important",
                       fontWeight: "300 !important",
@@ -795,6 +816,7 @@ export default function NormalPage() {
                       textTransform: "none",
                       boxShadow: "none",
                       mt: "16px !important",
+                      transition: "background-color 0.2s ease, color 0.2s ease",
                       "& .MuiButton-endIcon": {
                         marginLeft: {
                           xs: "8px !important",
@@ -812,8 +834,7 @@ export default function NormalPage() {
                     Add To Cart
                   </Button>
                 </Paper>
-              );
-            })}
+            ))}
           </Box>
 
           {/* No Products Found */}
@@ -823,8 +844,8 @@ export default function NormalPage() {
                 textAlign: "center",
                 fontFamily: "Alga, serif",
                 fontSize: {
-                  xs: "18px",
-                  md: "20px",
+                  xs: "15px",
+                  md: "16px",
                 },
                 color: "#550011",
                 mt: "40px !important",

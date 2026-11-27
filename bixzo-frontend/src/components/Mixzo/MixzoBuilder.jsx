@@ -109,7 +109,7 @@ export default function MixzoBuilder({
           variant="h2"
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "26px", sm: "32px", md: "38px" },
+            fontSize: { xs: "20px", sm: "24px", md: "28px" },
             color: "#350006",
             fontWeight: 400,
             m: "0 !important",

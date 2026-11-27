@@ -56,7 +56,7 @@ export default function OrderCompleteView({
                     fontSize: {
                         xs: "18px",
 
-                        md: "40px",
+                        md: "28px",
                     },
                     fontWeight: 400,
                     fontStyle: "normal",

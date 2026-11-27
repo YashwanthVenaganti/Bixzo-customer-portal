@@ -63,19 +63,16 @@ export default function Section1() {
         height: {
           xs: "auto",
           sm: "auto",
-          md: "calc(100svh - 72px)",
-          lg: "calc(100svh - 72px)",
-          xl: "calc(100svh - 72px)",
-        },
-        maxHeight: {
-          md: "680px",
+          md: "calc(100svh - 80px)",
+          lg: "calc(100svh - 80px)",
+          xl: "calc(100svh - 80px)",
         },
         minHeight: {
-          xs: "calc(100svh - 62px)",
-          sm: "calc(100svh - 62px)",
-          md: "520px",
-          lg: "540px",
-          xl: "540px",
+          xs: "calc(100svh - 70px)",
+          sm: "calc(100svh - 70px)",
+          md: "calc(100svh - 80px)",
+          lg: "calc(100svh - 80px)",
+          xl: "calc(100svh - 80px)",
         },
         backgroundColor: "#4F1524",
         display: "grid",
@@ -88,7 +85,7 @@ export default function Section1() {
         },
         position: "relative",
         overflow: "hidden",
-        mt: { xs: "62px !important", md: "72px !important" },
+        mt: { xs: "70px !important", md: "80px !important" },
         ml: "calc(50% - 50vw) !important",
         boxSizing: "border-box",
       }}
@@ -230,13 +227,13 @@ export default function Section1() {
           }}
           style={{
             position: "absolute",
-            width: "420px",
-            height: "210px",
+            width: "600px",
+            height: "300px",
             objectFit: "contain",
-            right: "-170px",
-            bottom: "-60px",
+            right: "-250px",
+            bottom: "-85px",
             transformOrigin: "center center",
-            opacity: 0.45,
+            opacity: 0.5,
             pointerEvents: "none",
             zIndex: 0,
           }}
@@ -260,11 +257,11 @@ export default function Section1() {
           <motion.div
             variants={lineReveal}
             style={{
-              width: "36px",
+              width: "44.5px",
               height: 0,
-              borderTop: "3px solid #D7B791",
+              borderTop: "4px solid #D7B791",
               transformOrigin: "left center",
-              marginBottom: "8px",
+              marginBottom: "10px",
             }}
           />
 
@@ -277,17 +274,17 @@ export default function Section1() {
                 fontWeight: 500,
                 fontStyle: "normal",
                 fontSize: {
-                  xs: "30px",
-                  sm: "38px",
-                  md: "44px",
-                  lg: "52px",
+                  xs: "26px",
+                  sm: "34px",
+                  md: "38px",
+                  lg: "54px",
                   xl: "54px",
                 },
-                lineHeight: "102%",
+                lineHeight: "100%",
                 letterSpacing: "0%",
                 textTransform: "uppercase",
                 color: "#FFFFFF",
-                mb: "6px !important",
+                mb: "5px !important",
               }}
             >
               CREATE
@@ -305,24 +302,24 @@ export default function Section1() {
                 fontFamily: "'Source Serif 4', serif",
                 fontWeight: 300,
                 fontStyle: "normal",
-                fontSize: "14.5px",
-                lineHeight: "140%",
+                fontSize: "16px",
+                lineHeight: "130%",
                 letterSpacing: "0%",
                 color: "#FFFFFF",
                 maxWidth: {
-                  xs: "320px",
-                  sm: "350px",
-                  md: "380px",
-                  lg: "410px",
-                  xl: "420px",
+                  xs: "340px",
+                  sm: "380px",
+                  md: "420px",
+                  lg: "460px",
+                  xl: "500px",
                 },
-                mt: "6px !important",
+                mt: "5px !important",
                 mb: {
-                  xs: "24px !important",
-                  sm: "30px !important",
-                  md: "34px !important",
-                  lg: "42px !important",
-                  xl: "46px !important",
+                  xs: "35px !important",
+                  sm: "45px !important",
+                  md: "45px !important",
+                  lg: "70px !important",
+                  xl: "85px !important",
                 },
               }}
             >
@@ -353,9 +350,9 @@ export default function Section1() {
                 endIcon={
                   <Box
                     sx={{
-                      width: "18px",
-                      height: "18px",
-                      minWidth: "18px",
+                      width: "20px",
+                      height: "20px",
+                      minWidth: "20px",
                       borderRadius: "50%",
                       backgroundColor: "#8B001B",
                       display: "flex",
@@ -366,7 +363,7 @@ export default function Section1() {
                   >
                     <ArrowForwardIcon
                       sx={{
-                        fontSize: "12px",
+                        fontSize: "14px",
                         color: "#FFFFFF !important",
                         transition: "transform 0.3s ease",
                       }}
@@ -374,22 +371,22 @@ export default function Section1() {
                   </Box>
                 }
                 sx={{
-                  width: "252px !important",
-                  height: "44px !important",
-                  minWidth: "252px !important",
-                  minHeight: "44px !important",
+                  width: "315px !important",
+                  height: "54px !important",
+                  minWidth: "315px !important",
+                  minHeight: "54px !important",
                   borderRadius: "44px",
                   backgroundColor: "#F7F0E5",
                   color: "#4F1524 !important",
                   fontFamily: "'Cormorant Garamond', serif",
-                  fontWeight: 500,
+                  fontWeight: 400,
                   fontStyle: "normal",
-                  fontSize: "15px",
+                  fontSize: "14px",
                   lineHeight: "100%",
                   letterSpacing: "0%",
                   textTransform: "none",
                   justifyContent: "space-between",
-                  padding: "0px 14px !important",
+                  padding: "0px 16px !important",
                   whiteSpace: "nowrap",
                   transition:
                     "background-color 0.3s ease, box-shadow 0.3s ease",
@@ -428,23 +425,23 @@ export default function Section1() {
                 endIcon={<ArrowForwardIcon />}
                 variant="outlined"
                 sx={{
-                  width: "252px",
-                  height: "44px",
-                  minWidth: "252px",
-                  minHeight: "44px",
+                  width: "315px",
+                  height: "54px",
+                  minWidth: "315px",
+                  minHeight: "54px",
                   borderRadius: "44px",
                   border: "0.7px solid rgba(255,255,255,0.65)",
                   backgroundColor: "transparent",
                   color: "#FFFFFF !important",
                   fontFamily: "'Cormorant Garamond', serif",
-                  fontWeight: 500,
+                  fontWeight: 400,
                   fontStyle: "normal",
-                  fontSize: "15px",
+                  fontSize: "14px",
                   lineHeight: "100%",
                   letterSpacing: "0%",
                   textTransform: "none",
                   justifyContent: "space-between",
-                  padding: "0px 14px !important",
+                  padding: "0px 16px !important",
                   whiteSpace: "nowrap",
                   transition:
                     "background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
@@ -456,7 +453,7 @@ export default function Section1() {
                   },
 
                   "& .MuiSvgIcon-root": {
-                    fontSize: "14px",
+                    fontSize: "16px",
                     color: "#FFFFFF !important",
                   },
 

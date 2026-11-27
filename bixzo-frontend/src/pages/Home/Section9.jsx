@@ -77,9 +77,9 @@ export default function Section9() {
         boxSizing: "border-box !important",
         overflow: "hidden",
         py: {
-          xs: "36px !important",
-          sm: "44px !important",
-          md: "52px !important",
+          xs: "34px !important",
+          sm: "42px !important",
+          md: "50px !important",
           lg: "56px !important",
         },
         px: {
@@ -101,14 +101,14 @@ export default function Section9() {
         <Box
           sx={{
             width: "100% !important",
-            maxWidth: "1140px",
+            maxWidth: "1060px",
             mx: "auto !important",
             textAlign: "center",
             mb: {
-              xs: "26px !important",
+              xs: "24px !important",
               sm: "32px !important",
-              md: "42px !important",
-              lg: "48px !important",
+              md: "40px !important",
+              lg: "46px !important",
             },
           }}
         >
@@ -117,10 +117,10 @@ export default function Section9() {
             sx={{
               fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
-                xs: "26px !important",
-                sm: "36px !important",
-                md: "42px !important",
-                lg: "44px !important",
+                xs: "24px !important",
+                sm: "32px !important",
+                md: "36px !important",
+                lg: "38px !important",
               },
               fontWeight: "500 !important",
               fontStyle: "normal !important",
@@ -139,20 +139,20 @@ export default function Section9() {
             sx={{
               fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
-                xs: "13.5px !important",
-                sm: "14.5px !important",
-                md: "15.5px !important",
-                lg: "15.5px !important",
+                xs: "13px !important",
+                sm: "14px !important",
+                md: "14.5px !important",
+                lg: "15px !important",
               },
               fontWeight: "300 !important",
               fontStyle: "normal !important",
-              lineHeight: "130% !important",
+              lineHeight: "120% !important",
               letterSpacing: "0% !important",
               color: "#333333 !important",
               textAlign: "center !important",
               mt: {
-                xs: "8px !important",
-                md: "10px !important",
+                xs: "10px !important",
+                md: "12px !important",
               },
               px: {
                 xs: "8px !important",
@@ -177,18 +177,18 @@ export default function Section9() {
           container
           spacing={{
             xs: 2,
-            md: 2,
-            lg: 2.5,
+            md: 1.5,
+            lg: 2,
           }}
           alignItems="stretch"
           justifyContent="center"
           sx={{
             width: "100% !important",
-            maxWidth: "1140px",
+            maxWidth: "1060px",
             mx: "auto !important",
             pb: {
               xs: "0px !important",
-              md: "28px !important",
+              md: "26px !important",
               lg: "32px !important",
             },
             boxSizing: "border-box",
@@ -232,13 +232,18 @@ export default function Section9() {
                           : "translateY(18px) rotate(0deg)",
                     },
                     width: "100%",
+                    maxWidth: {
+                      xs: "100%",
+                      sm: "340px",
+                      md: "340px",
+                    },
                     height: {
                       xs: "auto",
-                      md: "335px",
+                      md: "330px",
                     },
                     minHeight: {
-                      xs: "290px",
-                      md: "335px",
+                      xs: "270px",
+                      md: "330px",
                     },
                     opacity: 1,
                     borderRadius: "18px",
@@ -247,7 +252,7 @@ export default function Section9() {
                       xs: "20px !important",
                       sm: "22px !important",
                       md: "24px !important",
-                      lg: "24px !important",
+                      lg: "26px !important",
                     },
                     display: "flex",
                     flexDirection: "column",
@@ -277,7 +282,7 @@ export default function Section9() {
                             ? "translateY(-28px) rotate(0deg)"
                             : "translateY(12px) rotate(0deg)",
                       },
-                      boxShadow: "0px 14px 28px rgba(74, 18, 29, 0.14)",
+                      boxShadow: "0px 18px 36px rgba(74, 18, 29, 0.14)",
                     },
                   }}
                 >
@@ -289,23 +294,23 @@ export default function Section9() {
                         fontFamily:
                           "Georgia, 'Times New Roman', serif !important",
                         fontSize: {
-                          xs: "42px",
-                          sm: "46px",
-                          md: "48px",
-                          lg: "52px",
+                          xs: "32px",
+                          sm: "34px",
+                          md: "38px",
+                          lg: "40px",
                         },
                         fontWeight: 700,
                         lineHeight: 0.8,
                         height: {
-                          xs: "30px",
-                          md: "34px",
-                          lg: "36px",
+                          xs: "26px",
+                          md: "30px",
+                          lg: "32px",
                         },
                         color: item.variant === "dark" ? "#FFFFFF" : "#000000",
                         mb: {
-                          xs: "12px !important",
-                          md: "16px !important",
-                          lg: "18px !important",
+                          xs: "10px !important",
+                          md: "14px !important",
+                          lg: "16px !important",
                         },
                         userSelect: "none",
                       }}
@@ -317,14 +322,14 @@ export default function Section9() {
                       sx={{
                         fontFamily: "'Cormorant Garamond', serif !important",
                         fontSize: {
-                          xs: "16px !important",
-                          sm: "17px !important",
-                          md: "18px !important",
-                          lg: "19.5px !important",
+                          xs: "14px !important",
+                          sm: "15px !important",
+                          md: "15.5px !important",
+                          lg: "22px !important",
                         },
                         fontWeight: "400 !important",
                         fontStyle: "normal !important",
-                        lineHeight: "136% !important",
+                        lineHeight: "132% !important",
                         letterSpacing: "0% !important",
                         color:
                           item.variant === "dark"
@@ -352,12 +357,12 @@ export default function Section9() {
                               ? "rgba(0, 0, 0, 0.14)"
                               : "#D8D5D2",
                         mt: {
-                          xs: "18px !important",
-                          md: "22px !important",
+                          xs: "16px !important",
+                          md: "20px !important",
                         },
                         mb: {
-                          xs: "12px !important",
-                          md: "14px !important",
+                          xs: "10px !important",
+                          md: "12px !important",
                         },
                       }}
                     />
@@ -366,12 +371,12 @@ export default function Section9() {
                       sx={{
                         fontFamily: "'Cormorant Garamond', serif !important",
                         fontSize: {
-                          xs: "16px !important",
-                          sm: "17px !important",
-                          md: "18px !important",
-                          lg: "18.5px !important",
+                          xs: "14px !important",
+                          sm: "14.5px !important",
+                          md: "15px !important",
+                          lg: "16px !important",
                         },
-                        fontWeight: "500 !important",
+                        fontWeight: "400 !important",
                         fontStyle: "normal !important",
                         lineHeight: "115% !important",
                         letterSpacing: "0% !important",
@@ -379,7 +384,7 @@ export default function Section9() {
                           item.variant === "dark"
                             ? "#FFFFFF !important"
                             : "#292323 !important",
-                        mb: "4px !important",
+                        mb: "6px !important",
                       }}
                     >
                       {item.name}
@@ -389,10 +394,10 @@ export default function Section9() {
                       sx={{
                         fontFamily: "'Source Serif 4', serif !important",
                         fontSize: {
-                          xs: "11.5px !important",
-                          sm: "12px !important",
-                          md: "12px !important",
-                          lg: "12.5px !important",
+                          xs: "12px !important",
+                          sm: "13px !important",
+                          md: "13px !important",
+                          lg: "13.5px !important",
                         },
                         fontWeight: "300 !important",
                         fontStyle: "normal !important",

@@ -61,7 +61,7 @@ export default function LegalHelpBanner() {
               variant="h2"
               sx={{
                 fontFamily: "Alga, serif",
-                fontSize: { xs: "24px", sm: "30px", md: "34px" },
+                fontSize: { xs: "20px", sm: "24px", md: "26px" },
                 fontWeight: 400,
                 color: "#FFFFFF",
                 lineHeight: 1.25,
