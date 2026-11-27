@@ -287,7 +287,7 @@ export default function MixzoPage({ onStartBuilding }) {
         </Box>
       ))}
 
-      {/* OUTER SECTION */}
+      {/* OUTER SECTION (overflow: clip keeps sticky working cleanly without horizontal scroll) */}
       <Box
         sx={{
           width: "100%",
@@ -304,7 +304,7 @@ export default function MixzoPage({ onStartBuilding }) {
             md: "30px 0px !important",
           },
           boxSizing: "border-box",
-          overflow: "hidden",
+          overflow: "clip",
         }}
       >
         <Container
@@ -841,9 +841,17 @@ export default function MixzoPage({ onStartBuilding }) {
               )}
             </Box>
 
-            {/* RIGHT SELECTED BOX PANEL */}
+            {/* RIGHT SELECTED BOX PANEL - STICKY WITH SCROLL */}
             <Box
               sx={{
+                position: {
+                  xs: "static",
+                  md: "sticky",
+                },
+                top: {
+                  md: "96px",
+                },
+                alignSelf: "start",
                 width: "100%",
                 minWidth: 0,
                 backgroundColor: "#4F1524",
@@ -854,6 +862,7 @@ export default function MixzoPage({ onStartBuilding }) {
                 },
                 boxSizing: "border-box",
                 boxShadow: "0px 5px 25px rgba(60,0,10,0.08)",
+                zIndex: 10,
               }}
             >
               {/* STEP 02 HEADER */}
