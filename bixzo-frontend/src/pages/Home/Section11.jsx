@@ -115,7 +115,7 @@ export default function Section11() {
                 xs: "26px !important",
                 sm: "32px !important",
                 md: "38px !important",
-                lg: "38px !important",
+                lg: "54px !important",
               },
               lineHeight: "100% !important",
               letterSpacing: "0% !important",
@@ -200,7 +200,7 @@ export default function Section11() {
                       transition: "transform 0.3s ease",
                     }}
                   >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -229,7 +229,7 @@ export default function Section11() {
                   color: "#FFFFFF !important",
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "14.5px !important",
+                  fontSize: "14px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -286,7 +286,7 @@ export default function Section11() {
                       },
                     }}
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -315,7 +315,7 @@ export default function Section11() {
                   color: "#4F1524 !important",
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "14.5px !important",
+                  fontSize: "14px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",

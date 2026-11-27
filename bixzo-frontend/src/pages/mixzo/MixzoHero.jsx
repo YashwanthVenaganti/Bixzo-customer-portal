@@ -108,7 +108,7 @@ export default function MixzoHero({ onStartBuilding }) {
               fontFamily: "'Cormorant Garamond', serif !important",
               fontWeight: "400 !important",
               fontStyle: "normal !important",
-              fontSize: { xs: "28px !important", sm: "34px !important", md: "40px !important" },
+              fontSize: { xs: "28px !important", sm: "34px !important", md: "54px !important" },
               color: "#FFFFFF",
               lineHeight: "100% !important",
               letterSpacing: "0% !important",

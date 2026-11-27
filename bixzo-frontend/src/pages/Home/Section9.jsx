@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Container, Typography } from "@mui/material";
 
 const testimonials = [
   {
@@ -71,150 +71,147 @@ export default function Section9() {
         width: "100% !important",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
+        justifyContent: "center",
         backgroundColor: "#FFFFFF !important",
         backgroundImage: "none !important",
         boxSizing: "border-box !important",
         overflow: "hidden",
-        py: {
-          xs: "34px !important",
-          sm: "42px !important",
-          md: "50px !important",
-          lg: "56px !important",
+        pt: {
+          xs: "48px !important",
+          sm: "56px !important",
+          md: "64px !important",
         },
-        px: {
-          xs: "16px !important",
-          sm: "28px !important",
-          md: "4% !important",
-          lg: "5% !important",
+        pb: {
+          xs: "48px !important",
+          sm: "56px !important",
+          md: "64px !important",
         },
       }}
     >
-      {/* SECTION HEADING */}
-      <motion.div
-        variants={headingVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        style={{ width: "100%" }}
+      <Container
+        maxWidth={false}
+        disableGutters
+        sx={{
+          width: "100% !important",
+          boxSizing: "border-box !important",
+          px: {
+            xs: "16px !important",
+            sm: "24px !important",
+            md: "32px !important",
+          },
+        }}
       >
-        <Box
-          sx={{
-            width: "100% !important",
-            maxWidth: "1060px",
-            mx: "auto !important",
-            textAlign: "center",
-            mb: {
-              xs: "24px !important",
-              sm: "32px !important",
-              md: "40px !important",
-              lg: "46px !important",
-            },
-          }}
+        {/* SECTION HEADING */}
+        <motion.div
+          variants={headingVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          style={{ width: "100%" }}
         >
-          <Typography
-            component="h2"
+          <Box
             sx={{
-              fontFamily: "'Cormorant Garamond', serif !important",
-              fontSize: {
-                xs: "24px !important",
-                sm: "32px !important",
-                md: "36px !important",
-                lg: "38px !important",
-              },
-              fontWeight: "500 !important",
-              fontStyle: "normal !important",
-              lineHeight: "105% !important",
-              letterSpacing: "0% !important",
-              textAlign: "center !important",
-              textTransform: "uppercase !important",
-              color: "#550011 !important",
               width: "100% !important",
-            }}
-          >
-            BOXES PEOPLE TALK ABOUT
-          </Typography>
-
-          <Typography
-            sx={{
-              fontFamily: "'Source Serif 4', serif !important",
-              fontSize: {
-                xs: "13px !important",
-                sm: "14px !important",
-                md: "14.5px !important",
-                lg: "15px !important",
-              },
-              fontWeight: "300 !important",
-              fontStyle: "normal !important",
-              lineHeight: "120% !important",
-              letterSpacing: "0% !important",
-              color: "#333333 !important",
-              textAlign: "center !important",
-              mt: {
-                xs: "10px !important",
-                md: "12px !important",
-              },
-              px: {
-                xs: "8px !important",
-                md: "0px !important",
+              textAlign: "center",
+              mb: {
+                xs: "28px !important",
+                sm: "36px !important",
+                md: "48px !important",
               },
             }}
           >
-            Real moments. Real smiles. Real BIXZO experiences.
-          </Typography>
-        </Box>
-      </motion.div>
-
-      {/* TESTIMONIAL CARDS ROW */}
-      <motion.div
-        variants={gridContainerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-        style={{ width: "100%" }}
-      >
-        <Grid
-          container
-          spacing={{
-            xs: 2,
-            md: 1.5,
-            lg: 2,
-          }}
-          alignItems="stretch"
-          justifyContent="center"
-          sx={{
-            width: "100% !important",
-            maxWidth: "1060px",
-            mx: "auto !important",
-            pb: {
-              xs: "0px !important",
-              md: "26px !important",
-              lg: "32px !important",
-            },
-            boxSizing: "border-box",
-          }}
-        >
-          {testimonials.map((item, index) => (
-            <Grid
-              key={item.name}
-              size={{
-                xs: 12,
-                sm: 10,
-                md: 4,
-              }}
+            <Typography
+              component="h2"
               sx={{
-                minWidth: 0,
-                display: "flex",
-                justifyContent: "center",
-                width: "100%",
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontSize: {
+                  xs: "24px !important",
+                  sm: "32px !important",
+                  md: "38px !important",
+                  lg: "54px !important",
+                },
+                fontWeight: "500 !important",
+                fontStyle: "normal !important",
+                lineHeight: "105% !important",
+                letterSpacing: "0% !important",
+                textAlign: "center !important",
+                textTransform: "uppercase !important",
+                color: "#550011 !important",
+                width: "100% !important",
               }}
             >
+              BOXES PEOPLE TALK ABOUT
+            </Typography>
+
+            <Typography
+              sx={{
+                fontFamily: "'Source Serif 4', serif !important",
+                fontSize: {
+                  xs: "13px !important",
+                  sm: "14px !important",
+                  md: "15px !important",
+                },
+                fontWeight: "300 !important",
+                fontStyle: "normal !important",
+                lineHeight: "120% !important",
+                letterSpacing: "0% !important",
+                color: "#333333 !important",
+                textAlign: "center !important",
+                mt: {
+                  xs: "10px !important",
+                  md: "12px !important",
+                },
+              }}
+            >
+              Real moments. Real smiles. Real BIXZO experiences.
+            </Typography>
+          </Box>
+        </motion.div>
+
+        {/* FLUID FULL-WIDTH TESTIMONIAL CARDS ROW */}
+        <motion.div
+          variants={gridContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          style={{ width: "100%" }}
+        >
+          <Box
+            sx={{
+              width: "100% !important",
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                md: "repeat(3, minmax(0, 1fr))",
+              },
+              gap: {
+                xs: "20px",
+                sm: "22px",
+                md: "20px",
+                lg: "28px",
+              },
+              alignItems: "stretch",
+              pt: {
+                xs: "0px !important",
+                md: "18px !important",
+                lg: "22px !important",
+              },
+              pb: {
+                xs: "0px !important",
+                md: "18px !important",
+                lg: "22px !important",
+              },
+              boxSizing: "border-box",
+            }}
+          >
+            {testimonials.map((item, index) => (
               <motion.div
+                key={item.name}
                 variants={cardItemVariants}
                 style={{
                   width: "100%",
+                  minWidth: 0,
                   display: "flex",
-                  justifyContent: "center",
                 }}
               >
                 <Box
@@ -224,35 +221,31 @@ export default function Section9() {
                       xs: "none",
                       md:
                         index === 1
-                          ? "translateY(-18px) rotate(0deg)"
-                          : "translateY(16px) rotate(0deg)",
+                          ? "translateY(-18px)"
+                          : "translateY(16px)",
                       lg:
                         index === 1
-                          ? "translateY(-22px) rotate(0deg)"
-                          : "translateY(18px) rotate(0deg)",
+                          ? "translateY(-22px)"
+                          : "translateY(18px)",
                     },
                     width: "100%",
-                    maxWidth: {
-                      xs: "100%",
-                      sm: "340px",
-                      md: "340px",
-                    },
                     height: {
                       xs: "auto",
-                      md: "330px",
+                      md: "340px",
+                      lg: "360px",
                     },
                     minHeight: {
                       xs: "270px",
-                      md: "330px",
+                      md: "340px",
                     },
                     opacity: 1,
-                    borderRadius: "18px",
+                    borderRadius: "20px",
                     boxSizing: "border-box",
                     p: {
-                      xs: "20px !important",
-                      sm: "22px !important",
-                      md: "24px !important",
-                      lg: "26px !important",
+                      xs: "22px !important",
+                      sm: "24px !important",
+                      md: "26px !important",
+                      lg: "32px !important",
                     },
                     display: "flex",
                     flexDirection: "column",
@@ -275,12 +268,12 @@ export default function Section9() {
                         xs: "translateY(-6px)",
                         md:
                           index === 1
-                            ? "translateY(-24px) rotate(0deg)"
-                            : "translateY(10px) rotate(0deg)",
+                            ? "translateY(-24px)"
+                            : "translateY(10px)",
                         lg:
                           index === 1
-                            ? "translateY(-28px) rotate(0deg)"
-                            : "translateY(12px) rotate(0deg)",
+                            ? "translateY(-28px)"
+                            : "translateY(12px)",
                       },
                       boxShadow: "0px 18px 36px rgba(74, 18, 29, 0.14)",
                     },
@@ -297,14 +290,14 @@ export default function Section9() {
                           xs: "32px",
                           sm: "34px",
                           md: "38px",
-                          lg: "40px",
+                          lg: "42px",
                         },
                         fontWeight: 700,
                         lineHeight: 0.8,
                         height: {
                           xs: "26px",
                           md: "30px",
-                          lg: "32px",
+                          lg: "34px",
                         },
                         color: item.variant === "dark" ? "#FFFFFF" : "#000000",
                         mb: {
@@ -322,14 +315,14 @@ export default function Section9() {
                       sx={{
                         fontFamily: "'Cormorant Garamond', serif !important",
                         fontSize: {
-                          xs: "14px !important",
-                          sm: "15px !important",
-                          md: "15.5px !important",
-                          lg: "22px !important",
+                          xs: "15px !important",
+                          sm: "16px !important",
+                          md: "17px !important",
+                          lg: "21px !important",
                         },
                         fontWeight: "400 !important",
                         fontStyle: "normal !important",
-                        lineHeight: "132% !important",
+                        lineHeight: "135% !important",
                         letterSpacing: "0% !important",
                         color:
                           item.variant === "dark"
@@ -371,10 +364,10 @@ export default function Section9() {
                       sx={{
                         fontFamily: "'Cormorant Garamond', serif !important",
                         fontSize: {
-                          xs: "14px !important",
-                          sm: "14.5px !important",
-                          md: "15px !important",
-                          lg: "16px !important",
+                          xs: "14.5px !important",
+                          sm: "15px !important",
+                          md: "16px !important",
+                          lg: "17px !important",
                         },
                         fontWeight: "400 !important",
                         fontStyle: "normal !important",
@@ -397,7 +390,7 @@ export default function Section9() {
                           xs: "12px !important",
                           sm: "13px !important",
                           md: "13px !important",
-                          lg: "13.5px !important",
+                          lg: "14px !important",
                         },
                         fontWeight: "300 !important",
                         fontStyle: "normal !important",
@@ -414,10 +407,10 @@ export default function Section9() {
                   </Box>
                 </Box>
               </motion.div>
-            </Grid>
-          ))}
-        </Grid>
-      </motion.div>
+            ))}
+          </Box>
+        </motion.div>
+      </Container>
     </Box>
   );
 }

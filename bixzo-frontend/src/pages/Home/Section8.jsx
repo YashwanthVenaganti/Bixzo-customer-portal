@@ -63,11 +63,17 @@ export default function Section8() {
                 boxSizing: "border-box !important",
                 overflow: "visible !important",
                 backgroundColor: "transparent !important",
+                pt: {
+                    xs: "20px !important",
+                    sm: "26px !important",
+                    md: "30px !important",
+                    lg: "34px !important",
+                },
                 pb: {
-                    xs: "60px !important",
-                    sm: "80px !important",
-                    md: "20px !important",
-                    lg: "20px !important",
+                    xs: "48px !important",
+                    sm: "60px !important",
+                    md: "64px !important",
+                    lg: "72px !important",
                 },
             }}
         >
@@ -75,9 +81,7 @@ export default function Section8() {
             <Box
                 sx={{
                     position: "absolute !important",
-                    top: 0,
-                    left: 0,
-                    right: 0,
+                    inset: 0,
                     backgroundColor: "#FDF6F0 !important",
                     zIndex: 0,
                     pointerEvents: "none",
@@ -100,6 +104,7 @@ export default function Section8() {
                         md: "4% !important",
                         lg: "5% !important",
                     },
+                    pt: "0px !important",
                     pb: "0px !important",
                     boxSizing: "border-box !important",
                     flexWrap: {
@@ -108,7 +113,7 @@ export default function Section8() {
                     },
                 }}
             >
-                {/* Left Image Section */}
+                {/* Left Image Section — Starts directly at the bottom line of Section 7 snack images */}
                 <Grid
                     size={{ xs: 12, md: 5 }}
                     sx={{
@@ -122,13 +127,14 @@ export default function Section8() {
                             xl: "650px !important",
                         },
                         height: {
-                            xs: "400px !important",
-                            sm: "520px !important",
-                            md: "600px !important",
-                            lg: "690px !important",
-                            xl: "750px !important",
+                            xs: "350px !important",
+                            sm: "470px !important",
+                            md: "550px !important",
+                            lg: "640px !important",
+                            xl: "700px !important",
                         },
                         flexShrink: 0,
+                        mt: "0px !important",
                         mx: {
                             xs: "auto !important",
                             md: "0 !important",
@@ -139,12 +145,7 @@ export default function Section8() {
                             md: "24px !important",
                             lg: "28px !important",
                         },
-                        transform: {
-                            xs: "translateY(40px)",
-                            sm: "translateY(55px)",
-                            md: "translateY(75px)",
-                            lg: "translateY(90px)",
-                        },
+                        transform: "none !important",
                     }}
                 >
                     <motion.div
@@ -213,7 +214,7 @@ export default function Section8() {
                                 height: "100% !important",
                                 borderRadius: "24px",
                                 overflow: "hidden",
-                                boxShadow: "0 16px 40px rgba(85, 0, 17, 0.14)",
+                                // boxShadow: "0 16px 40px rgba(85, 0, 17, 0.14)",
                             }}
                         >
                             <motion.img
@@ -262,16 +263,11 @@ export default function Section8() {
                         },
                         boxSizing: "border-box !important",
                         mt: {
-                            xs: "55px !important",
-                            sm: "70px !important",
-                            md: "101px !important",
-                            lg: "120px !important",
-                            xl: "120px !important",
-                        },
-                        pb: {
-                            xs: "35px !important",
+                            xs: "24px !important",
+                            sm: "32px !important",
                             md: "0px !important",
                         },
+                        pb: "0px !important",
                         textAlign: {
                             xs: "left !important",
                             md: "right !important",
@@ -299,8 +295,8 @@ export default function Section8() {
                                         xs: "26px !important",
                                         sm: "32px !important",
                                         md: "38px !important",
-                                        lg: "38px !important",
-                                        xl: "38px !important",
+                                        lg: "50px !important",
+                                        xl: "50px !important",
                                     },
                                     fontWeight: "500 !important",
                                     fontStyle: "normal !important",

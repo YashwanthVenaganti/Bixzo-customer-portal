@@ -104,7 +104,7 @@ export default function BoxHero({
               fontSize: {
                 xs: "26px",
                 sm: "34px",
-                md: "42px",
+                md: "54px",
               },
               fontWeight: 400,
               fontStyle: "normal",

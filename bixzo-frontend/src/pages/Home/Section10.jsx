@@ -6,8 +6,8 @@ import { Box, Typography, Button } from "@mui/material";
 function InstagramIcon() {
     return (
         <svg
-            width="15"
-            height="15"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="#C13584"
@@ -146,7 +146,7 @@ export default function Section10() {
                                 fontSize: {
                                     xs: "24px !important",
                                     sm: "32px !important",
-                                    md: "38px !important",
+                                    md: "54px !important",
                                 },
                                 lineHeight: "100% !important",
                                 letterSpacing: "0% !important",
@@ -248,9 +248,11 @@ export default function Section10() {
                                         fontWeight: 400,
                                         fontStyle: "normal",
                                         fontSize: {
-                                            xs: "13.5px",
-                                            md: "15px",
+                                            xs: "13.5px !important",
+                                            md: "14.5px !important",
+                                            lg: "15px !important",
                                         },
+                                        fontWeight: "400 !important",
                                         lineHeight: "100%",
                                         letterSpacing: "0%",
                                         textAlign: "center",
@@ -276,60 +278,71 @@ export default function Section10() {
                                     duration: 0.25,
                                     ease: "easeOut",
                                 }}
-                            >
-                                <Button
-                                    variant="outlined"
-                                    startIcon={<InstagramIcon />}
-                                    sx={{
-                                        width: {
-                                            xs: "100%",
-                                            sm: "235px",
-                                        },
-                                        maxWidth: "235px",
-                                        height: {
-                                            xs: "48px",
-                                            md: "54px",
-                                        },
-                                        borderRadius: "44px",
-                                        border: "0.5px solid #999999 !important",
-                                        color: "#292323 !important",
-                                        fontFamily: "Alga, serif",
-                                        fontWeight: 400,
-                                        fontStyle: "normal",
-                                        fontSize: {
-                                            xs: "13px",
-                                            md: "15px",
-                                        },
-                                        lineHeight: "100%",
-                                        letterSpacing: "0%",
-                                        textAlign: "center",
-                                        textTransform: "none",
-                                        backgroundColor: "transparent !important",
+                            ><Button
+                                variant="outlined"
+                                startIcon={<InstagramIcon />}
+                                sx={{
+                                    width: {
+                                        xs: "100%",
+                                        sm: "235px",
+                                    },
+                                    maxWidth: "235px",
+                                    height: {
+                                        xs: "48px",
+                                        md: "54px",
+                                    },
+                                    borderRadius: "44px",
+                                    border: "0.5px solid #999999 !important",
+                                    color: "#292323 !important",
+                                    fontFamily: "Alga, serif",
+                                    fontWeight: 400,
+                                    fontStyle: "normal",
+                                    fontSize: {
+                                        xs: "13.5px !important",
+                                        md: "14.5px !important",
+                                        lg: "15px !important",
+                                    },
+                                    fontWeight: "400 !important",
+                                    lineHeight: "100%",
+                                    letterSpacing: "0%",
+                                    textAlign: "center",
+                                    textTransform: "none",
+                                    backgroundColor: "transparent !important",
+                                    backgroundImage: "none !important",
+                                    whiteSpace: "nowrap",
+                                    transition:
+                                        "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
+
+                                    "&&:hover": {
+                                        border: "0.5px solid #550011 !important",
+                                        backgroundColor: "#550011 !important",
                                         backgroundImage: "none !important",
-                                        whiteSpace: "nowrap",
-                                        transition:
-                                            "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
-                                        "&&:hover": {
-                                            border: "0.5px solid #550011 !important",
-                                            backgroundColor: "#550011 !important",
-                                            backgroundImage: "none !important",
-                                            color: "#FFFFFF !important",
-                                            boxShadow: "0 6px 16px rgba(85, 0, 17, 0.22)",
-                                            "& .MuiButton-startIcon svg": {
-                                                stroke: "#FFFFFF",
-                                            },
-                                            "& .MuiButton-startIcon svg circle:last-of-type": {
-                                                fill: "#FFFFFF",
-                                            },
+                                        color: "#FFFFFF !important",
+                                        boxShadow: "0 6px 16px rgba(85, 0, 17, 0.22)",
+
+                                        "& .MuiButton-startIcon svg": {
+                                            stroke: "#FFFFFF",
                                         },
-                                        "& .MuiButton-startIcon": {
-                                            marginRight: "7px !important",
-                                            "& svg, & svg circle": {
-                                                transition: "stroke 0.3s ease, fill 0.3s ease",
-                                            },
+
+                                        "& .MuiButton-startIcon svg circle:last-of-type": {
+                                            fill: "#FFFFFF",
                                         },
-                                    }}
-                                >
+                                    },
+
+                                    "& .MuiButton-startIcon": {
+                                        marginRight: "11px !important",
+
+                                        "& svg": {
+                                            fontSize: "28px !important",
+                                            transition: "stroke 0.3s ease, fill 0.3s ease",
+                                        },
+
+                                        "& svg circle": {
+                                            transition: "stroke 0.3s ease, fill 0.3s ease",
+                                        },
+                                    },
+                                }}
+                            >
                                     Follow Us on Instagram
                                 </Button>
                             </motion.div>

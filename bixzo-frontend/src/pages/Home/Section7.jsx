@@ -125,6 +125,9 @@ export default function Section7() {
           backgroundSize: "cover !important",
           backgroundPosition: "center center !important",
           backgroundRepeat: "no-repeat !important",
+          display: "flex !important",
+          flexDirection: "column !important",
+          justifyContent: "center !important",
           px: {
             xs: "18px !important",
             sm: "28px !important",
@@ -132,15 +135,16 @@ export default function Section7() {
             lg: "4% !important",
           },
           pt: {
-            xs: "38px !important",
-            sm: "45px !important",
-            md: "40px !important",
-            lg: "52px !important",
+            xs: "48px !important",
+            sm: "56px !important",
+            md: "52px !important",
+            lg: "64px !important",
           },
           pb: {
             xs: "160px !important",
             sm: "195px !important",
-            md: "35px !important",
+            md: "52px !important",
+            lg: "64px !important",
           },
           boxSizing: "border-box !important",
         }}
@@ -156,6 +160,7 @@ export default function Section7() {
               lg: "60% !important",
             },
             maxWidth: "740px !important",
+            my: "0px !important",
           }}
         >
           <motion.div
@@ -171,7 +176,7 @@ export default function Section7() {
                   xs: "26px !important",
                   sm: "32px !important",
                   md: "38px !important",
-                  lg: "38px !important",
+                  lg: "50px !important",
                 },
                 fontWeight: "500 !important",
                 fontStyle: "normal !important",
@@ -179,6 +184,7 @@ export default function Section7() {
                 letterSpacing: "0% !important",
                 textTransform: "uppercase",
                 color: "#FFFFFF !important",
+                mt: "0px !important",
                 mb: {
                   xs: "8px !important",
                   md: "10px !important",
@@ -209,6 +215,7 @@ export default function Section7() {
                   md: "24px !important",
                   lg: "30px !important",
                 },
+                mt:"4px !important"
               }}
             >
               Four small promises that add up to a box people remember.
@@ -236,6 +243,8 @@ export default function Section7() {
                 },
                 maxWidth: "740px !important",
                 width: "100% !important",
+                mb: "0px !important",
+                mt:"4px !important"
               }}
             >
               {promises.map((item, index) => (
@@ -287,6 +296,7 @@ export default function Section7() {
                         background:
                           "linear-gradient(90deg, #870A2B 0%, #6B162C 100%) !important",
                       },
+                      mt:"4px !important"
                     }}
                   >
                     <Box
@@ -382,7 +392,7 @@ export default function Section7() {
               xs: "-75px !important",
               sm: "-95px !important",
               md: "-95px !important",
-              lg: "-115px !important",
+              lg: "-145px !important",
             },
             right: {
               xs: "0px !important",

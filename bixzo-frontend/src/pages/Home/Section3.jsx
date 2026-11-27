@@ -434,7 +434,6 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                 pointerEvents: active ? 'auto' : 'none',
               }}
             >
-
               <Button
                 onClick={onAdd}
                 disableElevation
@@ -479,7 +478,6 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               >
                 Add To Cart
               </Button>
-
             </motion.div>
 
             {/* Default plus button */}
@@ -606,7 +604,12 @@ export default function Section3() {
         bgcolor: COLORS.bg,
         display: 'flex',
         flexDirection: 'column',
-        py: { xs: '32px !important', md: '52px !important' },
+        justifyContent: 'center',
+
+        pt: { xs: '48px !important', md: '64px !important' },
+        pb: { xs: '48px !important', md: '64px !important' },
+        mt: '0px !important',
+        mb: '0px !important',
 
         '--w': {
           xs: '260px',
@@ -625,8 +628,6 @@ export default function Section3() {
           sm: '20px',
           md: '24px',
         },
-
-        mt: '0px !important',
       }}
     >
       <Box
@@ -634,6 +635,12 @@ export default function Section3() {
           position: 'relative',
           zIndex: 1,
           width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: {
+            xs: '28px !important',
+            md: '40px !important',
+          },
         }}
       >
         {/* Tabs with smooth entrance and spring press */}
@@ -652,7 +659,7 @@ export default function Section3() {
               textAlign: 'center',
               mx: 'auto !important',
               px: '0 !important',
-              mt: '10px !important',
+              m: '0 !important',
             }}
           >
             <Stack
@@ -668,7 +675,7 @@ export default function Section3() {
                 },
                 mx: 'auto !important',
                 p: '0 !important',
-                mb: '14px !important',
+                m: '0 !important',
               }}
             >
               {TABS.map((t) => {
@@ -681,63 +688,64 @@ export default function Section3() {
                     whileTap={{ scale: 0.96 }}
                     transition={{ duration: 0.2 }}
                   >
-
                     <Button
                       onClick={() => setTab(t)}
                       aria-pressed={selected}
                       disableElevation
                       disableRipple
                       sx={{
-                        flex: "0 0 auto",
+                        flex: '0 0 auto',
                         minWidth: {
-                          xs: "68px !important",
-                          sm: "88px !important",
-                          md: "108px !important",
+                          xs: '68px !important',
+                          sm: '88px !important',
+                          md: '108px !important',
                         },
                         width: {
-                          xs: "68px !important",
-                          sm: "88px !important",
-                          md: "108px !important",
+                          xs: '68px !important',
+                          sm: '88px !important',
+                          md: '108px !important',
                         },
                         height: {
-                          xs: "28px !important",
-                          md: "32px !important",
+                          xs: '28px !important',
+                          md: '32px !important',
                         },
                         minHeight: {
-                          xs: "28px !important",
-                          md: "32px !important",
+                          xs: '28px !important',
+                          md: '32px !important',
                         },
-                        p: "0 !important",
-                        borderRadius: "44px !important",
-                        border: "0.5px solid #4F1524 !important",
+                        p: '0 !important',
+                        borderRadius: '44px !important',
+                        border: '0.5px solid #4F1524 !important',
                         backgroundColor: selected
                           ? `${COLORS.maroon} !important`
-                          : "transparent !important",
-                        backgroundImage: "none !important",
-                        color: selected ? "#FFFFFF !important" : `${COLORS.maroonText} !important`,
-                        fontFamily: "Alga, serif",
+                          : 'transparent !important',
+                        backgroundImage: 'none !important',
+                        color: selected
+                          ? '#FFFFFF !important'
+                          : `${COLORS.maroonText} !important`,
+                        fontFamily: 'Alga, serif',
                         fontSize: {
-                          xs: "11px",
-                          md: "13px",
+                          xs: '11px',
+                          md: '13px',
                         },
                         fontWeight: 400,
-                        lineHeight: "100%",
-                        textTransform: "none",
-                        whiteSpace: "nowrap",
+                        lineHeight: '100%',
+                        textTransform: 'none',
+                        whiteSpace: 'nowrap',
                         transition:
-                          "background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease",
+                          'background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease',
 
-                        "&:hover, &:active, &:focus-visible, &[aria-pressed='true']": {
+                        "&:hover, &:active, &:focus-visible, &[aria-pressed='true']":
+                        {
                           backgroundColor: `${COLORS.maroon} !important`,
-                          backgroundImage: "none !important",
-                          color: "#FFFFFF !important",
-                          border: "0.5px solid #4F1524 !important",
+                          backgroundImage: 'none !important',
+                          color: '#FFFFFF !important',
+                          border: '0.5px solid #4F1524 !important',
                         },
                       }}
                     >
                       {t}
                     </Button>
-
                   </motion.div>
                 );
               })}
@@ -756,10 +764,6 @@ export default function Section3() {
           >
             <Stack
               sx={{
-                mt: {
-                  xs: '22px !important',
-                  md: '34px !important',
-                },
                 gap: {
                   xs: '16px',
                   md: '26px',
@@ -773,57 +777,80 @@ export default function Section3() {
         </AnimatePresence>
 
         {/* Explore all products */}
+        {/* Explore all products */}
         <motion.div
-          variants={sectionFadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{
+            duration: 0.6,
+            delay: 0.25,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.99 }}
+          style={{ width: "100%" }}
         >
           <Box
             sx={{
+              width: "100%",
+              boxSizing: "border-box",
               px: {
-                xs: 2,
-                md: '54px !important',
+                xs: "16px !important",
+                sm: "24px !important",
+                md: "32px !important",
               },
-              mt: {
-                xs: '22px !important',
-                md: '34px !important',
-              },
-              mb: '10px !important',
             }}
           >
             <Button
+              href="/boxes"
+              variant="outlined"
               fullWidth
-              disableElevation
               sx={{
-                width: '100%',
-                height: {
-                  xs: 36,
-                  md: 46,
-                },
-                borderRadius: '999px',
-                bgcolor: '#ffffff',
-                border: `1px solid ${COLORS.exploreBorder}`,
-                color: '#2A2A2A',
-                textTransform: 'none',
-                fontSize: {
-                  xs: 12,
-                  md: 14,
-                },
-                fontFamily: 'Alga, serif',
-                transition: 'all 0.3s ease',
+                width: "100%",
+                minWidth: 0,
+                height: "54px",
+                minHeight: "54px",
+                px: "12px !important",
+                borderRadius: "30px",
+                border: "0.5px solid #8D8D8D !important",
+                backgroundColor: "transparent !important",
+                color: "#333333 !important",
+                fontFamily: "Alga, serif !important",
+                fontSize: "14px !important",
+                fontWeight: "400 !important",
+                lineHeight: "100%",
+                whiteSpace: "normal",
+                textAlign: "center",
+                textTransform: "none",
+                textDecoration: "none !important",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: "1 !important",
+                visibility: "visible !important",
+                overflowWrap: "break-word",
+                transition: "all 0.3s ease",
 
-                '&&:hover': {
-                  bgcolor: '#4F1524',
-                  border: '1px solid #4F1524',
-                  color: '#FFFFFF !important',
-                  boxShadow: '0px 4px 12px rgba(79,21,36,0.20)',
+                "&&:hover": {
+                  border: "0.5px solid #4F1524 !important",
+                  backgroundColor: "#4F1524 !important",
+                  color: "#FFFFFF !important",
+                  boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
                 },
               }}
             >
-              Explore All Products
+              <Box
+                component="span"
+                sx={{
+                  color: "inherit !important",
+                  fontFamily: "inherit !important",
+                  fontSize: "inherit !important",
+                  fontWeight: "inherit !important",
+                }}
+              >
+                Explore All Products
+              </Box>
             </Button>
           </Box>
         </motion.div>

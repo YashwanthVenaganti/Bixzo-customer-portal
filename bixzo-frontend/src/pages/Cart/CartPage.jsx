@@ -282,7 +282,7 @@ export default function CartPage() {
             fontSize: {
               xs: "22px",
               sm: "28px",
-              md: "32px",
+              md: "54px",
             },
             lineHeight: "100%",
             letterSpacing: "0%",
@@ -348,8 +348,7 @@ export default function CartPage() {
                 xs: "38px",
                 md: "44px",
               },
-              background:
-                "linear-gradient(105deg, #990014 0%, #4B0006 100%)",
+              background: "linear-gradient(105deg, #990014 0%, #4B0006 100%)",
               borderRadius: "4px",
               display: "grid",
               gridTemplateColumns: cartGridColumns,
@@ -364,6 +363,7 @@ export default function CartPage() {
             <Typography
               sx={{
                 ...headerTypography,
+                fontFamily: "'Cormorant Garamond', serif !important",
                 pl: {
                   xs: "0px !important",
                   sm: "28px !important",
@@ -378,6 +378,7 @@ export default function CartPage() {
             <Typography
               sx={{
                 ...headerTypography,
+                fontFamily: "'Cormorant Garamond', serif !important",
                 display: { xs: "none", sm: "block" },
               }}
             >
@@ -387,6 +388,7 @@ export default function CartPage() {
             <Typography
               sx={{
                 ...headerTypography,
+                fontFamily: "'Cormorant Garamond', serif !important",
                 textAlign: "center",
               }}
             >
@@ -405,7 +407,12 @@ export default function CartPage() {
                 },
               }}
             >
-              <Typography sx={headerTypography}>
+              <Typography
+                sx={{
+                  ...headerTypography,
+                  fontFamily: "'Cormorant Garamond', serif !important",
+                }}
+              >
                 Subtotal
               </Typography>
             </Box>
@@ -522,6 +529,7 @@ export default function CartPage() {
                         borderRadius: "10px",
                         px: "7px !important",
                         py: "2px !important",
+                        fontFamily: "'Source Serif 4', serif !important",
                         fontSize: "8px",
                         lineHeight: 1,
                         mb: "4px !important",
@@ -533,14 +541,14 @@ export default function CartPage() {
 
                   <Typography
                     sx={{
-                      fontFamily: "Delight, sans-serif",
+                      fontFamily: "'Cormorant Garamond', serif !important",
                       fontWeight: 500,
                       fontStyle: "normal",
                       fontSize: {
-                        xs: "13px",
-                        sm: "14px",
-                        md: "15px",
-                        lg: "16px",
+                        xs: "14px",
+                        sm: "15px",
+                        md: "16px",
+                        lg: "17px",
                       },
                       lineHeight: "100%",
                       letterSpacing: "0%",
@@ -555,6 +563,8 @@ export default function CartPage() {
                   <Typography
                     sx={{
                       ...fontRegular,
+                      fontFamily: "'Source Serif 4', serif !important",
+                      fontWeight: 300,
                       fontSize: {
                         xs: "11px",
                         sm: "12px",
@@ -594,6 +604,7 @@ export default function CartPage() {
                 sx={{
                   display: { xs: "none", sm: "block" },
                   ...fontRegular,
+                  fontFamily: "'Source Serif 4', serif !important",
                   fontSize: { sm: "13px", md: "14px" },
                   whiteSpace: "nowrap",
                 }}
@@ -629,15 +640,14 @@ export default function CartPage() {
                   boxSizing: "border-box",
                 }}
               >
-                <QuantityButton
-                  onClick={() => updateQuantity(item.id, -1)}
-                >
+                <QuantityButton onClick={() => updateQuantity(item.id, -1)}>
                   −
                 </QuantityButton>
 
                 <Typography
                   sx={{
                     ...fontRegular,
+                    fontFamily: "'Source Serif 4', serif !important",
                     fontSize: {
                       xs: "12px",
                       sm: "13px",
@@ -652,9 +662,7 @@ export default function CartPage() {
                   {item.quantity}
                 </Typography>
 
-                <QuantityButton
-                  onClick={() => updateQuantity(item.id, 1)}
-                >
+                <QuantityButton onClick={() => updateQuantity(item.id, 1)}>
                   +
                 </QuantityButton>
               </Box>
@@ -672,6 +680,7 @@ export default function CartPage() {
                 <Typography
                   sx={{
                     ...fontRegular,
+                    fontFamily: "'Source Serif 4', serif !important",
                     fontSize: { sm: "13px", md: "14px" },
                     whiteSpace: "nowrap",
                     minWidth: { sm: "48px", md: "56px" },
@@ -728,7 +737,7 @@ export default function CartPage() {
                   height: { xs: "48px !important", md: "52px !important" },
                   borderRadius: "44px !important",
                   backgroundColor: "#F5F5F5",
-                  fontFamily: "Delight, sans-serif",
+                  fontFamily: "'Source Serif 4', serif !important",
                   fontSize: "14px",
                   "& fieldset": {
                     border: "none",
@@ -736,6 +745,7 @@ export default function CartPage() {
                 },
                 "& input": {
                   px: "20px !important",
+                  fontFamily: "'Source Serif 4', serif !important",
                 },
               }}
             />
@@ -753,7 +763,8 @@ export default function CartPage() {
                 borderRadius: "44px !important",
                 backgroundColor: "#650014",
                 color: "#FFFFFF",
-                fontSize: "14px",
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontSize: "15px",
                 textTransform: "none",
                 flexShrink: 0,
                 "&:hover": {
@@ -780,7 +791,8 @@ export default function CartPage() {
                 border: "1px solid #D5D5D5",
                 borderRadius: "44px !important",
                 color: "#111111",
-                fontSize: "14px",
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontSize: "15px",
                 textTransform: "none",
                 flexShrink: 0,
               }}
@@ -800,6 +812,7 @@ export default function CartPage() {
               sx={{
                 color: "#111111",
                 textDecoration: "underline",
+                fontFamily: "'Source Serif 4', serif !important",
                 fontSize: "13px",
                 textTransform: "none",
                 px: "0px !important",
@@ -815,7 +828,8 @@ export default function CartPage() {
           {couponApplied && (
             <Typography
               sx={{
-                fontSize: "11px",
+                fontFamily: "'Source Serif 4', serif !important",
+                fontSize: "12px",
                 color: "#168A20",
                 mt: "8px !important",
               }}
@@ -844,6 +858,7 @@ export default function CartPage() {
           {/* ORDER SUMMARY */}
           <Box
             sx={{
+              backgroundColor: "#FFFFFF !important",
               border: "1px solid #E5E5E5",
               borderRadius: "7px",
               overflow: "hidden",
@@ -854,7 +869,10 @@ export default function CartPage() {
             <Typography
               sx={{
                 ...fontRegular,
-                fontSize: { xs: "18px", md: "20px" },
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontWeight: 500,
+                fontSize: { xs: "20px", md: "22px" },
+                color: "#160D0E !important",
                 px: "16px !important",
                 py: "18px !important",
               }}
@@ -862,7 +880,7 @@ export default function CartPage() {
               Order Summary
             </Typography>
 
-            <Divider />
+            <Divider sx={{ borderColor: "#E5E5E5 !important" }} />
 
             {[
               { label: "Subtotal", value: "₹4590" },
@@ -890,22 +908,25 @@ export default function CartPage() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   gap: "10px",
-                  borderBottom:
-                    item.label === "Total"
-                      ? "none"
-                      : "1px solid #E5E5E5",
+                  backgroundColor: "#FFFFFF !important",
+                  borderBottom: item.label === "Total" ? "none" : "1px solid #E5E5E5",
                   boxSizing: "border-box !important",
                 }}
               >
                 <Typography
                   sx={{
                     ...fontRegular,
+                    fontFamily: "'Source Serif 4', serif !important",
                     fontSize: {
                       xs: "14px",
                       sm: "15px",
                       md: "16px",
                     },
-                    color: "#838383",
+                    fontWeight: item.label === "Total" ? 600 : 400,
+                    color:
+                      item.label === "Total"
+                        ? "#160D0E !important"
+                        : "#4A4545 !important",
                   }}
                 >
                   {item.label}
@@ -915,13 +936,15 @@ export default function CartPage() {
                   <Typography
                     sx={{
                       ...fontRegular,
+                      fontFamily: "'Source Serif 4', serif !important",
                       fontSize: {
                         xs: "16px",
                         sm: "18px",
                         md: "20px",
                       },
-                      backgroundColor: "#D9FFD2",
-                      color: "#168A20",
+                      fontWeight: 500,
+                      backgroundColor: "#D9FFD2 !important",
+                      color: "#168A20 !important",
                       borderRadius: "15px",
                       px: "8px !important",
                       py: "3px !important",
@@ -934,11 +957,14 @@ export default function CartPage() {
                   <Typography
                     sx={{
                       ...fontRegular,
+                      fontFamily: "'Source Serif 4', serif !important",
                       fontSize: {
                         xs: "16px",
                         sm: "18px",
                         md: "20px",
                       },
+                      fontWeight: item.label === "Total" ? 600 : 400,
+                      color: "#160D0E !important",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -948,7 +974,6 @@ export default function CartPage() {
               </Box>
             ))}
           </Box>
-
 
           <Button
             component={Link}
@@ -960,7 +985,8 @@ export default function CartPage() {
               borderRadius: "30px",
               backgroundColor: "#650014",
               color: "#FFFFFF !important",
-              fontSize: "14px",
+              fontFamily: "'Cormorant Garamond', serif !important",
+              fontSize: "15px",
               textTransform: "none",
               display: "flex",
               alignItems: "center",
@@ -986,7 +1012,6 @@ export default function CartPage() {
             Proceed To Checkout
           </Button>
 
-
           <Button
             fullWidth
             sx={{
@@ -995,7 +1020,8 @@ export default function CartPage() {
               borderRadius: "30px",
               border: "1px solid #D5D5D5",
               color: "#111111",
-              fontSize: "14px",
+              fontFamily: "'Cormorant Garamond', serif !important",
+              fontSize: "15px",
               textTransform: "none",
             }}
           >
@@ -1006,8 +1032,7 @@ export default function CartPage() {
           <Box
             sx={{
               width: "100%",
-              background:
-                "linear-gradient(110deg, #650014 0%, #3B080D 100%)",
+              background: "linear-gradient(110deg, #650014 0%, #3B080D 100%)",
               borderRadius: "8px",
               overflow: "hidden",
               color: "#FFFFFF",
@@ -1016,10 +1041,10 @@ export default function CartPage() {
           >
             <Typography
               sx={{
-                fontFamily: "Delight, sans-serif",
+                fontFamily: "'Cormorant Garamond', serif !important",
                 fontWeight: 500,
                 fontStyle: "normal",
-                fontSize: { xs: "18px", md: "20px" },
+                fontSize: { xs: "20px", md: "22px" },
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 px: "14px !important",
@@ -1049,7 +1074,7 @@ export default function CartPage() {
                 <Typography
                   key={index}
                   sx={{
-                    fontFamily: "Delight, sans-serif",
+                    fontFamily: "'Source Serif 4', serif !important",
                     fontWeight: 300,
                     fontStyle: "normal",
                     fontSize: {

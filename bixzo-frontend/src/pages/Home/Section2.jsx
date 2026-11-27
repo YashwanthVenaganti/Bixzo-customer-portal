@@ -7,7 +7,6 @@ import {
     Box,
     Button,
     Container,
-    Grid,
     Typography,
 } from "@mui/material";
 
@@ -101,18 +100,15 @@ function CollectionCard({ item }) {
             variants={cardRevealVariants}
             style={{
                 width: "100%",
-                maxWidth: "320px",
-                margin: "0 auto",
+                minWidth: 0,
             }}
         >
             <Box
                 sx={{
                     width: "100%",
-                    maxWidth: "320px",
-                    height: "400px",
-                    minHeight: "400px",
+                    height: "410px",
+                    minHeight: "410px",
                     perspective: "1200px",
-                    mx: "auto",
                     position: "relative",
                     zIndex: 1,
                     borderRadius: "24px",
@@ -121,7 +117,7 @@ function CollectionCard({ item }) {
                     transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
 
                     "&:hover": {
-                        transform: "translateY(-30px)",
+                        transform: "translateY(-24px)",
                         zIndex: 10,
                     },
 
@@ -144,7 +140,6 @@ function CollectionCard({ item }) {
                     }}
                 >
                     {/* FRONT SIDE */}
-
                     <Box
                         sx={{
                             position: "absolute",
@@ -158,9 +153,9 @@ function CollectionCard({ item }) {
                             flexDirection: "column",
                             alignItems: "center",
                             textAlign: "center",
-                            px: "18px !important",
-                            pt: "22px !important",
-                            pb: "14px !important",
+                            px: "20px !important",
+                            pt: "24px !important",
+                            pb: "16px !important",
                             boxSizing: "border-box",
                             overflow: "hidden",
                             backfaceVisibility: "hidden",
@@ -235,7 +230,7 @@ function CollectionCard({ item }) {
                                     fontFamily: "'Source Serif 4', serif !important",
                                     fontWeight: 400,
                                     fontStyle: "normal",
-                                    fontSize: "14px",
+                                    fontSize: "16px",
                                     lineHeight: "100%",
                                     letterSpacing: "0.30em",
                                     textAlign: "center",
@@ -247,7 +242,7 @@ function CollectionCard({ item }) {
                                         content: '""',
                                         display: "block",
                                         width: "100%",
-                                        height: "2px",
+                                        height: "1.5px",
                                         backgroundColor: "#4F1524",
                                         mt: "3px",
                                     },
@@ -257,12 +252,12 @@ function CollectionCard({ item }) {
                             </Typography>
                         </Box>
 
-                        {/* TITLE AND DESCRIPTION - BOTTOM (20px ABOVE BUTTON) */}
+                        {/* TITLE AND DESCRIPTION - ALIGNED HORIZONTALLY */}
                         <Box
                             sx={{
                                 width: "100%",
                                 mt: "auto !important",
-                                mb: "50px !important",
+                                mb: "36px !important",
                                 display: "flex",
                                 flexDirection: "column",
                                 alignItems: "center",
@@ -275,7 +270,7 @@ function CollectionCard({ item }) {
                                 sx={{
                                     width: "100%",
                                     fontFamily: "'Cormorant Garamond', serif !important",
-                                    fontSize: "18px",
+                                    fontSize: "22px",
                                     fontWeight: 550,
                                     fontStyle: "normal",
                                     lineHeight: "110%",
@@ -288,12 +283,12 @@ function CollectionCard({ item }) {
                                 {item.title}
                             </Typography>
 
-                            {/* DESCRIPTION - FIXED 3-LINE HEIGHT SO TITLE & DESCRIPTION ALIGN HORIZONTALLY ACROSS ALL CARDS */}
+                            {/* DESCRIPTION */}
                             <Typography
                                 sx={{
                                     width: "100%",
-                                    maxWidth: "245px",
-                                    minHeight: "60px",
+                                    maxWidth: "260px",
+                                    minHeight: "54px",
                                     fontFamily: "'Source Serif 4', serif !important",
                                     fontSize: "13.5px",
                                     fontWeight: 300,
@@ -341,7 +336,6 @@ function CollectionCard({ item }) {
                         </Button>
                     </Box>
 
-
                     {/* BACK SIDE */}
                     <Box
                         sx={{
@@ -360,7 +354,7 @@ function CollectionCard({ item }) {
                             transform: "rotateY(180deg)",
                             backfaceVisibility: "hidden",
                             WebkitBackfaceVisibility: "hidden",
-                            px: "12px !important",
+                            px: "16px !important",
 
                             /* TOP-LEFT HOVER ELLIPSE */
                             "&::before": {
@@ -402,10 +396,10 @@ function CollectionCard({ item }) {
                                 position: "relative",
                                 zIndex: 1,
                                 width: "100%",
-                                height: "175px",
+                                height: "180px",
                                 objectFit: "contain",
                                 display: "block",
-                                mt: "12px !important",
+                                mt: "16px !important",
                             }}
                         />
 
@@ -482,11 +476,11 @@ function CollectionCard({ item }) {
                             sx={{
                                 position: "relative",
                                 zIndex: 1,
-                                width: "94%",
+                                width: "100%",
                                 height: "42px",
                                 minHeight: "42px",
                                 flexShrink: 0,
-                                mb: "14px !important",
+                                mb: "16px !important",
                                 borderRadius: "44px",
                                 backgroundColor: "#F7F0E5 !important",
                                 color: "#550014 !important",
@@ -521,26 +515,33 @@ export default function CollectionsPage() {
             sx={{
                 width: "100%",
                 minHeight: "100vh",
-                height: "auto",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
                 backgroundColor: "#FDF6F0",
                 backgroundSize: "cover",
                 backgroundPosition: "center center",
                 backgroundRepeat: "repeat",
                 overflow: "hidden",
-                pt: "57px !important",
-                pb: "32px !important",
+                py: {
+                    xs: "56px !important",
+                    sm: "68px !important",
+                    md: "80px !important",
+                },
                 boxSizing: "border-box",
             }}
         >
             <Container
                 maxWidth={false}
+                disableGutters
                 sx={{
-                    maxWidth: "100%",
+                    width: "100%",
                     px: {
-                        xs: "20px !important",
-                        sm: "26px !important",
-                        md: "40px !important",
+                        xs: "16px !important",
+                        sm: "24px !important",
+                        md: "32px !important",
                     },
+                    boxSizing: "border-box",
                 }}
             >
                 {/* SECTION HEADING */}
@@ -553,7 +554,10 @@ export default function CollectionsPage() {
                     <Box
                         sx={{
                             textAlign: "center",
-                            mb: "45px !important",
+                            mb: {
+                                xs: "36px !important",
+                                md: "48px !important",
+                            },
                         }}
                     >
                         <Typography
@@ -564,8 +568,9 @@ export default function CollectionsPage() {
                                 fontWeight: 500,
                                 fontStyle: "normal",
                                 fontSize: {
-                                    xs: "24px",
-                                    sm: "36px",
+                                    xs: "26px",
+                                    sm: "42px",
+                                    md: "50px",
                                 },
                                 lineHeight: "100%",
                                 letterSpacing: "0%",
@@ -591,8 +596,7 @@ export default function CollectionsPage() {
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#000000",
-                                mt: "8px !important",
-                                // mb: "100px !important",
+                                mt: "10px !important",
                             }}
                         >
                             Curated for every mood, moment and appetite.
@@ -600,42 +604,36 @@ export default function CollectionsPage() {
                     </Box>
                 </motion.div>
 
-                {/* COLLECTION CARDS GRID */}
+                {/* FULL-WIDTH DISTRIBUTED COLLECTION CARDS */}
                 <motion.div
                     variants={gridContainerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
+                    style={{ width: "100%" }}
                 >
-                    <Grid
-                        container
-                        columnSpacing={{ xs: 2, sm: 2.5, md: 1 }}
-                        rowSpacing={{ xs: 3, sm: 1, md: 0 }}
-                        alignItems="stretch"
-                        justifyContent="center"
+                    <Box
                         sx={{
                             width: "100%",
+                            display: "grid",
+                            gridTemplateColumns: {
+                                xs: "minmax(0, 1fr)",
+                                sm: "repeat(2, minmax(0, 1fr))",
+                                md: "repeat(4, minmax(0, 1fr))",
+                            },
+                            gap: {
+                                xs: "20px",
+                                sm: "22px",
+                                md: "20px",
+                                lg: "24px",
+                            },
+                            alignItems: "stretch",
                         }}
                     >
                         {collections.map((item) => (
-                            <Grid
-                                key={item.id}
-                                size={{
-                                    xs: 12,
-                                    sm: 6,
-                                    md: 3,
-                                }}
-                                sx={{
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "stretch",
-                                    mt: "0px !important",
-                                }}
-                            >
-                                <CollectionCard item={item} />
-                            </Grid>
+                            <CollectionCard key={item.id} item={item} />
                         ))}
-                    </Grid>
+                    </Box>
                 </motion.div>
 
                 {/* EXPLORE ALL COLLECTIONS BUTTON */}
@@ -650,6 +648,7 @@ export default function CollectionsPage() {
                     }}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.99 }}
+                    style={{ width: "100%" }}
                 >
                     <Button
                         component={Link}
@@ -661,7 +660,10 @@ export default function CollectionsPage() {
                             minWidth: 0,
                             height: "54px",
                             minHeight: "54px",
-                            mt: "45px !important",
+                            mt: {
+                                xs: "36px !important",
+                                md: "48px !important",
+                            },
                             px: "12px !important",
                             borderRadius: "30px",
                             border: "0.5px solid #8D8D8D !important",

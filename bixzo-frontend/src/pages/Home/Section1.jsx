@@ -230,8 +230,8 @@ export default function Section1() {
             width: "600px",
             height: "300px",
             objectFit: "contain",
-            right: "-250px",
-            bottom: "-85px",
+            right: "-300px",
+            bottom: "-100px",
             transformOrigin: "center center",
             opacity: 0.5,
             pointerEvents: "none",
@@ -278,7 +278,7 @@ export default function Section1() {
                   sm: "34px",
                   md: "38px",
                   lg: "54px",
-                  xl: "54px",
+                  xl: "64px",
                 },
                 lineHeight: "100%",
                 letterSpacing: "0%",
@@ -335,24 +335,27 @@ export default function Section1() {
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-start",
-              gap: "8px",
+              gap: "12px",
               width: "100%",
+              marginTop: "20px",
             }}
           >
             <motion.div
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
+
             >
               <Button
                 component={Link}
                 href="/boxes"
                 endIcon={
                   <Box
+                    className="hero-btn-circle"
                     sx={{
-                      width: "20px",
-                      height: "20px",
-                      minWidth: "20px",
+                      width: "30px",
+                      height: "30px",
+                      minWidth: "30px",
                       borderRadius: "50%",
                       backgroundColor: "#8B001B",
                       display: "flex",
@@ -363,9 +366,9 @@ export default function Section1() {
                   >
                     <ArrowForwardIcon
                       sx={{
-                        fontSize: "14px",
+                        fontSize: "20px",
                         color: "#FFFFFF !important",
-                        transition: "transform 0.3s ease",
+                        transition: "transform 0.3s ease, color 0.3s ease",
                       }}
                     />
                   </Box>
@@ -376,12 +379,14 @@ export default function Section1() {
                   minWidth: "315px !important",
                   minHeight: "54px !important",
                   borderRadius: "44px",
-                  backgroundColor: "#F7F0E5",
+                  border: "0.7px solid #F7F0E5 !important",
+                  backgroundColor: "#F7F0E5 !important",
+                  backgroundImage: "none !important",
                   color: "#4F1524 !important",
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "Alga, serif !important",
+                  fontSize: "14px !important",
                   fontWeight: 400,
                   fontStyle: "normal",
-                  fontSize: "14px",
                   lineHeight: "100%",
                   letterSpacing: "0%",
                   textTransform: "none",
@@ -389,22 +394,26 @@ export default function Section1() {
                   padding: "0px 16px !important",
                   whiteSpace: "nowrap",
                   transition:
-                    "background-color 0.3s ease, box-shadow 0.3s ease",
+                    "background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
 
                   "& .MuiButton-endIcon": {
                     marginLeft: "4px !important",
                     marginRight: "0px !important",
                   },
 
-                  "&:hover": {
-                    backgroundColor: "#EADCC8",
-                    boxShadow: "0px 6px 18px rgba(0,0,0,0.18)",
+                  "&&:hover": {
+                    backgroundColor: "#5C0015 !important",
+                    backgroundImage: "none !important",
+                    borderColor: "#D7B791 !important",
+                    color: "#FFFFFF !important",
+                    boxShadow: "0px 6px 18px rgba(0,0,0,0.24)",
 
-                    "& .MuiButton-endIcon > div": {
-                      backgroundColor: "#5C0015",
+                    "& .hero-btn-circle": {
+                      backgroundColor: "#F7F0E5",
                     },
 
                     "& .MuiSvgIcon-root": {
+                      color: "#5C0015 !important",
                       transform: "translateX(2px)",
                     },
                   },
@@ -430,13 +439,14 @@ export default function Section1() {
                   minWidth: "315px",
                   minHeight: "54px",
                   borderRadius: "44px",
-                  border: "0.7px solid rgba(255,255,255,0.65)",
-                  backgroundColor: "transparent",
+                  border: "0.7px solid rgba(255,255,255,0.65) !important",
+                  backgroundColor: "transparent !important",
+                  backgroundImage: "none !important",
                   color: "#FFFFFF !important",
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "Alga, serif !important",
+                  fontSize: "14px !important",
                   fontWeight: 400,
                   fontStyle: "normal",
-                  fontSize: "14px",
                   lineHeight: "100%",
                   letterSpacing: "0%",
                   textTransform: "none",
@@ -444,7 +454,7 @@ export default function Section1() {
                   padding: "0px 16px !important",
                   whiteSpace: "nowrap",
                   transition:
-                    "background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
+                    "background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
 
                   "& .MuiButton-endIcon": {
                     marginLeft: "4px !important",
@@ -453,18 +463,24 @@ export default function Section1() {
                   },
 
                   "& .MuiSvgIcon-root": {
-                    fontSize: "16px",
+                    fontSize: "20px",
                     color: "#FFFFFF !important",
+                    transition: "color 0.3s ease",
                   },
 
-                  "&:hover": {
-                    border: "0.7px solid #D7B791",
-                    backgroundColor: "rgba(215,183,145,0.12)",
-                    color: "#FFFFFF !important",
-                    boxShadow: "0px 6px 18px rgba(0,0,0,0.16)",
+                  "&&:hover": {
+                    border: "0.7px solid #F7F0E5 !important",
+                    backgroundColor: "#F7F0E5 !important",
+                    backgroundImage: "none !important",
+                    color: "#4F1524 !important",
+                    boxShadow: "0px 6px 18px rgba(0,0,0,0.22)",
 
                     "& .MuiButton-endIcon": {
                       transform: "translateX(4px)",
+                    },
+
+                    "& .MuiSvgIcon-root": {
+                      color: "#4F1524 !important",
                     },
                   },
                 }}

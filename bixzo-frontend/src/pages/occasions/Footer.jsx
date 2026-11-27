@@ -287,7 +287,7 @@ export default function Enquiry() {
                 xs: "26px",
                 sm: "34px",
                 md: "40px",
-                lg: "44px",
+                lg: "54px",
               },
               fontWeight: 500,
               fontStyle: "normal",

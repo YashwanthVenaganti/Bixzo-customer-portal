@@ -43,7 +43,7 @@ const FONT_BAR = {
 const linkSx = {
   fontFamily: "'Source Serif 4', serif !important",
   fontWeight: "300 !important",
-  fontSize: "18px !important",
+  fontSize: "16px !important",
   fontStyle: "normal !important",
   lineHeight: "100% !important",
   letterSpacing: "0% !important",
@@ -191,7 +191,7 @@ export default function Footer() {
             md: "32px !important",
           },
           pt: "30px !important",
-          mt: "0px !important",
+          mt: "20px !important",
         }}
       >
         {/* Navigation and Help Section */}
@@ -303,7 +303,7 @@ export default function Footer() {
             <Box
               sx={{
                 width: "100%",
-                minHeight: { xs: "auto", md: "304px" },
+                minHeight: { xs: "auto", md: "250px" },
                 backgroundColor: "#F8E8D8",
                 borderRadius: { xs: "20px", md: "28px" },
                 overflow: "hidden",
@@ -326,7 +326,7 @@ export default function Footer() {
                   sx={{
                     ...headingSx,
                     color: "#000000",
-                    mb: "13px",
+                    mb: "8px !important",
                     fontSize: "24px"
                   }}
                 >
@@ -342,8 +342,8 @@ export default function Footer() {
                     lineHeight: "100% !important",
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
-                    maxWidth: "300px !important",
-                    mb: "23px !important",
+                    // maxWidth: "300px !important",
+                    
                   }}
                 >
                   Have a question or planning something special?
@@ -392,7 +392,7 @@ export default function Footer() {
 
               <Divider
                 sx={{
-                  borderColor: "rgba(255,255,255,0.35)",
+                  borderColor: "0.5px solid #00000078",
                 }}
               />
 
@@ -416,13 +416,8 @@ export default function Footer() {
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
                     position: "relative",
-                    pl: "18px !important",
-                    "&::before": {
-                      content: '"•"',
-                      position: "absolute",
-                      left: 0,
-                      top: 0,
-                    },
+                    
+                    
                   }}
                 >
                   Delivery Cities: Bengaluru, Chennai, Hyderabad
@@ -436,7 +431,7 @@ export default function Footer() {
         <Grid
           container
           alignItems="center"
-          columnSpacing={6}
+          columnSpacing={4}
           rowSpacing={2}
           sx={{
             width: "100%",
@@ -484,7 +479,7 @@ export default function Footer() {
                 alt="BIXZO"
                 sx={{
                   width: "100% !important",
-                  height: "115px !important",
+                  height: "90px !important",
                   display: "block",
                   objectFit: "contain",
                   objectPosition: "left center",
@@ -501,7 +496,7 @@ export default function Footer() {
               justifyContent: "flex-start",
               alignItems: "center",
               minWidth: 0,
-              mt: { xs: "0px", md: "35px !important" },
+              mt: { xs: "0px", md: "40px !important" },
             }}
           >
             <Stack

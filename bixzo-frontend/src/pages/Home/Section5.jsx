@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { motion } from "motion/react";
-import { Box, Typography, Button, Grid } from "@mui/material";
+import { Box, Typography, Button, Container } from "@mui/material";
 
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
@@ -102,18 +102,16 @@ function FavouriteCard({ item }) {
             variants={cardRevealVariants}
             style={{
                 width: "100%",
-                maxWidth: "360px",
-                margin: "0 auto",
+                minWidth: 0,
             }}
         >
             <Box
                 sx={{
                     width: "100% !important",
-                    maxWidth: "360px",
                     height: {
                         xs: "340px",
                         sm: "360px",
-                        lg: "380px",
+                        lg: "400px",
                     },
                     position: "relative",
                     boxSizing: "border-box",
@@ -215,14 +213,14 @@ function FavouriteCard({ item }) {
                                 lg: "186px",
                             },
                             left: {
-                                xs: "10px",
-                                sm: "15px",
-                                lg: "15px",
+                                xs: "12px",
+                                sm: "16px",
+                                lg: "20px",
                             },
                             right: {
-                                xs: "10px",
-                                sm: "15px",
-                                lg: "15px",
+                                xs: "12px",
+                                sm: "16px",
+                                lg: "20px",
                             },
                             display: "flex",
                             flexDirection: "column",
@@ -244,10 +242,6 @@ function FavouriteCard({ item }) {
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#000000",
-                                px: {
-                                    xs: "4px !important",
-                                    md: "0px !important",
-                                },
                             }}
                         >
                             {item.title}
@@ -267,11 +261,6 @@ function FavouriteCard({ item }) {
                                 mt: {
                                     xs: "6px !important",
                                     md: "8px !important",
-                                },
-                                maxWidth: "320px",
-                                px: {
-                                    xs: "4px !important",
-                                    md: "0px !important",
                                 },
                                 whiteSpace: "pre-line",
                             }}
@@ -624,192 +613,193 @@ export default function Section5() {
                 width: "100%",
                 backgroundColor: "#FDF6F0",
                 backgroundSize: "12px 12px",
-                px: {
-                    xs: "15px !important",
-                    sm: "20px !important",
-                    md: "25px !important",
-                },
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
                 pt: {
-                    xs: "30px !important",
-                    sm: "35px !important",
-                    md: "30px !important",
+                    xs: "48px !important",
+                    sm: "56px !important",
+                    md: "64px !important",
                 },
                 pb: {
-                    xs: "30px !important",
-                    sm: "35px !important",
-                    md: "25px !important",
+                    xs: "48px !important",
+                    sm: "56px !important",
+                    md: "64px !important",
                 },
+                mt: "0px !important",
+                mb: "0px !important",
                 overflow: "hidden",
                 boxSizing: "border-box",
             }}
         >
-            {/* SECTION HEADING */}
-            <motion.div
-                variants={headingVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
+            <Container
+                maxWidth={false}
+                disableGutters
+                sx={{
+                    width: "100%",
+                    boxSizing: "border-box",
+                    px: {
+                        xs: "16px !important",
+                        sm: "24px !important",
+                        md: "32px !important",
+                    },
+                }}
             >
-                <Box
-                    sx={{
-                        width: "100%",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        textAlign: "center",
-                        mb: {
-                            xs: "20px !important",
-                            md: "0px !important",
-                        },
-                    }}
+                {/* SECTION HEADING */}
+                <motion.div
+                    variants={headingVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.3 }}
                 >
-                    <Typography
+                    <Box
                         sx={{
-                            fontFamily: "'Cormorant Garamond', serif",
-                            fontWeight: 500,
-                            fontStyle: "normal",
-                            fontSize: {
-                                xs: "24px",
-                                sm: "32px",
-                                md: "38px",
-                            },
-                            lineHeight: "100%",
-                            letterSpacing: "0%",
-                            color: "#550011",
-                            textTransform: "uppercase",
-                            mt: {
-                                xs: "12px !important",
-                                sm: "18px !important",
-                                md: "20px !important",
-                            },
-                            mb: {
-                                xs: "8px !important",
-                                md: "12px !important",
-                            },
-                            textAlign: "center",
-                        }}
-                    >
-                        CURATED FAVOURITES
-                    </Typography>
-
-                    <Typography
-                        sx={{
-                            fontFamily: "'Source Serif 4', serif",
-                            fontWeight: 300,
-                            fontStyle: "normal",
-                            fontSize: "14px",
-                            lineHeight: "130%",
-                            letterSpacing: "0%",
-                            color: "#333333",
-                            maxWidth: "800px",
                             width: "100%",
-                            mx: "auto !important",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
                             textAlign: "center",
-                            display: "block",
                             mb: {
-                                xs: "15px !important",
-                                sm: "22px !important",
-                                md: "36px !important",
-                            },
-                            px: {
-                                xs: "5px !important",
-                                md: "0px !important",
+                                xs: "28px !important",
+                                sm: "34px !important",
+                                md: "40px !important",
                             },
                         }}
                     >
-                        Six boxes we return to again and again. Each is
-                        assembled by hand, packed for freshness and finished with
-                        a gold-edged lid.
-                    </Typography>
-                </Box>
-            </motion.div>
-
-            {/* CARDS GRID */}
-            <motion.div
-                variants={gridContainerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.15 }}
-            >
-                <Grid
-                    container
-                    spacing={{
-                        xs: 3,
-                        sm: 3,
-                        lg: 3,
-                    }}
-                    sx={{
-                        width: "100%",
-                        maxWidth: "1200px",
-                        mx: "auto !important",
-                        alignItems: "stretch",
-                        justifyContent: "center",
-                    }}
-                >
-                    {favourites.map((item) => (
-                        <Grid
-                            key={item.title}
-                            size={{ xs: 12, sm: 6, lg: 4 }}
+                        <Typography
                             sx={{
-                                display: "flex",
-                                justifyContent: "center",
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontWeight: 500,
+                                fontStyle: "normal",
+                                fontSize: {
+                                    xs: "24px",
+                                    sm: "32px",
+                                    md: "50px",
+                                },
+                                lineHeight: "100%",
+                                letterSpacing: "0%",
+                                color: "#550011",
+                                textTransform: "uppercase",
                                 mt: "0px !important",
+                                mb: {
+                                    xs: "8px !important",
+                                    md: "12px !important",
+                                },
+                                textAlign: "center",
                             }}
                         >
-                            <FavouriteCard item={item} />
-                        </Grid>
-                    ))}
-                </Grid>
-            </motion.div>
+                            CURATED FAVOURITES
+                        </Typography>
 
-            {/* VIEW ALL BUTTON */}
-            <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{
-                    duration: 0.6,
-                    delay: 0.2,
-                    ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.99 }}
-            >
-                <Button
-                    fullWidth
-                    sx={{
-                        mt: {
-                            xs: "26px !important",
-                            sm: "30px !important",
-                            md: "34px !important",
-                        },
-                        height: {
-                            xs: "38px",
-                            md: "44px",
-                        },
-                        border: "1px solid #E4DCDC",
-                        borderRadius: "30px",
-                        color: "#292323",
-                        fontFamily: "Alga, serif",
-                        fontWeight: 400,
-                        fontSize: {
-                            xs: "14px",
-                            md: "16px",
-                        },
-                        textTransform: "none",
-                        backgroundColor: "rgba(255,255,255,0.5)",
-                        transition: "all 0.3s ease",
-                        "&:hover": {
-                            backgroundColor: "#4F1524",
-                            borderColor: "#4F1524",
-                            color: "#FFFFFF",
-                            boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
-                        },
-                    }}
+                        <Typography
+                            sx={{
+                                fontFamily: "'Source Serif 4', serif",
+                                fontWeight: 300,
+                                fontStyle: "normal",
+                                fontSize: "14px",
+                                lineHeight: "130%",
+                                letterSpacing: "0%",
+                                color: "#333333",
+                                maxWidth: "600px",
+                                width: "100%",
+                                mx: "auto !important",
+                                textAlign: "center",
+                                display: "block",
+                                px: {
+                                    xs: "5px !important",
+                                    md: "0px !important",
+                                },
+                            }}
+                        >
+                            Six boxes we return to again and again. Each is
+                            assembled by hand, packed for freshness and finished
+                            with a gold-edged lid.
+                        </Typography>
+                    </Box>
+                </motion.div>
+
+                {/* FLUID FULL-WIDTH CARDS GRID */}
+                <motion.div
+                    variants={gridContainerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    style={{ width: "100%" }}
                 >
-                    View All Curated Favourites
-                </Button>
-            </motion.div>
+                    <Box
+                        sx={{
+                            width: "100%",
+                            display: "grid",
+                            gridTemplateColumns: {
+                                xs: "minmax(0, 1fr)",
+                                sm: "repeat(2, minmax(0, 1fr))",
+                                md: "repeat(3, minmax(0, 1fr))",
+                            },
+                            gap: {
+                                xs: "28px",
+                                sm: "24px",
+                                md: "24px",
+                                lg: "28px",
+                            },
+                            alignItems: "stretch",
+                        }}
+                    >
+                        {favourites.map((item) => (
+                            <FavouriteCard key={item.title} item={item} />
+                        ))}
+                    </Box>
+                </motion.div>
+
+                {/* VIEW ALL BUTTON */}
+                <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                        duration: 0.6,
+                        delay: 0.2,
+                        ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.99 }}
+                    style={{ width: "100%" }}
+                >
+                    <Button
+                        fullWidth
+                        sx={{
+                            mt: {
+                                xs: "36px !important",
+                                sm: "40px !important",
+                                md: "44px !important",
+                            },
+                            height: {
+                                xs: "42px",
+                                md: "48px",
+                            },
+                            border: "1px solid #E4DCDC",
+                            borderRadius: "30px",
+                            color: "#292323",
+                            fontFamily: "Alga, serif",
+                            fontWeight: 400,
+                            fontSize: {
+                                xs: "14px",
+                                md: "16px",
+                            },
+                            textTransform: "none",
+                            backgroundColor: "rgba(255,255,255,0.5)",
+                            transition: "all 0.3s ease",
+                            "&:hover": {
+                                backgroundColor: "#4F1524",
+                                borderColor: "#4F1524",
+                                color: "#FFFFFF",
+                                boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
+                            },
+                        }}
+                    >
+                        View All Curated Favourites
+                    </Button>
+                </motion.div>
+            </Container>
         </Box>
     );
 }

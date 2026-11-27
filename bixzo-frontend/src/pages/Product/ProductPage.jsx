@@ -11,7 +11,6 @@ import {
   Paper,
   Chip,
   IconButton,
-  Grid,
   Collapse,
 } from "@mui/material";
 
@@ -146,14 +145,17 @@ function getServerSnapshot() {
 }
 
 /* -------------------------------------------------------
-   1. HEADER / BREADCRUMB
+1. HEADER / BREADCRUMB
 ------------------------------------------------------- */
 function ProductHeader({ title, onBack }) {
   return (
     <Box
       sx={{
+        width: "100%",
         display: "flex",
         alignItems: "center",
+        justifyContent: "flex-start",
+        textAlign: "left",
         gap: "12px",
         mb: { xs: "20px !important", md: "28px !important" },
       }}
@@ -188,11 +190,12 @@ function ProductHeader({ title, onBack }) {
 
       <Typography
         sx={{
-          fontFamily: "Alga, serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontWeight: 400,
           fontSize: { xs: "18px", sm: "21px", md: "24px" },
           lineHeight: "100%",
           textTransform: "uppercase",
+          textAlign: "left",
           color: TEXT_COLOR,
         }}
       >
@@ -203,7 +206,7 @@ function ProductHeader({ title, onBack }) {
 }
 
 /* -------------------------------------------------------
-   2. LEFT GALLERY (MAIN SQUARE IMAGE + THUMBNAILS)
+2. LEFT GALLERY (MAIN SQUARE IMAGE + THUMBNAILS)
 ------------------------------------------------------- */
 function ProductGallery({
   images,
@@ -216,16 +219,15 @@ function ProductGallery({
     <Box
       sx={{
         width: "100%",
-        maxWidth: { xs: "100%", md: "520px" },
-        mx: { xs: "auto", md: "0" },
+        minWidth: 0,
       }}
     >
-      {/* Main Square Showcase */}
+      {/* Main Showcase (80% height proportion for both background & image) */}
       <Box
         sx={{
           position: "relative",
           width: "100%",
-          aspectRatio: "1 / 1",
+          aspectRatio: "5 / 4",
           overflow: "hidden",
           borderRadius: "24px",
           backgroundColor: "#FFFFFF",
@@ -339,7 +341,7 @@ function ProductGallery({
 }
 
 /* -------------------------------------------------------
-   3. DIETARY BADGE (VEG / NON-VEG)
+3. DIETARY BADGE (VEG / NON-VEG)
 ------------------------------------------------------- */
 function DietaryBadge({ type = "Non-Veg" }) {
   const isVeg = type.toLowerCase() === "veg";
@@ -352,6 +354,7 @@ function DietaryBadge({ type = "Non-Veg" }) {
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
+        alignSelf: "flex-start",
         gap: "8px",
         height: "34px",
         backgroundColor: bg,
@@ -409,7 +412,7 @@ function DietaryBadge({ type = "Non-Veg" }) {
 }
 
 /* -------------------------------------------------------
-   4. EXPANDABLE INFO ACCORDION CARD
+4. EXPANDABLE INFO ACCORDION CARD
 ------------------------------------------------------- */
 function InfoAccordion({ title, items, open, onToggle }) {
   return (
@@ -417,6 +420,7 @@ function InfoAccordion({ title, items, open, onToggle }) {
       elevation={0}
       sx={{
         width: "100%",
+        boxSizing: "border-box",
         p: {
           xs: "16px 20px !important",
           md: "20px 24px !important",
@@ -425,6 +429,7 @@ function InfoAccordion({ title, items, open, onToggle }) {
         backgroundColor: open ? "#4F1524" : "#FFFFFF",
         border: open ? "1px solid #4F1524" : "1px solid #E5CFD3",
         color: open ? "#FFFFFF" : "#160D0E",
+        textAlign: "left",
         transition: "background-color 0.25s ease, border-color 0.25s ease",
       }}
     >
@@ -440,11 +445,12 @@ function InfoAccordion({ title, items, open, onToggle }) {
       >
         <Typography
           sx={{
-            fontFamily: "Alga, serif",
+            fontFamily: "'Cormorant Garamond', serif",
             fontSize: { xs: "16px", md: "18px" },
             fontWeight: 400,
             color: open ? "#FFFFFF" : "#160D0E",
             lineHeight: 1,
+            textAlign: "left",
           }}
         >
           {title}
@@ -470,6 +476,7 @@ function InfoAccordion({ title, items, open, onToggle }) {
           sx={{
             display: "flex",
             flexDirection: "column",
+            alignItems: "flex-start",
             gap: "12px",
             mt: "16px !important",
           }}
@@ -496,11 +503,12 @@ function InfoAccordion({ title, items, open, onToggle }) {
 
               <Typography
                 sx={{
-                  fontFamily: "Montserrat, sans-serif",
+                  fontFamily: "'Source Serif 4', serif",
                   fontSize: { xs: "12.5px", md: "14px" },
                   fontWeight: 300,
                   color: "#F7E8EB",
                   lineHeight: "135%",
+                  textAlign: "left",
                 }}
               >
                 {text}
@@ -514,7 +522,7 @@ function InfoAccordion({ title, items, open, onToggle }) {
 }
 
 /* -------------------------------------------------------
-   5. RIGHT COLUMN: PRODUCT DETAILS & ACTIONS
+5. RIGHT COLUMN: PRODUCT DETAILS & ACTIONS
 ------------------------------------------------------- */
 function ProductDetails({
   productName,
@@ -536,9 +544,11 @@ function ProductDetails({
     <Box
       sx={{
         width: "100%",
-        maxWidth: { xs: "100%", md: "100%" },
+        minWidth: 0,
         display: "flex",
         flexDirection: "column",
+        alignItems: "flex-start",
+        textAlign: "left",
       }}
     >
       <DietaryBadge type={productType} />
@@ -546,12 +556,14 @@ function ProductDetails({
       <Typography
         component="h1"
         sx={{
-          fontFamily: "Alga, serif",
+          width: "100%",
+          fontFamily: "'Cormorant Garamond', serif",
           fontSize: { xs: "24px", sm: "28px", md: "32px" },
           fontWeight: 400,
           color: TEXT_COLOR,
           lineHeight: "110%",
           textTransform: "uppercase",
+          textAlign: "left",
           mt: "14px !important",
         }}
       >
@@ -560,11 +572,13 @@ function ProductDetails({
 
       <Typography
         sx={{
-          fontFamily: "Montserrat, sans-serif",
+          width: "100%",
+          fontFamily: "'Source Serif 4', serif",
           fontSize: { xs: "13px", md: "14.5px" },
           fontWeight: 300,
           color: "#3A2E31",
           lineHeight: "150%",
+          textAlign: "left",
           mt: "10px !important",
         }}
       >
@@ -586,7 +600,7 @@ function ProductDetails({
         <Box sx={{ display: "inline-flex", alignItems: "baseline", gap: "5px" }}>
           <Typography
             sx={{
-              fontFamily: "Montserrat, sans-serif",
+              fontFamily: "'Source Serif 4', serif",
               fontSize: { xs: "24px", md: "28px" },
               fontWeight: 600,
               color: "#000000",
@@ -598,7 +612,7 @@ function ProductDetails({
 
           <Typography
             sx={{
-              fontFamily: "Montserrat, sans-serif",
+              fontFamily: "'Source Serif 4', serif",
               fontSize: { xs: "13px", md: "15px" },
               fontWeight: 300,
               color: "#160D0E",
@@ -645,7 +659,7 @@ function ProductDetails({
 
           <Typography
             sx={{
-              fontFamily: "Montserrat, sans-serif",
+              fontFamily: "'Source Serif 4', serif",
               fontSize: "12px",
               color: "#160D0E",
               lineHeight: 1,
@@ -676,6 +690,7 @@ function ProductDetails({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          alignSelf: "flex-start",
           width: "144px",
           height: "44px",
           border: "1px solid #E5D4D7",
@@ -740,8 +755,8 @@ function ProductDetails({
             borderRadius: "44px",
             backgroundColor: isAdded ? "#287A43" : BURGUNDY,
             color: "#FFFFFF",
-            fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "13px", md: "14px" },
+            fontFamily: "'Cormorant Garamond', serif",
+            fontSize: { xs: "13px", md: "15px" },
             fontWeight: 400,
             lineHeight: "100%",
             textTransform: "none",
@@ -769,8 +784,8 @@ function ProductDetails({
             border: "1px solid #590018 !important",
             color: "#590018 !important",
             backgroundColor: "#FFFFFF",
-            fontFamily: "Alga, serif",
-            fontSize: { xs: "13.5px", md: "14.5px" },
+            fontFamily: "'Cormorant Garamond', serif",
+            fontSize: { xs: "13px", md: "15px" },
             fontWeight: 400,
             lineHeight: "100%",
             textTransform: "none",
@@ -791,6 +806,7 @@ function ProductDetails({
       {/* Accordions */}
       <Box
         sx={{
+          width: "100%",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
@@ -816,7 +832,7 @@ function ProductDetails({
 }
 
 /* -------------------------------------------------------
-   6. SNACK ITEM CARD & GRID SECTION
+6. SNACK ITEM CARD & GRID SECTION
 ------------------------------------------------------- */
 function SnackCard({ snack, selectable = false, selected = false, onClick }) {
   return (
@@ -826,10 +842,10 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
       sx={{
         position: "relative",
         width: "100%",
-        pt: { xs: "0px !important", md: "0px !important" },
-        pb: { xs: "12px !important", md: "12px !important" },
-        pl: { xs: "0px !important", md: "0px !important" },
-        pr: { xs: "0px !important", md: "0px !important" },
+        pt: "0px !important",
+        pb: "12px !important",
+        pl: "0px !important",
+        pr: "0px !important",
         borderRadius: "22px",
         backgroundColor: "#FFFFFF",
         border: selected ? `1.5px solid ${BURGUNDY}` : "1px solid #F0E2E4",
@@ -894,7 +910,7 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
 
       <Typography
         sx={{
-          fontFamily: "Alga, serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontSize: { xs: "13.5px", md: "15px" },
           fontWeight: 400,
           color: TEXT_COLOR,
@@ -908,7 +924,7 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
 
       <Typography
         sx={{
-          fontFamily: "Montserrat, sans-serif",
+          fontFamily: "'Source Serif 4', serif",
           fontSize: { xs: "11.5px", md: "12.5px" },
           fontWeight: 400,
           color: "#5A4D50",
@@ -933,18 +949,21 @@ function SnackSection({
   return (
     <Box
       sx={{
+        width: "100%",
+        textAlign: "left",
         mt: { xs: "36px !important", md: "56px !important" },
       }}
     >
       <Typography
         component="h2"
         sx={{
-          fontFamily: "Alga, serif",
+          fontFamily: "'Cormorant Garamond', serif",
           fontSize: { xs: "20px", sm: "24px", md: "26px" },
           fontWeight: 400,
           color: TEXT_COLOR,
           lineHeight: "110%",
           textTransform: "uppercase",
+          textAlign: "left",
           mb: { xs: "14px !important", md: "20px !important" },
         }}
       >
@@ -953,6 +972,7 @@ function SnackSection({
 
       <Box
         sx={{
+          width: "100%",
           display: "grid",
           gridTemplateColumns: {
             xs: "repeat(2, minmax(0, 1fr))",
@@ -991,7 +1011,7 @@ export default function ProductPage() {
     getServerSnapshot
   );
 
-  const [quantity, setQuantity] = useState(12);
+  const [quantity, setQuantity] = useState(10);
   const [selectedImage, setSelectedImage] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
   const [selectedSnacks, setSelectedSnacks] = useState([]);
@@ -1067,51 +1087,59 @@ export default function ProductPage() {
       }}
     >
       <Container
-        maxWidth="lg"
+        maxWidth={false}
+        disableGutters
         sx={{
-          px: { xs: "14px !important", sm: "24px !important", md: "32px !important" },
+          width: "100%",
+          boxSizing: "border-box",
+          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
           mt: { xs: "70px !important", md: "100px !important" },
           pb: "40px !important",
         }}
       >
         <ProductHeader title={productName} onBack={() => router.back()} />
 
-        {/* TOP PRODUCT SPLIT GRID */}
-        <Grid
-          container
-          spacing={{ xs: 3, md: 5 }}
-          alignItems="flex-start"
-          justifyContent="space-between"
+        {/* TOP PRODUCT SPLIT GRID (Deterministic CSS Grid — prevents refresh alignment jump) */}
+        <Box
+          sx={{
+            width: "100%",
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              md: "repeat(2, minmax(0, 1fr))",
+            },
+            gap: {
+              xs: "24px",
+              md: "40px",
+            },
+            alignItems: "start",
+          }}
         >
-          <Grid size={{ xs: 12, md: 6 }}>
-            <ProductGallery
-              images={productImages}
-              fallbackImage={productImage}
-              productName={productName}
-              selectedImage={selectedImage}
-              onSelectImage={setSelectedImage}
-            />
-          </Grid>
+          <ProductGallery
+            images={productImages}
+            fallbackImage={productImage}
+            productName={productName}
+            selectedImage={selectedImage}
+            onSelectImage={setSelectedImage}
+          />
 
-          <Grid size={{ xs: 12, md: 6 }}>
-            <ProductDetails
-              productName={productName}
-              productType={product.type}
-              productDescription={productDescription}
-              productPrice={productPrice}
-              quantity={quantity}
-              onDecrement={() => setQuantity((prev) => Math.max(1, prev - 1))}
-              onIncrement={() => setQuantity((prev) => prev + 1)}
-              isAdded={isAdded}
-              onAddToCart={handleAddToCart}
-              onGoToCart={handleGoToCart}
-              productInfoOpen={productInfoOpen}
-              onToggleProductInfo={() => setProductInfoOpen((prev) => !prev)}
-              deliveryOpen={deliveryOpen}
-              onToggleDelivery={() => setDeliveryOpen((prev) => !prev)}
-            />
-          </Grid>
-        </Grid>
+          <ProductDetails
+            productName={productName}
+            productType={product.type}
+            productDescription={productDescription}
+            productPrice={productPrice}
+            quantity={quantity}
+            onDecrement={() => setQuantity((prev) => Math.max(1, prev - 1))}
+            onIncrement={() => setQuantity((prev) => prev + 1)}
+            isAdded={isAdded}
+            onAddToCart={handleAddToCart}
+            onGoToCart={handleGoToCart}
+            productInfoOpen={productInfoOpen}
+            onToggleProductInfo={() => setProductInfoOpen((prev) => !prev)}
+            deliveryOpen={deliveryOpen}
+            onToggleDelivery={() => setDeliveryOpen((prev) => !prev)}
+          />
+        </Box>
 
         {/* WHAT'S INSIDE THE BOX */}
         <SnackSection title="What’s inside the box!" items={insideBox} />
@@ -1127,7 +1155,7 @@ export default function ProductPage() {
             <Box sx={{ display: "flex", justifyContent: "center", mt: "24px !important" }}>
               <Button
                 onClick={() => router.push("/boxes")}
-                endIcon={<KeyboardArrowRightIcon sx={{ fontSize: "18px !important" }} />}
+                
                 sx={{
                   width: "100%",
                   maxWidth: "100%",

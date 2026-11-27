@@ -229,14 +229,19 @@ export default function MadeForEveryMoment() {
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
+        justifyContent: "center",
         pt: {
-          xs: "35px !important",
-          md: "40px !important",
+          xs: "48px !important",
+          sm: "56px !important",
+          md: "64px !important",
         },
         pb: {
-          xs: "30px !important",
-          md: "35px !important",
+          xs: "48px !important",
+          sm: "56px !important",
+          md: "64px !important",
         },
+        mt: "0px !important",
+        mb: "0px !important",
       }}
     >
       {/* HEADING */}
@@ -250,9 +255,10 @@ export default function MadeForEveryMoment() {
           sx={{
             textAlign: "center",
             flexShrink: 0,
+            mt: "0px !important",
             mb: {
               xs: "28px !important",
-              md: "35px !important",
+              md: "36px !important",
             },
             px: {
               xs: "12px !important",
@@ -268,7 +274,7 @@ export default function MadeForEveryMoment() {
               fontSize: {
                 xs: "24px",
                 sm: "32px",
-                md: "38px",
+                md: "50px",
               },
               lineHeight: "100%",
               letterSpacing: "0%",
@@ -465,9 +471,10 @@ export default function MadeForEveryMoment() {
               md: "10px",
             },
             mt: {
-              xs: "30px !important",
-              md: "45px !important",
+              xs: "28px !important",
+              md: "36px !important",
             },
+            mb: "0px !important",
             px: {
               xs: "15px !important",
               md: "16px !important",

@@ -781,14 +781,15 @@ export default function Header() {
               flexShrink: 0,
             }}
           >
+            {/* Shopping Cart */}
             <IconButton
               component={Link}
               href="/cart"
               aria-label="Shopping cart"
               sx={{
-                width: isScrolled ? "32px" : "35px",
-                height: isScrolled ? "32px" : "35px",
-                minWidth: isScrolled ? "32px" : "35px",
+                width: isScrolled ? "40px" : "54px",
+                height: isScrolled ? "40px" : "54px",
+                minWidth: isScrolled ? "40px" : "54px",
                 padding: 0,
                 color: "#F5E6D0",
                 transition:
@@ -801,12 +802,13 @@ export default function Header() {
             >
               <ShoppingCartOutlined
                 sx={{
-                  fontSize: isScrolled ? 18 : 19,
+                  fontSize: isScrolled ? 24 : 28,
                   transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 }}
               />
             </IconButton>
 
+            {/* Login Button */}
             <Button
               component={Link}
               href="/login"
@@ -853,6 +855,7 @@ export default function Header() {
               </Box>
             </Button>
 
+            {/* Call Us Button */}
             <Button
               component={Link}
               href="/contact"

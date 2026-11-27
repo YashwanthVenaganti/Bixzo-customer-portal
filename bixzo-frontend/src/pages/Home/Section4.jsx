@@ -205,7 +205,7 @@ export default function Section4() {
                                             mt: {
                                                 xs: "8px !important",
                                                 sm: "16px !important",
-                                                md: "30px !important",
+                                                md: "60px !important",
                                             },
                                         }}
                                     >
@@ -223,7 +223,7 @@ export default function Section4() {
                                             fontSize: {
                                                 xs: "26px",
                                                 sm: "32px",
-                                                md: "38px",
+                                                md: "50px",
                                             },
                                             lineHeight: "100%",
                                             letterSpacing: "0%",
@@ -232,7 +232,7 @@ export default function Section4() {
                                             mt: {
                                                 xs: "18px !important",
                                                 sm: "28px !important",
-                                                md: "40px !important",
+                                                md: "20px !important",
                                             },
                                             width: "100%",
                                         }}
@@ -258,9 +258,9 @@ export default function Section4() {
                                             lineHeight: "140%",
                                             letterSpacing: "0%",
                                             mt: {
-                                                xs: "16px !important",
-                                                sm: "14px !important",
-                                                md: "28px !important",
+                                                xs: "4px !important",
+                                                sm: "6px !important",
+                                                md: "16px !important",
                                             },
                                             maxWidth: {
                                                 xs: "100%",
@@ -306,7 +306,7 @@ export default function Section4() {
                                         sx={{
                                             mt: {
                                                 xs: "22px !important",
-                                                md: "50px !important",
+                                                md: "30px !important",
                                             },
                                             width: {
                                                 xs: "200px !important",
@@ -314,9 +314,8 @@ export default function Section4() {
                                                 md: "246px !important",
                                             },
                                             height: {
-                                                xs: "46px !important",
-                                                sm: "50px !important",
-                                                md: "54px !important",
+                                                xs: "38px",
+                                                md: "44px",
                                             },
                                             border: "0.5px solid #FFFFFF !important",
                                             borderRadius: "44px !important",

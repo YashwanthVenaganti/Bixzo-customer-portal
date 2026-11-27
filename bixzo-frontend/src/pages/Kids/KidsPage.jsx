@@ -1,7 +1,6 @@
-
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Box,
   Container,
@@ -131,16 +130,25 @@ export default function KidsPage() {
     );
   }, [search, selectedType, selectedCategory, sortBy]);
 
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-
       <BoxHero
         title={"Little\nSmiles."}
         subtitle="Fun favourites curated for little ones."
         frontImage="/kids.svg"
         frontImageAlt="Kids enjoying BIXZO treats"
       />
-
 
       <Box
         sx={{
@@ -149,31 +157,34 @@ export default function KidsPage() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          pt: {
-            xs: "20px !important",
-            sm: "26px !important",
-            md: "34px !important",
-          },
+          pt: "0px !important",
           pb: {
-            xs: "28px !important",
-            sm: "36px !important",
-            md: "46px !important",
+            xs: "36px !important",
+            sm: "44px !important",
+            md: "56px !important",
           },
-          overflow: "hidden",
+          overflowX: "clip",
         }}
       >
-        <Container
-          maxWidth={false}
+        {/* FULL-WIDTH STICKY SEARCH + FILTER + CATEGORY BAR */}
+        <Box
           sx={{
-            px: {
-              xs: "12px !important",
-              sm: "22px !important",
-              md: "30px !important",
+            position: "sticky",
+            top: {
+              xs: "64px",
+              md: "80px !important",
             },
-            mx: "auto !important",
+            zIndex: 20,
+            width: "100%",
+            backgroundColor: "#FDF6F0",
+            pt: isScrolled ? "0px !important" : "32px !important",
+            pb: "12px !important",
+            m: "0px !important",
+            px: "4px !important",
+            transition: "padding-top 0.3s ease",
           }}
         >
-
+          {/* Row 1: Full-Width Search Input (24px Border Radius, Zero Gaps) */}
           <Paper
             elevation={0}
             sx={{
@@ -181,21 +192,35 @@ export default function KidsPage() {
               height: {
                 xs: "50px !important",
                 sm: "55px !important",
-                md: "60px !important",
+                md: "50px !important",
               },
               display: "flex !important",
               alignItems: "center !important",
               backgroundColor: "#FFFFFF !important",
-              border: "0.5px solid #4F1524 !important",
+              border: "none !important",
               borderRadius: "24px !important",
               px: {
-                xs: "10px !important",
-                sm: "12px !important",
-                md: "14px !important",
+                xs: "12px !important",
+                sm: "22px !important",
+                md: "30px !important",
               },
-              mb: "12px !important",
+              m: "0px !important",
               boxShadow: "0px 4px 35px 0px #D4D4D440 !important",
               boxSizing: "border-box",
+              position: "relative",
+
+              marginTop: isScrolled ? "0px !important" : "50px",
+              transition: "margin-top 0.3s ease",
+
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                inset: 0,
+                border: "1px solid rgba(79, 21, 36, 0.35)",
+                borderRadius: "24px",
+                pointerEvents: "none",
+                boxSizing: "border-box",
+              },
             }}
           >
             <SearchIcon
@@ -249,13 +274,13 @@ export default function KidsPage() {
             />
           </Paper>
 
-
+          {/* Row 2: Full-Width Dietary & Sort Filter Bar (24px Border Radius, Zero Gaps) */}
           <Box
             sx={{
               width: "100% !important",
               minHeight: {
                 xs: "auto",
-                md: "80px",
+                md: "50px",
               },
               backgroundColor: "#4F1524 !important",
               borderRadius: "24px !important",
@@ -271,20 +296,22 @@ export default function KidsPage() {
               justifyContent: "space-between",
               px: {
                 xs: "12px !important",
-                sm: "14px !important",
-                md: "14px !important",
+                sm: "22px !important",
+                md: "30px !important",
               },
               py: {
                 xs: "12px !important",
                 sm: "12px !important",
                 md: "8px !important",
               },
+              m: "0px !important",
               gap: {
                 xs: "12px",
                 md: "8px",
               },
               boxShadow: "0px 4px 25px 0px #E0E0E040",
               boxSizing: "border-box",
+              mt: "20px !important"
             }}
           >
             {/* Veg / Non-Veg Filters */}
@@ -322,17 +349,17 @@ export default function KidsPage() {
                       width: {
                         xs: "calc(50% - 4px)",
                         sm: "120px",
-                        md: "120px",
+                        md: "90px",
                       },
                       minWidth: {
                         xs: "0 !important",
                         sm: "120px",
-                        md: "120px",
+                        md: "90px",
                       },
                       height: {
                         xs: "38px",
                         sm: "42px",
-                        md: "42px",
+                        md: "35px",
                       },
                       padding: {
                         xs: "0px 8px !important",
@@ -340,9 +367,13 @@ export default function KidsPage() {
                         md: "0px 17px !important",
                       },
                       borderRadius: "44px !important",
-                      border: "0.5px solid #FFFFFF8C",
-                      backgroundColor: active ? "#FFFFFF" : "transparent",
-                      color: active ? "#4F1524" : "#FFFFFF",
+                      border: "0.5px solid #FFFFFF8C !important",
+                      backgroundColor: active
+                        ? "#FFFFFF !important"
+                        : "transparent !important",
+                      color: active
+                        ? "#4F1524 !important"
+                        : "#FFFFFF !important",
                       fontFamily: "'Cormorant Garamond', serif",
                       fontWeight: 400,
                       fontStyle: "normal",
@@ -358,9 +389,9 @@ export default function KidsPage() {
                       whiteSpace: "nowrap",
                       transition: "all 0.25s ease-in-out",
                       "&:hover": {
-                        backgroundColor: "#FFFFFF",
-                        color: "#4F1524",
-                        border: "0.5px solid #FFFFFF8C",
+                        backgroundColor: "#FFFFFF !important",
+                        color: "#4F1524 !important",
+                        border: "0.5px solid #FFFFFF8C !important",
                       },
                     }}
                   >
@@ -548,8 +579,7 @@ export default function KidsPage() {
             </Box>
           </Box>
 
-
-
+          {/* Row 3: Category Pill Strip (Inset Width Maintained) */}
           <Box
             sx={{
               width: {
@@ -560,12 +590,12 @@ export default function KidsPage() {
               height: {
                 xs: "60px",
                 sm: "64px",
-                md: "66px",
+                md: "40px",
               },
               minHeight: {
                 xs: "60px",
                 sm: "64px",
-                md: "66px",
+                md: "40px",
               },
               backgroundColor: "#FFFFFF",
               borderRadius: "0px 0px 30px 30px",
@@ -606,11 +636,15 @@ export default function KidsPage() {
                   sx={{
                     height: {
                       xs: "44px",
-                      md: "52px",
+                      md: "35px",
                     },
                     flexShrink: 0,
-                    backgroundColor: active ? "#550011" : "#F5F5F5",
-                    color: active ? "#FFFFFF" : "#333333",
+                    backgroundColor: active
+                      ? "#550011 !important"
+                      : "#F5F5F5 !important",
+                    color: active
+                      ? "#FFFFFF !important"
+                      : "#333333 !important",
                     borderRadius: "44px",
                     fontFamily: "Alga, serif",
                     fontWeight: 400,
@@ -632,16 +666,27 @@ export default function KidsPage() {
                     },
 
                     "&:hover": {
-                      backgroundColor: "#550011",
-                      color: "#FFFFFF",
+                      backgroundColor: "#550011 !important",
+                      color: "#FFFFFF !important",
                     },
                   }}
                 />
               );
             })}
           </Box>
+        </Box>
 
-
+        <Container
+          maxWidth={false}
+          sx={{
+            px: {
+              xs: "12px !important",
+              sm: "22px !important",
+              md: "30px !important",
+            },
+            mx: "auto !important",
+          }}
+        >
           {/* Product Grid */}
           <Box
             sx={{
@@ -657,243 +702,238 @@ export default function KidsPage() {
                 md: "12px",
               },
               mt: {
-                xs: "22px !important",
-                sm: "26px !important",
-                md: "32px !important",
+                xs: "16px !important",
+                sm: "20px !important",
+                md: "24px !important",
               },
               width: "100%",
               justifyItems: "center",
             }}
           >
             {filteredProducts.map((product) => (
-                <Paper
-                  key={product.id}
-                  elevation={0}
-                  onClick={() => {
-                    if (typeof window !== "undefined") {
-                      localStorage.setItem(
-                        "selectedProduct",
-                        JSON.stringify(product)
-                      );
-                      sessionStorage.setItem(
-                        "selectedProduct",
-                        JSON.stringify(product)
-                      );
-                    }
-                    router.push("/Product");
-                  }}
+              <Paper
+                key={product.id}
+                elevation={0}
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    localStorage.setItem(
+                      "selectedProduct",
+                      JSON.stringify(product)
+                    );
+                    sessionStorage.setItem(
+                      "selectedProduct",
+                      JSON.stringify(product)
+                    );
+                  }
+                  router.push("/Product");
+                }}
+                sx={{
+                  width: "100%",
+                  maxWidth: {
+                    xs: "100%",
+                  },
+                  height: {
+                    xs: "310px",
+                    sm: "390px",
+                    md: "402px",
+                  },
+                  minHeight: {
+                    xs: "310px",
+                    sm: "390px",
+                    md: "402px",
+                  },
+                  opacity: 1,
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: "24px",
+                  padding: {
+                    xs: "12px 12px 16px !important",
+                    sm: "14px 14px 18px !important",
+                    md: "16px 16px 20px !important",
+                  },
+                  boxSizing: "border-box",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  boxShadow: "0px 4px 55px 0px #8C8C8C40",
+                  transition: "background-color 0.2s ease",
+                  "&:hover": {
+                    backgroundColor: "#550011",
+                  },
+                  "&:hover .box-product-title": {
+                    color: "#FFFFFF",
+                  },
+                  "&:hover .box-product-meta": {
+                    color: "#FFFFFF",
+                  },
+                  "&:hover .box-product-btn": {
+                    backgroundColor: "#FDF6F0",
+                    color: "#550011",
+                  },
+                }}
+              >
+                <Box
+                  component="img"
+                  src={product.image}
+                  alt={product.name}
                   sx={{
-                    width: "100%",
-                    maxWidth: {
+                    width: {
                       xs: "100%",
-                    
+                      md: "285px",
                     },
+                    maxWidth: "100%",
                     height: {
-                      xs: "310px",
-                      sm: "390px",
-                      md: "402px",
+                      xs: "160px",
+                      sm: "175px",
+                      md: "187px",
                     },
                     minHeight: {
-                      xs: "310px",
-                      sm: "390px",
-                      md: "402px",
+                      xs: "160px",
+                      sm: "175px",
+                      md: "187px",
                     },
                     opacity: 1,
-                    backgroundColor: "#FFFFFF",
                     borderRadius: "24px",
-                    padding: {
-                      xs: "12px 12px 16px !important",
-                      sm: "14px 14px 18px !important",
-                      md: "16px 16px 20px !important",
-                    },
-                    boxSizing: "border-box",
+                    objectFit: "cover",
+                    display: "block",
+                    flexShrink: 0,
+                  }}
+                />
+
+                {/* Product Name */}
+                <Typography
+                  className="box-product-title"
+                  sx={{
+                    width: "100%",
+                    textAlign: "center",
+                    fontFamily: "'Cormorant Garamond', serif !important",
+                    fontWeight: "400 !important",
+                    fontStyle: "normal !important",
+                    fontSize: "22px !important",
+                    color: "#000000",
+                    transition: "color 0.2s ease",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
+                    mt: { xs: "10px !important", md: "28px !important" },
+                    mb: "12px !important",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {product.name}
+                </Typography>
+
+                <Box
+                  sx={{
+                    width: "100%",
                     display: "flex",
-                    flexDirection: "column",
                     alignItems: "center",
-                    cursor: "pointer",
-                    boxShadow: "0px 4px 55px 0px #8C8C8C40",
-                    transition: "background-color 0.2s ease",
+                    justifyContent: "center",
+                    gap: {
+                      xs: "3px",
+                      md: "5px",
+                    },
+                    mt: "2px !important",
+                    mb: "auto !important",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                  }}
+                >
+                  <Typography
+                    component="span"
+                    className="box-product-meta"
+                    sx={{
+                      fontFamily: "'Source Serif 4', serif !important",
+                      fontWeight: "300 !important",
+                      fontStyle: "normal !important",
+                      fontSize: "13.5px !important",
+                      lineHeight: "100% !important",
+                      letterSpacing: "0% !important",
+                      textAlign: "center",
+                      textTransform: "uppercase",
+                      color: "#555555",
+                      transition: "color 0.2s ease",
+                      flexShrink: 0,
+                    }}
+                  >
+                    ₹{product.price}
+                  </Typography>
+
+                  <Typography
+                    component="span"
+                    className="box-product-meta"
+                    sx={{
+                      fontFamily: "'Source Serif 4', serif !important",
+                      fontWeight: "300 !important",
+                      fontStyle: "normal !important",
+                      fontSize: "12px !important",
+                      lineHeight: "100% !important",
+                      letterSpacing: "0% !important",
+                      textAlign: "center",
+                      textTransform: "uppercase",
+                      color: "#555555",
+                      transition: "color 0.2s ease",
+                      overflow: "hidden",
+                      textOverflow: "clip",
+                    }}
+                  >
+- PER PACK - MINIMUM 10 CUPS
+                  </Typography>
+                </Box>
+
+                <Button
+                  fullWidth
+                  className="box-product-btn"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    console.log("Added to cart:", product);
+                  }}
+                  endIcon={<AddIcon />}
+                  sx={{
+                    width: "90%",
+                    maxWidth: "100%",
+                    height: {
+                      xs: "42px",
+                      sm: "45px",
+                      md: "48px",
+                    },
+                    minHeight: {
+                      xs: "42px",
+                      sm: "45px",
+                      md: "48px",
+                    },
+                    padding: "0px 10px !important",
+                    borderRadius: "44px",
+                    backgroundColor: "#550011",
+                    color: "#FFFFFF",
+                    fontFamily: "'Cormorant Garamond', serif !important",
+                    fontSize: "15px !important",
+                    fontWeight: "300 !important",
+                    fontStyle: "normal !important",
+                    lineHeight: "100% !important",
+                    letterSpacing: "0% !important",
+                    textTransform: "none",
+                    boxShadow: "none",
+                    mt: "16px !important",
+                    transition: "background-color 0.2s ease, color 0.2s ease",
+                    "& .MuiButton-endIcon": {
+                      marginLeft: {
+                        xs: "8px !important",
+                        sm: "12px !important",
+                        md: "4px !important",
+                      },
+                    },
                     "&:hover": {
-                      backgroundColor: "#550011",
-                    },
-                    "&:hover .box-product-title": {
-                      color: "#FFFFFF",
-                    },
-                    "&:hover .box-product-meta": {
-                      color: "#FFFFFF",
-                    },
-                    "&:hover .box-product-btn": {
                       backgroundColor: "#FDF6F0",
                       color: "#550011",
+                      boxShadow: "none",
                     },
                   }}
                 >
-
-                  <Box
-                    component="img"
-                    src={product.image}
-                    alt={product.name}
-                    sx={{
-                      width: {
-                        xs: "100%",
-                        md: "285px",
-                      },
-                      maxWidth: "100%",
-                      height: {
-                        xs: "160px",
-                        sm: "175px",
-                        md: "187px",
-                      },
-                      minHeight: {
-                        xs: "160px",
-                        sm: "175px",
-                        md: "187px",
-                      },
-                      opacity: 1,
-                      borderRadius: "24px",
-                      objectFit: "cover",
-                      display: "block",
-                      flexShrink: 0,
-                    }}
-                  />
-
-                  {/* Product Name */}
-                  <Typography
-                    className="box-product-title"
-                    sx={{
-                      width: "100%",
-                      textAlign: "center",
-                      fontFamily: "'Cormorant Garamond', serif !important",
-                      fontWeight: "400 !important",
-                      fontStyle: "normal !important",
-                      fontSize: "18px !important",
-                      color: "#000000",
-                      transition: "color 0.2s ease",
-                      lineHeight: "100% !important",
-                      letterSpacing: "0% !important",
-                      mt: { xs: "10px !important", md: "40px !important" },
-                      mb: "12px !important",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                    }}
-                  >
-                    {product.name}
-                  </Typography>
-
-
-                  <Box
-                    sx={{
-                      width: "100%",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: {
-                        xs: "3px",
-                        md: "5px",
-                      },
-                      mt: "2px !important",
-                      mb: "auto !important",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                    }}
-                  >
-
-                    <Typography
-                      component="span"
-                      className="box-product-meta"
-                      sx={{
-                        fontFamily: "'Source Serif 4', serif !important",
-                        fontWeight: "300 !important",
-                        fontStyle: "normal !important",
-                        fontSize: "13.5px !important",
-                        lineHeight: "100% !important",
-                        letterSpacing: "0% !important",
-                        textAlign: "center",
-                        textTransform: "uppercase",
-                        color: "#555555",
-                        transition: "color 0.2s ease",
-                        flexShrink: 0,
-                      }}
-                    >
-                      ₹{product.price}
-                    </Typography>
-
-
-                    <Typography
-                      component="span"
-                      className="box-product-meta"
-                      sx={{
-                        fontFamily: "'Source Serif 4', serif !important",
-                        fontWeight: "300 !important",
-                        fontStyle: "normal !important",
-                        fontSize: "12px !important",
-                        lineHeight: "100% !important",
-                        letterSpacing: "0% !important",
-                        textAlign: "center",
-                        textTransform: "uppercase",
-                        color: "#555555",
-                        transition: "color 0.2s ease",
-                        overflow: "hidden",
-                        textOverflow: "clip",
-                      }}
-                    >
-                      - PER PACK - MINIMUM 10 CUPS
-                    </Typography>
-                  </Box>
-
-                  <Button
-                    fullWidth
-                    className="box-product-btn"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      console.log("Added to cart:", product);
-                    }}
-                    endIcon={<AddIcon />}
-                    sx={{
-                      width: "90%",
-                      maxWidth: "100%",
-                      height: {
-                        xs: "42px",
-                        sm: "45px",
-                        md: "48px",
-                      },
-                      minHeight: {
-                        xs: "42px",
-                        sm: "45px",
-                        md: "48px",
-                      },
-                      padding: "0px 10px !important",
-                      borderRadius: "44px",
-                      backgroundColor: "#550011",
-                      color: "#FFFFFF",
-                      fontFamily: "'Cormorant Garamond', serif !important",
-                      fontSize: "15px !important",
-                      fontWeight: "300 !important",
-                      fontStyle: "normal !important",
-                      lineHeight: "100% !important",
-                      letterSpacing: "0% !important",
-                      textTransform: "none",
-                      boxShadow: "none",
-                      mt: "16px !important",
-                      transition: "background-color 0.2s ease, color 0.2s ease",
-                      "& .MuiButton-endIcon": {
-                        marginLeft: {
-                          xs: "8px !important",
-                          sm: "12px !important",
-                          md: "18px !important",
-                        },
-                      },
-                      "&:hover": {
-                        backgroundColor: "#FDF6F0",
-                        color: "#550011",
-                        boxShadow: "none",
-                      },
-                    }}
-                  >
-                    Add To Cart
-                  </Button>
-                </Paper>
+                  Add To Cart
+                </Button>
+              </Paper>
             ))}
           </Box>
 

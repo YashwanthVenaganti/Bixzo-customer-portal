@@ -120,7 +120,7 @@ export default function OccasionsContent() {
                 xs: "26px",
                 sm: "34px",
                 md: "40px",
-                lg: "44px",
+                lg: "54px",
               },
               color: "#350006",
               fontWeight: "400 !important",

@@ -74,7 +74,7 @@ export default function OccasionsHero() {
                   xs: "26px",
                   sm: "32px",
                   md: "40px",
-                  lg: "44px",
+                  lg: "54px",
                 },
                 lineHeight: "100% !important",
                 letterSpacing: "0% !important",

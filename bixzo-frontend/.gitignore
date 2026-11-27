@@ -47,3 +47,5 @@ next-env.d.ts
 
 # Operating system
 Thumbs.db
+*.mov
+*.mp4
