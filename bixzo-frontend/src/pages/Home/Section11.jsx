@@ -46,11 +46,11 @@ export default function Section11() {
         width: "100% !important",
         minHeight: {
           xs: "auto",
-          md: "570px",
+          md: "500px",
         },
         height: {
           xs: "auto",
-          md: "570px",
+          md: "500px",
         },
         position: "relative",
         overflow: "hidden",
@@ -68,10 +68,10 @@ export default function Section11() {
         px: {
           xs: "20px !important",
           sm: "28px !important",
-          md: "28px !important",
+          md: "48px !important",
         },
         py: {
-          xs: "35px !important",
+          xs: "32px !important",
           md: "0px !important",
         },
       }}
@@ -94,12 +94,12 @@ export default function Section11() {
         <motion.div
           variants={lineReveal}
           style={{
-            width: "44.5px",
-            height: "4px",
-            minHeight: "4px",
+            width: "36px",
+            height: "3px",
+            minHeight: "3px",
             backgroundColor: "#4F1524",
             transformOrigin: "left center",
-            marginBottom: "6px",
+            marginBottom: "8px",
           }}
         />
 
@@ -112,17 +112,17 @@ export default function Section11() {
               fontWeight: "500 !important",
               fontStyle: "normal !important",
               fontSize: {
-                xs: "40px !important",
-                sm: "52px !important",
-                md: "64px !important",
-                lg: "64px !important",
+                xs: "28px !important",
+                sm: "38px !important",
+                md: "44px !important",
+                lg: "46px !important",
               },
-              lineHeight: "100% !important",
+              lineHeight: "105% !important",
               letterSpacing: "0% !important",
               color: "#000000 !important",
               textTransform: "uppercase !important",
               width: "100% !important",
-              mb: "10px !important",
+              mb: "8px !important",
             }}
           >
             LET’S CREATE
@@ -141,13 +141,13 @@ export default function Section11() {
               fontSize: {
                 xs: "13px !important",
                 sm: "14px !important",
-                md: "16px !important",
+                md: "14.5px !important",
               },
-              lineHeight: "100% !important",
+              lineHeight: "130% !important",
               letterSpacing: "0% !important",
               color: "#5A5149 !important",
               width: "100% !important",
-              mb: "18px !important",
+              mb: "14px !important",
             }}
           >
             Planning an event, gifting your team, or simply looking for the right
@@ -170,7 +170,7 @@ export default function Section11() {
               alignItems: "center !important",
               gap: "12px !important",
               width: "100% !important",
-              mt: "20px !important",
+              mt: "14px !important",
             }}
           >
             {/* GET IN TOUCH */}
@@ -180,7 +180,7 @@ export default function Section11() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               style={{
                 width: "100%",
-                maxWidth: "311px",
+                maxWidth: "248px",
               }}
             >
               <Button
@@ -189,9 +189,9 @@ export default function Section11() {
                   <Box
                     className="btn-arrow-circle"
                     sx={{
-                      width: "22px !important",
-                      height: "22px !important",
-                      minWidth: "22px !important",
+                      width: "20px !important",
+                      height: "20px !important",
+                      minWidth: "20px !important",
                       borderRadius: "50% !important",
                       backgroundColor: "#F9EBD9 !important",
                       display: "flex !important",
@@ -200,7 +200,7 @@ export default function Section11() {
                       transition: "transform 0.3s ease",
                     }}
                   >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -215,21 +215,21 @@ export default function Section11() {
                   position: "relative !important",
                   width: {
                     xs: "100% !important",
-                    sm: "311px !important",
+                    sm: "248px !important",
                   },
-                  maxWidth: "311px !important",
+                  maxWidth: "248px !important",
                   minWidth: {
                     xs: "0 !important",
-                    sm: "311px !important",
+                    sm: "248px !important",
                   },
-                  height: "54px !important",
-                  minHeight: "54px !important",
+                  height: "44px !important",
+                  minHeight: "44px !important",
                   borderRadius: "44px !important",
                   backgroundColor: "#4F1524 !important",
                   color: "#FFFFFF !important",
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "18px !important",
+                  fontSize: "15.5px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -237,7 +237,7 @@ export default function Section11() {
                   boxShadow: "none !important",
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
-                  px: "24px !important",
+                  px: "20px !important",
                   transition: "background-color 0.3s ease, box-shadow 0.3s ease",
 
                   "&:hover": {
@@ -268,7 +268,7 @@ export default function Section11() {
               transition={{ duration: 0.25, ease: "easeOut" }}
               style={{
                 width: "100%",
-                maxWidth: "311px",
+                maxWidth: "248px",
               }}
             >
               <Button
@@ -283,7 +283,7 @@ export default function Section11() {
                       transition: "transform 0.3s ease",
                     }}
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -298,21 +298,21 @@ export default function Section11() {
                   position: "relative !important",
                   width: {
                     xs: "100% !important",
-                    sm: "311px !important",
+                    sm: "248px !important",
                   },
-                  maxWidth: "311px !important",
+                  maxWidth: "248px !important",
                   minWidth: {
                     xs: "0 !important",
-                    sm: "311px !important",
+                    sm: "248px !important",
                   },
-                  height: "54px !important",
-                  minHeight: "54px !important",
+                  height: "44px !important",
+                  minHeight: "44px !important",
                   borderRadius: "44px !important",
                   border: "1px solid #A99B8C !important",
                   color: "#4F1524 !important",
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "18px !important",
+                  fontSize: "15.5px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -320,7 +320,7 @@ export default function Section11() {
                   backgroundColor: "transparent !important",
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
-                  px: "24px !important",
+                  px: "20px !important",
                   transition:
                     "border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease",
 

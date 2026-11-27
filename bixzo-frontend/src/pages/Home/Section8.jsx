@@ -94,11 +94,13 @@ export default function Section8() {
                     position: "relative !important",
                     zIndex: 1,
                     width: "100% !important",
+                    maxWidth: "1200px !important",
+                    mx: "auto !important",
                     px: {
-                        xs: "20px !important",
-                        sm: "35px !important",
-                        md: "4% !important",
-                        lg: "5% !important",
+                        xs: "18px !important",
+                        sm: "28px !important",
+                        md: "32px !important",
+                        lg: "40px !important",
                     },
                     pb: "0px !important",
                     boxSizing: "border-box !important",
@@ -115,18 +117,18 @@ export default function Section8() {
                         position: "relative !important",
                         width: "100% !important",
                         maxWidth: {
-                            xs: "340px !important",
-                            sm: "450px !important",
-                            md: "520px !important",
-                            lg: "600px !important",
-                            xl: "650px !important",
+                            xs: "280px !important",
+                            sm: "350px !important",
+                            md: "400px !important",
+                            lg: "440px !important",
+                            xl: "460px !important",
                         },
                         height: {
-                            xs: "400px !important",
-                            sm: "520px !important",
-                            md: "600px !important",
-                            lg: "690px !important",
-                            xl: "750px !important",
+                            xs: "315px !important",
+                            sm: "390px !important",
+                            md: "440px !important",
+                            lg: "485px !important",
+                            xl: "510px !important",
                         },
                         flexShrink: 0,
                         mx: {
@@ -140,10 +142,10 @@ export default function Section8() {
                             lg: "28px !important",
                         },
                         transform: {
-                            xs: "translateY(40px)",
-                            sm: "translateY(55px)",
-                            md: "translateY(75px)",
-                            lg: "translateY(90px)",
+                            xs: "translateY(24px)",
+                            sm: "translateY(36px)",
+                            md: "translateY(48px)",
+                            lg: "translateY(56px)",
                         },
                     }}
                 >
@@ -256,20 +258,20 @@ export default function Section8() {
                         width: "100% !important",
                         height: {
                             xs: "auto !important",
-                            md: "600px !important",
-                            lg: "690px !important",
-                            xl: "750px !important",
+                            md: "440px !important",
+                            lg: "485px !important",
+                            xl: "510px !important",
                         },
                         boxSizing: "border-box !important",
                         mt: {
-                            xs: "55px !important",
-                            sm: "70px !important",
-                            md: "101px !important",
-                            lg: "120px !important",
-                            xl: "120px !important",
+                            xs: "36px !important",
+                            sm: "48px !important",
+                            md: "56px !important",
+                            lg: "64px !important",
+                            xl: "64px !important",
                         },
                         pb: {
-                            xs: "35px !important",
+                            xs: "30px !important",
                             md: "0px !important",
                         },
                         textAlign: {
@@ -296,15 +298,15 @@ export default function Section8() {
                                     fontFamily:
                                         "'Cormorant Garamond', serif !important",
                                     fontSize: {
-                                        xs: "42px !important",
-                                        sm: "48px !important",
-                                        md: "64px !important",
-                                        lg: "64px !important",
-                                        xl: "64px !important",
+                                        xs: "28px !important",
+                                        sm: "36px !important",
+                                        md: "44px !important",
+                                        lg: "44px !important",
+                                        xl: "46px !important",
                                     },
                                     fontWeight: "500 !important",
                                     fontStyle: "normal !important",
-                                    lineHeight: "100% !important",
+                                    lineHeight: "105% !important",
                                     letterSpacing: "0% !important",
                                     color: "#550011 !important",
                                     textTransform: "uppercase !important",
@@ -328,30 +330,30 @@ export default function Section8() {
                                         "'Source Serif 4', serif !important",
                                     fontSize: {
                                         xs: "13px !important",
-                                        sm: "15px !important",
-                                        md: "16px !important",
-                                        lg: "16px !important",
+                                        sm: "14px !important",
+                                        md: "14.5px !important",
+                                        lg: "14.5px !important",
                                     },
                                     fontWeight: "300 !important",
                                     fontStyle: "normal !important",
-                                    lineHeight: "130% !important",
+                                    lineHeight: "135% !important",
                                     letterSpacing: "0% !important",
                                     color: "#000000 !important",
                                     maxWidth: {
                                         xs: "100% !important",
-                                        sm: "480px !important",
-                                        md: "440px !important",
-                                        lg: "500px !important",
+                                        sm: "400px !important",
+                                        md: "400px !important",
+                                        lg: "430px !important",
                                     },
                                     width: "100% !important",
                                     textAlign: {
                                         xs: "left !important",
                                         md: "right !important",
                                     },
-                                    mt: "14px !important",
+                                    mt: "10px !important",
                                     mb: {
-                                        xs: "22px !important",
-                                        md: "28px !important",
+                                        xs: "18px !important",
+                                        md: "22px !important",
                                     },
                                     ml: {
                                         xs: "0 !important",
@@ -382,7 +384,7 @@ export default function Section8() {
                                         xs: "flex-start !important",
                                         md: "flex-end !important",
                                     },
-                                    gap: "12px !important",
+                                    gap: "10px !important",
                                     width: "100% !important",
                                 }}
                             >
@@ -396,30 +398,30 @@ export default function Section8() {
                                     }}
                                     style={{
                                         width: "100%",
-                                        maxWidth: "305px",
+                                        maxWidth: "252px",
                                     }}
                                 >
                                     <Button
                                         variant="contained"
                                         startIcon={
                                             <ArrowLeft
-                                                size={18}
+                                                size={15}
                                                 color="#550011"
                                             />
                                         }
                                         sx={{
                                             width: {
                                                 xs: "100% !important",
-                                                sm: "305px !important",
+                                                sm: "252px !important",
                                             },
-                                            maxWidth: "305px !important",
+                                            maxWidth: "252px !important",
                                             minWidth: {
                                                 xs: "0 !important",
-                                                sm: "305px !important",
+                                                sm: "252px !important",
                                             },
                                             height: {
-                                                xs: "50px !important",
-                                                md: "54px !important",
+                                                xs: "42px !important",
+                                                md: "44px !important",
                                             },
                                             borderRadius: "44px !important",
                                             backgroundColor:
@@ -427,9 +429,9 @@ export default function Section8() {
                                             color: "#FFFFFF !important",
                                             fontFamily: "Alga, serif !important",
                                             fontSize: {
-                                                xs: "16px !important",
-                                                md: "19px !important",
-                                                lg: "20px !important",
+                                                xs: "14px !important",
+                                                md: "15px !important",
+                                                lg: "15.5px !important",
                                             },
                                             fontWeight: "400 !important",
                                             fontStyle: "normal !important",
@@ -441,8 +443,8 @@ export default function Section8() {
                                             justifyContent:
                                                 "space-between !important",
                                             px: {
-                                                xs: "18px !important",
-                                                md: "25px !important",
+                                                xs: "16px !important",
+                                                md: "18px !important",
                                             },
                                             ml: {
                                                 xs: "0 !important",
@@ -461,9 +463,9 @@ export default function Section8() {
                                                 },
                                             },
                                             "& .MuiButton-startIcon": {
-                                                width: "32px !important",
-                                                height: "32px !important",
-                                                minWidth: "32px !important",
+                                                width: "26px !important",
+                                                height: "26px !important",
+                                                minWidth: "26px !important",
                                                 borderRadius: "50% !important",
                                                 backgroundColor:
                                                     "#FBEFDF !important",
@@ -494,34 +496,34 @@ export default function Section8() {
                                     }}
                                     style={{
                                         width: "100%",
-                                        maxWidth: "305px",
+                                        maxWidth: "252px",
                                     }}
                                 >
                                     <Button
                                         variant="outlined"
-                                        startIcon={<ArrowLeft size={18} />}
+                                        startIcon={<ArrowLeft size={15} />}
                                         sx={{
                                             width: {
                                                 xs: "100% !important",
-                                                sm: "305px !important",
+                                                sm: "252px !important",
                                             },
-                                            maxWidth: "305px !important",
+                                            maxWidth: "252px !important",
                                             minWidth: {
                                                 xs: "0 !important",
-                                                sm: "305px !important",
+                                                sm: "252px !important",
                                             },
                                             height: {
-                                                xs: "50px !important",
-                                                md: "54px !important",
+                                                xs: "42px !important",
+                                                md: "44px !important",
                                             },
                                             borderRadius: "88px !important",
                                             border: "0.5px solid #550011 !important",
                                             color: "#550011 !important",
                                             fontFamily: "Alga, serif !important",
                                             fontSize: {
-                                                xs: "16px !important",
-                                                md: "19px !important",
-                                                lg: "20px !important",
+                                                xs: "14px !important",
+                                                md: "15px !important",
+                                                lg: "15.5px !important",
                                             },
                                             fontWeight: "400 !important",
                                             fontStyle: "normal !important",
@@ -531,8 +533,8 @@ export default function Section8() {
                                             justifyContent:
                                                 "space-between !important",
                                             px: {
-                                                xs: "18px !important",
-                                                md: "25px !important",
+                                                xs: "16px !important",
+                                                md: "18px !important",
                                             },
                                             ml: {
                                                 xs: "0 !important",

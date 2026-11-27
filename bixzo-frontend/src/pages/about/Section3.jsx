@@ -12,9 +12,9 @@ const AboutVideoHero = () => {
                 position: "relative",
                 width: "100%",
                 height: {
-                    xs: "220px",
-                    sm: "260px",
-                    md: "600px",
+                    xs: "200px",
+                    sm: "240px",
+                    md: "420px",
                 },
                 overflow: "hidden",
                 backgroundColor: "#350006",
@@ -95,10 +95,10 @@ const AboutVideoHero = () => {
                     sx={{
                         fontFamily: "Alga, serif",
                         fontSize: {
-                            xs: "24px",
-                            sm: "32px",
-                            md: "40px",
-                            lg: "48px",
+                            xs: "20px",
+                            sm: "26px",
+                            md: "32px",
+                            lg: "36px",
                         },
                         fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
                         fontStyle: "normal",

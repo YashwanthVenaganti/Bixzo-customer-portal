@@ -246,9 +246,9 @@ export default function Enquiry() {
             mb: { xs: "14px !important", md: "18px !important" },
             backgroundColor: "#FFF7F8",
             mt: {
-              xs: "100px !important",
-              sm: "80px !important",
-              md: "100px !important",
+              xs: "68px !important",
+              sm: "70px !important",
+              md: "76px !important",
             },
             display: "flex",
             flexDirection: "column",
@@ -263,9 +263,9 @@ export default function Enquiry() {
             sx={{
               fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
-                xs: "15px",
-                sm: "18px",
-                md: "20px",
+                xs: "13px",
+                sm: "15px",
+                md: "16px",
               },
               fontWeight: 400,
               fontStyle: "normal",
@@ -273,7 +273,7 @@ export default function Enquiry() {
               lineHeight: "100%",
               letterSpacing: "0%",
               textAlign: "center",
-              mb: "10px !important",
+              mb: "8px !important",
             }}
           >
             Get In Touch With Us
@@ -284,10 +284,10 @@ export default function Enquiry() {
             sx={{
               fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
-                xs: "32px",
-                sm: "48px",
-                md: "62px",
-                lg: "74px",
+                xs: "26px",
+                sm: "36px",
+                md: "44px",
+                lg: "48px",
               },
               fontWeight: 500,
               fontStyle: "normal",

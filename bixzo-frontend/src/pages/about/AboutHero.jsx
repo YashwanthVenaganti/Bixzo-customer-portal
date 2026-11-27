@@ -9,10 +9,10 @@ const AboutHero = () => {
                 position: "relative",
                 width: "100%",
                 height: {
-                    xs: "300px",
-                    sm: "320px",
-                    md: "420px",
-                    lg: "480px",
+                    xs: "230px",
+                    sm: "260px",
+                    md: "310px",
+                    lg: "350px",
                 },
                 overflow: "hidden",
                 display: "flex",
@@ -44,7 +44,7 @@ const AboutHero = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     textAlign: "center",
-                    mt: { xs: "70px !important", md: "100px !important" }
+                    mt: { xs: "62px !important", md: "72px !important" }
                 }}
             >
 
@@ -53,23 +53,23 @@ const AboutHero = () => {
                     sx={{
                         fontFamily: "Alga, serif",
                         fontSize: {
-                            xs: "32px",
-                            sm: "48px",
-                            md: "62px",
-                            lg: "74px",
+                            xs: "26px",
+                            sm: "36px",
+                            md: "44px",
+                            lg: "50px",
                         },
                         fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
                         fontStyle: "normal",
                         color: "#FFFFFF",
                         lineHeight: {
                             xs: "110%",
-                            md: "100%",
+                            md: "105%",
                         },
                         letterSpacing: "0%",
                         textTransform: "uppercase",
                         maxWidth: {
                             xs: "100%",
-                            md: "850px",
+                            md: "700px",
                         },
                     }}
                 >
@@ -83,10 +83,10 @@ const AboutHero = () => {
                     sx={{
                         fontFamily: "Montserrat, sans-serif",
                         fontSize: {
-                            xs: "14px",
-                            sm: "16px",
-                            md: "18px",
-                            lg: "20px",
+                            xs: "13px",
+                            sm: "14px",
+                            md: "15px",
+                            lg: "15.5px",
                         },
                         fontWeight: 300,
                         fontStyle: "normal",

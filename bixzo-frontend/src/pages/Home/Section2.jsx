@@ -101,27 +101,25 @@ function CollectionCard({ item }) {
             variants={cardRevealVariants}
             style={{
                 width: "100%",
-                maxWidth: "301px",
                 margin: "0 auto",
             }}
         >
             <Box
                 sx={{
                     width: "100%",
-                    maxWidth: "301px",
-                    height: "386px",
-                    minHeight: "386px",
+                    height: "310px",
+                    minHeight: "310px",
                     perspective: "1200px",
                     mx: "auto",
                     position: "relative",
                     zIndex: 1,
-                    borderRadius: "24px",
+                    borderRadius: "18px",
                     overflow: "visible",
                     transform: "translateY(0)",
                     transition: "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
 
                     "&:hover": {
-                        transform: "translateY(-30px)",
+                        transform: "translateY(-14px)",
                         zIndex: 10,
                     },
 
@@ -140,7 +138,7 @@ function CollectionCard({ item }) {
                         transformStyle: "preserve-3d",
                         transition:
                             "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
-                        borderRadius: "24px",
+                        borderRadius: "18px",
                     }}
                 >
                     {/* FRONT SIDE */}
@@ -152,29 +150,30 @@ function CollectionCard({ item }) {
                             width: "100%",
                             height: "100%",
                             backgroundColor: "#FFFCF9",
-                            borderRadius: "24px",
+                            borderRadius: "18px",
                             color: "#550014",
                             display: "flex",
                             flexDirection: "column",
                             alignItems: "center",
                             textAlign: "center",
-                            px: "18px !important",
-                            pt: "22px !important",
-                            pb: "14px !important",
+                            px: "14px !important",
+                            pt: "18px !important",
+                            pb: "12px !important",
                             boxSizing: "border-box",
                             overflow: "hidden",
                             backfaceVisibility: "hidden",
                             WebkitBackfaceVisibility: "hidden",
+                            boxShadow: "0px 10px 28px rgba(85, 0, 20, 0.06)",
 
                             "&::before": {
                                 content: '""',
                                 position: "absolute",
-                                width: "220px",
-                                height: "220px",
+                                width: "180px",
+                                height: "180px",
                                 border: "2px solid rgba(255, 171, 188, 0.26)",
                                 borderRadius: "50%",
-                                top: "-105px",
-                                left: "-85px",
+                                top: "-85px",
+                                left: "-70px",
                                 pointerEvents: "none",
                             },
                         }}
@@ -182,15 +181,15 @@ function CollectionCard({ item }) {
                         {/* CATEGORY ICON - TOP */}
                         <Box
                             sx={{
-                                width: "36px",
-                                height: "36px",
-                                minHeight: "36px",
+                                width: "30px",
+                                height: "30px",
+                                minHeight: "30px",
                                 borderRadius: "50%",
                                 backgroundColor: "#550014",
                                 display: "flex",
                                 justifyContent: "center",
                                 alignItems: "center",
-                                mb: "14px !important",
+                                mb: "10px !important",
                                 overflow: "hidden",
                                 flexShrink: 0,
                             }}
@@ -201,8 +200,8 @@ function CollectionCard({ item }) {
                                     src={item.iconImage}
                                     alt={`${item.category} icon`}
                                     sx={{
-                                        width: "21px",
-                                        height: "21px",
+                                        width: "16px",
+                                        height: "16px",
                                         objectFit: "contain",
                                         display: "block",
                                     }}
@@ -211,7 +210,7 @@ function CollectionCard({ item }) {
                                 Icon && (
                                     <Icon
                                         sx={{
-                                            fontSize: "21px",
+                                            fontSize: "16px",
                                             color: "#FFFFFF",
                                         }}
                                     />
@@ -235,9 +234,9 @@ function CollectionCard({ item }) {
                                     fontFamily: "'Source Serif 4', serif !important",
                                     fontWeight: 400,
                                     fontStyle: "normal",
-                                    fontSize: "20px",
+                                    fontSize: "14px",
                                     lineHeight: "100%",
-                                    letterSpacing: "0.30em",
+                                    letterSpacing: "0.24em",
                                     textAlign: "center",
                                     textTransform: "uppercase",
                                     color: "#550014",
@@ -247,7 +246,7 @@ function CollectionCard({ item }) {
                                         content: '""',
                                         display: "block",
                                         width: "100%",
-                                        height: "2px",
+                                        height: "1.5px",
                                         backgroundColor: "#4F1524",
                                         mt: "3px",
                                     },
@@ -257,12 +256,12 @@ function CollectionCard({ item }) {
                             </Typography>
                         </Box>
 
-                        {/* TITLE AND DESCRIPTION - BOTTOM (20px ABOVE BUTTON) */}
+                        {/* TITLE AND DESCRIPTION - BOTTOM */}
                         <Box
                             sx={{
                                 width: "100%",
                                 mt: "auto !important",
-                                mb: "50px !important",
+                                mb: "24px !important",
                                 display: "flex",
                                 flexDirection: "column",
                                 alignItems: "center",
@@ -275,30 +274,30 @@ function CollectionCard({ item }) {
                                 sx={{
                                     width: "100%",
                                     fontFamily: "'Cormorant Garamond', serif !important",
-                                    fontSize: "24px",
+                                    fontSize: "20px",
                                     fontWeight: 550,
                                     fontStyle: "normal",
                                     lineHeight: "110%",
                                     letterSpacing: "0%",
                                     textAlign: "center",
                                     color: "#292929",
-                                    mb: "12px !important",
+                                    mb: "8px !important",
                                 }}
                             >
                                 {item.title}
                             </Typography>
 
-                            {/* DESCRIPTION - FIXED 3-LINE HEIGHT SO TITLE & DESCRIPTION ALIGN HORIZONTALLY ACROSS ALL CARDS */}
+                            {/* DESCRIPTION */}
                             <Typography
                                 sx={{
                                     width: "100%",
-                                    maxWidth: "245px",
-                                    minHeight: "60px",
+                                    maxWidth: "210px",
+                                    minHeight: "48px",
                                     fontFamily: "'Source Serif 4', serif !important",
-                                    fontSize: "16px",
+                                    fontSize: "13px",
                                     fontWeight: 300,
                                     fontStyle: "normal",
-                                    lineHeight: "125%",
+                                    lineHeight: "130%",
                                     letterSpacing: "0%",
                                     textAlign: "center",
                                     color: "#000000",
@@ -315,15 +314,15 @@ function CollectionCard({ item }) {
                             variant="outlined"
                             sx={{
                                 width: "100%",
-                                height: "42px",
-                                minHeight: "42px",
+                                height: "36px",
+                                minHeight: "36px",
                                 flexShrink: 0,
                                 borderRadius: "44px",
                                 border: "1px solid #B8B2AD !important",
                                 backgroundColor: "transparent !important",
                                 color: "#333333 !important",
                                 fontFamily: "Alga, serif !important",
-                                fontSize: "14px !important",
+                                fontSize: "12.5px !important",
                                 fontWeight: "400 !important",
                                 lineHeight: "100%",
                                 textTransform: "none",
@@ -350,7 +349,7 @@ function CollectionCard({ item }) {
                             width: "100%",
                             height: "100%",
                             backgroundColor: "#4F1524",
-                            borderRadius: "24px",
+                            borderRadius: "18px",
                             overflow: "hidden",
                             display: "flex",
                             flexDirection: "column",
@@ -366,10 +365,10 @@ function CollectionCard({ item }) {
                             "&::before": {
                                 content: '""',
                                 position: "absolute",
-                                width: "269px",
-                                height: "269px",
-                                top: "-179px",
-                                left: "-59px",
+                                width: "210px",
+                                height: "210px",
+                                top: "-140px",
+                                left: "-45px",
                                 border: "1px solid #FFABBC",
                                 borderRadius: "50%",
                                 opacity: 1,
@@ -381,10 +380,10 @@ function CollectionCard({ item }) {
                             "&::after": {
                                 content: '""',
                                 position: "absolute",
-                                width: "269px",
-                                height: "269px",
-                                bottom: "-179px",
-                                right: "-100px",
+                                width: "210px",
+                                height: "210px",
+                                bottom: "-140px",
+                                right: "-80px",
                                 border: "1px solid #FFABBC",
                                 borderRadius: "50%",
                                 opacity: 1,
@@ -402,10 +401,10 @@ function CollectionCard({ item }) {
                                 position: "relative",
                                 zIndex: 1,
                                 width: "100%",
-                                height: "175px",
+                                height: "136px",
                                 objectFit: "contain",
                                 display: "block",
-                                mt: "12px !important",
+                                mt: "10px !important",
                             }}
                         />
 
@@ -420,7 +419,7 @@ function CollectionCard({ item }) {
                                 alignItems: "center",
                                 justifyContent: "center",
                                 mt: "auto !important",
-                                mb: "12px !important",
+                                mb: "8px !important",
                             }}
                         >
                             {/* CATEGORY */}
@@ -432,20 +431,20 @@ function CollectionCard({ item }) {
                                         "'Source Serif 4', serif !important",
                                     fontWeight: "300 !important",
                                     fontStyle: "normal !important",
-                                    fontSize: "20px !important",
+                                    fontSize: "14px !important",
                                     lineHeight: "100% !important",
-                                    letterSpacing: "0.30em !important",
+                                    letterSpacing: "0.24em !important",
                                     textAlign: "center !important",
                                     textTransform: "uppercase !important",
                                     textDecoration: "none !important",
                                     color: "#FFFFFF !important",
-                                    mb: "12px !important",
+                                    mb: "8px !important",
 
                                     "&::after": {
                                         content: '""',
                                         display: "block",
                                         width: "100%",
-                                        height: "2px",
+                                        height: "1.5px",
                                         backgroundColor: "#FFFFFF",
                                         mt: "3px",
                                     },
@@ -459,15 +458,15 @@ function CollectionCard({ item }) {
                                 sx={{
                                     fontFamily:
                                         "'Cormorant Garamond', serif !important",
-                                    fontSize: "24px",
+                                    fontSize: "20px",
                                     fontWeight: 300,
                                     fontStyle: "normal",
-                                    lineHeight: "100%",
+                                    lineHeight: "110%",
                                     letterSpacing: "0%",
                                     textAlign: "center",
                                     color: "#FFFFFF",
                                     whiteSpace: "pre-line",
-                                    mb: "16px !important",
+                                    mb: "10px !important",
                                     px: "8px !important",
                                 }}
                             >
@@ -483,15 +482,15 @@ function CollectionCard({ item }) {
                                 position: "relative",
                                 zIndex: 1,
                                 width: "94%",
-                                height: "42px",
-                                minHeight: "42px",
+                                height: "36px",
+                                minHeight: "36px",
                                 flexShrink: 0,
-                                mb: "14px !important",
+                                mb: "12px !important",
                                 borderRadius: "44px",
                                 backgroundColor: "#F7F0E5 !important",
                                 color: "#550014 !important",
                                 fontFamily: "Alga, serif !important",
-                                fontSize: "14px !important",
+                                fontSize: "12.5px !important",
                                 fontWeight: "400 !important",
                                 lineHeight: "100%",
                                 textTransform: "none",
@@ -520,26 +519,26 @@ export default function CollectionsPage() {
             component="section"
             sx={{
                 width: "100%",
-                minHeight: "100vh",
                 height: "auto",
                 backgroundColor: "#FDF6F0",
                 backgroundSize: "cover",
                 backgroundPosition: "center center",
                 backgroundRepeat: "repeat",
                 overflow: "hidden",
-                pt: "57px !important",
-                pb: "32px !important",
+                pt: "44px !important",
+                pb: "40px !important",
                 boxSizing: "border-box",
             }}
         >
             <Container
                 maxWidth={false}
                 sx={{
-                    maxWidth: "100%",
+                    
+                    mx: "auto",
                     px: {
-                        xs: "20px !important",
-                        sm: "26px !important",
-                        md: "40px !important",
+                        xs: "16px !important",
+                        sm: "24px !important",
+                        md: "32px !important",
                     },
                 }}
             >
@@ -553,7 +552,7 @@ export default function CollectionsPage() {
                     <Box
                         sx={{
                             textAlign: "center",
-                            mb: "45px !important",
+                            mb: "32px !important",
                         }}
                     >
                         <Typography
@@ -564,10 +563,11 @@ export default function CollectionsPage() {
                                 fontWeight: 500,
                                 fontStyle: "normal",
                                 fontSize: {
-                                    xs: "30px",
-                                    sm: "64px",
+                                    xs: "26px",
+                                    sm: "36px",
+                                    md: "44px",
                                 },
-                                lineHeight: "100%",
+                                lineHeight: "105%",
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 textTransform: "uppercase",
@@ -585,14 +585,14 @@ export default function CollectionsPage() {
                                 fontStyle: "normal",
                                 fontSize: {
                                     xs: "13px",
-                                    sm: "16px",
+                                    sm: "14.5px",
                                 },
-                                lineHeight: "100%",
+                                lineHeight: "130%",
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#000000",
                                 mt: "8px !important",
-                                mb: "100px !important",
+                                mb: "16px !important",
                             }}
                         >
                             Curated for every mood, moment and appetite.
@@ -659,16 +659,16 @@ export default function CollectionsPage() {
                         sx={{
                             width: "100%",
                             minWidth: 0,
-                            height: "54px",
-                            minHeight: "54px",
-                            mt: "45px !important",
+                            height: "44px",
+                            minHeight: "44px",
+                            mt: "34px !important",
                             px: "12px !important",
                             borderRadius: "30px",
                             border: "0.5px solid #8D8D8D !important",
                             backgroundColor: "transparent !important",
                             color: "#333333 !important",
                             fontFamily: "Alga, serif !important",
-                            fontSize: "14px !important",
+                            fontSize: "13.5px !important",
                             fontWeight: "400 !important",
                             lineHeight: "100%",
                             whiteSpace: "normal",

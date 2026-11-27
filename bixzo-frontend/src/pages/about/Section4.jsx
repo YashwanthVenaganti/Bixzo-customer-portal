@@ -11,10 +11,10 @@ const AboutFooter = () => {
                 position: "relative",
                 width: "100%",
                 height: {
-                    xs: "360px",
-                    sm: "420px",
-                    md: "480px",
-                    lg: "650px",
+                    xs: "290px",
+                    sm: "340px",
+                    md: "390px",
+                    lg: "450px",
                 },
                 overflow: "hidden",
                 backgroundColor: "#FFF9F3",
@@ -58,23 +58,23 @@ const AboutFooter = () => {
                     sx={{
                         fontFamily: "Alga, serif",
                         fontSize: {
-                            xs: "32px",
-                            sm: "48px",
-                            md: "62px",
-                            lg: "74px",
+                            xs: "26px",
+                            sm: "34px",
+                            md: "42px",
+                            lg: "48px",
                         },
                         fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
                         fontStyle: "normal",
                         color: "#160D0E",
                         lineHeight: {
                             xs: "110%",
-                            md: "100%",
+                            md: "105%",
                         },
                         letterSpacing: "0%",
                         textTransform: "uppercase",
                         maxWidth: {
                             xs: "100%",
-                            lg: "860px",
+                            lg: "620px",
                         },
                     }}
                 >
@@ -97,14 +97,14 @@ const AboutFooter = () => {
                             display: "inline-flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            width: { xs: "12px", md: "16px" },
-                            height: { xs: "12px", md: "16px" },
+                            width: { xs: "10px", md: "14px" },
+                            height: { xs: "10px", md: "14px" },
                             color: "#A90022",
                             fontFamily: "Delight, sans-serif",
-                            fontSize: { xs: "14px", md: "18px" },
+                            fontSize: { xs: "12px", md: "16px" },
                             lineHeight: 1,
                             position: "relative",
-                            top: { xs: "-12px", sm: "-18px", md: "-26px" },
+                            top: { xs: "-10px", sm: "-14px", md: "-18px" },
                             ml: "4px",
                             transform: "rotate(52.53deg)",
                         }}
@@ -122,9 +122,9 @@ const AboutFooter = () => {
                     sx={{
                         fontFamily: "Montserrat, sans-serif",
                         fontSize: {
-                            xs: "13px",
-                            sm: "14px",
-                            md: "16px",
+                            xs: "12.5px",
+                            sm: "13.5px",
+                            md: "14.5px",
                         },
                         fontWeight: 300,
                         color: "#000000",
@@ -165,14 +165,14 @@ const AboutFooter = () => {
                         disableElevation
                         sx={{
                             width: {
-                                xs: "230px",
-                                sm: "260px",
-                                md: "292px",
+                                xs: "205px",
+                                sm: "225px",
+                                md: "242px",
                             },
                             height: {
-                                xs: "44px",
-                                sm: "48px",
-                                md: "54px",
+                                xs: "40px",
+                                sm: "42px",
+                                md: "44px",
                             },
                             minWidth: 0,
                             borderRadius: "44px",
@@ -180,9 +180,9 @@ const AboutFooter = () => {
                             color: "#FFFFFF !important",
                             fontFamily: "Alga, serif",
                             fontSize: {
-                                xs: "15px",
-                                sm: "17px",
-                                md: "20px",
+                                xs: "14px",
+                                sm: "15px",
+                                md: "15.5px",
                             },
                             fontWeight: 400,
                             lineHeight: "100%",
@@ -191,7 +191,7 @@ const AboutFooter = () => {
                             justifyContent: "space-between",
                             px: {
                                 xs: "14px !important",
-                                md: "18px !important",
+                                md: "16px !important",
                             },
                             "&:hover, &:visited, &:active, &:focus": {
                                 background: "linear-gradient(85.16deg, #BC860D 0.42%, #5E0011 79.28%)",
@@ -205,16 +205,16 @@ const AboutFooter = () => {
                         <Box
                             component="span"
                             sx={{
-                                width: { xs: "24px", md: "28px" },
-                                height: { xs: "24px", md: "28px" },
-                                minWidth: { xs: "24px", md: "28px" },
+                                width: { xs: "20px", md: "22px" },
+                                height: { xs: "20px", md: "22px" },
+                                minWidth: { xs: "20px", md: "22px" },
                                 borderRadius: "50%",
                                 backgroundColor: "#A50020",
                                 color: "#FFFFFF !important",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                fontSize: { xs: "14px", md: "16px" },
+                                fontSize: { xs: "12px", md: "14px" },
                                 lineHeight: 1,
                             }}
                         >
@@ -229,14 +229,14 @@ const AboutFooter = () => {
                         variant="outlined"
                         sx={{
                             width: {
-                                xs: "230px",
-                                sm: "260px",
-                                md: "292px",
+                                xs: "205px",
+                                sm: "225px",
+                                md: "242px",
                             },
                             height: {
-                                xs: "44px",
-                                sm: "48px",
-                                md: "54px",
+                                xs: "40px",
+                                sm: "42px",
+                                md: "44px",
                             },
                             minWidth: 0,
                             borderRadius: "44px",
@@ -245,9 +245,9 @@ const AboutFooter = () => {
                             color: "#000000",
                             fontFamily: "Alga, serif",
                             fontSize: {
-                                xs: "15px",
-                                sm: "17px",
-                                md: "20px",
+                                xs: "14px",
+                                sm: "15px",
+                                md: "15.5px",
                             },
                             fontWeight: 400,
                             lineHeight: "100%",

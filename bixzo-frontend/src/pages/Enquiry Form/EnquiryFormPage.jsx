@@ -314,8 +314,8 @@ export default function EnquiryFormPage() {
         py: { xs: "12px !important", md: "20px !important" },
         display: "flow-root",
         background: {
-          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFDFD 70px)",
-          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFDFD 100px)",
+          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FFFDFD 62px)",
+          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FFFDFD 72px)",
         },
         fontFamily: "Delight, sans-serif",
       }}

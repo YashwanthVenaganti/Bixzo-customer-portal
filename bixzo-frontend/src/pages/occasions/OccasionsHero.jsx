@@ -12,8 +12,8 @@ export default function OccasionsHero() {
         width: "100%",
         backgroundColor: "#5C1628",
         pt: {
-          xs: "70px !important",
-          md: "100px !important",
+          xs: "62px !important",
+          md: "72px !important",
         },
       }}
     >
@@ -21,10 +21,10 @@ export default function OccasionsHero() {
         sx={{
           width: "100%",
           minHeight: {
-            xs: "300px",
-            sm: "360px",
-            md: "420px",
-            lg: "480px",
+            xs: "230px",
+            sm: "270px",
+            md: "305px",
+            lg: "335px",
           },
           position: "relative",
           overflow: "hidden",
@@ -71,12 +71,12 @@ export default function OccasionsHero() {
                 fontWeight: "400 !important",
                 fontStyle: "normal !important",
                 fontSize: {
-                  xs: "36px",
-                  sm: "48px",
-                  md: "66px",
-                  lg: "76px",
+                  xs: "28px",
+                  sm: "36px",
+                  md: "46px",
+                  lg: "52px",
                 },
-                lineHeight: "100% !important",
+                lineHeight: "105% !important",
                 letterSpacing: "0% !important",
                 color: "#FFFFFF",
                 textTransform: "uppercase",
@@ -95,10 +95,10 @@ export default function OccasionsHero() {
                 fontWeight: "300 !important",
                 fontStyle: "normal !important",
                 fontSize: {
-                  xs: "14px",
-                  sm: "15px",
-                  md: "16px",
-                  lg: "16px",
+                  xs: "13px",
+                  sm: "14px",
+                  md: "14.5px",
+                  lg: "14.5px",
                 },
                 lineHeight: "140% !important",
                 letterSpacing: "0% !important",

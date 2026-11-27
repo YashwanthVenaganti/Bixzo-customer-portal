@@ -622,7 +622,6 @@ export default function MixzoPage({ onStartBuilding }) {
                                 }}
                                 sx={{
                                   width: "100%",
-                                  maxWidth: "250px !important",
                                   minWidth: 0,
                                   height: {
                                     xs: "216px !important",
@@ -946,7 +945,6 @@ export default function MixzoPage({ onStartBuilding }) {
                       }}
                       sx={{
                         width: "100%",
-                        maxWidth: "244px !important",
                         minWidth: 0,
                         height: {
                           xs: "158px !important",

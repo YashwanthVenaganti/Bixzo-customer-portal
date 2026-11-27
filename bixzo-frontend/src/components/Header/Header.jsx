@@ -61,7 +61,7 @@ const cities = [
   },
 ];
 
-const CITY_SELECTOR_WIDTH = "150px";
+const CITY_SELECTOR_WIDTH = "128px";
 
 export default function Header() {
   const router = useRouter();
@@ -243,14 +243,14 @@ export default function Header() {
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: "12px !important",
-              minHeight: "48px",
-              px: "16px !important",
-              py: "10px !important",
+              gap: "10px !important",
+              minHeight: "38px",
+              px: "12px !important",
+              py: "8px !important",
               color: "#000000",
               backgroundColor: "#FFFFFF",
               fontFamily: "Alga, serif",
-              fontSize: "18px",
+              fontSize: "14.5px",
               fontWeight: 400,
               whiteSpace: "nowrap",
 
@@ -271,8 +271,8 @@ export default function Header() {
               src={city.image}
               alt={city.name}
               sx={{
-                width: "24px",
-                height: "24px",
+                width: "18px",
+                height: "18px",
                 objectFit: "contain",
                 flexShrink: 0,
                 filter: "brightness(0) saturate(100%)",
@@ -284,7 +284,7 @@ export default function Header() {
               sx={{
                 color: "inherit",
                 fontFamily: "Alga, serif",
-                fontSize: "18px",
+                fontSize: "14.5px",
                 fontWeight: 400,
               }}
             >
@@ -313,8 +313,8 @@ export default function Header() {
           right: 0,
           zIndex: 1100,
           height: isScrolled
-            ? { xs: "58px", sm: "62px", md: "70px" }
-            : { xs: "70px", md: "100px" },
+            ? { xs: "52px", sm: "54px", md: "58px" }
+            : { xs: "62px", md: "72px" },
           boxShadow: isScrolled
             ? "0 4px 20px rgba(0, 0, 0, 0.28)"
             : "none",
@@ -328,18 +328,20 @@ export default function Header() {
           sx={{
             minHeight: isScrolled
               ? {
-                xs: "58px !important",
-                sm: "62px !important",
-                md: "70px !important",
+                xs: "52px !important",
+                sm: "54px !important",
+                md: "58px !important",
               }
               : {
-                xs: "70px !important",
-                md: "100px !important",
+                xs: "62px !important",
+                md: "72px !important",
               },
             height: isScrolled
-              ? { xs: "58px", sm: "62px", md: "70px" }
-              : { xs: "70px", md: "100px" },
+              ? { xs: "52px", sm: "54px", md: "58px" }
+              : { xs: "62px", md: "72px" },
             width: "100%",
+            maxWidth: "1400px",
+            mx: "auto",
             boxSizing: "border-box",
             paddingLeft: {
               xs: "16px !important",
@@ -355,7 +357,7 @@ export default function Header() {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: { xs: 1, md: 2 },
+            gap: { xs: 1, md: 1.5 },
             transition: isScrolled
               ? "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
               : "height 0.15s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -376,8 +378,8 @@ export default function Header() {
             <Box
               sx={{
                 width: isScrolled
-                  ? { xs: "88px", sm: "94px", md: "104px" }
-                  : { xs: "104px", md: "130px" },
+                  ? { xs: "76px", sm: "82px", md: "88px" }
+                  : { xs: "88px", md: "104px" },
                 height: "auto",
                 display: "flex",
                 alignItems: "center",
@@ -419,22 +421,22 @@ export default function Header() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                gap: "12px",
+                gap: "8px",
                 width: `${CITY_SELECTOR_WIDTH} !important`,
                 minWidth: `${CITY_SELECTOR_WIDTH} !important`,
                 maxWidth: `${CITY_SELECTOR_WIDTH} !important`,
-                height: isScrolled ? "38px" : "44px",
+                height: isScrolled ? "32px" : "36px",
                 color: "#FFFFFF",
                 backgroundColor: "transparent !important",
                 textTransform: "none",
                 fontFamily: "Alga, serif",
                 fontWeight: 400,
-                fontSize: "20px",
+                fontSize: "15.5px",
                 fontStyle: "normal",
                 lineHeight: 1,
                 letterSpacing: "0%",
                 whiteSpace: "nowrap",
-                px: "8px !important",
+                px: "6px !important",
                 overflow: "visible",
                 transition: "height 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
 
@@ -448,8 +450,8 @@ export default function Header() {
                 src={selectedCityData.image}
                 alt={selectedCity}
                 sx={{
-                  width: isScrolled ? "22px" : "25px",
-                  height: isScrolled ? "30px" : "35px",
+                  width: isScrolled ? "18px" : "20px",
+                  height: isScrolled ? "22px" : "26px",
                   objectFit: "contain",
                   display: "block",
                   flexShrink: 0,
@@ -475,9 +477,9 @@ export default function Header() {
               <KeyboardArrowDown
                 sx={{
                   color: "#FFFFFF",
-                  fontSize: "24px",
+                  fontSize: "18px",
                   flexShrink: 0,
-                  marginLeft: "70px !important",
+                  marginLeft: "auto !important",
                   transform: cityHoverOpen
                     ? "rotate(180deg)"
                     : "rotate(0deg)",
@@ -523,14 +525,14 @@ export default function Header() {
                           sx={{
                             display: "flex",
                             alignItems: "center",
-                            gap: "12px !important",
-                            minHeight: "48px",
-                            px: "16px !important",
-                            py: "10px !important",
+                            gap: "10px !important",
+                            minHeight: "38px",
+                            px: "12px !important",
+                            py: "8px !important",
                             color: "#000000 !important",
                             backgroundColor: "#FFFFFF !important",
                             fontFamily: "Alga, serif",
-                            fontSize: "18px",
+                            fontSize: "14.5px",
                             fontWeight: 400,
                             whiteSpace: "nowrap",
                             cursor: "pointer",
@@ -561,8 +563,8 @@ export default function Header() {
                             src={city.image}
                             alt={city.name}
                             sx={{
-                              width: "24px",
-                              height: "24px",
+                              width: "18px",
+                              height: "18px",
                               objectFit: "contain",
                               flexShrink: 0,
                               filter: "brightness(0) saturate(100%)",
@@ -574,7 +576,7 @@ export default function Header() {
                             sx={{
                               color: "inherit",
                               fontFamily: "Alga, serif",
-                              fontSize: "18px",
+                              fontSize: "14.5px",
                               fontWeight: 400,
                             }}
                           >
@@ -597,7 +599,7 @@ export default function Header() {
               display: { xs: "none", lg: "flex" },
               alignItems: "center",
               justifyContent: "center",
-              gap: { lg: 2, xl: 2.5 },
+              gap: { lg: 2, xl: 3 },
               flex: 2,
             }}
           >
@@ -609,9 +611,9 @@ export default function Header() {
                     onMouseLeave={handleDesktopBoxesLeave}
                     sx={{
                       position: "relative",
-                      width: { lg: "152px", xl: "160px" },
-                      minWidth: { lg: "152px", xl: "160px" },
-                      maxWidth: { lg: "152px", xl: "160px" },
+                      width: { lg: "126px", xl: "132px" },
+                      minWidth: { lg: "126px", xl: "132px" },
+                      maxWidth: { lg: "126px", xl: "132px" },
                     }}
                   >
                     <Button
@@ -622,9 +624,9 @@ export default function Header() {
                         position: "relative",
                         width: "100%",
                         justifyContent: "flex-start",
-                        padding: "6px 28px 6px 4px !important",
+                        padding: "5px 22px 5px 4px !important",
                         color: "#F5E6D0",
-                        fontSize: "20px",
+                        fontSize: "15.5px",
                         fontWeight: 400,
                         fontStyle: "normal",
                         fontFamily: "Alga, serif",
@@ -662,9 +664,9 @@ export default function Header() {
                       <KeyboardArrowDown
                         sx={{
                           color: "#FFFFFF",
-                          fontSize: "24px",
+                          fontSize: "18px",
                           position: "absolute",
-                          left: "120px !important",
+                          left: "98px !important",
                           right: "auto !important",
                           marginLeft: "0px !important",
                           transform: boxesHoverOpen
@@ -689,10 +691,10 @@ export default function Header() {
                         <Paper
                           elevation={4}
                           sx={{
-                            width: { lg: "152px", xl: "160px" },
+                            width: { lg: "136px", xl: "142px" },
                             minWidth: {
-                              lg: "152px !important",
-                              xl: "160px !important",
+                              lg: "136px !important",
+                              xl: "142px !important",
                             },
                             backgroundColor: "#FFFFFF",
                             borderRadius: "6px",
@@ -708,11 +710,11 @@ export default function Header() {
                                   handleBoxCategorySelect(category.href)
                                 }
                                 sx={{
-                                  padding: "8px 12px !important",
+                                  padding: "7px 12px !important",
                                   borderRadius: "4px",
                                   color: "#350006",
                                   fontFamily: "Alga, serif",
-                                  fontSize: "17px",
+                                  fontSize: "14.5px",
                                   fontWeight: 400,
 
                                   "&:hover": {
@@ -736,7 +738,7 @@ export default function Header() {
                     onMouseEnter={closeAllDesktopDropdowns}
                     sx={{
                       color: "#F5E6D0",
-                      fontSize: "20px",
+                      fontSize: "15.5px",
                       fontWeight: 400,
                       fontStyle: "normal",
                       fontFamily: "Alga, serif",
@@ -786,9 +788,9 @@ export default function Header() {
               href="/cart"
               aria-label="Shopping cart"
               sx={{
-                width: isScrolled ? "32px" : "35px",
-                height: isScrolled ? "32px" : "35px",
-                minWidth: isScrolled ? "32px" : "35px",
+                width: isScrolled ? "28px" : "30px",
+                height: isScrolled ? "28px" : "30px",
+                minWidth: isScrolled ? "28px" : "30px",
                 padding: 0,
                 color: "#F5E6D0",
                 transition:
@@ -801,7 +803,7 @@ export default function Header() {
             >
               <ShoppingCartOutlined
                 sx={{
-                  fontSize: isScrolled ? 18 : 19,
+                  fontSize: isScrolled ? 16 : 17,
                   transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 }}
               />
@@ -811,17 +813,17 @@ export default function Header() {
               component={Link}
               href="/login"
               sx={{
-                width: "111px",
-                height: isScrolled ? "36px" : "40px",
-                minWidth: "111px",
+                width: "92px",
+                height: isScrolled ? "30px" : "34px",
+                minWidth: "92px",
                 padding: "0 !important",
                 color: "#000000 !important",
                 backgroundColor: "#FDF6F0",
                 borderRadius: "44px",
                 fontFamily: "Cormorant Garamond, serif",
-                fontWeight: 400,
+                fontWeight: 500,
                 fontStyle: "normal",
-                fontSize: "20px",
+                fontSize: "15.5px",
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 textTransform: "none",
@@ -830,7 +832,7 @@ export default function Header() {
                   "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
 
                 "&:hover": {
-                  backgroundColor: "#FDF6F0",
+                  backgroundColor: "#EADCC8",
                   color: "#000000 !important",
                 },
 
@@ -844,8 +846,8 @@ export default function Header() {
                 sx={{
                   color: "#000000 !important",
                   fontFamily: "Cormorant Garamond, serif",
-                  fontWeight: 400,
-                  fontSize: "20px",
+                  fontWeight: 500,
+                  fontSize: "15.5px",
                   lineHeight: "100%",
                 }}
               >
@@ -858,18 +860,18 @@ export default function Header() {
               href="/contact"
               variant="outlined"
               sx={{
-                width: "111px",
-                height: isScrolled ? "36px" : "40px",
-                minWidth: "111px",
+                width: "92px",
+                height: isScrolled ? "30px" : "34px",
+                minWidth: "92px",
                 padding: "0 !important",
                 color: "#FFFFFF !important",
                 backgroundColor: "transparent",
                 border: "0.5px solid #FFFFFF",
                 borderRadius: "44px",
                 fontFamily: "Cormorant Garamond, serif",
-                fontWeight: 400,
+                fontWeight: 500,
                 fontStyle: "normal",
-                fontSize: "20px",
+                fontSize: "15.5px",
                 lineHeight: "100%",
                 letterSpacing: "0%",
                 textTransform: "none",
@@ -879,8 +881,8 @@ export default function Header() {
 
                 "&:hover": {
                   color: "#FFFFFF !important",
-                  backgroundColor: "transparent",
-                  border: "0.5px solid #FFFFFF",
+                  backgroundColor: "rgba(255,255,255,0.12)",
+                  border: "0.5px solid #FCD878",
                 },
               }}
             >

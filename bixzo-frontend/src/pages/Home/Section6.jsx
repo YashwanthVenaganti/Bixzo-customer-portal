@@ -191,22 +191,18 @@ export default function MadeForEveryMoment() {
       component="section"
       sx={{
         width: "100%",
-        minHeight: {
-          xs: "auto",
-          md: "650px",
-        },
         backgroundColor: "#FFFFFF",
         overflow: "hidden",
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
         pt: {
-          xs: "35px !important",
-          md: "40px !important",
+          xs: "32px !important",
+          md: "42px !important",
         },
         pb: {
           xs: "30px !important",
-          md: "35px !important",
+          md: "38px !important",
         },
       }}
     >
@@ -222,8 +218,8 @@ export default function MadeForEveryMoment() {
             textAlign: "center",
             flexShrink: 0,
             mb: {
-              xs: "28px !important",
-              md: "35px !important",
+              xs: "20px !important",
+              md: "26px !important",
             },
             px: {
               xs: "12px !important",
@@ -237,11 +233,11 @@ export default function MadeForEveryMoment() {
               fontWeight: 500,
               fontStyle: "normal",
               fontSize: {
-                xs: "32px",
-                sm: "48px",
-                md: "64px",
+                xs: "26px",
+                sm: "36px",
+                md: "44px",
               },
-              lineHeight: "100%",
+              lineHeight: "105%",
               letterSpacing: "0%",
               textAlign: "center",
               textTransform: "uppercase",
@@ -256,8 +252,8 @@ export default function MadeForEveryMoment() {
               fontFamily: "'Source Serif 4', serif",
               fontWeight: 300,
               fontStyle: "normal",
-              fontSize: "16px",
-              lineHeight: "130%",
+              fontSize: "14.5px",
+              lineHeight: "135%",
               letterSpacing: "0%",
               textAlign: "center",
               color: "#000000",
@@ -284,9 +280,9 @@ export default function MadeForEveryMoment() {
           sx={{
             width: "100%",
             height: {
-              xs: "495px",
-              sm: "505px",
-              md: "515px",
+              xs: "335px",
+              sm: "355px",
+              md: "375px",
             },
             display: "flex",
             alignItems: "center",
@@ -328,10 +324,10 @@ export default function MadeForEveryMoment() {
                   }}
                   onClick={() => handleCardClick(index)}
                   animate={{
-                    width: isActive ? 330 : 291,
-                    y: isActive ? -6 : 0,
+                    width: isActive ? 245 : 210,
+                    y: isActive ? -4 : 0,
                   }}
-                  whileHover={{ y: isActive ? -10 : -5 }}
+                  whileHover={{ y: isActive ? -8 : -4 }}
                   transition={{
                     duration: 0.45,
                     ease: [0.22, 1, 0.36, 1],
@@ -348,7 +344,7 @@ export default function MadeForEveryMoment() {
                   {/* IMAGE CONTAINER */}
                   <motion.div
                     animate={{
-                      height: isActive ? 429 : 331,
+                      height: isActive ? 310 : 240,
                     }}
                     transition={{
                       duration: 0.45,
@@ -358,10 +354,10 @@ export default function MadeForEveryMoment() {
                       width: "100%",
                       position: "relative",
                       overflow: "hidden",
-                      borderRadius: "44px",
+                      borderRadius: "28px",
                       backgroundColor: "#E8E0D9",
                       boxShadow: isActive
-                        ? "0px 18px 36px rgba(101, 0, 24, 0.16)"
+                        ? "0px 14px 28px rgba(101, 0, 24, 0.16)"
                         : "none",
                     }}
                   >
@@ -382,7 +378,7 @@ export default function MadeForEveryMoment() {
                         height: "100%",
                         objectFit: "cover",
                         display: "block",
-                        borderRadius: "44px",
+                        borderRadius: "28px",
                       }}
                     />
                   </motion.div>
@@ -390,13 +386,13 @@ export default function MadeForEveryMoment() {
                   <Typography
                     sx={{
                       mt: {
-                        xs: "12px !important",
-                        md: "14px !important",
+                        xs: "10px !important",
+                        md: "12px !important",
                       },
                       width: "100%",
                       textAlign: "center",
                       fontFamily: "'Cormorant Garamond', serif",
-                      fontSize: "20px",
+                      fontSize: "16.5px",
                       fontWeight: isActive ? 500 : 400,
                       fontStyle: "normal",
                       lineHeight: "100%",
@@ -432,8 +428,8 @@ export default function MadeForEveryMoment() {
               md: "10px",
             },
             mt: {
-              xs: "30px !important",
-              md: "45px !important",
+              xs: "20px !important",
+              md: "26px !important",
             },
             px: {
               xs: "15px !important",
@@ -510,22 +506,22 @@ function ContactButton({ icon, label, primary, whatsapp }) {
       sx={{
         width: {
           xs: "100%",
-          sm: "220px",
-          md: "195px",
+          sm: "178px",
+          md: "168px",
         },
         minWidth: {
           xs: "0",
-          sm: "220px",
-          md: "195px",
+          sm: "178px",
+          md: "168px",
         },
         maxWidth: {
-          xs: "320px",
-          sm: "220px",
-          md: "195px",
+          xs: "260px",
+          sm: "178px",
+          md: "168px",
         },
         height: {
-          xs: "48px",
-          md: "50px",
+          xs: "40px",
+          md: "42px",
         },
         px: "12px !important",
         borderRadius: "88px",
@@ -534,8 +530,8 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         color: primary ? "#FFFFFF" : "#292323",
         fontFamily: "'Cormorant Garamond', serif",
         fontSize: {
-          xs: "14px",
-          md: "15px",
+          xs: "13.5px",
+          md: "14.5px",
         },
         fontWeight: 400,
         textTransform: "none",

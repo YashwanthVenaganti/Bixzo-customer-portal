@@ -241,8 +241,8 @@ export default function CartPage() {
         width: "100%",
         display: "flow-root",
         background: {
-          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFFFF 70px)",
-          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFFFF 100px)",
+          xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FFFFFF 62px)",
+          md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FFFFFF 72px)",
         },
         minHeight: "100vh",
         fontFamily: "Delight, sans-serif",
@@ -254,9 +254,9 @@ export default function CartPage() {
         sx={{
           width: "100%",
           height: {
-            xs: "105px",
-            sm: "140px",
-            md: "180px",
+            xs: "86px",
+            sm: "110px",
+            md: "130px",
           },
           backgroundImage: `url("/Frame 322.png")`,
           backgroundSize: "cover",
@@ -268,8 +268,8 @@ export default function CartPage() {
           flexDirection: "column",
           textAlign: "center",
           mt: {
-            xs: "70px !important",
-            md: "100px !important",
+            xs: "62px !important",
+            md: "72px !important",
           },
           px: "12px !important",
         }}
@@ -280,9 +280,9 @@ export default function CartPage() {
             fontWeight: 400,
             fontStyle: "normal",
             fontSize: {
-              xs: "26px",
-              sm: "38px",
-              md: "48px",
+              xs: "22px",
+              sm: "30px",
+              md: "36px",
             },
             lineHeight: "100%",
             letterSpacing: "0%",

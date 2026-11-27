@@ -24,8 +24,8 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
       sx={{
         backgroundColor: "#5C1628",
         pt: {
-          xs: "70px !important",
-          md: "100px !important",
+          xs: "62px !important",
+          md: "72px !important",
         },
       }}
     >
@@ -33,14 +33,14 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
         sx={{
           width: "100%",
           pt: {
-          xs: "36px !important",
-          sm: "48px !important",
-          md: "64px !important",
+          xs: "26px !important",
+          sm: "34px !important",
+          md: "42px !important",
         },
         pb: {
-          xs: "44px !important",
-          sm: "58px !important",
-          md: "76px !important",
+          xs: "32px !important",
+          sm: "40px !important",
+          md: "48px !important",
         },
         background:
           "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
@@ -144,7 +144,7 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
           variant="h1"
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "32px", sm: "44px", md: "56px" },
+            fontSize: { xs: "26px", sm: "34px", md: "42px" },
             fontWeight: 400,
             lineHeight: 1.15,
             color: "#FFFFFF",

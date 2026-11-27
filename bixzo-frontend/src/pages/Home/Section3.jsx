@@ -178,11 +178,11 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
           position: 'relative',
           width: '100%',
           height: '100%',
-          borderRadius: { xs: 0, md: '44px' },
+          borderRadius: { xs: "16px", md: '28px' },
           bgcolor: active ? COLORS.maroon : '#FFFFFF',
           boxShadow: active
-            ? '0 18px 36px rgba(79, 21, 36, 0.22)'
-            : '0 14px 40px rgba(0,0,0,0.08)',
+            ? '0 14px 28px rgba(79, 21, 36, 0.2)'
+            : '0 10px 28px rgba(0,0,0,0.07)',
           overflow: 'hidden',
           transition: 'background-color 0.3s ease, box-shadow 0.3s ease',
           cursor: 'pointer',
@@ -222,11 +222,11 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             left: imageLeft ? 0 : 'auto',
             right: imageLeft ? 'auto' : 0,
             width: {
-              xs: '42%',
-              sm: '47%',
-              md: '43%',
+              xs: '40%',
+              sm: '44%',
+              md: '42%',
             },
-            borderRadius: { xs: 0, md: '44px' },
+            borderRadius: { xs: "16px", md: '28px' },
             overflow: 'hidden',
             bgcolor: item.imgBg,
           }}
@@ -290,29 +290,29 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '120px !important',
-              height: '24px !important',
-              minWidth: '120px',
+              width: '96px !important',
+              height: '20px !important',
+              minWidth: '96px',
               flexShrink: 0,
-              gap: '10px',
-              borderRadius: { xs: 0, md: '44px' },
+              gap: '6px',
+              borderRadius: '44px',
               border: active ? '0.5px solid #FFFFFF' : '0.5px solid #000000',
-              padding: '4px !important',
+              padding: '3px 6px !important',
               color: active ? '#FFFFFF' : '#000000',
               fontFamily: 'Source Serif 4',
               fontWeight: 300,
               fontStyle: 'normal',
-              fontSize: '12px',
+              fontSize: '10px',
               lineHeight: '100%',
-              letterSpacing: '15%',
+              letterSpacing: '12%',
               textAlign: 'center',
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
               marginTop: {
-                xs: '12px !important',
-                md: '20px !important',
+                xs: '8px !important',
+                md: '12px !important',
               },
-              marginLeft: '20px !important',
+              marginLeft: '12px !important',
               transition: 'color 0.3s ease, border-color 0.3s ease',
             }}
           >
@@ -329,7 +329,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               alignItems: 'flex-start',
               justifyContent: 'center',
               textAlign: 'left',
-              marginLeft: '20px !important',
+              marginLeft: '12px !important',
             }}
           >
             <Typography
@@ -337,7 +337,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               className="product-price"
               sx={{
                 color: active ? '#FFFFFF' : '#2A2A2A',
-                fontSize: { xs: 9, md: 16 },
+                fontSize: { xs: 10, md: 13 },
                 fontWeight: 300,
                 fontFamily: 'Source Serif 4',
                 fontStyle: 'normal',
@@ -353,8 +353,8 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                 component="span"
                 className="product-unit"
                 sx={{
-                  ml: '5px !important',
-                  fontSize: { xs: 9, md: 16 },
+                  ml: '4px !important',
+                  fontSize: { xs: 9, md: 12 },
                   fontWeight: 400,
                   color: active
                     ? 'rgba(255,255,255,0.8)'
@@ -367,7 +367,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                   transition: 'color 0.3s ease',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '4px',
+                  gap: '3px',
                 }}
               >
                 <Box component="span">-</Box>
@@ -384,14 +384,14 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                 fontWeight: 500,
                 fontStyle: 'normal',
                 fontSize: {
-                  xs: 17,
-                  md: 24,
+                  xs: 15,
+                  md: 19,
                 },
-                lineHeight: '100%',
+                lineHeight: '110%',
                 letterSpacing: '0%',
                 textAlign: 'left',
                 color: active ? '#FFFFFF' : '#2A2A2A',
-                mt: '8px !important',
+                mt: '6px !important',
                 transition: 'color 0.3s ease',
               }}
             >
@@ -404,17 +404,17 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               position: 'relative',
               flex: '0 0 auto',
               width: {
-                xs: '162px',
-                md: '162px',
+                xs: '126px',
+                md: '132px',
               },
               height: {
-                xs: '36px',
-                md: '48px',
+                xs: '30px',
+                md: '36px',
               },
-              marginLeft: '20px !important',
+              marginLeft: '12px !important',
               marginBottom: {
-                xs: '10px !important',
-                md: '20px !important',
+                xs: '8px !important',
+                md: '12px !important',
               },
             }}
           >
@@ -441,16 +441,16 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                 endIcon={<AddIcon />}
                 sx={{
                   width: {
-                    xs: '125px !important',
-                    md: '162px !important',
+                    xs: '110px !important',
+                    md: '132px !important',
                   },
                   minWidth: {
-                    xs: '125px !important',
-                    md: '162px !important',
+                    xs: '110px !important',
+                    md: '132px !important',
                   },
                   height: {
-                    xs: '36px !important',
-                    md: '48px !important',
+                    xs: '30px !important',
+                    md: '36px !important',
                   },
                   bgcolor: '#FDF6F0 !important',
                   color: '#1E1E1E',
@@ -458,18 +458,18 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                   borderRadius: '44px !important',
                   px: {
                     xs: '10px',
-                    md: '18px',
+                    md: '14px',
                   },
                   fontSize: {
-                    xs: '12px',
-                    md: '14px',
+                    xs: '11px',
+                    md: '12.5px',
                   },
                   fontFamily: 'Alga, serif',
                   whiteSpace: 'nowrap',
                   '& .MuiButton-endIcon': {
                     marginLeft: {
-                      xs: '12px !important',
-                      md: '20px !important',
+                      xs: '8px !important',
+                      md: '12px !important',
                     },
                   },
                   '&:hover': {
@@ -500,8 +500,8 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               <IconButton
                 onClick={onAdd}
                 sx={{
-                  width: { xs: 24, md: 32 },
-                  height: { xs: 24, md: 32 },
+                  width: { xs: 24, md: 28 },
+                  height: { xs: 24, md: 28 },
                   bgcolor: COLORS.plusBg,
                   color: COLORS.maroonText,
                   '&:hover': {
@@ -511,7 +511,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               >
                 <AddIcon
                   sx={{
-                    fontSize: { xs: 13, md: 18 },
+                    fontSize: { xs: 13, md: 16 },
                   }}
                 />
               </IconButton>
@@ -599,33 +599,31 @@ export default function Section3() {
       sx={{
         position: 'relative',
         width: '100%',
-        minHeight: '100svh',
         height: 'auto',
         boxSizing: 'border-box',
         overflow: 'hidden',
         bgcolor: COLORS.bg,
         display: 'flex',
         flexDirection: 'column',
+        py: '32px !important',
 
         '--w': {
-          xs: '300px',
-          sm: '350px',
-          md: '480px',
+          xs: '250px',
+          sm: '295px',
+          md: '365px',
         },
 
         '--h': {
-          xs: '160px',
-          sm: '175px',
-          md: '230px',
+          xs: '132px',
+          sm: '148px',
+          md: '175px',
         },
 
         '--gap': {
-          xs: '16px',
-          sm: '24px',
-          md: '30px',
+          xs: '14px',
+          sm: '18px',
+          md: '22px',
         },
-
-        mt: '20px !important',
       }}
     >
       <Box
@@ -651,7 +649,7 @@ export default function Section3() {
               textAlign: 'center',
               mx: 'auto !important',
               px: '0 !important',
-              mt: '40px !important',
+              mt: '10px !important',
             }}
           >
             <Stack
@@ -667,7 +665,7 @@ export default function Section3() {
                 },
                 mx: 'auto !important',
                 p: '0 !important',
-                mb: '20px !important',
+                mb: '10px !important',
               }}
             >
               {TABS.map((t) => {
@@ -688,22 +686,22 @@ export default function Section3() {
                       sx={{
                         flex: "0 0 auto",
                         minWidth: {
-                          xs: "72px !important",
-                          sm: "100px !important",
-                          md: "132px !important",
+                          xs: "66px !important",
+                          sm: "88px !important",
+                          md: "108px !important",
                         },
                         width: {
-                          xs: "72px !important",
-                          sm: "100px !important",
-                          md: "132px !important",
+                          xs: "66px !important",
+                          sm: "88px !important",
+                          md: "108px !important",
                         },
                         height: {
-                          xs: "30px !important",
-                          md: "35px !important",
+                          xs: "28px !important",
+                          md: "32px !important",
                         },
                         minHeight: {
-                          xs: "30px !important",
-                          md: "35px !important",
+                          xs: "28px !important",
+                          md: "32px !important",
                         },
                         p: "0 !important",
                         borderRadius: "44px !important",
@@ -713,7 +711,7 @@ export default function Section3() {
                         fontFamily: "Alga, serif",
                         fontSize: {
                           xs: "11px",
-                          md: "14px",
+                          md: "13px",
                         },
                         fontWeight: 400,
                         lineHeight: "100%",
@@ -750,12 +748,12 @@ export default function Section3() {
             <Stack
               sx={{
                 mt: {
-                  xs: '28px !important',
-                  md: '55px !important',
+                  xs: '18px !important',
+                  md: '30px !important',
                 },
                 gap: {
-                  xs: '20px',
-                  md: '40px',
+                  xs: '14px',
+                  md: '24px',
                 },
               }}
             >
@@ -776,15 +774,17 @@ export default function Section3() {
         >
           <Box
             sx={{
+              maxWidth: '1160px',
+              mx: 'auto !important',
               px: {
                 xs: 2,
-                md: '54px !important',
+                md: '32px !important',
               },
               mt: {
-                xs: '32px !important',
-                md: '65px !important',
+                xs: '24px !important',
+                md: '38px !important',
               },
-              mb: '20px !important',
+              mb: '10px !important',
             }}
           >
             <Button
@@ -793,8 +793,8 @@ export default function Section3() {
               sx={{
                 width: '100%',
                 height: {
-                  xs: 38,
-                  md: 52,
+                  xs: 36,
+                  md: 44,
                 },
                 borderRadius: '999px',
                 bgcolor: '#ffffff',
@@ -803,7 +803,7 @@ export default function Section3() {
                 textTransform: 'none',
                 fontSize: {
                   xs: 12,
-                  md: 16,
+                  md: 14,
                 },
                 fontFamily: 'Alga, serif',
                 transition: 'all 0.3s ease',

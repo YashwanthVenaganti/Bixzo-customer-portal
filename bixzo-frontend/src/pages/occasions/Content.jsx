@@ -117,15 +117,15 @@ export default function OccasionsContent() {
             sx={{
               fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: {
-                xs: "32px",
-                sm: "48px",
-                md: "62px",
-                lg: "74px",
+                xs: "26px",
+                sm: "34px",
+                md: "42px",
+                lg: "46px",
               },
               color: "#350006",
               fontWeight: "400 !important",
               fontStyle: "normal !important",
-              lineHeight: "100% !important",
+              lineHeight: "105% !important",
               letterSpacing: "0% !important",
               textAlign: "center",
               textTransform: "uppercase",
@@ -139,9 +139,9 @@ export default function OccasionsContent() {
             sx={{
               fontFamily: "'Source Serif 4', serif !important",
               fontSize: {
-                xs: "14px",
-                sm: "15px",
-                md: "16px",
+                xs: "13px",
+                sm: "14px",
+                md: "14.5px",
               },
               color: "#000000",
               fontWeight: "300 !important",
@@ -177,8 +177,7 @@ export default function OccasionsContent() {
               <Box
                 sx={{
                   width: "100%",
-                  maxWidth: { xs: "100%", sm: "330px" },
-                  height: { xs: "340px", sm: "360px", md: "380px" },
+                  height: { xs: "285px", sm: "300px", md: "310px" },
                   position: "relative",
                   overflow: "hidden",
                   borderRadius: "12px",
@@ -270,17 +269,17 @@ export default function OccasionsContent() {
                     sx={{
                       fontFamily: "'Cormorant Garamond', serif !important",
                       fontSize: {
-                        xs: "18px",
-                        sm: "19px",
-                        md: "20px",
+                        xs: "16px",
+                        sm: "17px",
+                        md: "17.5px",
                       },
                       fontWeight: "400 !important",
                       fontStyle: "normal !important",
                       color: "#FFFFFF !important",
-                      lineHeight: "100% !important",
+                      lineHeight: "105% !important",
                       letterSpacing: "0% !important",
                       textTransform: "uppercase",
-                      mb: "8px !important",
+                      mb: "6px !important",
                     }}
                   >
                     {occasion.title}
@@ -292,9 +291,9 @@ export default function OccasionsContent() {
                     sx={{
                       fontFamily: "'Source Serif 4', serif !important",
                       fontSize: {
-                        xs: "14px",
-                        sm: "15px",
-                        md: "16px",
+                        xs: "13px",
+                        sm: "13.5px",
+                        md: "14px",
                       },
                       fontWeight: "300 !important",
                       fontStyle: "normal !important",

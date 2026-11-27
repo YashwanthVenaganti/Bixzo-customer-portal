@@ -24,8 +24,8 @@ export default function LegalHero({
       sx={{
         backgroundColor: "#5C1628",
         pt: {
-          xs: "70px !important",
-          md: "100px !important",
+          xs: "62px !important",
+          md: "72px !important",
         },
       }}
     >
@@ -33,14 +33,14 @@ export default function LegalHero({
         sx={{
           width: "100%",
           pt: {
-          xs: "36px !important",
-          sm: "48px !important",
-          md: "60px !important",
+          xs: "26px !important",
+          sm: "34px !important",
+          md: "40px !important",
         },
         pb: {
-          xs: "40px !important",
-          sm: "52px !important",
-          md: "68px !important",
+          xs: "30px !important",
+          sm: "38px !important",
+          md: "46px !important",
         },
         background:
           "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
@@ -198,7 +198,7 @@ export default function LegalHero({
           variant="h1"
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "32px", sm: "42px", md: "52px" },
+            fontSize: { xs: "26px", sm: "34px", md: "40px" },
             fontWeight: 400,
             color: "#FFFFFF",
             lineHeight: 1.15,
@@ -215,7 +215,7 @@ export default function LegalHero({
         <Typography
           sx={{
             fontFamily: "Alga, serif",
-            fontSize: { xs: "18px", sm: "22px", md: "26px" },
+            fontSize: { xs: "15px", sm: "18px", md: "20px" },
             fontWeight: 400,
             color: "#FCD878",
             mb: { xs: "12px !important", md: "16px !important" },

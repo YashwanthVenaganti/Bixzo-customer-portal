@@ -105,8 +105,8 @@ export default function BoxesPage() {
           width: "100%",
           display: "flow-root",
           background: {
-            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFFFFF 70px)",
-            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFFFFF 100px)",
+            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FFFFFF 62px)",
+            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FFFFFF 72px)",
           },
         }}
       >
@@ -114,9 +114,9 @@ export default function BoxesPage() {
         <Box
           sx={{
             width: "100%",
-            mt: { xs: "70px", md: "100px" },
-            pt: { xs: "40px", md: "60px" },
-            pb: { xs: "44px", md: "64px" },
+            mt: { xs: "62px", md: "72px" },
+            pt: { xs: "28px", md: "42px" },
+            pb: { xs: "32px", md: "46px" },
             backgroundImage:
               "linear-gradient(135deg, #350006 0%, #550011 50%, #2B0005 100%)",
             color: "#FFFFFF",
@@ -191,11 +191,11 @@ export default function BoxesPage() {
               variant="h1"
               sx={{
                 fontFamily: "Alga, serif",
-                fontSize: { xs: "34px", sm: "46px", md: "56px" },
+                fontSize: { xs: "28px", sm: "36px", md: "42px" },
                 fontWeight: 400,
                 lineHeight: 1.15,
                 color: "#FFFFFF",
-                mb: 2,
+                mb: 1.5,
               }}
             >
               BIXZO Snack Boxes
@@ -204,7 +204,7 @@ export default function BoxesPage() {
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "15px", sm: "18px" },
+                fontSize: { xs: "14px", sm: "15.5px" },
                 color: "#FCD878",
                 maxWidth: "760px",
                 lineHeight: 1.5,

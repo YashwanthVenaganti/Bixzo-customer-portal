@@ -258,8 +258,8 @@ export default function ProductPage() {
           minHeight: "100vh",
           display: "flow-root",
           background: {
-            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 70px, #FFF3F3 70px)",
-            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 100px, #FFF3F3 100px)",
+            xs: "linear-gradient(to bottom, #5C1628 0px, #5C1628 62px, #FFF3F3 62px)",
+            md: "linear-gradient(to bottom, #5C1628 0px, #5C1628 72px, #FFF3F3 72px)",
           },
           py: {
             xs: "14px !important",
@@ -276,7 +276,7 @@ export default function ProductPage() {
               sm: "22px !important",
               md: "35px !important",
             },
-            mt: { xs: "70px !important", md: "100px !important" }
+            mt: { xs: "62px !important", md: "72px !important" }
           }}
         >
           {/* HEADER / BREADCRUMB */}

@@ -17,53 +17,54 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 const FONT_HEADING = {
-  xs: "22px",
-  sm: "26px",
-  md: "32px",
+  xs: "18px",
+  sm: "20px",
+  md: "22px",
 };
 
 const FONT_BODY = {
-  xs: "14px",
-  sm: "16px",
-  md: "20px",
+  xs: "13px",
+  sm: "14px",
+  md: "14.5px",
 };
 
 const FONT_MEDIUM = {
-  xs: "14px",
-  sm: "16px",
-  md: "18px",
+  xs: "13px",
+  sm: "14px",
+  md: "15px",
 };
 
 const FONT_BAR = {
-  xs: "12px",
-  sm: "14px",
-  md: "20px",
+  xs: "11px",
+  sm: "12.5px",
+  md: "13px",
 };
 
 const linkSx = {
   fontFamily: "'Source Serif 4', serif !important",
   fontWeight: "300 !important",
-  fontSize: "20px !important",
+  fontSize: { xs: "13.5px !important", md: "14.5px !important" },
   fontStyle: "normal !important",
-  lineHeight: "100% !important",
+  lineHeight: "120% !important",
   letterSpacing: "0% !important",
   color: "#F5EDEF !important",
   textDecoration: "none",
+  transition: "color 0.2s ease",
   "&:hover": {
     color: "#E8C96E !important",
   },
-  mt: "30px !important",
+  mt: "14px !important",
 };
 
 const headingSx = {
   fontFamily: "'Cormorant Garamond', serif !important",
   fontWeight: "500 !important",
   fontStyle: "normal !important",
-  lineHeight: "100% !important",
+  lineHeight: "110% !important",
   letterSpacing: "0% !important",
   color: "#ffff",
-  mb: "0px",
-  fontSize: "32px"
+  mb: "4px",
+  fontSize: { xs: "19px", md: "22px" },
 };
 
 const navigationSections = [
@@ -169,8 +170,9 @@ export default function Footer() {
         maxWidth={false}
         disableGutters
         sx={{
-
           width: "100%",
+          maxWidth: "1280px",
+          mx: "auto",
           flex: "1 0 auto",
           display: "flex",
           flexDirection: "column",
@@ -190,7 +192,8 @@ export default function Footer() {
             sm: "24px !important",
             md: "32px !important",
           },
-          pt: "30px !important",
+          pt: "28px !important",
+          pb: "16px !important",
           mt: "0px !important",
         }}
       >
@@ -235,9 +238,8 @@ export default function Footer() {
             <Typography sx={headingSx}>Connect</Typography>
 
             <Stack
-              spacing="16px"
+              spacing="6px"
               sx={{
-
                 width: "100%",
                 maxWidth: "155px",
               }}
@@ -251,18 +253,21 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   sx={{
                     width: "100%",
-                    height: { xs: "44px", md: "52px" },
+                    height: { xs: "34px", md: "38px" },
                     display: "flex",
                     alignItems: "center",
-                    gap: "12px",
-                    px: "20px",
+                    gap: "10px",
+                    px: "4px",
                     boxSizing: "border-box",
 
                     color: "#F5EDEF",
                     textDecoration: "none",
-                    transition: "background-color 0.2s ease",
+                    transition: "color 0.2s ease",
 
-                    mt: "10px !important"
+                    mt: "6px !important",
+                    "&:hover": {
+                      color: "#E8C96E",
+                    },
                   }}
                 >
                   <Box
@@ -272,7 +277,7 @@ export default function Footer() {
                       justifyContent: "center",
                       color: item.color,
                       "& svg": {
-                        fontSize: { xs: "18px", md: "20px" },
+                        fontSize: { xs: "16px", md: "17px" },
                       },
                     }}
                   >
@@ -303,9 +308,9 @@ export default function Footer() {
             <Box
               sx={{
                 width: "100%",
-                minHeight: { xs: "auto", md: "304px" },
+                minHeight: { xs: "auto", md: "205px" },
                 backgroundColor: "#F8E8D8",
-                borderRadius: { xs: "20px", md: "28px" },
+                borderRadius: { xs: "16px", md: "20px" },
                 overflow: "hidden",
                 color: "#FFFFFF",
                 boxSizing: "border-box",
@@ -316,8 +321,8 @@ export default function Footer() {
               <Box
                 sx={{
                   padding: {
-                    xs: "24px !important",
-                    md: "24px 31px 32px !important",
+                    xs: "18px !important",
+                    md: "20px 24px 22px !important",
                   },
                   boxSizing: "border-box",
                 }}
@@ -326,8 +331,8 @@ export default function Footer() {
                   sx={{
                     ...headingSx,
                     color: "#000000",
-                    mb: "13px",
-                    fontSize: "32px"
+                    mb: "8px",
+                    fontSize: { xs: "20px", md: "22px" }
                   }}
                 >
                   Need Help?
@@ -339,11 +344,11 @@ export default function Footer() {
                     fontWeight: "300 !important",
                     fontSize: FONT_BODY,
                     fontStyle: "normal !important",
-                    lineHeight: "100% !important",
+                    lineHeight: "130% !important",
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
-                    maxWidth: "300px !important",
-                    mb: "23px !important",
+                    maxWidth: "260px !important",
+                    mb: "12px !important",
                   }}
                 >
                   Have a question or planning something special?
@@ -355,9 +360,9 @@ export default function Footer() {
                   variant="outlined"
                   endIcon={<ArrowForwardIcon />}
                   sx={{
-                    width: { xs: "170px !important", md: "193px !important" },
-                    height: { xs: "40px !important", md: "46px !important" },
-                    mt: "20px !important",
+                    width: { xs: "150px !important", md: "162px !important" },
+                    height: { xs: "36px !important", md: "38px !important" },
+                    mt: "8px !important",
                     borderRadius: "44px !important",
                     border: "0.5px solid rgba(255,255,255,0.55) !important",
                     backgroundColor: "#4F1524 !important",
@@ -365,19 +370,19 @@ export default function Footer() {
                     color: "#FFFFFF !important",
                     fontFamily: "'Cormorant Garamond', serif !important",
                     fontWeight: "400 !important",
-                    fontSize: "20px !important",
+                    fontSize: "15.5px !important",
                     fontStyle: "normal !important",
                     lineHeight: "100% !important",
                     letterSpacing: "0% !important",
                     textTransform: "none !important",
                     justifyContent: "space-between !important",
-                    px: "20px !important",
+                    px: "16px !important",
                     transition: "all 0.3s ease-in-out !important",
                     "& .MuiButton-endIcon": {
                       ml: "0 !important",
                     },
                     "& .MuiSvgIcon-root": {
-                      fontSize: { xs: "18px", md: "23px" },
+                      fontSize: { xs: "15px", md: "17px" },
                     },
                     "&:hover": {
                       borderColor: "#E8C96E !important",
@@ -392,7 +397,7 @@ export default function Footer() {
 
               <Divider
                 sx={{
-                  borderColor: "rgba(255,255,255,0.35)",
+                  borderColor: "rgba(79,21,36,0.14)",
                 }}
               />
 
@@ -400,8 +405,8 @@ export default function Footer() {
               <Box
                 sx={{
                   padding: {
-                    xs: "16px 24px !important",
-                    md: "19px 31px !important",
+                    xs: "12px 18px !important",
+                    md: "13px 24px !important",
                   },
                   boxSizing: "border-box",
                 }}
@@ -410,13 +415,13 @@ export default function Footer() {
                   sx={{
                     fontFamily: "'Source Serif 4', serif !important",
                     fontWeight: "300 !important",
-                    fontSize: "16px !important",
+                    fontSize: "13px !important",
                     fontStyle: "normal !important",
-                    lineHeight: "100% !important",
+                    lineHeight: "125% !important",
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
                     position: "relative",
-                    pl: "18px !important",
+                    pl: "14px !important",
                     "&::before": {
                       content: '"•"',
                       position: "absolute",
@@ -436,11 +441,11 @@ export default function Footer() {
         <Grid
           container
           alignItems="center"
-          columnSpacing={6}
+          columnSpacing={4}
           rowSpacing={2}
           sx={{
             width: "100%",
-            mt: { xs: "36px", md: "40px !important" },
+            mt: { xs: "24px", md: "28px !important" },
           }}
         >
           {/* BIXZO Logo */}
@@ -451,19 +456,19 @@ export default function Footer() {
               alignItems: "center",
               width: {
                 xs: "100% !important",
-                md: "459px !important",
+                md: "240px !important",
               },
               maxWidth: {
                 xs: "100% !important",
-                md: "459px !important",
+                md: "240px !important",
               },
-              height: "115px !important",
+              height: "64px !important",
               flex: {
                 xs: "0 0 100% !important",
-                md: "0 0 459px !important",
+                md: "0 0 240px !important",
               },
               boxSizing: "border-box",
-              mb: "20px !important"
+              mb: "8px !important"
             }}
           >
             <Box
@@ -483,7 +488,7 @@ export default function Footer() {
                 alt="BIXZO"
                 sx={{
                   width: "100% !important",
-                  height: "115px !important",
+                  height: "64px !important",
                   display: "block",
                   objectFit: "contain",
                   objectPosition: "left center",
@@ -494,13 +499,13 @@ export default function Footer() {
 
           {/* Policy Links */}
           <Grid
-            size={{ xs: 12, md: 7 }}
+            size={{ xs: 12, md: 8 }}
             sx={{
               display: "flex",
               justifyContent: "flex-start",
               alignItems: "center",
               minWidth: 0,
-              mt: { xs: "0px", md: "35px !important" },
+              mt: { xs: "0px", md: "10px !important" },
             }}
           >
             <Stack
@@ -514,7 +519,7 @@ export default function Footer() {
                   sx={{
                     borderColor: "rgba(255,255,255,0.65)",
                     borderRightWidth: "1px",
-                    height: "20px",
+                    height: "14px",
                     alignSelf: "center",
                     display: { xs: "none", sm: "block" },
                   }}
@@ -525,8 +530,8 @@ export default function Footer() {
                 flexDirection: { xs: "column", sm: "row" },
                 alignItems: { xs: "flex-start", sm: "center" },
                 flexWrap: { xs: "nowrap", sm: "wrap", md: "nowrap" },
-                columnGap: { xs: 0, sm: "24px", md: "10px" },
-                rowGap: "20px",
+                columnGap: { xs: 0, sm: "16px", md: "12px" },
+                rowGap: "12px",
                 width: "100%",
               }}
             >
@@ -539,7 +544,7 @@ export default function Footer() {
                     fontFamily: "'Cormorant Garamond', serif !important",
                     fontWeight: "400 !important",
                     fontStyle: "normal !important",
-                    fontSize: "18px !important",
+                    fontSize: "14.5px !important",
                     lineHeight: "100% !important",
                     letterSpacing: "0% !important",
                     color: "#FFFFFF !important",
@@ -565,17 +570,17 @@ export default function Footer() {
         sx={{
           width: "100% !important",
           backgroundColor: "#4F1524",
-          minHeight: "40px",
+          minHeight: "34px",
           display: "flex",
           alignItems: "center",
           boxSizing: "border-box",
           px: {
             xs: "12px !important",
-            md: "20px !important",
+            md: "24px !important",
           },
           borderTop: "0.5px solid #FFFFFF !important",
           py: {
-            xs: "12px",
+            xs: "10px",
             md: 0,
           },
           mt: "auto !important",
@@ -589,7 +594,9 @@ export default function Footer() {
           wrap="nowrap"
           sx={{
             width: "100%",
-            minHeight: "40px",
+            maxWidth: "1280px",
+            mx: "auto",
+            minHeight: "34px",
           }}
         >
           {/* Copyright - Left */}
@@ -609,8 +616,8 @@ export default function Footer() {
                 fontStyle: "normal",
                 fontSize: {
                   xs: "11px",
-                  sm: "14px",
-                  md: "16px",
+                  sm: "12.5px",
+                  md: "13px",
                 },
                 lineHeight: "100%",
                 letterSpacing: "0%",
@@ -640,8 +647,8 @@ export default function Footer() {
                 fontStyle: "normal",
                 fontSize: {
                   xs: "11px",
-                  sm: "14px",
-                  md: "16px",
+                  sm: "12.5px",
+                  md: "13px",
                 },
                 lineHeight: "100%",
                 letterSpacing: "0%",
