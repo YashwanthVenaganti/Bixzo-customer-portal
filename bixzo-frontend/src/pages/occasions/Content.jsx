@@ -1,8 +1,7 @@
+// OccasionsContent.jsx
 "use client";
 
 import React from "react";
-import Link from "next/link";
-
 import {
   Box,
   Container,
@@ -42,10 +41,21 @@ const occasions = [
     image:
       "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&auto=format&fit=crop",
   },
-
 ];
 
-export default function OccasionsContent() {
+export default function OccasionsContent({ onConnectClick }) {
+  const handleConnectClick = () => {
+    if (typeof onConnectClick === "function") {
+      onConnectClick();
+      return;
+    }
+
+    const enquiryEl = document.getElementById("occasion-enquiry-form");
+    if (enquiryEl) {
+      enquiryEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <Box
       component="section"
@@ -278,10 +288,10 @@ export default function OccasionsContent() {
                     {occasion.description}
                   </Typography>
 
-                  {/* Explore Button */}
+                  {/* Connect With Us Button */}
                   <Button
-                    component={Link}
-                    href="/boxes"
+                    type="button"
+                    onClick={handleConnectClick}
                     className="occasion-button"
                     variant="outlined"
                     sx={{
@@ -331,7 +341,7 @@ export default function OccasionsContent() {
                         lineHeight: 1,
                       }}
                     >
-                      Explore Boxes
+                      Connect with us
                     </Box>
 
                     <Box

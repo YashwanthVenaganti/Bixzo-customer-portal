@@ -19,6 +19,7 @@ import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/router";
 import { BoxHero } from "@/components/BoxPage";
+import { Utensils, Leaf, Drumstick, Egg } from "lucide-react";
 
 const products = [
   {
@@ -95,6 +96,7 @@ const products = [
   },
 ];
 
+
 const categories = [
   { name: "Veg Sandwich", icon: "🥪" },
   { name: "Veg Burger", icon: "🍔" },
@@ -102,6 +104,30 @@ const categories = [
   { name: "Cookies", icon: "🍪" },
   { name: "Rolls & More", icon: "🍟" },
 ];
+
+const DietaryIcon = ({ type }) => {
+  const iconProps = {
+    size: 16,
+    strokeWidth: 1.8,
+  };
+
+  switch (type) {
+    case "All":
+      return <Utensils {...iconProps} />;
+
+    case "Veg":
+      return <Leaf {...iconProps} />;
+
+    case "Non-Veg":
+      return <Drumstick {...iconProps} />;
+
+    case "Egg":
+      return <Egg {...iconProps} />;
+
+    default:
+      return null;
+  }
+};
 
 export default function KidsPage() {
   const router = useRouter();
@@ -134,10 +160,11 @@ export default function KidsPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
+      setIsScrolled(window.scrollY > 10);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -163,29 +190,34 @@ export default function KidsPage() {
             sm: "44px !important",
             md: "56px !important",
           },
-          overflowX: "clip",
         }}
       >
         {/* FULL-WIDTH STICKY SEARCH + FILTER + CATEGORY BAR */}
-
         <Box
           sx={{
             position: "sticky",
-            top: {
-              xs: "64px",
-              md: "80px !important",
-            },
+            top: isScrolled
+              ? {
+                xs: "56px !important",
+                md: "64px !important",
+              }
+              : {
+                xs: "64px !important",
+                md: "80px !important",
+              },
             zIndex: 20,
-            width: "100%",
+            width: "calc(100% - 8px) !important",
             backgroundColor: "#FDF6F0",
             pt: isScrolled ? "0px !important" : "32px !important",
             pb: "12px !important",
-            m: "0px !important",
+            ml: "4px !important",
+            mr: "4px !important",
             px: "0px !important",
-            transition: "padding-top 0.3s ease",
+            boxSizing: "border-box",
+            transition: "top 0.25s ease, padding-top 0.25s ease",
           }}
         >
-          {/* Row 1: Full-Width Search Bar */}
+          {/* Row 1: Search Bar */}
           <Paper
             elevation={0}
             sx={{
@@ -199,7 +231,8 @@ export default function KidsPage() {
               alignItems: "center !important",
               backgroundColor: "#FFFFFF !important",
               border: "none !important",
-              borderRadius: "0px !important",
+              borderRadius: "8px !important",
+              overflow: "hidden",
               px: {
                 xs: "12px !important",
                 sm: "22px !important",
@@ -215,7 +248,7 @@ export default function KidsPage() {
                 position: "absolute",
                 inset: 0,
                 border: "1px solid rgba(79, 21, 36, 0.35)",
-                borderRadius: "0px !important",
+                borderRadius: "8px !important",
                 pointerEvents: "none",
                 boxSizing: "border-box",
               },
@@ -273,7 +306,7 @@ export default function KidsPage() {
             />
           </Paper>
 
-          {/* Row 2: Full-Width Dietary & Sort Filter Bar */}
+          {/* Row 2: Dietary & Sort Filter Bar */}
           <Box
             sx={{
               width: "100% !important",
@@ -282,7 +315,7 @@ export default function KidsPage() {
                 md: "50px",
               },
               backgroundColor: "#4F1524 !important",
-              borderRadius: "0px !important",
+              borderRadius: "8px !important",
               display: "flex",
               flexDirection: {
                 xs: "column",
@@ -313,7 +346,7 @@ export default function KidsPage() {
               mt: "20px !important",
             }}
           >
-            {/* Veg / Non-Veg Filters */}
+            {/* Veg / Non-Veg / Egg Filters */}
             <Box
               sx={{
                 width: {
@@ -329,11 +362,12 @@ export default function KidsPage() {
                 gap: {
                   xs: "7px",
                   sm: "8px",
-                  md: "8px",
+                  md: "10px",
                 },
                 flexWrap: "wrap",
               }}
             >
+
               {["All", "Veg", "Non-Veg", "Egg"].map((type) => {
                 const active = selectedType === type;
 
@@ -347,13 +381,13 @@ export default function KidsPage() {
                     sx={{
                       width: {
                         xs: "calc(50% - 4px)",
-                        sm: "120px",
-                        md: "90px",
+                        sm: "auto",
+                        md: "auto",
                       },
                       minWidth: {
                         xs: "0 !important",
-                        sm: "120px",
-                        md: "90px",
+                        sm: type === "All" ? "84px" : "104px",
+                        md: type === "All" ? "80px" : "98px",
                       },
                       height: {
                         xs: "38px",
@@ -361,10 +395,14 @@ export default function KidsPage() {
                         md: "35px",
                       },
                       padding: {
-                        xs: "0px 8px !important",
-                        sm: "0px 17px !important",
-                        md: "0px 17px !important",
+                        xs: "0px 12px !important",
+                        sm: "0px 16px !important",
+                        md: "0px 16px !important",
                       },
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "7px",
                       borderRadius: "44px !important",
                       border: "0.5px solid #FFFFFF8C !important",
                       backgroundColor: active
@@ -393,12 +431,23 @@ export default function KidsPage() {
                         color: "#4F1524 !important",
                         border: "0.5px solid #FFFFFF8C !important",
                       },
+
+                      "& svg": {
+                        width: "16px",
+                        height: "16px",
+                        flexShrink: 0,
+                      },
                     }}
                   >
-                    {type}
+                    <DietaryIcon type={type} />
+
+                    <Box component="span" sx={{ lineHeight: 1 }}>
+                      {type}
+                    </Box>
                   </Button>
                 );
               })}
+
             </Box>
 
             {/* Sort By */}
@@ -612,7 +661,7 @@ export default function KidsPage() {
             </Box>
           </Box>
 
-          {/* Row 3: Full-Width Category Pill Strip */}
+          {/* Row 3: Category Pill Strip */}
           <Box
             sx={{
               width: "100% !important",
@@ -627,7 +676,7 @@ export default function KidsPage() {
                 md: "40px",
               },
               backgroundColor: "#FFFFFF",
-              borderRadius: "0px !important",
+              borderRadius: "8px !important",
               display: "flex",
               alignItems: "center",
               gap: {
@@ -705,7 +754,6 @@ export default function KidsPage() {
             })}
           </Box>
         </Box>
-
 
         <Container
           maxWidth={false}

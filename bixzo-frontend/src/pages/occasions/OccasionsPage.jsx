@@ -1,12 +1,21 @@
+// OccasionsPage.jsx
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { Box } from "@mui/material";
 import OccasionsHero from "./OccasionsHero";
 import Content from "./Content";
 import Enquiry from "./Footer";
 
 export default function OccasionsPage() {
+  const enquiryRef = useRef(null);
+
+  const scrollToEnquiry = () => {
+    if (enquiryRef.current) {
+      enquiryRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -22,10 +31,18 @@ export default function OccasionsPage() {
       <OccasionsHero />
 
       <Box sx={{ flexGrow: 1 }}>
-        <Content />
+        <Content onConnectClick={scrollToEnquiry} />
       </Box>
 
-      <Enquiry />
+      <Box
+        id="occasion-enquiry-form"
+        ref={enquiryRef}
+        sx={{
+          scrollMarginTop: { xs: "72px", md: "90px" },
+        }}
+      >
+        <Enquiry />
+      </Box>
     </Box>
   );
 }
