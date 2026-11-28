@@ -21,6 +21,7 @@ import {
   Visibility,
   VisibilityOff,
   ArrowForward,
+  ArrowBack,
 } from "@mui/icons-material";
 
 import { authService } from "@/api/authService";
@@ -87,10 +88,19 @@ export default function LoginPage() {
     }
   };
 
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/");
+    }
+  };
+
   return (
     <Box
       component="section"
       sx={{
+        position: "relative",
         height: { xs: "auto", md: "100vh" },
         minHeight: "100vh",
         "@supports (height: 100svh)": {
@@ -120,6 +130,35 @@ export default function LoginPage() {
         overflow: { xs: "visible", md: "hidden" },
       }}
     >
+      {/* Top-Right Back Button */}
+      <Button
+        onClick={handleBack}
+        startIcon={<ArrowBack sx={{ fontSize: "16px !important" }} />}
+        sx={{
+          position: "absolute",
+          top: { xs: "16px", sm: "22px", md: "24px", lg: "32px" },
+          right: { xs: "20px", sm: "35px", md: "36px", lg: "50px" },
+          zIndex: 10,
+          height: { xs: "36px", md: "40px" },
+          px: "16px !important",
+          borderRadius: "44px",
+          backgroundColor: "#590018",
+          color: "#FFFFFF !important",
+          fontFamily: "Alga, serif",
+          fontSize: { xs: "13px", md: "14px" },
+          fontWeight: 400,
+          textTransform: "none",
+          boxShadow: "0 4px 14px rgba(89, 0, 24, 0.16)",
+          transition: "all 0.25s ease",
+          "&:hover": {
+            backgroundColor: "#75001F",
+            transform: "translateX(-2px)",
+          },
+        }}
+      >
+        Back
+      </Button>
+
       <Container
         maxWidth={false}
         sx={{
@@ -305,11 +344,13 @@ export default function LoginPage() {
               sx={{
                 width: "100%",
                 mx: "auto",
+                textAlign: "left !important",
                 px: {
                   xs: "0px !important",
                   sm: "15px !important",
                   md: "10px !important",
                 },
+                pt: { xs: "36px !important", md: "0px !important" },
               }}
             >
               <Typography
@@ -321,6 +362,7 @@ export default function LoginPage() {
                   lineHeight: "100%",
                   letterSpacing: "0%",
                   color: "#555555",
+                  textAlign: "left !important",
                   mb: "10px !important",
                   mt: { xs: "20px !important", md: "0px !important" },
                 }}
@@ -344,6 +386,7 @@ export default function LoginPage() {
                   letterSpacing: "0%",
                   color: "#171717",
                   textTransform: "uppercase",
+                  textAlign: "left !important",
                   mb: { xs: "24px !important", md: "22px !important", lg: "28px !important" },
                 }}
               >
@@ -369,16 +412,18 @@ export default function LoginPage() {
                 sx={{
                   width: "100%",
                   maxWidth: { xs: "100%", sm: "500px" },
+                  textAlign: "left !important",
                 }}
               >
                 {/* Email / Phone Number */}
-                <Box sx={{ mb: "18px !important" }}>
+                <Box sx={{ mb: "18px !important", textAlign: "left !important" }}>
                   <Typography
                     sx={{
                       fontFamily: "Montserrat, sans-serif",
                       fontSize: "12px",
                       fontWeight: 500,
                       color: "#222222",
+                      textAlign: "left !important",
                       mb: "8px !important",
                     }}
                   >
@@ -400,6 +445,8 @@ export default function LoginPage() {
                         borderRadius: "6px",
                         backgroundColor: "#FFFFFF",
                         fontFamily: "Delight, sans-serif",
+                        paddingLeft: "0px !important",
+                        paddingRight: "0px !important",
                         boxShadow: "0 4px 14px rgba(85,0,17,0.05)",
                         "& fieldset": {
                           borderColor: "#EEEEEE",
@@ -412,16 +459,22 @@ export default function LoginPage() {
                         },
                       },
                       "& .MuiOutlinedInput-input": {
+                        width: "100% !important",
+                        boxSizing: "border-box !important",
+                        textAlign: "left !important",
+                        direction: "ltr !important",
                         fontFamily: "Delight, sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
                         fontSize: "16px",
                         lineHeight: "100%",
                         letterSpacing: "0%",
-                        padding: "12px 16px",
+                        padding: "12px 16px !important",
                         color: "#222222",
                       },
                       "& .MuiOutlinedInput-input::placeholder": {
+                        textAlign: "left !important",
+                        direction: "ltr !important",
                         fontFamily: "Delight, sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
@@ -429,20 +482,21 @@ export default function LoginPage() {
                         lineHeight: "100%",
                         letterSpacing: "0%",
                         color: "#AAAAAA",
-                        opacity: 1,
+                        opacity: "1 !important",
                       },
                     }}
                   />
                 </Box>
 
                 {/* Password */}
-                <Box sx={{ mb: "12px !important" }}>
+                <Box sx={{ mb: "12px !important", textAlign: "left !important" }}>
                   <Typography
                     sx={{
                       fontFamily: "Montserrat, sans-serif",
                       fontSize: "12px",
                       fontWeight: 500,
                       color: "#222222",
+                      textAlign: "left !important",
                       mb: "8px !important",
                     }}
                   >
@@ -465,6 +519,8 @@ export default function LoginPage() {
                         borderRadius: "6px",
                         backgroundColor: "#FFFFFF",
                         fontFamily: "Delight, sans-serif",
+                        paddingLeft: "0px !important",
+                        paddingRight: "8px !important",
                         boxShadow: "0 4px 14px rgba(85,0,17,0.05)",
                         "& fieldset": {
                           borderColor: "#EEEEEE",
@@ -477,16 +533,22 @@ export default function LoginPage() {
                         },
                       },
                       "& .MuiOutlinedInput-input": {
+                        width: "100% !important",
+                        boxSizing: "border-box !important",
+                        textAlign: "left !important",
+                        direction: "ltr !important",
                         fontFamily: "Delight, sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
                         fontSize: "16px",
                         lineHeight: "100%",
                         letterSpacing: "0%",
-                        padding: "12px 16px",
+                        padding: "12px 8px 12px 16px !important",
                         color: "#222222",
                       },
                       "& .MuiOutlinedInput-input::placeholder": {
+                        textAlign: "left !important",
+                        direction: "ltr !important",
                         fontFamily: "Delight, sans-serif",
                         fontWeight: 400,
                         fontStyle: "normal",
@@ -494,10 +556,11 @@ export default function LoginPage() {
                         lineHeight: "100%",
                         letterSpacing: "0%",
                         color: "#AAAAAA",
-                        opacity: 1,
+                        opacity: "1 !important",
                       },
                       "& .MuiInputAdornment-root": {
-                        marginRight: "8px !important",
+                        marginLeft: "0px !important",
+                        marginRight: "4px !important",
                       },
                     }}
                     slotProps={{

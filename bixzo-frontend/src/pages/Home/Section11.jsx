@@ -46,11 +46,11 @@ export default function Section11() {
         width: "100% !important",
         minHeight: {
           xs: "auto",
-          md: "570px",
+          md: "630px",
         },
         height: {
           xs: "auto",
-          md: "570px",
+          md: "700px",
         },
         position: "relative",
         overflow: "hidden",

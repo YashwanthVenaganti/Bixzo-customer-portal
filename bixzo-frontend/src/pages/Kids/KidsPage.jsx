@@ -167,6 +167,7 @@ export default function KidsPage() {
         }}
       >
         {/* FULL-WIDTH STICKY SEARCH + FILTER + CATEGORY BAR */}
+
         <Box
           sx={{
             position: "sticky",
@@ -180,11 +181,11 @@ export default function KidsPage() {
             pt: isScrolled ? "0px !important" : "32px !important",
             pb: "12px !important",
             m: "0px !important",
-            px: "4px !important",
+            px: "0px !important",
             transition: "padding-top 0.3s ease",
           }}
         >
-          {/* Row 1: Full-Width Search Input (24px Border Radius, Zero Gaps) */}
+          {/* Row 1: Full-Width Search Bar */}
           <Paper
             elevation={0}
             sx={{
@@ -198,7 +199,7 @@ export default function KidsPage() {
               alignItems: "center !important",
               backgroundColor: "#FFFFFF !important",
               border: "none !important",
-              borderRadius: "24px !important",
+              borderRadius: "0px !important",
               px: {
                 xs: "12px !important",
                 sm: "22px !important",
@@ -209,15 +210,12 @@ export default function KidsPage() {
               boxSizing: "border-box",
               position: "relative",
 
-              marginTop: isScrolled ? "0px !important" : "50px",
-              transition: "margin-top 0.3s ease",
-
               "&::before": {
                 content: '""',
                 position: "absolute",
                 inset: 0,
                 border: "1px solid rgba(79, 21, 36, 0.35)",
-                borderRadius: "24px",
+                borderRadius: "0px !important",
                 pointerEvents: "none",
                 boxSizing: "border-box",
               },
@@ -256,6 +254,7 @@ export default function KidsPage() {
                 lineHeight: "100% !important",
                 letterSpacing: "0% !important",
                 color: "#750015 !important",
+
                 "& input::placeholder": {
                   fontFamily: "'Cormorant Garamond', serif !important",
                   fontWeight: "400 !important",
@@ -274,7 +273,7 @@ export default function KidsPage() {
             />
           </Paper>
 
-          {/* Row 2: Full-Width Dietary & Sort Filter Bar (24px Border Radius, Zero Gaps) */}
+          {/* Row 2: Full-Width Dietary & Sort Filter Bar */}
           <Box
             sx={{
               width: "100% !important",
@@ -283,7 +282,7 @@ export default function KidsPage() {
                 md: "50px",
               },
               backgroundColor: "#4F1524 !important",
-              borderRadius: "24px !important",
+              borderRadius: "0px !important",
               display: "flex",
               flexDirection: {
                 xs: "column",
@@ -311,7 +310,7 @@ export default function KidsPage() {
               },
               boxShadow: "0px 4px 25px 0px #E0E0E040",
               boxSizing: "border-box",
-              mt: "20px !important"
+              mt: "20px !important",
             }}
           >
             {/* Veg / Non-Veg Filters */}
@@ -388,6 +387,7 @@ export default function KidsPage() {
                       boxSizing: "border-box",
                       whiteSpace: "nowrap",
                       transition: "all 0.25s ease-in-out",
+
                       "&:hover": {
                         backgroundColor: "#FFFFFF !important",
                         color: "#4F1524 !important",
@@ -468,23 +468,29 @@ export default function KidsPage() {
                     height: {
                       xs: "38px",
                       sm: "42px",
-                      md: "42px",
+                      md: "35px",
                     },
                     color: "#FFFFFF !important",
+                    backgroundColor: "rgba(255, 255, 255, 0.06) !important",
                     borderRadius: "44px !important",
                     fontFamily: "'Cormorant Garamond', serif !important",
                     fontWeight: "400 !important",
                     fontSize: {
                       xs: "13px",
-                      sm: "15px",
-                      md: "16px",
+                      sm: "14px",
+                      md: "15px",
                     },
                     lineHeight: "100%",
                     letterSpacing: "0%",
                     boxSizing: "border-box",
+                    transition: "all 0.25s ease-in-out",
 
                     "& .MuiOutlinedInput-notchedOutline": {
-                      border: "0.5px solid #FFFFFF !important",
+                      border: "0.5px solid #FFFFFF8C !important",
+                    },
+
+                    "&:hover": {
+                      backgroundColor: "rgba(255, 255, 255, 0.14) !important",
                     },
 
                     "&:hover .MuiOutlinedInput-notchedOutline": {
@@ -500,8 +506,8 @@ export default function KidsPage() {
                       alignItems: "center !important",
                       justifyContent: "center !important",
                       textAlign: "center !important",
-                      paddingLeft: "26px !important",
-                      paddingRight: "26px !important",
+                      paddingLeft: "12px !important",
+                      paddingRight: "28px !important",
                       paddingTop: "0px !important",
                       paddingBottom: "0px !important",
                       width: "100% !important",
@@ -510,12 +516,18 @@ export default function KidsPage() {
 
                     "& .MuiSelect-icon": {
                       color: "#FFFFFF !important",
-                      fontSize: "20px !important",
-                      right: "8px !important",
-                      top: "calc(50% - 10px) !important",
+                      fontSize: "18px !important",
+                      right: "10px !important",
+                      top: "calc(50% - 9px) !important",
+                      transition: "transform 0.25s ease",
+                    },
+
+                    "& .MuiSelect-iconOpen": {
+                      transform: "rotate(180deg)",
                     },
                   }}
                   MenuProps={{
+                    disableScrollLock: true,
                     anchorOrigin: {
                       vertical: "bottom",
                       horizontal: "center",
@@ -528,13 +540,19 @@ export default function KidsPage() {
                       sx: {
                         mt: "6px",
                         borderRadius: "16px",
+                        backgroundColor: "#FFFFFF !important",
+                        border: "1px solid rgba(79, 21, 36, 0.16)",
+                        boxShadow: "0px 10px 26px rgba(79, 21, 36, 0.18)",
                         minWidth: {
                           xs: "112px",
                           sm: "120px",
                           md: "140px",
                         },
                         "& .MuiList-root": {
-                          padding: "4px !important",
+                          padding: "5px !important",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "3px",
                         },
                         "& .MuiMenuItem-root": {
                           display: "flex !important",
@@ -544,12 +562,26 @@ export default function KidsPage() {
                           width: "100% !important",
                           px: "12px !important",
                           py: "8px !important",
-                          borderRadius: "12px",
+                          borderRadius: "11px",
                           fontFamily: "'Cormorant Garamond', serif !important",
                           fontSize: {
                             xs: "13px",
-                            sm: "15px",
-                            md: "16px",
+                            sm: "14px",
+                            md: "15px",
+                          },
+                          color: "#292020 !important",
+                          transition: "all 0.2s ease",
+                          "&:hover": {
+                            backgroundColor: "#FDF6F0 !important",
+                            color: "#4F1524 !important",
+                          },
+                          "&.Mui-selected": {
+                            backgroundColor: "#4F1524 !important",
+                            color: "#FFFFFF !important",
+                            "&:hover": {
+                              backgroundColor: "#650015 !important",
+                              color: "#FFFFFF !important",
+                            },
                           },
                         },
                       },
@@ -565,6 +597,7 @@ export default function KidsPage() {
                   >
                     Low to High
                   </MenuItem>
+
                   <MenuItem
                     value="high"
                     sx={{
@@ -579,14 +612,10 @@ export default function KidsPage() {
             </Box>
           </Box>
 
-          {/* Row 3: Category Pill Strip (Inset Width Maintained) */}
+          {/* Row 3: Full-Width Category Pill Strip */}
           <Box
             sx={{
-              width: {
-                xs: "96%",
-                sm: "95%",
-                md: "94%",
-              },
+              width: "100% !important",
               height: {
                 xs: "60px",
                 sm: "64px",
@@ -598,7 +627,7 @@ export default function KidsPage() {
                 md: "40px",
               },
               backgroundColor: "#FFFFFF",
-              borderRadius: "0px 0px 30px 30px",
+              borderRadius: "0px !important",
               display: "flex",
               alignItems: "center",
               gap: {
@@ -612,12 +641,13 @@ export default function KidsPage() {
                 md: "16px !important",
               },
               py: "7px !important",
-              mx: "auto !important",
+              mx: "0px !important",
               overflowX: "auto",
               overflowY: "hidden",
               boxShadow: "0px 4px 35px 0px #D4D4D440",
               boxSizing: "border-box",
               scrollbarWidth: "none",
+
               "&::-webkit-scrollbar": {
                 display: "none",
               },
@@ -675,6 +705,7 @@ export default function KidsPage() {
             })}
           </Box>
         </Box>
+
 
         <Container
           maxWidth={false}
@@ -878,7 +909,7 @@ export default function KidsPage() {
                       textOverflow: "clip",
                     }}
                   >
-- PER PACK - MINIMUM 10 CUPS
+                    - PER PACK - MINIMUM 10 CUPS
                   </Typography>
                 </Box>
 

@@ -8,351 +8,280 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
-  Chip,
-  Stack,
   Button,
 } from "@mui/material";
-import {
-  ExpandMoreIcon,
-  HelpCircleIcon,
-  ArrowForwardIcon,
-} from "./FaqIcons";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+
+const BURGUNDY = "#521021";
 
 export default function FaqAccordionSection({
   categories = [],
-  searchTerm = "",
-  onClearSearch,
+  selectedCategory = "",
 }) {
-  const [expanded, setExpanded] = useState("ordering-0");
+  const [expanded, setExpanded] = useState("mixzo-2");
 
   const handleAccordionChange = (panelId) => (event, isExpanded) => {
     setExpanded(isExpanded ? panelId : false);
   };
 
-  // Filter categories and questions based on search term
-  const filteredCategories = categories
-    .map((category) => {
-      const matchingFaqs = category.faqs.filter(
-        (faq) =>
-          faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          faq.answer.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      return {
-        ...category,
-        faqs: matchingFaqs,
-      };
-    })
-    .filter((category) => category.faqs.length > 0);
-
-  if (filteredCategories.length === 0) {
-    return (
-      <Box
-        sx={{
-          textAlign: "center",
-          py: { xs: "48px !important", md: "64px !important" },
-          px: { xs: "16px !important", md: "24px !important" },
-          borderRadius: "16px",
-          backgroundColor: "#FFFFFF",
-          border: "1px dashed #E6B3B8",
-          my: "24px !important",
-        }}
-      >
-        <Typography
-          sx={{
-            fontFamily: "Alga, serif",
-            fontSize: { xs: "22px", sm: "26px" },
-            color: "#350006",
-            mb: "8px !important",
-          }}
-        >
-          No matching questions found
-        </Typography>
-        <Typography
-          sx={{
-            fontFamily: "Delight, sans-serif",
-            fontSize: "14px",
-            color: "#666",
-            mb: "16px !important",
-          }}
-        >
-          Try searching for keywords like &ldquo;minimum order&rdquo;, &ldquo;10
-          hours&rdquo;, &ldquo;MIXZO&rdquo;, or &ldquo;delivery&rdquo;.
-        </Typography>
-        <Button
-          variant="outlined"
-          onClick={onClearSearch}
-          sx={{
-            color: "#550011",
-            borderColor: "#550011",
-            fontFamily: "Delight, sans-serif",
-            fontWeight: 600,
-            textTransform: "none",
-            px: "20px !important",
-            py: "8px !important",
-            borderRadius: "8px",
-          }}
-        >
-          Clear Search
-        </Button>
-      </Box>
-    );
-  }
+  const visibleCategories = selectedCategory
+    ? categories.filter((cat) => cat.id === selectedCategory)
+    : categories;
 
   return (
     <Box
       sx={{
+        width: "100%",
+        maxWidth: "1080px",
+        mx: "auto !important",
         display: "flex",
         flexDirection: "column",
-        gap: { xs: "32px !important", md: "44px !important" },
+        gap: { xs: "28px !important", md: "36px !important" },
       }}
     >
-      {filteredCategories.map((cat) => {
-        const Icon = cat.icon;
-        return (
+      {visibleCategories.map((cat) => (
+        <Box
+          key={cat.id}
+          id={cat.id}
+          sx={{
+            width: "100%",
+            backgroundColor: "#FAF3EE",
+            borderRadius: { xs: "20px", md: "26px" },
+            p: {
+              xs: "20px 16px !important",
+              sm: "28px 28px !important",
+              md: "36px 40px !important",
+            },
+            boxSizing: "border-box",
+          }}
+        >
+          {/* CATEGORY TITLE WITH UNDERLINE ACCENT */}
           <Box
-            key={cat.id}
-            id={cat.id}
             sx={{
-              backgroundColor: "#FFFFFF",
-              borderRadius: "18px",
-              p: {
-                xs: "20px !important",
-                sm: "28px !important",
-                md: "36px !important",
-              },
-              border: "1px solid #F0D5D8",
-              boxShadow: "0 4px 20px rgba(53, 0, 6, 0.04)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-start",
+              textAlign: "left !important",
+              mb: { xs: "20px !important", md: "26px !important" },
             }}
           >
-            {/* Category Header */}
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              alignItems={{ xs: "flex-start", sm: "center" }}
-              justifyContent="space-between"
+            <Typography
+              component="h2"
               sx={{
-                mb: { xs: "18px !important", sm: "24px !important" },
-                pb: "16px !important",
-                borderBottom: "1px solid #F5ECEE",
-                gap: "10px !important",
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontWeight: 500,
+                fontStyle: "normal",
+                fontSize: "20px",
+                lineHeight: "100%",
+                letterSpacing: "0%",
+                color: "#171313",
+                textAlign: "left !important",
+                position: "relative",
+                display: "inline-block",
+                pb: "8px !important",
+                "&::after": {
+                  content: '""',
+                  position: "absolute",
+                  left: 0,
+                  bottom: 0,
+                  width: "56px",
+                  borderBottom: "2px solid #5C1628",
+                },
               }}
             >
-              <Stack
-                direction="row"
-                spacing={1.5}
-                alignItems="center"
-                sx={{ gap: "12px !important" }}
-              >
-                <Box
-                  sx={{
-                    width: 44,
-                    height: 44,
-                    minWidth: 44,
-                    borderRadius: "10px",
-                    backgroundColor: "#FAF5F6",
-                    color: "#550011",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    border: "1px solid #F0D5D8",
-                  }}
-                >
-                  <Icon sx={{ fontSize: 22 }} />
-                </Box>
+              {cat.name}
+            </Typography>
+            
+        </Box>
 
-                <Box>
-                  <Typography
-                    variant="h2"
+          {/* ACCORDION ITEMS */ }
+        < Box
+            sx = {{
+        display: "flex",
+        flexDirection: "column",
+        gap: { xs: "12px", md: "14px" },
+      }}
+          >
+      {cat.faqs.map((faq, idx) => {
+        const panelId = `${cat.id}-${idx}`;
+        const isCurrentExpanded = expanded === panelId;
+
+        return (
+          <Accordion
+            key={panelId}
+            expanded={isCurrentExpanded}
+            onChange={handleAccordionChange(panelId)}
+            disableGutters
+            elevation={0}
+            sx={{
+              width: "100%",
+              borderRadius: isCurrentExpanded
+                ? "20px !important"
+                : "44px !important",
+              backgroundColor: isCurrentExpanded
+                ? `${BURGUNDY} !important`
+                : "#FFFFFF !important",
+              color: isCurrentExpanded ? "#FFFFFF" : "#171313",
+              border: "none",
+              overflow: "hidden",
+              boxShadow: isCurrentExpanded
+                ? "0px 10px 26px rgba(82, 16, 33, 0.16)"
+                : "0px 2px 10px rgba(82, 16, 33, 0.02)",
+              transition:
+                "background-color 0.25s ease, border-radius 0.25s ease, box-shadow 0.25s ease",
+              "&::before": { display: "none" },
+            }}
+          >
+            <AccordionSummary
+              expandIcon={
+                isCurrentExpanded ? (
+                  <RemoveIcon
                     sx={{
-                      fontFamily: "Alga, serif",
-                      fontSize: { xs: "22px", sm: "26px" },
-                      fontWeight: 400,
-                      color: "#350006",
-                      lineHeight: 1.25,
+                      fontSize: "18px",
+                      color: "#FFFFFF",
+                    }}
+                  />
+                ) : (
+                  <Box
+                    sx={{
+                      width: { xs: "24px", md: "26px" },
+                      height: { xs: "24px", md: "26px" },
+                      borderRadius: "50%",
+                      backgroundColor: BURGUNDY,
+                      color: "#FFFFFF",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
                     }}
                   >
-                    {cat.number}. {cat.name}
-                  </Typography>
-                  {cat.summary && (
-                    <Typography
-                      sx={{
-                        fontFamily: "Delight, sans-serif",
-                        fontSize: "12.5px",
-                        color: "#777",
-                        mt: "2px !important",
-                      }}
-                    >
-                      {cat.summary}
-                    </Typography>
-                  )}
-                </Box>
-              </Stack>
-
-              <Chip
-                label={`${cat.faqs.length} ${cat.faqs.length === 1 ? "Question" : "Questions"}`}
-                size="small"
+                    <AddIcon sx={{ fontSize: "15px", color: "#FFFFFF" }} />
+                  </Box>
+                )
+              }
+              sx={{
+                minHeight: { xs: "52px", md: "58px" },
+                px: { xs: "18px !important", sm: "24px !important", md: "28px !important" },
+                py: { xs: "6px !important", md: "8px !important" },
+                "& .MuiAccordionSummary-content": {
+                  my: "6px !important",
+                  pr: "12px !important",
+                },
+                "& .MuiAccordionSummary-expandIconWrapper": {
+                  transform: "none !important",
+                },
+              }}
+            >
+              <Typography
                 sx={{
-                  backgroundColor: "#F5ECEE",
-                  color: "#7A1626",
-                  fontFamily: "Delight, sans-serif",
-                  fontWeight: 700,
-                  fontSize: "11px",
-                }}
-              />
-            </Stack>
-
-            {/* Accordion List for this category */}
-            <Stack spacing={1.5} sx={{ gap: "12px !important" }}>
-              {cat.faqs.map((faq, idx) => {
-                const panelId = `${cat.id}-${idx}`;
-                const isCurrentExpanded = expanded === panelId;
-
-                return (
-                  <Accordion
-                    key={idx}
-                    expanded={isCurrentExpanded}
-                    onChange={handleAccordionChange(panelId)}
-                    disableGutters
-                    elevation={0}
-                    sx={{
-                      border: "1px solid",
-                      borderColor: isCurrentExpanded ? "#550011" : "#F0D5D8",
-                      borderRadius: "12px !important",
-                      overflow: "hidden",
-                      transition: "all 0.25s ease",
-                      backgroundColor: isCurrentExpanded
-                        ? "#FAF5F6"
-                        : "#FAFAF8",
-                      "&::before": { display: "none" },
-                      "&:hover": {
-                        borderColor: "#DDA6AD",
-                      },
-                    }}
-                  >
-                    <AccordionSummary
-                      expandIcon={
-                        <ExpandMoreIcon
-                          sx={{
-                            color: isCurrentExpanded ? "#550011" : "#7A1626",
-                            transition: "transform 0.2s ease",
-                          }}
-                        />
-                      }
-                      sx={{
-                        px: { xs: "16px !important", sm: "22px !important" },
-                        py: "10px !important",
-                        "& .MuiAccordionSummary-content": {
-                          my: "4px !important",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "10px !important",
-                        },
-                      }}
-                    >
-                      <HelpCircleIcon
-                        sx={{
-                          fontSize: 16,
-                          color: isCurrentExpanded ? "#D1960F" : "#888",
-                          flexShrink: 0,
-                        }}
-                      />
-                      <Typography
-                        sx={{
-                          fontFamily: "Delight, sans-serif",
-                          fontSize: { xs: "14.5px", sm: "15.5px" },
-                          fontWeight: 700,
-                          color: isCurrentExpanded ? "#550011" : "#350006",
-                          lineHeight: 1.4,
-                        }}
-                      >
-                        {faq.question}
-                      </Typography>
-                    </AccordionSummary>
-
-                    <AccordionDetails
-                      sx={{
-                        px: { xs: "16px !important", sm: "22px !important" },
-                        pt: "0px !important",
-                        pb: "18px !important",
-                        pl: { xs: "38px !important", sm: "46px !important" },
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontFamily: "Delight, sans-serif",
-                          fontSize: "14px",
-                          color: "#555",
-                          lineHeight: 1.7,
-                        }}
-                      >
-                        {faq.answer}
-                      </Typography>
-                    </AccordionDetails>
-                  </Accordion>
-                );
-              })}
-            </Stack>
-
-            {/* Optional Category CTA (e.g. Category 06: Enquire for Bulk Orders) */}
-            {cat.cta && (
-              <Box
-                sx={{
-                  mt: "20px !important",
-                  pt: "16px !important",
-                  borderTop: "1px dashed #F0D5D8",
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontSize: { xs: "13.5px", sm: "14.5px", md: "15.5px" },
+                  fontWeight: 400,
+                  color: isCurrentExpanded ? "#FFFFFF" : "#171313",
+                  lineHeight: "140%",
+                  textAlign: "left !important",
                 }}
               >
-                <Button
-                  component={Link}
-                  href={cat.cta.href}
-                  variant="contained"
-                  endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
-                  sx={{
-                    backgroundColor: "#550011",
-                    color: "#FFFFFF",
-                    fontFamily: "Delight, sans-serif",
-                    fontWeight: 700,
-                    fontSize: "13.5px",
-                    px: "22px !important",
-                    py: "10px !important",
-                    borderRadius: "8px",
-                    textTransform: "none",
-                    boxShadow: "0 4px 12px rgba(85, 0, 17, 0.2)",
-                    "&:hover": {
-                      backgroundColor: "#350006",
-                    },
-                  }}
-                >
-                  {cat.cta.text}
-                </Button>
-              </Box>
-            )}
+                {idx + 1}. {faq.question}
+              </Typography>
+            </AccordionSummary>
 
-            {/* Optional Category Note (e.g. Category 10: Cancellation & Refund Policy) */}
-            {cat.note && (
-              <Box
+            <AccordionDetails
+              sx={{
+                px: { xs: "18px !important", sm: "24px !important", md: "28px !important" },
+                pt: "0px !important",
+                pb: { xs: "20px !important", md: "24px !important" },
+                pl: { xs: "28px !important", sm: "38px !important", md: "44px !important" },
+              }}
+            >
+              <Typography
                 sx={{
-                  mt: "18px !important",
-                  p: "14px !important",
-                  borderRadius: "10px",
-                  backgroundColor: "#FAF5F6",
-                  border: "1px solid #F0D6D9",
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontSize: { xs: "13px", sm: "13.5px", md: "14.5px" },
+                  fontWeight: 300,
+                  color: "rgba(255, 255, 255, 0.85)",
+                  lineHeight: "160%",
+                  textAlign: "left !important",
+                  maxWidth: "780px",
                 }}
               >
-                <Typography
-                  sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontSize: "13px",
-                    color: "#550011",
-                    fontWeight: 600,
-                  }}
-                >
-                  📌 {cat.note}
-                </Typography>
-              </Box>
-            )}
-          </Box>
+                {faq.answer}
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
         );
       })}
     </Box>
+
+          {/* OPTIONAL CATEGORY CTA */ }
+  {
+    cat.cta && (
+      <Box
+        sx={{
+          mt: "24px !important",
+          display: "flex",
+          justifyContent: "flex-start",
+        }}
+      >
+        <Button
+          component={Link}
+          href={cat.cta.href}
+          variant="contained"
+          disableElevation
+          endIcon={<ArrowForwardIcon sx={{ fontSize: "16px !important" }} />}
+          sx={{
+            height: "44px",
+            px: "22px !important",
+            borderRadius: "44px",
+            backgroundColor: `${BURGUNDY} !important`,
+            color: "#FFFFFF !important",
+            fontFamily: "'Source Serif 4', serif !important",
+            fontSize: "14px",
+            fontWeight: 400,
+            textTransform: "none",
+            "&:hover": {
+              backgroundColor: "#3D0A18 !important",
+            },
+          }}
+        >
+          {cat.cta.text}
+        </Button>
+      </Box>
+    )
+  }
+
+  {/* OPTIONAL CATEGORY NOTE */ }
+  {
+    cat.note && (
+      <Box
+        sx={{
+          mt: "20px !important",
+          px: "18px !important",
+          py: "12px !important",
+          borderRadius: "14px",
+          backgroundColor: "#FFFFFF",
+          border: "0.5px solid rgba(82, 16, 33, 0.2)",
+          textAlign: "left !important",
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: "'Source Serif 4', serif !important",
+            fontSize: "13px",
+            color: BURGUNDY,
+            fontWeight: 400,
+          }}
+        >
+          {cat.note}
+        </Typography>
+      </Box>
+    )
+  }
+        </Box >
+      ))
+}
+    </Box >
   );
 }

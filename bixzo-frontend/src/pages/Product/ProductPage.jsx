@@ -17,7 +17,6 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 
 import { useCart } from "@/context/CartContext";
@@ -124,7 +123,7 @@ const DELIVERY_INFO_ITEMS = [
 ];
 
 function subscribe(callback) {
-  if (typeof window === "undefined") return () => { };
+  if (typeof window === "undefined") return () => {};
 
   window.addEventListener("storage", callback);
   window.addEventListener("bixzo_product_selected", callback);
@@ -152,10 +151,10 @@ function ProductHeader({ title, onBack }) {
     <Box
       sx={{
         width: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "flex-start",
-        textAlign: "left",
+        display: "flex !important",
+        alignItems: "center !important",
+        justifyContent: "flex-start !important",
+        textAlign: "left !important",
         gap: "12px",
         mb: { xs: "20px !important", md: "28px !important" },
       }}
@@ -190,12 +189,12 @@ function ProductHeader({ title, onBack }) {
 
       <Typography
         sx={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Cormorant Garamond', serif !important",
           fontWeight: 400,
           fontSize: { xs: "18px", sm: "21px", md: "24px" },
           lineHeight: "100%",
           textTransform: "uppercase",
-          textAlign: "left",
+          textAlign: "left !important",
           color: TEXT_COLOR,
         }}
       >
@@ -284,8 +283,8 @@ function ProductGallery({
       {/* Thumbnails Strip */}
       <Box
         sx={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          display: "grid !important",
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr)) !important",
           gap: { xs: "10px", md: "14px" },
           mt: { xs: "12px !important", md: "16px !important" },
         }}
@@ -351,10 +350,10 @@ function DietaryBadge({ type = "Non-Veg" }) {
   return (
     <Box
       sx={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        alignSelf: "flex-start",
+        display: "inline-flex !important",
+        alignItems: "center !important",
+        justifyContent: "center !important",
+        alignSelf: "flex-start !important",
         gap: "8px",
         height: "34px",
         backgroundColor: bg,
@@ -429,28 +428,28 @@ function InfoAccordion({ title, items, open, onToggle }) {
         backgroundColor: open ? "#4F1524" : "#FFFFFF",
         border: open ? "1px solid #4F1524" : "1px solid #E5CFD3",
         color: open ? "#FFFFFF" : "#160D0E",
-        textAlign: "left",
+        textAlign: "left !important",
         transition: "background-color 0.25s ease, border-color 0.25s ease",
       }}
     >
       <Box
         onClick={onToggle}
         sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          display: "flex !important",
+          alignItems: "center !important",
+          justifyContent: "space-between !important",
           cursor: "pointer",
           userSelect: "none",
         }}
       >
         <Typography
           sx={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Cormorant Garamond', serif !important",
             fontSize: { xs: "16px", md: "18px" },
             fontWeight: 400,
             color: open ? "#FFFFFF" : "#160D0E",
             lineHeight: 1,
-            textAlign: "left",
+            textAlign: "left !important",
           }}
         >
           {title}
@@ -474,9 +473,9 @@ function InfoAccordion({ title, items, open, onToggle }) {
       <Collapse in={open} timeout="auto">
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
+            display: "flex !important",
+            flexDirection: "column !important",
+            alignItems: "flex-start !important",
             gap: "12px",
             mt: "16px !important",
           }}
@@ -485,8 +484,8 @@ function InfoAccordion({ title, items, open, onToggle }) {
             <Box
               key={text}
               sx={{
-                display: "flex",
-                alignItems: "center",
+                display: "flex !important",
+                alignItems: "center !important",
                 gap: "12px",
               }}
             >
@@ -503,12 +502,12 @@ function InfoAccordion({ title, items, open, onToggle }) {
 
               <Typography
                 sx={{
-                  fontFamily: "'Source Serif 4', serif",
+                  fontFamily: "'Source Serif 4', serif !important",
                   fontSize: { xs: "12.5px", md: "14px" },
                   fontWeight: 300,
                   color: "#F7E8EB",
                   lineHeight: "135%",
-                  textAlign: "left",
+                  textAlign: "left !important",
                 }}
               >
                 {text}
@@ -545,10 +544,10 @@ function ProductDetails({
       sx={{
         width: "100%",
         minWidth: 0,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        textAlign: "left",
+        display: "flex !important",
+        flexDirection: "column !important",
+        alignItems: "flex-start !important",
+        textAlign: "left !important",
       }}
     >
       <DietaryBadge type={productType} />
@@ -557,13 +556,13 @@ function ProductDetails({
         component="h1"
         sx={{
           width: "100%",
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Cormorant Garamond', serif !important",
           fontSize: { xs: "24px", sm: "28px", md: "32px" },
           fontWeight: 400,
           color: TEXT_COLOR,
           lineHeight: "110%",
           textTransform: "uppercase",
-          textAlign: "left",
+          textAlign: "left !important",
           mt: "14px !important",
         }}
       >
@@ -573,12 +572,12 @@ function ProductDetails({
       <Typography
         sx={{
           width: "100%",
-          fontFamily: "'Source Serif 4', serif",
+          fontFamily: "'Source Serif 4', serif !important",
           fontSize: { xs: "13px", md: "14.5px" },
           fontWeight: 300,
           color: "#3A2E31",
           lineHeight: "150%",
-          textAlign: "left",
+          textAlign: "left !important",
           mt: "10px !important",
         }}
       >
@@ -589,9 +588,9 @@ function ProductDetails({
       <Box
         sx={{
           width: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          display: "flex !important",
+          alignItems: "center !important",
+          justifyContent: "space-between !important",
           flexWrap: "wrap",
           gap: "12px",
           mt: "22px !important",
@@ -600,7 +599,7 @@ function ProductDetails({
         <Box sx={{ display: "inline-flex", alignItems: "baseline", gap: "5px" }}>
           <Typography
             sx={{
-              fontFamily: "'Source Serif 4', serif",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: { xs: "24px", md: "28px" },
               fontWeight: 600,
               color: "#000000",
@@ -612,7 +611,7 @@ function ProductDetails({
 
           <Typography
             sx={{
-              fontFamily: "'Source Serif 4', serif",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: { xs: "13px", md: "15px" },
               fontWeight: 300,
               color: "#160D0E",
@@ -659,7 +658,7 @@ function ProductDetails({
 
           <Typography
             sx={{
-              fontFamily: "'Source Serif 4', serif",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: "12px",
               color: "#160D0E",
               lineHeight: 1,
@@ -687,10 +686,10 @@ function ProductDetails({
       {/* Compact Quantity Stepper */}
       <Box
         sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          alignSelf: "flex-start",
+          display: "flex !important",
+          alignItems: "center !important",
+          justifyContent: "space-between !important",
+          alignSelf: "flex-start !important",
           width: "144px",
           height: "44px",
           border: "1px solid #E5D4D7",
@@ -733,8 +732,8 @@ function ProductDetails({
       <Box
         sx={{
           width: "100%",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
+          display: "grid !important",
+          gridTemplateColumns: "1fr 1fr !important",
           gap: "12px",
           mt: "16px !important",
         }}
@@ -755,7 +754,7 @@ function ProductDetails({
             borderRadius: "44px",
             backgroundColor: isAdded ? "#287A43" : BURGUNDY,
             color: "#FFFFFF",
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Cormorant Garamond', serif !important",
             fontSize: { xs: "13px", md: "15px" },
             fontWeight: 400,
             lineHeight: "100%",
@@ -784,7 +783,7 @@ function ProductDetails({
             border: "1px solid #590018 !important",
             color: "#590018 !important",
             backgroundColor: "#FFFFFF",
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Cormorant Garamond', serif !important",
             fontSize: { xs: "13px", md: "15px" },
             fontWeight: 400,
             lineHeight: "100%",
@@ -807,8 +806,8 @@ function ProductDetails({
       <Box
         sx={{
           width: "100%",
-          display: "flex",
-          flexDirection: "column",
+          display: "flex !important",
+          flexDirection: "column !important",
           gap: "12px",
           mt: "20px !important",
         }}
@@ -910,7 +909,7 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
 
       <Typography
         sx={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Cormorant Garamond', serif !important",
           fontSize: { xs: "13.5px", md: "15px" },
           fontWeight: 400,
           color: TEXT_COLOR,
@@ -924,7 +923,7 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
 
       <Typography
         sx={{
-          fontFamily: "'Source Serif 4', serif",
+          fontFamily: "'Source Serif 4', serif !important",
           fontSize: { xs: "11.5px", md: "12.5px" },
           fontWeight: 400,
           color: "#5A4D50",
@@ -950,20 +949,20 @@ function SnackSection({
     <Box
       sx={{
         width: "100%",
-        textAlign: "left",
+        textAlign: "left !important",
         mt: { xs: "36px !important", md: "56px !important" },
       }}
     >
       <Typography
         component="h2"
         sx={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Cormorant Garamond', serif !important",
           fontSize: { xs: "20px", sm: "24px", md: "26px" },
           fontWeight: 400,
           color: TEXT_COLOR,
           lineHeight: "110%",
           textTransform: "uppercase",
-          textAlign: "left",
+          textAlign: "left !important",
           mb: { xs: "14px !important", md: "20px !important" },
         }}
       >
@@ -973,11 +972,11 @@ function SnackSection({
       <Box
         sx={{
           width: "100%",
-          display: "grid",
+          display: "grid !important",
           gridTemplateColumns: {
-            xs: "repeat(2, minmax(0, 1fr))",
-            sm: "repeat(3, minmax(0, 1fr))",
-            md: "repeat(5, minmax(0, 1fr))",
+            xs: "repeat(2, minmax(0, 1fr)) !important",
+            sm: "repeat(3, minmax(0, 1fr)) !important",
+            md: "repeat(5, minmax(0, 1fr)) !important",
           },
           gap: { xs: "12px", md: "16px" },
         }}
@@ -1082,37 +1081,47 @@ export default function ProductPage() {
         width: "100%",
         minHeight: "100vh",
         display: "flow-root",
-        background: "#FBEFDF",
+        background: "#FDF6F0",
+        textAlign: "left !important",
         py: { xs: "16px !important", md: "28px !important" },
       }}
     >
       <Container
-        maxWidth={false}
-        disableGutters
+        maxWidth="xl"
         sx={{
           width: "100%",
+          mx: "auto !important",
           boxSizing: "border-box",
-          px: { xs: "16px !important", sm: "24px !important", md: "32px !important" },
-          mt: { xs: "70px !important", md: "100px !important" },
+          textAlign: "left !important",
+          px: {
+            xs: "16px !important",
+            sm: "24px !important",
+            md: "32px !important",
+          },
+          mt: {
+            xs: "70px !important",
+            md: "100px !important",
+          },
           pb: "40px !important",
         }}
       >
         <ProductHeader title={productName} onBack={() => router.back()} />
 
-        {/* TOP PRODUCT SPLIT GRID (Deterministic CSS Grid — prevents refresh alignment jump) */}
+        {/* TOP PRODUCT SPLIT GRID */}
         <Box
           sx={{
             width: "100%",
-            display: "grid",
+            display: "grid !important",
             gridTemplateColumns: {
-              xs: "minmax(0, 1fr)",
-              md: "repeat(2, minmax(0, 1fr))",
+              xs: "minmax(0, 1fr) !important",
+              md: "repeat(2, minmax(0, 1fr)) !important",
             },
             gap: {
               xs: "24px",
               md: "40px",
             },
-            alignItems: "start",
+            alignItems: "start !important",
+            justifyItems: "stretch !important",
           }}
         >
           <ProductGallery
@@ -1152,10 +1161,15 @@ export default function ProductPage() {
           selectedIds={selectedSnacks}
           onSelectItem={handleSnackToggle}
           actionButton={
-            <Box sx={{ display: "flex", justifyContent: "center", mt: "24px !important" }}>
+            <Box
+              sx={{
+                display: "flex !important",
+                justifyContent: "center !important",
+                mt: "24px !important",
+              }}
+            >
               <Button
                 onClick={() => router.push("/boxes")}
-                
                 sx={{
                   width: "100%",
                   maxWidth: "100%",

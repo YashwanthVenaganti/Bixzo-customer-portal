@@ -113,7 +113,6 @@ export default function Section8() {
                     },
                 }}
             >
-                {/* Left Image Section — Starts directly at the bottom line of Section 7 snack images */}
                 <Grid
                     size={{ xs: 12, md: 5 }}
                     sx={{

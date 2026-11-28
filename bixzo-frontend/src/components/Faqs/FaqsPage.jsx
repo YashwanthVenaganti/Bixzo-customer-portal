@@ -2,18 +2,17 @@
 
 import React, { useState } from "react";
 import Head from "next/head";
-import { Box, Container } from "@mui/material";
-import FaqHero from "./FaqHero";
+import { Box, Container, Typography } from "@mui/material";
 import FaqCategoriesNav from "./FaqCategoriesNav";
 import FaqAccordionSection from "./FaqAccordionSection";
 import FaqHelpBanner from "./FaqHelpBanner";
 import { faqCategories } from "./faqsData";
 
 export default function FaqsPage() {
-  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("mixzo");
 
-  const handleClearSearch = () => {
-    setSearchTerm("");
+  const handleSelectCategory = (categoryId) => {
+    setSelectedCategory((prev) => (prev === categoryId ? "" : categoryId));
   };
 
   return (
@@ -38,40 +37,100 @@ export default function FaqsPage() {
         component="main"
         sx={{
           width: "100%",
-          backgroundColor: "#FAF9F5",
+          minHeight: "100vh",
+          backgroundColor: "#FDF6F0 !important",
           overflowX: "hidden",
+          pt: {
+            xs: "100px !important",
+            sm: "116px !important",
+            md: "136px !important",
+          },
+          pb: {
+            xs: "48px !important",
+            sm: "64px !important",
+            md: "84px !important",
+          },
+          boxSizing: "border-box",
         }}
       >
-        {/* 1. Hero Section with Integrated Search */}
-        <FaqHero
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-        />
-
-        {/* 2. Main Content Container */}
         <Container
-          maxWidth={false}
+          maxWidth="false"
           sx={{
-            py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
-            px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
             width: "100% !important",
+            px: {
+              xs: "16px !important",
+              sm: "24px !important",
+              md: "36px !important",
+            },
             boxSizing: "border-box !important",
           }}
         >
-          {/* Quick Categories Navigation (Shown when not filtering search) */}
-          {!searchTerm && (
-            <FaqCategoriesNav categories={faqCategories} />
-          )}
+          {/* CENTERED HEADER */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              mb: { xs: "28px !important", sm: "36px !important", md: "44px !important" },
+            }}
+          >
+            <Typography
+              component="h1"
+              sx={{
+                fontFamily: "'Cormorant Garamond', Alga, serif !important",
+                fontSize: {
+                  xs: "28px",
+                  sm: "38px",
+                  md: "46px",
+                  lg: "52px",
+                },
+                fontWeight: 400,
+                color: "#171313",
+                lineHeight: "108%",
+                letterSpacing: "0.02em",
+                textTransform: "uppercase",
+                textAlign: "center !important",
+                mb: { xs: "12px !important", md: "14px !important" },
+              }}
+            >
+              FIND YOUR ANSWERS.
+            </Typography>
 
-          {/* Accordion List with Numbered Categories */}
-          <FaqAccordionSection
+            <Typography
+              sx={{
+                fontFamily: "'Source Serif 4', serif !important",
+                fontSize: { xs: "13.5px", sm: "14.5px", md: "15.5px" },
+                fontWeight: 300,
+                color: "#3A3032",
+                lineHeight: "155%",
+                textAlign: "center !important",
+                maxWidth: "470px",
+                mx: "auto !important",
+              }}
+            >
+              Everything you need to know about ordering, customizing, delivery,
+              payments and your BIXZO experience.
+            </Typography>
+          </Box>
+
+          {/* CATEGORY PILL FILTER BAR */}
+          <FaqCategoriesNav
             categories={faqCategories}
-            searchTerm={searchTerm}
-            onClearSearch={handleClearSearch}
+            selectedCategory={selectedCategory}
+            onSelectCategory={handleSelectCategory}
           />
 
-          {/* Still Have Questions? Banner */}
-          <FaqHelpBanner />
+          {/* ACCORDION SECTION */}
+          <FaqAccordionSection
+            categories={faqCategories}
+            selectedCategory={selectedCategory}
+          />
+
+          {/* STILL HAVE QUESTIONS BANNER */}
+          <Box sx={{ mt: { xs: "40px !important", md: "56px !important" } }}>
+            <FaqHelpBanner />
+          </Box>
         </Container>
       </Box>
     </>

@@ -63,7 +63,7 @@ const AboutHero = () => {
                         color: "#FFFFFF",
                         lineHeight: {
                             xs: "110%",
-                            md: "100%",
+                            md: "130%",
                         },
                         letterSpacing: "0%",
                         textTransform: "uppercase",
@@ -93,7 +93,7 @@ const AboutHero = () => {
                         color: "#F5DDE0",
                         lineHeight: {
                             xs: "120%",
-                            md: "100%",
+                            md: "130%",
                         },
                         letterSpacing: "0%",
                         maxWidth: {

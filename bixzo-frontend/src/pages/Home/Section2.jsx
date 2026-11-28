@@ -46,7 +46,7 @@ const collections = [
     },
     {
         id: 4,
-        category: "NORMAL",
+        category: "Classic",
         title: "Everyday Favourites",
         description:
             "Everyday favourites curated into convenient snack boxes.",

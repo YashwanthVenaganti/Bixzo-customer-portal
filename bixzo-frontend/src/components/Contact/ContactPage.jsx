@@ -5,7 +5,7 @@ import Head from "next/head";
 import { Box, Container, Grid } from "@mui/material";
 import ContactHero from "./ContactHero";
 import ContactEnquiryForm from "./ContactEnquiryForm";
-import DirectContactChannels from "./DirectContactChannels";
+
 
 export default function ContactPage() {
   return (
@@ -59,9 +59,7 @@ export default function ContactPage() {
             </Grid>
 
             {/* Column 2: Direct Contact Channels (Still Need Help?) */}
-            <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
-              <DirectContactChannels />
-            </Grid>
+            
           </Grid>
         </Container>
       </Box>

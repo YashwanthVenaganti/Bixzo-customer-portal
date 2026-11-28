@@ -107,11 +107,16 @@ function FavouriteCard({ item }) {
         >
             <Box
                 sx={{
-                    width: "100% !important",
+                    width: {
+                        xs: "100% !important",
+                        sm: "450px !important",
+                    },
+                    maxWidth: "450px !important",
+                    mx: "auto !important",
                     height: {
                         xs: "340px",
                         sm: "360px",
-                        lg: "400px",
+                        lg: "500px",
                     },
                     position: "relative",
                     boxSizing: "border-box",
@@ -601,10 +606,6 @@ function FavouriteCard({ item }) {
     );
 }
 
-/* -------------------------------------------------------
-   SECTION 5
-------------------------------------------------------- */
-
 export default function Section5() {
     return (
         <Box
@@ -718,7 +719,7 @@ export default function Section5() {
                     </Box>
                 </motion.div>
 
-                {/* FLUID FULL-WIDTH CARDS GRID */}
+                {/* CARDS GRID WITH 5PX GAP */}
                 <motion.div
                     variants={gridContainerVariants}
                     initial="hidden"
@@ -732,14 +733,13 @@ export default function Section5() {
                             display: "grid",
                             gridTemplateColumns: {
                                 xs: "minmax(0, 1fr)",
-                                sm: "repeat(2, minmax(0, 1fr))",
-                                md: "repeat(3, minmax(0, 1fr))",
+                                sm: "repeat(2, auto)",
+                                md: "repeat(3, auto)",
                             },
+                            justifyContent: "center",
                             gap: {
-                                xs: "28px",
-                                sm: "24px",
-                                md: "24px",
-                                lg: "28px",
+                                xs: "24px !important",
+                                sm: "15px !important",
                             },
                             alignItems: "stretch",
                         }}

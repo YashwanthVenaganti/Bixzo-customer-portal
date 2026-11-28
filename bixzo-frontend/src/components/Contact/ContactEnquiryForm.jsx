@@ -5,33 +5,124 @@ import {
   Box,
   Typography,
   TextField,
-  FormControl,
   Select,
   MenuItem,
   Button,
-  Grid,
+  Checkbox,
+  FormControlLabel,
   Alert,
   CircularProgress,
-  InputLabel,
 } from "@mui/material";
-import { SendIcon, CheckCircleOutlineIcon } from "./ContactIcons";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { CheckCircleOutlineIcon } from "./ContactIcons";
+
+const burgundy = "#4F1524";
 
 const ENQUIRY_TYPES = [
+  "Corporate & Bulk Orders",
   "Order Support",
   "MIXZO",
-  "Corporate & Bulk Orders",
   "Customization",
   "Delivery",
   "General Enquiry",
 ];
 
+const getFieldStyle = (hasValue) => ({
+  width: "100%",
+  "& .MuiOutlinedInput-root": {
+    width: "100%",
+    height: { xs: "50px", sm: "54px", md: "58px" },
+    borderRadius: "8px",
+    backgroundColor: "#FFFFFF",
+    fontFamily: "'Source Serif 4', serif !important",
+    fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+    boxShadow: hasValue ? "0px 4px 25px 0px #FFE1E1" : "none",
+    transition: "box-shadow 0.25s ease, border-color 0.25s ease",
+    "& fieldset": {
+      border: hasValue
+        ? "0.5px solid transparent !important"
+        : "0.5px solid #A7A7A7 !important",
+      borderRadius: "8px",
+    },
+    "&:hover": {
+      boxShadow: "0px 4px 25px 0px #FFE1E1",
+      "& fieldset": {
+        border: "0.5px solid transparent !important",
+      },
+    },
+    "&.Mui-focused": {
+      boxShadow: "0px 4px 25px 0px #FFE1E1",
+      "& fieldset": {
+        border: "0.5px solid transparent !important",
+      },
+    },
+  },
+  "& .MuiInputBase-input": {
+    height: "100%",
+    boxSizing: "border-box",
+    padding: { xs: "14px 16px !important", md: "16px 20px !important" },
+    fontFamily: "'Source Serif 4', serif !important",
+    fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+    color: "#171313",
+    textAlign: "left !important",
+  },
+  "& .MuiInputBase-input::placeholder": {
+    color: "#BDBDBD",
+    opacity: 1,
+    fontFamily: "'Source Serif 4', serif !important",
+    fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+  },
+});
+
+const labelStyle = {
+  fontFamily: "'Source Serif 4', serif !important",
+  fontSize: {
+    xs: "14px",
+    sm: "15px",
+    md: "16px",
+  },
+  fontWeight: 400,
+  fontStyle: "normal",
+  color: "#171313",
+  lineHeight: "120%",
+  letterSpacing: "0%",
+  textAlign: "left !important",
+  mb: { xs: "8px !important", md: "10px !important" },
+};
+
+function CircularSelectIcon(props) {
+  return (
+    <Box
+      {...props}
+      sx={{
+        ...props.sx,
+        width: "24px !important",
+        height: "24px !important",
+        minWidth: "24px !important",
+        borderRadius: "50%",
+        backgroundColor: burgundy,
+        color: "#FFFFFF !important",
+        display: "flex !important",
+        alignItems: "center",
+        justifyContent: "center",
+        right: "16px !important",
+        top: "calc(50% - 12px) !important",
+        pointerEvents: "none",
+      }}
+    >
+      <KeyboardArrowDownIcon sx={{ fontSize: "16px", color: "#FFFFFF" }} />
+    </Box>
+  );
+}
+
 export default function ContactEnquiryForm() {
   const [formData, setFormData] = useState({
     fullName: "",
     phoneNumber: "",
+    enquiryType: "Corporate & Bulk Orders",
     emailAddress: "",
-    enquiryType: "General Enquiry",
     message: "",
+    agreed: false,
   });
 
   const [loading, setLoading] = useState(false);
@@ -48,307 +139,473 @@ export default function ContactEnquiryForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (
-      !formData.fullName.trim() ||
-      !formData.phoneNumber.trim() ||
-      !formData.emailAddress.trim() ||
-      !formData.message.trim()
-    ) {
-      setErrorMsg("Please fill in all required fields to submit your enquiry.");
+    if (!formData.fullName.trim() || !formData.phoneNumber.trim()) {
+      setErrorMsg("Please enter your Full Name and Phone Number to submit.");
       return;
     }
 
     setLoading(true);
-    // Simulate submission delay
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
       setFormData({
         fullName: "",
         phoneNumber: "",
+        enquiryType: "Corporate & Bulk Orders",
         emailAddress: "",
-        enquiryType: "General Enquiry",
         message: "",
+        agreed: false,
       });
     }, 900);
   };
 
   return (
     <Box
+      component="section"
       sx={{
-        backgroundColor: "#FFFFFF",
-        borderRadius: "18px",
-        p: {
-          xs: "24px !important",
-          sm: "32px !important",
-          md: "40px !important",
+        width: "100%",
+        background: "#FDF6F06B",
+        backgroundColor: "#FDF6F06B",
+        py: {
+          xs: "40px !important",
+          sm: "56px !important",
+          md: "72px !important",
         },
-        border: "1px solid #F0D5D8",
-        boxShadow: "0 6px 24px rgba(53, 0, 6, 0.06)",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
+        px: {
+          xs: "16px !important",
+          sm: "28px !important",
+          md: "48px !important",
+        },
+        boxSizing: "border-box",
+        fontFamily: "'Source Serif 4', serif !important",
       }}
     >
-      {/* Eyebrow */}
-      <Typography
-        sx={{
-          fontFamily: "Delight, sans-serif",
-          fontSize: "12px",
-          fontWeight: 700,
-          color: "#7A1626",
-          textTransform: "uppercase",
-          letterSpacing: "0.1em",
-          mb: "6px !important",
-        }}
-      >
-        Enquiry Form
-      </Typography>
-
-      {/* Form Heading (Exact user value) */}
-      <Typography
-        variant="h2"
-        sx={{
-          fontFamily: "Alga, serif",
-          fontSize: { xs: "20px", sm: "24px", md: "26px" },
-          fontWeight: 400,
-          color: "#350006",
-          lineHeight: 1.25,
-          mb: "10px !important",
-        }}
-      >
-        Have Something Specific in Mind?
-      </Typography>
-
-      {/* Form Subheading (Exact user value) */}
-      <Typography
-        sx={{
-          fontFamily: "Delight, sans-serif",
-          fontSize: { xs: "13.5px", sm: "14.5px" },
-          color: "#666",
-          lineHeight: 1.6,
-          mb: "24px !important",
-        }}
-      >
-        Whether you&apos;re looking for help with an order, planning a
-        celebration or arranging corporate gifting, tell us a little about what
-        you need. Our team will get back to you.
-      </Typography>
-
-      {/* Success Banner */}
-      {submitted && (
-        <Alert
-          icon={<CheckCircleOutlineIcon fontSize="inherit" />}
-          severity="success"
-          onClose={() => setSubmitted(false)}
-          sx={{
-            mb: "24px !important",
-            backgroundColor: "#E8F5E9",
-            color: "#1B5E20",
-            fontFamily: "Delight, sans-serif",
-            fontSize: "13.5px",
-            borderRadius: "10px",
-          }}
-        >
-          <strong>Enquiry received!</strong> Thank you for reaching out. A BIXZO
-          concierge specialist will respond within 2 to 4 business hours.
-        </Alert>
-      )}
-
-      {/* Error Alert */}
-      {errorMsg && (
-        <Alert
-          severity="error"
-          onClose={() => setErrorMsg("")}
-          sx={{
-            mb: "20px !important",
-            fontFamily: "Delight, sans-serif",
-            fontSize: "13px",
-            borderRadius: "10px",
-          }}
-        >
-          {errorMsg}
-        </Alert>
-      )}
-
-      {/* Form Component */}
       <Box
-        component="form"
-        onSubmit={handleSubmit}
         sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: { xs: "18px !important", sm: "20px !important" },
-          flexGrow: 1,
+          width: "100%",
+          maxWidth: "1310px",
+          mx: "auto !important",
         }}
       >
-        {/* Full Name */}
-        <TextField
-          label="Full Name *"
-          variant="outlined"
-          placeholder="e.g. Rahul Sharma"
-          value={formData.fullName}
-          onChange={handleChange("fullName")}
-          fullWidth
-          size="medium"
-          InputLabelProps={{
-            sx: { fontFamily: "Delight, sans-serif", fontSize: "14px" },
-          }}
+        {/* TOP HEADER ROW (SPLIT HEADING LEFT + SUBTITLE RIGHT) */}
+        <Box
           sx={{
-            "& .MuiOutlinedInput-root": {
-              borderRadius: "10px",
-              fontFamily: "Delight, sans-serif",
-              fontSize: "14px",
-              backgroundColor: "#FAFAF8",
-              "&:hover fieldset": { borderColor: "#7A1626" },
-              "&.Mui-focused fieldset": { borderColor: "#550011" },
+            width: "100%",
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              md: "repeat(12, minmax(0, 1fr))",
             },
+            alignItems: "center",
+            gap: { xs: "14px", md: "24px" },
+            mb: { xs: "32px !important", sm: "40px !important", md: "48px !important" },
           }}
-        />
-
-        {/* Phone & Email Row: Grid size={{ xs: 12, md: 6 }} */}
-        <Grid container spacing={{ xs: 2, sm: 2.5 }}>
-          <Grid size={{ xs: 12, md: 6 }}>
-            <TextField
-              label="Phone Number *"
-              variant="outlined"
-              placeholder="+91 98765 43210"
-              value={formData.phoneNumber}
-              onChange={handleChange("phoneNumber")}
-              fullWidth
-              InputLabelProps={{
-                sx: { fontFamily: "Delight, sans-serif", fontSize: "14px" },
-              }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "10px",
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: "14px",
-                  backgroundColor: "#FAFAF8",
-                  "&:hover fieldset": { borderColor: "#7A1626" },
-                  "&.Mui-focused fieldset": { borderColor: "#550011" },
-                },
-              }}
-            />
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 6 }}>
-            <TextField
-              label="Email Address *"
-              type="email"
-              variant="outlined"
-              placeholder="rahul@example.com"
-              value={formData.emailAddress}
-              onChange={handleChange("emailAddress")}
-              fullWidth
-              InputLabelProps={{
-                sx: { fontFamily: "Delight, sans-serif", fontSize: "14px" },
-              }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: "10px",
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: "14px",
-                  backgroundColor: "#FAFAF8",
-                  "&:hover fieldset": { borderColor: "#7A1626" },
-                  "&.Mui-focused fieldset": { borderColor: "#550011" },
-                },
-              }}
-            />
-          </Grid>
-        </Grid>
-
-        {/* Enquiry Type */}
-        <FormControl fullWidth variant="outlined">
-          <InputLabel
-            id="enquiry-type-label"
-            sx={{ fontFamily: "Delight, sans-serif", fontSize: "14px" }}
-          >
-            Enquiry Type *
-          </InputLabel>
-          <Select
-            labelId="enquiry-type-label"
-            label="Enquiry Type *"
-            value={formData.enquiryType}
-            onChange={handleChange("enquiryType")}
+        >
+          <Box
             sx={{
-              borderRadius: "10px",
-              fontFamily: "Delight, sans-serif",
-              fontSize: "14px",
-              backgroundColor: "#FAFAF8",
+              gridColumn: { xs: "1 / -1", md: "1 / 6" },
+              textAlign: "left !important",
             }}
           >
-            {ENQUIRY_TYPES.map((type) => (
-              <MenuItem
-                key={type}
-                value={type}
-                sx={{
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: "14px",
-                  py: "10px !important",
-                }}
-              >
-                {type}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: "'Cormorant Garamond', Alga, serif !important",
+                fontSize: {
+                  xs: "26px",
+                  sm: "34px",
+                  md: "40px",
+                  lg: "44px",
+                },
+                fontWeight: 400,
+                color: "#171313",
+                lineHeight: "112%",
+                letterSpacing: "0.02em",
+                textTransform: "uppercase",
+                textAlign: "left !important",
+              }}
+            >
+              HAVE SOMETHING
+              <br />
+              SPECIFIC IN MIND?
+            </Typography>
+          </Box>
 
-        {/* Message */}
-        <TextField
-          label="Message *"
-          variant="outlined"
-          placeholder="Tell us about your event date, box quantities, dietary preferences, or specific question..."
-          value={formData.message}
-          onChange={handleChange("message")}
-          multiline
-          rows={4}
-          fullWidth
-          InputLabelProps={{
-            sx: { fontFamily: "Delight, sans-serif", fontSize: "14px" },
-          }}
-          sx={{
-            "& .MuiOutlinedInput-root": {
-              borderRadius: "10px",
-              fontFamily: "Delight, sans-serif",
+          <Box
+            sx={{
+              gridColumn: { xs: "1 / -1", md: "6 / 12" },
+              textAlign: "left !important",
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: "'Source Serif 4', serif !important",
+                fontSize: { xs: "13.5px", sm: "14.5px", md: "15.5px" },
+                fontWeight: 300,
+                color: "#292323",
+                lineHeight: "155%",
+                maxWidth: "540px",
+                textAlign: "left !important",
+              }}
+            >
+              Whether you&apos;re looking for help with an order, planning a
+              celebration or arranging corporate gifting, tell us a little about
+              what you need.
+            </Typography>
+          </Box>
+        </Box>
+
+        {/* SUCCESS BANNER */}
+        {submitted && (
+          <Alert
+            icon={<CheckCircleOutlineIcon fontSize="inherit" />}
+            severity="success"
+            onClose={() => setSubmitted(false)}
+            sx={{
+              mb: "24px !important",
+              backgroundColor: "#E8F5E9",
+              color: "#1B5E20",
+              fontFamily: "'Source Serif 4', serif !important",
               fontSize: "14px",
-              backgroundColor: "#FAFAF8",
-              "&:hover fieldset": { borderColor: "#7A1626" },
-              "&.Mui-focused fieldset": { borderColor: "#550011" },
-            },
-          }}
-        />
+              borderRadius: "10px",
+              textAlign: "left !important",
+            }}
+          >
+            <strong>Enquiry received!</strong> Thank you for reaching out. A
+            BIXZO concierge specialist will respond within 2 to 4 business
+            hours.
+          </Alert>
+        )}
 
-        {/* CTA Button: Send an Enquiry */}
-        <Button
-          type="submit"
-          variant="contained"
-          disabled={loading}
-          endIcon={
-            loading ? (
-              <CircularProgress size={18} color="inherit" />
-            ) : (
-              <SendIcon sx={{ fontSize: 18 }} />
-            )
-          }
+        {/* ERROR ALERT */}
+        {errorMsg && (
+          <Alert
+            severity="error"
+            onClose={() => setErrorMsg("")}
+            sx={{
+              mb: "20px !important",
+              fontFamily: "'Source Serif 4', serif !important",
+              fontSize: "13.5px",
+              borderRadius: "10px",
+              textAlign: "left !important",
+            }}
+          >
+            {errorMsg}
+          </Alert>
+        )}
+
+        {/* FORM COMPONENT */}
+        <Box
+          component="form"
+          onSubmit={handleSubmit}
+          noValidate
           sx={{
-            mt: "8px !important",
-            backgroundColor: "#550011",
-            color: "#FFFFFF",
-            fontFamily: "Delight, sans-serif",
-            fontWeight: 700,
-            fontSize: "14.5px",
-            py: "14px !important",
-            borderRadius: "10px",
-            textTransform: "none",
-            boxShadow: "0 4px 14px rgba(85, 0, 17, 0.25)",
-            "&:hover": {
-              backgroundColor: "#350006",
-            },
+            width: "100%",
+            textAlign: "left !important",
           }}
         >
-          {loading ? "Submitting..." : "Send an Enquiry"}
-        </Button>
+          {/* 2-COLUMN INPUT GRID */}
+          <Box
+            sx={{
+              width: "100%",
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                md: "repeat(2, minmax(0, 1fr))",
+              },
+              columnGap: { xs: "16px", md: "24px" },
+              rowGap: { xs: "20px", sm: "24px", md: "28px" },
+            }}
+          >
+            {/* Full Name* */}
+            <Box sx={{ width: "100%", minWidth: 0 }}>
+              <Typography sx={labelStyle}>Full Name*</Typography>
+              <TextField
+                fullWidth
+                required
+                placeholder="Enter your full name"
+                value={formData.fullName}
+                onChange={handleChange("fullName")}
+                sx={getFieldStyle(Boolean(formData.fullName.trim()))}
+              />
+            </Box>
+
+            {/* Phone Number* */}
+            <Box sx={{ width: "100%", minWidth: 0 }}>
+              <Typography sx={labelStyle}>Phone Number*</Typography>
+              <TextField
+                fullWidth
+                required
+                placeholder="ex: +91 800023423"
+                value={formData.phoneNumber}
+                onChange={handleChange("phoneNumber")}
+                sx={getFieldStyle(Boolean(formData.phoneNumber.trim()))}
+              />
+            </Box>
+
+            {/* Enquiry Type */}
+            <Box sx={{ width: "100%", minWidth: 0 }}>
+              <Typography sx={labelStyle}>Enquiry Type</Typography>
+              <Select
+                fullWidth
+                value={formData.enquiryType}
+                onChange={handleChange("enquiryType")}
+                IconComponent={CircularSelectIcon}
+                MenuProps={{
+                  disableScrollLock: true,
+                  PaperProps: {
+                    sx: {
+                      mt: "10px !important",
+                      borderRadius: "12px",
+                      border: "0.5px solid #E5D4D7",
+                      boxShadow: "0px 8px 24px rgba(79, 21, 36, 0.12)",
+                      "& .MuiList-root": {
+                        padding: "8px 0 !important",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "6px",
+                      },
+                    },
+                  },
+                }}
+                sx={{
+                  width: "100%",
+                  height: { xs: "50px", sm: "54px", md: "58px" },
+                  borderRadius: "8px",
+                  backgroundColor: "#FFFFFF",
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+                  color: "#171313",
+                  transition: "box-shadow 0.25s ease, border-color 0.25s ease",
+                  "& .MuiSelect-select": {
+                    fontFamily: "'Source Serif 4', serif !important",
+                    padding: {
+                      xs: "14px 48px 14px 16px !important",
+                      md: "16px 48px 16px 20px !important",
+                    },
+                    textAlign: "left !important",
+                    display: "flex",
+                    alignItems: "center",
+                  },
+                  "& .MuiOutlinedInput-notchedOutline": {
+                    border: "0.5px solid #A7A7A7 !important",
+                    borderRadius: "8px",
+                  },
+                  "&:hover": {
+                    boxShadow: "0px 4px 25px 0px #FFE1E1",
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      border: "0.5px solid transparent !important",
+                    },
+                  },
+                  "&.Mui-focused": {
+                    boxShadow: "0px 4px 25px 0px #FFE1E1",
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      border: "0.5px solid transparent !important",
+                    },
+                  },
+                }}
+              >
+                {ENQUIRY_TYPES.map((type) => (
+                  <MenuItem
+                    key={type}
+                    value={type}
+                    sx={{
+                      fontFamily: "'Source Serif 4', serif !important",
+                      fontSize: "14.5px",
+                      ml: "20px !important",
+                      mr: "12px !important",
+                      px: "14px !important",
+                      py: "10px !important",
+                      borderRadius: "8px",
+                      transition: "all 0.2s ease",
+                      "&:hover": {
+                        backgroundColor: "#FDF6F0",
+                      },
+                      "&.Mui-selected": {
+                        backgroundColor: "#4F1524 !important",
+                        color: "#FFFFFF !important",
+                        "&:hover": {
+                          backgroundColor: "#65192D !important",
+                        },
+                      },
+                    }}
+                  >
+                    {type}
+                  </MenuItem>
+                ))}
+              </Select>
+            </Box>
+
+            {/* Email Address */}
+            <Box sx={{ width: "100%", minWidth: 0 }}>
+              <Typography sx={labelStyle}>Email Address</Typography>
+              <TextField
+                fullWidth
+                type="email"
+                placeholder="ex: reddy124@gmail.com"
+                value={formData.emailAddress}
+                onChange={handleChange("emailAddress")}
+                sx={getFieldStyle(Boolean(formData.emailAddress.trim()))}
+              />
+            </Box>
+
+            {/* Additional Requirements / Message (Full Width) */}
+            <Box sx={{ gridColumn: { xs: "1", md: "1 / -1" }, width: "100%" }}>
+              <Typography sx={labelStyle}>
+                Additional Requirements / Message
+              </Typography>
+
+              <TextField
+                fullWidth
+                multiline
+                minRows={2}
+                placeholder="Start typing..."
+                value={formData.message}
+                onChange={handleChange("message")}
+                sx={{
+                  width: "100%",
+                  "& .MuiOutlinedInput-root": {
+                    backgroundColor: "#FFFFFF",
+                    borderRadius: "8px",
+                    fontFamily: "'Source Serif 4', serif !important",
+                    fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+                    padding: "0px !important",
+                    boxShadow: formData.message.trim()
+                      ? "0px 4px 25px 0px #FFE1E1"
+                      : "none",
+                    transition: "box-shadow 0.25s ease, border-color 0.25s ease",
+                    "& fieldset": {
+                      border: formData.message.trim()
+                        ? "0.5px solid transparent !important"
+                        : "0.5px solid #A7A7A7 !important",
+                      borderRadius: "8px",
+                    },
+                    "&:hover": {
+                      boxShadow: "0px 4px 25px 0px #FFE1E1",
+                      "& fieldset": {
+                        border: "0.5px solid transparent !important",
+                      },
+                    },
+                    "&.Mui-focused": {
+                      boxShadow: "0px 4px 25px 0px #FFE1E1",
+                      "& fieldset": {
+                        border: "0.5px solid transparent !important",
+                      },
+                    },
+                  },
+                  "& .MuiOutlinedInput-input, & .MuiInputBase-inputMultiline": {
+                    fontFamily: "'Source Serif 4', serif !important",
+                    fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+                    color: "#171313",
+                    marginLeft: "0px !important",
+                    paddingTop: { xs: "16px !important", md: "20px !important" },
+                    paddingBottom: { xs: "16px !important", md: "20px !important" },
+                    paddingLeft: "20px !important",
+                    paddingRight: "20px !important",
+                    boxSizing: "border-box !important",
+                    textAlign: "left !important",
+                    direction: "ltr !important",
+                  },
+                  "& .MuiOutlinedInput-input::placeholder, & .MuiInputBase-inputMultiline::placeholder": {
+                    color: "#BDBDBD",
+                    opacity: "1 !important",
+                    fontFamily: "'Source Serif 4', serif !important",
+                    textAlign: "left !important",
+                    direction: "ltr !important",
+                  },
+                }}
+              />
+            </Box>
+          </Box>
+
+          {/* AGREEMENT CHECKBOX */}
+          <Box
+            sx={{
+              mt: { xs: "20px !important", md: "24px !important" },
+              mb: { xs: "20px !important", md: "24px !important" },
+            }}
+          >
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={formData.agreed}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      agreed: e.target.checked,
+                    }))
+                  }
+                  sx={{
+                    padding: "0px 10px 0px 0px !important",
+                    color: "#555555",
+                    "& .MuiSvgIcon-root": {
+                      fontSize: { xs: "20px", md: "22px" },
+                      borderRadius: "4px",
+                    },
+                    "&.Mui-checked": {
+                      color: burgundy,
+                    },
+                  }}
+                />
+              }
+              label="I agree to be contacted by BIXZO regarding my enquiry"
+              sx={{
+                m: "0px !important",
+                alignItems: "center",
+                "& .MuiFormControlLabel-label": {
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
+                  fontWeight: 400,
+                  color: "#292323",
+                  lineHeight: "120%",
+                },
+              }}
+            />
+          </Box>
+
+          {/* SUBMIT BUTTON */}
+          <Button
+            type="submit"
+            variant="contained"
+            disabled={loading || !formData.agreed}
+            sx={{
+              width: { xs: "100%", sm: "210px", md: "224px" },
+              height: { xs: "48px", md: "54px" },
+              backgroundColor: burgundy,
+              color: "#FFFFFF",
+              borderRadius: "44px",
+              px: "26px !important",
+              fontFamily: "'Source Serif 4', serif !important",
+              fontSize: { xs: "15px", md: "16px" },
+              fontWeight: 400,
+              textTransform: "none",
+              boxShadow: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              transition: "all 0.25s ease",
+              "&:hover": {
+                backgroundColor: "#6B192E",
+                boxShadow: "0px 6px 20px rgba(79, 21, 36, 0.22)",
+              },
+              "&.Mui-disabled": {
+                backgroundColor: "#B99BA1",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            {loading ? (
+              <CircularProgress size={20} sx={{ color: "#FFFFFF", mx: "auto" }} />
+            ) : (
+              <>
+                <Box component="span">Submit Enquiry</Box>
+                <Box component="span" sx={{ fontSize: "18px", lineHeight: 1 }}>
+                  →
+                </Box>
+              </>
+            )}
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

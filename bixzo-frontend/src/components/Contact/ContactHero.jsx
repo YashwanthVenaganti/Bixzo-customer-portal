@@ -1,169 +1,175 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import {
-  Box,
-  Container,
-  Typography,
-  Breadcrumbs,
-  Chip,
-} from "@mui/material";
-import { NavigateNextIcon } from "./ContactIcons";
+import { Box, Typography } from "@mui/material";
 
 export default function ContactHero() {
   return (
     <Box
+      component="section"
       sx={{
-        backgroundColor: "#5C1628",
+        position: "relative",
+        width: "100%",
+        minHeight: {
+          xs: "360px",
+          sm: "420px",
+          md: "480px",
+          lg: "540px",
+        },
+        backgroundColor: "#521021 !important",
+        color: "#FFFFFF",
+        overflow: "hidden",
+        display: "flex",
+        alignItems: "center",
         pt: {
-          xs: "70px !important",
+          xs: "84px !important",
           md: "100px !important",
         },
+        boxSizing: "border-box",
       }}
     >
       <Box
         sx={{
           width: "100%",
-          pt: {
-          xs: "36px !important",
-          sm: "48px !important",
-          md: "64px !important",
-        },
-        pb: {
-          xs: "44px !important",
-          sm: "58px !important",
-          md: "76px !important",
-        },
-        background:
-          "linear-gradient(135deg, #2A0005 0%, #350006 45%, #550011 100%)",
-        color: "#FFFFFF",
-        position: "relative",
-        overflow: "hidden",
-        "&::before": {
-          content: '""',
-          position: "absolute",
-          top: "-50%",
-          right: "-10%",
-          width: "550px",
-          height: "550px",
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle, rgba(209, 150, 15, 0.18) 0%, rgba(85, 0, 17, 0) 70%)",
-          filter: "blur(40px)",
-          pointerEvents: "none",
-        },
-      }}
-    >
-      <Container
-        maxWidth={false}
-        sx={{
-          position: "relative",
-          zIndex: 1,
-          width: "100% !important",
-          px: {
-            xs: "16px !important",
-            sm: "24px !important",
-            md: "36px !important",
-            lg: "48px !important",
+          maxWidth: "1440px",
+          mx: "auto !important",
+          height: "100%",
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: "repeat(12, minmax(0, 1fr))",
           },
-          display: "flex !important",
-          flexDirection: "column !important",
-          alignItems: "center !important",
-          textAlign: "center !important",
+          alignItems: "center",
+          px: {
+            xs: "20px !important",
+            sm: "36px !important",
+            md: "56px !important",
+            lg: "72px !important",
+          },
+          boxSizing: "border-box",
         }}
       >
-        {/* Breadcrumbs - Centered */}
-        <Breadcrumbs
-          separator={
-            <NavigateNextIcon
-              fontSize="small"
-              sx={{ color: "rgba(255, 255, 255, 0.55)" }}
-            />
-          }
+        {/* LEFT CONTENT */}
+        <Box
           sx={{
-            mb: "16px !important",
-            display: "flex !important",
-            justifyContent: "center !important",
-            "& .MuiBreadcrumbs-ol": {
-              justifyContent: "center !important",
+            gridColumn: {
+              xs: "1 / -1",
+              md: "1 / 7",
+            },
+            position: "relative",
+            zIndex: 2,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            textAlign: "left !important",
+            py: {
+              xs: "40px !important",
+              md: "56px !important",
             },
           }}
-          aria-label="breadcrumb"
         >
-          <Link
-            href="/"
-            style={{
-              color: "rgba(255, 255, 255, 0.7)",
-              textDecoration: "none",
-              fontSize: "13px",
-              fontFamily: "Delight, sans-serif",
+          {/* Top White Accent Line */}
+          <Box
+            sx={{
+              width: { xs: "64px", md: "88px" },
+              height: "1.5px",
+              backgroundColor: "#FFFFFF",
+              mb: { xs: "18px !important", md: "24px !important" },
+            }}
+          />
+
+          {/* Main Heading */}
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: "'Cormorant Garamond', Alga, serif !important",
+              fontSize: {
+                xs: "30px",
+                sm: "38px",
+                md: "46px",
+                lg: "54px",
+              },
+              fontWeight: 400,
+              fontStyle: "normal",
+              lineHeight: "110%",
+              letterSpacing: "0.02em",
+              textTransform: "uppercase",
+              color: "#FFFFFF !important",
+              textAlign: "left !important",
+              mb: { xs: "14px !important", md: "18px !important" },
             }}
           >
-            Home
-          </Link>
+            NEED HELP?
+            <br />
+            WE&apos;RE HERE.
+          </Typography>
+
+          {/* Subtitle */}
           <Typography
             sx={{
-              color: "#FCD878",
-              fontSize: "13px",
-              fontFamily: "Delight, sans-serif",
-              fontWeight: 600,
+              fontFamily: "'Source Serif 4', serif !important",
+              fontSize: {
+                xs: "13.5px",
+                sm: "14.5px",
+                md: "16px",
+              },
+              fontWeight: 300,
+              lineHeight: "155%",
+              letterSpacing: "0%",
+              color: "rgba(255, 255, 255, 0.85) !important",
+              textAlign: "left !important",
+              maxWidth: "430px",
             }}
           >
-            Contact Us
+            Have a question about your order, delivery, MIXZO or a bulk
+            requirement? Our team is happy to help.
           </Typography>
-        </Breadcrumbs>
+        </Box>
 
-        {/* Badge - Centered */}
-        <Chip
-          label="✨ Concierge & Support"
+        {/* RIGHT STACKED BOXES IMAGE SLOT */}
+        <Box
           sx={{
-            backgroundColor: "#FCD878",
-            color: "#350006",
-            fontWeight: 700,
-            fontSize: "11px",
-            fontFamily: "Delight, sans-serif",
-            textTransform: "uppercase",
-            letterSpacing: "0.06em",
-            mb: "16px !important",
-            py: "4px !important",
-            display: "inline-flex !important",
-            m: "0 auto 16px auto !important",
-          }}
-        />
-
-        {/* Header Title - Centered & Full Width */}
-        <Typography
-          variant="h1"
-          sx={{
-            fontFamily: "Alga, serif",
-            fontSize: { xs: "24px", sm: "32px", md: "38px" },
-            fontWeight: 400,
-            lineHeight: 1.15,
-            color: "#FFFFFF",
-            mb: "16px !important",
-            textAlign: "center !important",
-            width: "100% !important",
+            gridColumn: {
+              xs: "1 / -1",
+              md: "7 / -1",
+            },
+            height: "100%",
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: {
+              xs: "center",
+              md: "flex-end",
+            },
+            position: "relative",
+            zIndex: 1,
+            pt: { xs: "8px !important", md: "24px !important" },
           }}
         >
-          Need Help? We&apos;re Here.
-        </Typography>
-
-        {/* Subtitle - Centered & Full Width */}
-        <Typography
-          sx={{
-            fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "13px", sm: "14px", md: "15px" },
-            color: "rgba(255, 255, 255, 0.9)",
-            lineHeight: 1.65,
-            textAlign: "center !important",
-            width: "100% !important",
-          }}
-        >
-          Have a question about your order, delivery, MIXZO or a bulk
-          requirement? Our team is happy to help.
-        </Typography>
-      </Container>
+          <Box
+            component="img"
+            src="/contact.svg" // <-- Replace with your uploaded image path
+            alt="BIXZO stacked gift boxes"
+            sx={{
+              width: "100%",
+              maxWidth: {
+                xs: "360px",
+                sm: "440px",
+                md: "540px",
+                lg: "620px",
+              },
+              height: "auto",
+              maxHeight: {
+                xs: "260px",
+                sm: "320px",
+                md: "420px",
+                lg: "470px",
+              },
+              objectFit: "contain",
+              objectPosition: "bottom right",
+              display: "block",
+            }}
+          />
+        </Box>
       </Box>
     </Box>
   );

@@ -182,8 +182,9 @@ export default function Section9() {
               display: "grid",
               gridTemplateColumns: {
                 xs: "minmax(0, 1fr)",
-                md: "repeat(3, minmax(0, 1fr))",
+                md: "repeat(3, auto)",
               },
+              justifyContent: "center",
               gap: {
                 xs: "20px",
                 sm: "22px",
@@ -212,6 +213,7 @@ export default function Section9() {
                   width: "100%",
                   minWidth: 0,
                   display: "flex",
+                  justifyContent: "center",
                 }}
               >
                 <Box
@@ -228,7 +230,12 @@ export default function Section9() {
                           ? "translateY(-22px)"
                           : "translateY(18px)",
                     },
-                    width: "100%",
+                    width: {
+                      xs: "100% !important",
+                      sm: "450px !important",
+                    },
+                    maxWidth: "450px !important",
+                    mx: "auto !important",
                     height: {
                       xs: "auto",
                       md: "340px",

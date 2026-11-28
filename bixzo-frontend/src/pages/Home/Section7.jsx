@@ -103,10 +103,10 @@ export default function Section7() {
         boxSizing: "border-box !important",
         overflow: "hidden !important",
         pb: {
-          xs: "95px !important",
-          sm: "115px !important",
-          md: "120px !important",
-          lg: "145px !important",
+          xs: "120px !important",
+          sm: "150px !important",
+          md: "160px !important",
+          lg: "200px !important",
         },
       }}
     >
@@ -117,7 +117,11 @@ export default function Section7() {
             xs: "auto !important",
             md: "100% !important",
           },
-          minHeight: 0,
+          minHeight: {
+            xs: "auto !important",
+            md: "540px !important",
+            lg: "600px !important",
+          },
           position: "relative !important",
           overflow: "visible !important",
           backgroundColor: "#FDF6F0 !important",
@@ -135,16 +139,16 @@ export default function Section7() {
             lg: "4% !important",
           },
           pt: {
-            xs: "48px !important",
-            sm: "56px !important",
-            md: "52px !important",
-            lg: "64px !important",
+            xs: "64px !important",
+            sm: "76px !important",
+            md: "92px !important",
+            lg: "110px !important",
           },
           pb: {
-            xs: "160px !important",
-            sm: "195px !important",
-            md: "52px !important",
-            lg: "64px !important",
+            xs: "175px !important",
+            sm: "210px !important",
+            md: "92px !important",
+            lg: "110px !important",
           },
           boxSizing: "border-box !important",
         }}
@@ -215,7 +219,7 @@ export default function Section7() {
                   md: "24px !important",
                   lg: "30px !important",
                 },
-                mt:"4px !important"
+                mt: "4px !important",
               }}
             >
               Four small promises that add up to a box people remember.
@@ -244,7 +248,7 @@ export default function Section7() {
                 maxWidth: "740px !important",
                 width: "100% !important",
                 mb: "0px !important",
-                mt:"4px !important"
+                mt: "4px !important",
               }}
             >
               {promises.map((item, index) => (
@@ -296,7 +300,7 @@ export default function Section7() {
                         background:
                           "linear-gradient(90deg, #870A2B 0%, #6B162C 100%) !important",
                       },
-                      mt:"4px !important"
+                      mt: "4px !important",
                     }}
                   >
                     <Box
@@ -380,19 +384,16 @@ export default function Section7() {
           </motion.div>
         </Box>
 
-        {/* Right Overlapping Snack Images */}
+        {/* Right Overlapping Snack Images — Moved further downside */}
         <Box
           sx={{
             position: "absolute !important",
-            top: {
-              xs: "auto !important",
-              md: "auto !important",
-            },
+            top: "auto !important",
             bottom: {
-              xs: "-75px !important",
-              sm: "-95px !important",
-              md: "-95px !important",
-              lg: "-145px !important",
+              xs: "-105px !important",
+              sm: "-135px !important",
+              md: "-145px !important",
+              lg: "-195px !important",
             },
             right: {
               xs: "0px !important",

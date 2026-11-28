@@ -28,7 +28,7 @@ const occasions = [
     title: "BIRTHDAY CELEBRATIONS",
     description: "Make the moment a little sweeter.",
     image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9deabad5?w=700&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=80",
   },
   {
     title: "KIDS PARTIES",
@@ -42,36 +42,7 @@ const occasions = [
     image:
       "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&auto=format&fit=crop",
   },
-  {
-    title: "RETURN GIFTS",
-    description: "A delicious way to say thank you.",
-    image:
-      "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&auto=format&fit=crop",
-  },
-  {
-    title: "CLIENT GIFTING",
-    description: "Make every gesture memorable.",
-    image:
-      "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=700&auto=format&fit=crop",
-  },
-  {
-    title: "EMPLOYEE GIFTING",
-    description: "A little appreciation goes a long way.",
-    image:
-      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=700&auto=format&fit=crop",
-  },
-  {
-    title: "PERSONAL GIFTING",
-    description: "A thoughtful surprise for someone special.",
-    image:
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=700&auto=format&fit=crop",
-  },
-  {
-    title: "DAILY OFFICE GIFTS",
-    description: "A delicious way to brighten someone's day.",
-    image:
-      "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=700&auto=format&fit=crop",
-  },
+
 ];
 
 export default function OccasionsContent() {
