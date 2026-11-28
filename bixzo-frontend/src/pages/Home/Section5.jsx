@@ -109,14 +109,14 @@ function FavouriteCard({ item }) {
                 sx={{
                     width: {
                         xs: "100% !important",
-                        sm: "450px !important",
+                        sm: "400px !important",
                     },
-                    maxWidth: "450px !important",
+                    maxWidth: "400px !important",
                     mx: "auto !important",
                     height: {
                         xs: "340px",
                         sm: "360px",
-                        lg: "500px",
+                        lg: "400px",
                     },
                     position: "relative",
                     boxSizing: "border-box",
@@ -739,7 +739,7 @@ export default function Section5() {
                             justifyContent: "center",
                             gap: {
                                 xs: "24px !important",
-                                sm: "15px !important",
+                                sm: "50px !important",
                             },
                             alignItems: "stretch",
                         }}
