@@ -1,6 +1,6 @@
 export const MIXZO_SLOTS_COUNT = 6;
 export const MIXZO_MIN_QUANTITY = 10;
-export const MIXZO_BASE_PRICE = 499; // Base price for a custom 6-item curated box
+export const MIXZO_BASE_PRICE = 499;
 
 export const mixzoCategories = [
   "All",

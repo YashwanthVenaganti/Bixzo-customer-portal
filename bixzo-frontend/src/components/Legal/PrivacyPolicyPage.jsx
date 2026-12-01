@@ -39,7 +39,6 @@ export default function PrivacyPolicyPage() {
           overflowX: "hidden",
         }}
       >
-        {/* 1. Hero Header with fixed header offset */}
         <LegalHero
           code={privacyPolicyData.code}
           title={privacyPolicyData.title}
@@ -48,7 +47,6 @@ export default function PrivacyPolicyPage() {
           lastUpdated={privacyPolicyData.lastUpdated}
         />
 
-        {/* 2. Main Policy Content Container - Full Width without maxWidth */}
         <Container
           maxWidth={false}
           sx={{
@@ -63,17 +61,14 @@ export default function PrivacyPolicyPage() {
             boxSizing: "border-box !important",
           }}
         >
-          {/* Quick Policy Switcher (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalNavTabs activeId="privacy-policy" />
 
-          {/* Policy Clauses (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalContentSection
             sections={privacyPolicyData.sections}
             policyCode={privacyPolicyData.code}
             policyTitle={privacyPolicyData.title}
           />
 
-          {/* Need Assistance Banner (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalHelpBanner />
         </Container>
       </Box>

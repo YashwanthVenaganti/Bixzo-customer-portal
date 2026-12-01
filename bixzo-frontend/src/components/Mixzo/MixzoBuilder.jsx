@@ -44,7 +44,6 @@ export default function MixzoBuilder({
   const [selectedDiet, setSelectedDiet] = useState("All");
   const [sortBy, setSortBy] = useState("featured");
 
-  // Filter products based on search, category, diet, and sort
   const filteredProducts = useMemo(() => {
     let list = mixzoProducts.filter((product) => {
       const matchesSearch =
@@ -72,7 +71,6 @@ export default function MixzoBuilder({
   const filledCount = slots.filter(Boolean).length;
   const isTrayFull = filledCount >= MIXZO_SLOTS_COUNT;
 
-  // Check how many times an item is in the tray
   const getItemCountInSlots = (productId) => {
     return slots.filter((item) => item && item.id === productId).length;
   };
@@ -90,7 +88,6 @@ export default function MixzoBuilder({
         },
       }}
     >
-      {/* Builder Header */}
       <Box sx={{ mb: { xs: "24px !important", md: "36px !important" } }}>
         <Typography
           sx={{
@@ -119,18 +116,14 @@ export default function MixzoBuilder({
         </Typography>
       </Box>
 
-      {/* Main Grid: Responsive Grid size={{ xs: 12, md: 6 }} */}
       <Grid container spacing={{ xs: 3, md: 4 }} alignItems="flex-start">
-        {/* Left Column: Menu Catalog (Grid size={{ xs: 12, md: 6 }}) */}
         <Grid size={{ xs: 12, md: 6 }}>
-          {/* Search & Sort Row */}
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={1.5}
             alignItems={{ xs: "stretch", sm: "center" }}
             sx={{ mb: { xs: "14px !important", md: "18px !important" } }}
           >
-            {/* Search Box */}
             <Paper
               elevation={0}
               sx={{
@@ -171,7 +164,6 @@ export default function MixzoBuilder({
               />
             </Paper>
 
-            {/* Sort Select */}
             <FormControl size="small" sx={{ minWidth: "140px" }}>
               <Select
                 value={sortBy}
@@ -195,7 +187,6 @@ export default function MixzoBuilder({
             </FormControl>
           </Stack>
 
-          {/* Diet Filter Pills */}
           <Box
             sx={{
               display: "flex",
@@ -235,7 +226,6 @@ export default function MixzoBuilder({
             })}
           </Box>
 
-          {/* Category Tabs */}
           <Box
             sx={{
               display: "flex",
@@ -277,7 +267,6 @@ export default function MixzoBuilder({
             })}
           </Box>
 
-          {/* Snack Count Info */}
           <Typography
             sx={{
               fontFamily: "Delight, sans-serif",
@@ -290,7 +279,6 @@ export default function MixzoBuilder({
             your MIXZO box
           </Typography>
 
-          {/* Snack Items Grid: 2 columns on tablet/desktop, 1 on small mobile */}
           <Grid container spacing={{ xs: 2, sm: 2.5 }}>
             {filteredProducts.map((product) => {
               const countInSlots = getItemCountInSlots(product.id);
@@ -321,7 +309,6 @@ export default function MixzoBuilder({
                     }}
                   >
                     <Box>
-                      {/* Product Image & Badges */}
                       <Box
                         sx={{
                           position: "relative",
@@ -340,7 +327,6 @@ export default function MixzoBuilder({
                           style={{ objectFit: "cover" }}
                         />
 
-                        {/* Top Left Badge */}
                         {product.badge && (
                           <Chip
                             icon={
@@ -367,7 +353,6 @@ export default function MixzoBuilder({
                           />
                         )}
 
-                        {/* Diet Pill */}
                         <Box
                           sx={{
                             position: "absolute",
@@ -392,7 +377,6 @@ export default function MixzoBuilder({
                         </Box>
                       </Box>
 
-                      {/* Title & Calorie Tag */}
                       <Stack
                         direction="row"
                         justifyContent="space-between"
@@ -424,7 +408,6 @@ export default function MixzoBuilder({
                         </Typography>
                       </Stack>
 
-                      {/* Description */}
                       <Typography
                         sx={{
                           fontFamily: "Delight, sans-serif",
@@ -442,7 +425,6 @@ export default function MixzoBuilder({
                       </Typography>
                     </Box>
 
-                    {/* Footer: Price + Add Button */}
                     <Stack
                       direction="row"
                       justifyContent="space-between"
@@ -506,9 +488,7 @@ export default function MixzoBuilder({
           </Grid>
         </Grid>
 
-        {/* Right Column: 6-Slot Tray + Order Summary (Grid size={{ xs: 12, md: 6 }}) */}
         <Grid size={{ xs: 12, md: 6 }}>
-          {/* Visual 6-Slot Tray */}
           <MixzoSlotTray
             slots={slots}
             maxSlots={MIXZO_SLOTS_COUNT}
@@ -516,7 +496,6 @@ export default function MixzoBuilder({
             onClearSlots={onClearSlots}
           />
 
-          {/* Sticky Order Summary */}
           <MixzoOrderSummary
             slots={slots}
             maxSlots={MIXZO_SLOTS_COUNT}

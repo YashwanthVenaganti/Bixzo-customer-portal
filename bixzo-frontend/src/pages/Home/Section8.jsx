@@ -1,8 +1,11 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "motion/react";
 import { Box, Grid, Typography, Button } from "@mui/material";
 import { ArrowLeft } from "lucide-react";
+import { useHomeSections } from "./HomePage";
+import { useRouter } from "next/navigation";
 
 const imageRevealVariant = {
     hidden: { opacity: 0, y: 36, scale: 0.97 },
@@ -55,6 +58,33 @@ const fadeUpItem = {
 };
 
 export default function Section8() {
+    const { getSectionByOrder } = useHomeSections();
+    const router = useRouter();
+
+    const sectionData = getSectionByOrder(4);
+
+    const headingText =
+        sectionData?.content?.heading || "PLANNING FOR\nA CROWD?";
+    const subheadingText =
+        sectionData?.content?.subheading ||
+        "From office meetings to large celebrations, BIXZO makes bulk snack ordering simple, thoughtful and delicious.";
+
+    const sectionImage = useMemo(() => {
+        const activeImages = (sectionData?.images || [])
+            .filter((img) => img.is_active && img.image_url)
+            .sort((a, b) => a.display_order - b.display_order);
+
+        return {
+            url:
+                activeImages[0]?.image_url ||
+                "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900",
+            alt:
+                activeImages[0]?.alt_text ||
+                activeImages[0]?.title ||
+                "Group enjoying a meal together",
+        };
+    }, [sectionData]);
+
     return (
         <Box
             sx={{
@@ -77,7 +107,6 @@ export default function Section8() {
                 },
             }}
         >
-            {/* Cream Background Layer */}
             <Box
                 sx={{
                     position: "absolute !important",
@@ -92,9 +121,9 @@ export default function Section8() {
                 container
                 columns={12}
                 spacing={{ xs: 4, sm: 5, md: 3 }}
-                alignItems="center"
-                justifyContent="space-between"
                 sx={{
+                    alignItems: "center",
+                    justifyContent: "space-between",
                     position: "relative !important",
                     zIndex: 1,
                     width: "100% !important",
@@ -158,7 +187,6 @@ export default function Section8() {
                             height: "100%",
                         }}
                     >
-                        {/* Background Border */}
                         <motion.div
                             variants={borderRevealVariant}
                             style={{
@@ -204,7 +232,6 @@ export default function Section8() {
                             />
                         </motion.div>
 
-                        {/* Main Image */}
                         <Box
                             sx={{
                                 position: "relative !important",
@@ -213,12 +240,11 @@ export default function Section8() {
                                 height: "100% !important",
                                 borderRadius: "24px",
                                 overflow: "hidden",
-                                // boxShadow: "0 16px 40px rgba(85, 0, 17, 0.14)",
                             }}
                         >
                             <motion.img
-                                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900"
-                                alt="Group enjoying a meal together"
+                                src={sectionImage.url}
+                                alt={sectionImage.alt}
                                 whileHover={{ scale: 1.04 }}
                                 transition={{
                                     duration: 0.55,
@@ -237,7 +263,6 @@ export default function Section8() {
                     </motion.div>
                 </Grid>
 
-                {/* Right Content Section - Vertically Centered Beside Image */}
                 <Grid
                     size={{ xs: 12, md: 7 }}
                     sx={{
@@ -303,6 +328,7 @@ export default function Section8() {
                                     letterSpacing: "0% !important",
                                     color: "#550011 !important",
                                     textTransform: "uppercase !important",
+                                    whiteSpace: "pre-line",
                                     width: "100% !important",
                                     textAlign: {
                                         xs: "left !important",
@@ -310,9 +336,7 @@ export default function Section8() {
                                     },
                                 }}
                             >
-                                PLANNING FOR
-                                <br />
-                                A CROWD?
+                                {headingText}
                             </Typography>
                         </motion.div>
 
@@ -354,13 +378,10 @@ export default function Section8() {
                                     },
                                 }}
                             >
-                                From office meetings to large celebrations,
-                                BIXZO makes bulk snack ordering simple,
-                                thoughtful and delicious.
+                                {subheadingText}
                             </Typography>
                         </motion.div>
 
-                        {/* Buttons */}
                         <motion.div
                             variants={fadeUpItem}
                             style={{ width: "100%" }}
@@ -381,7 +402,7 @@ export default function Section8() {
                                     width: "100% !important",
                                 }}
                             >
-                                {/* Enquire Button */}
+                                {/* Enquire for Bulk Orders */}
                                 <motion.div
                                     whileHover={{ y: -3, scale: 1.01 }}
                                     whileTap={{ scale: 0.98 }}
@@ -396,6 +417,7 @@ export default function Section8() {
                                 >
                                     <Button
                                         variant="contained"
+                                        onClick={() => router.push("/enquiry")}
                                         startIcon={<ArrowLeft size={18} color="#550011" />}
                                         sx={{
                                             width: {
@@ -437,12 +459,15 @@ export default function Section8() {
                                                 xs: "0 !important",
                                                 md: "auto !important",
                                             },
+                                            cursor: "pointer",
                                             transition: "all 0.3s ease-in-out !important",
+
                                             "&&:hover": {
                                                 backgroundColor: "#750018 !important",
                                                 backgroundImage: "none !important",
                                                 color: "#FFFFFF !important",
-                                                boxShadow: "0 6px 18px rgba(85, 0, 17, 0.25) !important",
+                                                boxShadow:
+                                                    "0 6px 18px rgba(85, 0, 17, 0.25) !important",
                                                 "& .MuiButton-startIcon": {
                                                     backgroundColor: "#FFFFFF !important",
                                                 },
@@ -450,6 +475,7 @@ export default function Section8() {
                                                     transform: "translateX(-3px)",
                                                 },
                                             },
+
                                             "& .MuiButton-startIcon": {
                                                 width: "32px !important",
                                                 height: "32px !important",
@@ -472,7 +498,7 @@ export default function Section8() {
                                     </Button>
                                 </motion.div>
 
-                                {/* Talk to Us Button */}
+                                {/* Talk to Us */}
                                 <motion.div
                                     whileHover={{ y: -3, scale: 1.01 }}
                                     whileTap={{ scale: 0.98 }}
@@ -487,6 +513,7 @@ export default function Section8() {
                                 >
                                     <Button
                                         variant="outlined"
+                                        onClick={() => router.push("/contact")}
                                         startIcon={<ArrowLeft size={18} />}
                                         sx={{
                                             width: {
@@ -527,23 +554,28 @@ export default function Section8() {
                                             },
                                             backgroundColor: "transparent !important",
                                             backgroundImage: "none !important",
+                                            cursor: "pointer",
                                             transition: "all 0.3s ease-in-out !important",
+
                                             "&&:hover": {
                                                 border: "0.5px solid #550011 !important",
                                                 backgroundColor: "#550011 !important",
                                                 backgroundImage: "none !important",
                                                 color: "#FFFFFF !important",
-                                                boxShadow: "0 6px 18px rgba(85, 0, 17, 0.22) !important",
+                                                boxShadow:
+                                                    "0 6px 18px rgba(85, 0, 17, 0.22) !important",
                                                 "& .MuiButton-startIcon svg": {
                                                     color: "#FFFFFF !important",
                                                     transform: "translateX(-3px)",
                                                 },
                                             },
+
                                             "& .MuiButton-startIcon": {
                                                 margin: "0 !important",
                                                 "& svg": {
                                                     color: "#550011",
-                                                    transition: "transform 0.3s ease, color 0.3s ease",
+                                                    transition:
+                                                        "transform 0.3s ease, color 0.3s ease",
                                                 },
                                             },
                                         }}

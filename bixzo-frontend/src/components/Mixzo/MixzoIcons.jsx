@@ -3,7 +3,6 @@
 import React from "react";
 import { SvgIcon } from "@mui/material";
 
-// Custom Box / Bento Tray Icon
 export function BentoBoxIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -15,7 +14,6 @@ export function BentoBoxIcon(props) {
   );
 }
 
-// Sparkles / Magic Icon
 export function SparklesIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -27,7 +25,6 @@ export function SparklesIcon(props) {
   );
 }
 
-// Add Plus Icon
 export function AddIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -36,7 +33,6 @@ export function AddIcon(props) {
   );
 }
 
-// Close / Remove Icon
 export function CloseIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -48,7 +44,6 @@ export function CloseIcon(props) {
   );
 }
 
-// Checkmark Circle Icon
 export function CheckCircleIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -60,7 +55,6 @@ export function CheckCircleIcon(props) {
   );
 }
 
-// Search Icon
 export function SearchIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -72,7 +66,6 @@ export function SearchIcon(props) {
   );
 }
 
-// Shopping Cart Icon
 export function ShoppingCartIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -84,7 +77,6 @@ export function ShoppingCartIcon(props) {
   );
 }
 
-// Refresh / Reset Icon
 export function RefreshIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -96,7 +88,6 @@ export function RefreshIcon(props) {
   );
 }
 
-// Arrow Forward Icon
 export function ArrowForwardIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -108,7 +99,6 @@ export function ArrowForwardIcon(props) {
   );
 }
 
-// Navigate Next Icon
 export function NavigateNextIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -120,7 +110,6 @@ export function NavigateNextIcon(props) {
   );
 }
 
-// Clock / Lead Time Icon
 export function ClockIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -132,7 +121,6 @@ export function ClockIcon(props) {
   );
 }
 
-// City Pin Icon
 export function PinDropIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -144,7 +132,6 @@ export function PinDropIcon(props) {
   );
 }
 
-// Expand More / Arrow Down Icon
 export function ExpandMoreIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -156,7 +143,6 @@ export function ExpandMoreIcon(props) {
   );
 }
 
-// Info Icon
 export function InfoIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">

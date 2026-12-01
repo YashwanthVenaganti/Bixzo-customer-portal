@@ -27,7 +27,6 @@ export default function EnquiryHero() {
         boxSizing: "border-box",
       }}
     >
-      {/* LEFT BURGUNDY CONTENT PANEL */}
       <Box
         sx={{
           width: "100%",
@@ -100,7 +99,6 @@ export default function EnquiryHero() {
         </Typography>
       </Box>
 
-      {/* RIGHT STACKED BOXES IMAGE PANEL */}
       <Box
         sx={{
           width: "100%",
@@ -116,7 +114,7 @@ export default function EnquiryHero() {
       >
         <Box
           component="img"
-          src="/enquiry.svg" // <-- Replace with your uploaded image path
+          src="/enquiry.svg"
           alt="BIXZO stacked gift boxes"
           sx={{
             width: "100%",

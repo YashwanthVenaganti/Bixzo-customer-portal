@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useMemo, useState, useSyncExternalStore } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useRouter } from "next/router";
 
 import {
@@ -12,6 +18,8 @@ import {
   Chip,
   IconButton,
   Collapse,
+  Alert,
+  CircularProgress,
 } from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
@@ -20,6 +28,11 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 
 import { useCart } from "@/context/CartContext";
+import { productService } from "@/api/productService";
+import { productBoxService } from "@/api/productBoxService";
+import { cartService, findCartItemByReference } from "@/api/cartService";
+import { authService, getApiErrorMessage } from "@/api/authService";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 const BURGUNDY = "#590018";
 const DARK_BURGUNDY = "#4A000E";
@@ -143,9 +156,6 @@ function getServerSnapshot() {
   return "";
 }
 
-/* -------------------------------------------------------
-1. HEADER / BREADCRUMB
-------------------------------------------------------- */
 function ProductHeader({ title, onBack }) {
   return (
     <Box
@@ -204,9 +214,6 @@ function ProductHeader({ title, onBack }) {
   );
 }
 
-/* -------------------------------------------------------
-2. LEFT GALLERY (MAIN SQUARE IMAGE + THUMBNAILS)
-------------------------------------------------------- */
 function ProductGallery({
   images,
   fallbackImage,
@@ -221,7 +228,6 @@ function ProductGallery({
         minWidth: 0,
       }}
     >
-      {/* Main Showcase (80% height proportion for both background & image) */}
       <Box
         sx={{
           position: "relative",
@@ -280,7 +286,6 @@ function ProductGallery({
         />
       </Box>
 
-      {/* Thumbnails Strip */}
       <Box
         sx={{
           display: "grid !important",
@@ -339,9 +344,6 @@ function ProductGallery({
   );
 }
 
-/* -------------------------------------------------------
-3. DIETARY BADGE (VEG / NON-VEG)
-------------------------------------------------------- */
 function DietaryBadge({ type = "Non-Veg" }) {
   const isVeg = type.toLowerCase() === "veg";
   const accent = isVeg ? "#1E8E3E" : "#D10000";
@@ -410,9 +412,6 @@ function DietaryBadge({ type = "Non-Veg" }) {
   );
 }
 
-/* -------------------------------------------------------
-4. EXPANDABLE INFO ACCORDION CARD
-------------------------------------------------------- */
 function InfoAccordion({ title, items, open, onToggle }) {
   return (
     <Paper
@@ -520,9 +519,6 @@ function InfoAccordion({ title, items, open, onToggle }) {
   );
 }
 
-/* -------------------------------------------------------
-5. RIGHT COLUMN: PRODUCT DETAILS & ACTIONS
-------------------------------------------------------- */
 function ProductDetails({
   productName,
   productType,
@@ -532,6 +528,7 @@ function ProductDetails({
   onDecrement,
   onIncrement,
   isAdded,
+  cartSubmitting = false,
   onAddToCart,
   onGoToCart,
   productInfoOpen,
@@ -584,7 +581,6 @@ function ProductDetails({
         {productDescription}
       </Typography>
 
-      {/* Price & Minimum Order Row */}
       <Box
         sx={{
           width: "100%",
@@ -674,7 +670,6 @@ function ProductDetails({
         </Box>
       </Box>
 
-      {/* Subtle Divider */}
       <Box
         sx={{
           width: "100%",
@@ -683,7 +678,6 @@ function ProductDetails({
         }}
       />
 
-      {/* Compact Quantity Stepper */}
       <Box
         sx={{
           display: "flex !important",
@@ -728,7 +722,6 @@ function ProductDetails({
         </IconButton>
       </Box>
 
-      {/* EQUAL-WIDTH COMPACT ACTION BUTTONS */}
       <Box
         sx={{
           width: "100%",
@@ -740,9 +733,10 @@ function ProductDetails({
       >
         <Button
           fullWidth
+          disabled={cartSubmitting}
           onClick={onAddToCart}
           startIcon={
-            isAdded ? (
+            cartSubmitting ? null : isAdded ? (
               <CheckCircleOutlineIcon sx={{ fontSize: "17px !important" }} />
             ) : (
               <ShoppingCartOutlinedIcon sx={{ fontSize: "17px !important" }} />
@@ -769,7 +763,13 @@ function ProductDetails({
             },
           }}
         >
-          {isAdded ? "Added to Cart" : "Add To Cart"}
+          {cartSubmitting ? (
+            <CircularProgress size={18} sx={{ color: "#FFFFFF" }} />
+          ) : isAdded ? (
+            "Added to Cart"
+          ) : (
+            "Add To Cart"
+          )}
         </Button>
 
         <Button
@@ -802,7 +802,6 @@ function ProductDetails({
         </Button>
       </Box>
 
-      {/* Accordions */}
       <Box
         sx={{
           width: "100%",
@@ -830,10 +829,14 @@ function ProductDetails({
   );
 }
 
-/* -------------------------------------------------------
-6. SNACK ITEM CARD & GRID SECTION
-------------------------------------------------------- */
-function SnackCard({ snack, selectable = false, selected = false, onClick }) {
+function SnackCard({
+  snack,
+  selectable = false,
+  selected = false,
+  adding = false,
+  onClick,
+  onAddClick,
+}) {
   return (
     <Paper
       elevation={0}
@@ -853,24 +856,36 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
         alignItems: "center",
         justifyContent: "center",
         textAlign: "center",
-        cursor: selectable ? "pointer" : "default",
+        cursor: onClick ? "pointer" : "default",
         transition:
           "transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease",
         "&:hover": {
           transform: "translateY(-4px)",
-          borderColor: selectable ? BURGUNDY : "#E4C4CA",
+          borderColor: selectable || onClick ? BURGUNDY : "#E4C4CA",
           boxShadow: "0px 10px 24px rgba(89, 0, 24, 0.08)",
         },
       }}
     >
       {selectable && (
-        <Box
+        <IconButton
+          size="small"
+          disabled={adding}
+          aria-label={`Add ${snack.name} to cart`}
+          onClick={(event) => {
+            event.stopPropagation();
+            if (onAddClick) {
+              onAddClick(snack);
+            } else if (onClick) {
+              onClick(snack);
+            }
+          }}
           sx={{
             position: "absolute",
             top: "16px",
             right: "16px",
-            width: "24px",
-            height: "24px",
+            width: "28px",
+            height: "28px",
+            padding: 0,
             borderRadius: "50%",
             backgroundColor: selected ? "#287A43" : BURGUNDY,
             color: "#FFFFFF",
@@ -879,14 +894,24 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
             justifyContent: "center",
             zIndex: 1,
             boxShadow: "0 2px 8px rgba(0, 0, 0, 0.18)",
+            "&:hover": {
+              backgroundColor: selected ? "#216638" : "#75001F",
+            },
+            "&.Mui-disabled": {
+              backgroundColor: BURGUNDY,
+              color: "#FFFFFF",
+              opacity: 0.85,
+            },
           }}
         >
-          {selected ? (
+          {adding ? (
+            <CircularProgress size={13} sx={{ color: "#FFFFFF" }} />
+          ) : selected ? (
             <CheckCircleOutlineIcon sx={{ fontSize: "15px" }} />
           ) : (
             <AddIcon sx={{ fontSize: "15px" }} />
           )}
-        </Box>
+        </IconButton>
       )}
 
       <Box
@@ -894,6 +919,10 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
         src={snack.image}
         alt={snack.name}
         loading="lazy"
+        onError={(e) => {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = "/kids.svg";
+        }}
         sx={{
           width: "100%",
           height: { xs: "115px", sm: "130px", md: "145px" },
@@ -916,6 +945,11 @@ function SnackCard({ snack, selectable = false, selected = false, onClick }) {
           lineHeight: "115%",
           textAlign: "center",
           mt: "12px !important",
+          px: "8px !important",
+          maxWidth: "100%",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
         }}
       >
         {snack.name}
@@ -942,7 +976,9 @@ function SnackSection({
   items,
   selectable = false,
   selectedIds = [],
+  addingId = null,
   onSelectItem,
+  onAddItem,
   actionButton,
 }) {
   return (
@@ -987,7 +1023,9 @@ function SnackSection({
             snack={snack}
             selectable={selectable}
             selected={selectedIds.includes(snack.id)}
-            onClick={selectable ? () => onSelectItem(snack) : undefined}
+            adding={addingId === snack.id}
+            onClick={onSelectItem ? () => onSelectItem(snack) : undefined}
+            onAddClick={onAddItem}
           />
         ))}
       </Box>
@@ -997,12 +1035,9 @@ function SnackSection({
   );
 }
 
-/* -------------------------------------------------------
-   MAIN PAGE COMPONENT
-------------------------------------------------------- */
 export default function ProductPage() {
   const router = useRouter();
-  const { addToCart } = useCart();
+  const { cartItems, addToCart, updateQuantity, removeFromCart } = useCart();
 
   const storedJson = useSyncExternalStore(
     subscribe,
@@ -1016,64 +1051,504 @@ export default function ProductPage() {
   const [selectedSnacks, setSelectedSnacks] = useState([]);
   const [productInfoOpen, setProductInfoOpen] = useState(false);
   const [deliveryOpen, setDeliveryOpen] = useState(true);
+  const [fetchedProduct, setFetchedProduct] = useState(null);
+  const [loadingProduct, setLoadingProduct] = useState(false);
+  const [fetchError, setFetchError] = useState("");
+  const [relatedBoxes, setRelatedBoxes] = useState(null);
+  const [addingRelatedId, setAddingRelatedId] = useState(null);
+  const [cartItemId, setCartItemId] = useState(null);
+  const [cartSubmitting, setCartSubmitting] = useState(false);
+  const [cartPopup, setCartPopup] = useState({
+    open: false,
+    type: "success",
+    message: "",
+    requiresLogin: false,
+  });
 
-  const product = useMemo(() => {
+  const qtyUpdateTimerRef = useRef(null);
+  const qtyUpdateSeqRef = useRef(0);
+  const addedTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (qtyUpdateTimerRef.current) clearTimeout(qtyUpdateTimerRef.current);
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    };
+  }, []);
+
+  const storedProduct = useMemo(() => {
     if (storedJson) {
       try {
         const parsed = JSON.parse(storedJson);
-        if (parsed && (parsed.name || parsed.title)) {
-          return { ...DEFAULT_PRODUCT, ...parsed };
+        if (parsed && (parsed.name || parsed.title || parsed.id)) {
+          return parsed;
         }
       } catch (error) {
         console.error("Error reading selected product:", error);
       }
     }
-    return DEFAULT_PRODUCT;
+    return null;
   }, [storedJson]);
 
+  const routeId = Array.isArray(router.query.id)
+    ? router.query.id[0]
+    : router.query.id;
+  const routeSource = Array.isArray(router.query.source)
+    ? router.query.source[0]
+    : router.query.source;
+  const routeCategory = Array.isArray(router.query.category)
+    ? router.query.category[0]
+    : router.query.category;
+
+  const targetId = routeId || storedProduct?.id || null;
+  const targetSource = routeSource || storedProduct?.source || undefined;
+
+  useEffect(() => {
+    if (!router.isReady || !targetId) return;
+
+    let active = true;
+    const controller = new AbortController();
+
+    queueMicrotask(() => {
+      if (!active) return;
+      setLoadingProduct(true);
+      setFetchError("");
+    });
+
+    productService
+      .getProductDetailsById(targetId, targetSource, {
+        signal: controller.signal,
+      })
+      .then((data) => {
+        if (!active || !data) return;
+        setFetchedProduct(data);
+        setSelectedImage(0);
+      })
+      .catch((err) => {
+        if (
+          !active ||
+          err?.name === "CanceledError" ||
+          err?.code === "ERR_CANCELED"
+        ) {
+          return;
+        }
+        setFetchError(
+          getApiErrorMessage(err, "Unable to load product details.")
+        );
+      })
+      .finally(() => {
+        if (active) {
+          setLoadingProduct(false);
+        }
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [router.isReady, targetId, targetSource]);
+
+  useEffect(() => {
+    if (!router.isReady || !targetId || !authService.isAuthenticated()) {
+      return;
+    }
+
+    let active = true;
+    const controller = new AbortController();
+
+    cartService
+      .getCart({ signal: controller.signal })
+      .then((cartData) => {
+        if (!active) return;
+        const existing = findCartItemByReference(cartData, targetId);
+        if (existing?.id) {
+          setCartItemId(existing.id);
+          const existingQty = Number(existing.quantity);
+          if (Number.isFinite(existingQty) && existingQty >= 1) {
+            setQuantity(existingQty);
+          }
+        } else {
+          setCartItemId(null);
+        }
+      })
+      .catch(() => {
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [router.isReady, targetId]);
+
+  const product = useMemo(() => {
+    if (
+      fetchedProduct &&
+      (!routeId || String(fetchedProduct.id) === String(routeId))
+    ) {
+      return { ...DEFAULT_PRODUCT, ...fetchedProduct };
+    }
+    if (
+      storedProduct &&
+      (!routeId || String(storedProduct.id) === String(routeId))
+    ) {
+      return { ...DEFAULT_PRODUCT, ...storedProduct };
+    }
+    return DEFAULT_PRODUCT;
+  }, [fetchedProduct, storedProduct, routeId]);
+
   const productName = product.name || product.title || DEFAULT_PRODUCT.name;
-  const productPrice = product.price || DEFAULT_PRODUCT.price;
+  const productPrice = product.price ?? DEFAULT_PRODUCT.price;
   const productImage = product.image || DEFAULT_PRODUCT.image;
   const productDescription =
     product.description || DEFAULT_PRODUCT.description;
 
-  const handleAddToCart = () => {
-    addToCart(
-      {
-        id: product.id,
-        title: productName,
-        name: productName,
-        price: productPrice,
-        image: productImage,
-        category: product.category || "Snacks",
-        type: product.type || "Non-Veg",
-      },
-      quantity
-    );
-    setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 2500);
+  const relatedCategory = useMemo(() => {
+    if (routeCategory) return routeCategory;
+    if (storedProduct?.categorySlug) return storedProduct.categorySlug;
+    if (typeof product.category === "string" && product.category.trim()) {
+      return product.category.trim();
+    }
+    if (product.category && typeof product.category === "object") {
+      return product.category.slug || product.category.name || "";
+    }
+    return "";
+  }, [routeCategory, storedProduct?.categorySlug, product.category]);
+
+  const relatedCategoryId =
+    product.category_id || storedProduct?.category_id || "";
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (!relatedCategory && !relatedCategoryId) return;
+
+    let active = true;
+    const controller = new AbortController();
+    const savedCity =
+      typeof window !== "undefined"
+        ? localStorage.getItem("bixzo_selected_city")?.trim() || ""
+        : "";
+
+    const params = {
+      page: 1,
+      limit: 6,
+    };
+    if (relatedCategory) {
+      params.category = relatedCategory;
+    } else if (relatedCategoryId) {
+      params.category_id = relatedCategoryId;
+    }
+    if (savedCity) {
+      params.city = savedCity;
+    }
+
+    productBoxService
+      .getProductBoxes(params, { signal: controller.signal })
+      .then((res) => {
+        if (!active) return;
+        const others = (res.items || [])
+          .filter((item) => String(item.id) !== String(targetId || ""))
+          .slice(0, 5);
+        setRelatedBoxes(others);
+      })
+      .catch((err) => {
+        if (
+          !active ||
+          err?.name === "CanceledError" ||
+          err?.code === "ERR_CANCELED"
+        ) {
+          return;
+        }
+        setRelatedBoxes([]);
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [router.isReady, relatedCategory, relatedCategoryId, targetId]);
+
+  const handleClosePopup = (_, reason) => {
+    if (reason === "clickaway") return;
+    setCartPopup((prev) => ({ ...prev, open: false }));
+  };
+
+  const syncLocalCart = (nextQty) => {
+    if (nextQty <= 0) {
+      removeFromCart(product.id);
+      return;
+    }
+    const existingLocal = cartItems.find((item) => item.id === product.id);
+    if (existingLocal) {
+      updateQuantity(product.id, nextQty);
+    } else {
+      addToCart(
+        {
+          id: product.id,
+          title: productName,
+          name: productName,
+          price: productPrice,
+          image: productImage,
+          category: product.category || "Snacks",
+          type: product.type || "Non-Veg",
+        },
+        nextQty
+      );
+    }
+  };
+
+  const handleAddToCart = async () => {
+    if (cartSubmitting) return false;
+
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Please login to add items to your cart.",
+        requiresLogin: true,
+      });
+      return false;
+    }
+
+    const safeQty = Math.min(50, Math.max(1, Number(quantity) || 1));
+
+    try {
+      setCartSubmitting(true);
+
+      if (cartItemId) {
+        await cartService.updateCartItem(cartItemId, safeQty);
+        syncLocalCart(safeQty);
+        setCartPopup({
+          open: true,
+          type: "success",
+          message: "Updated to cart",
+          requiresLogin: false,
+        });
+      } else {
+        const res = await cartService.addCartItem({
+          item_type: product.item_type || "BIXZO_PRODUCT",
+          reference_id: product.id,
+          quantity: safeQty,
+        });
+
+        let resolvedItem = findCartItemByReference(res, product.id);
+        if (!resolvedItem?.id) {
+          const directId = res?.data?.id ?? res?.id;
+          if (directId) {
+            resolvedItem = { id: directId };
+          } else {
+            try {
+              const latestCart = await cartService.getCart();
+              resolvedItem = findCartItemByReference(latestCart, product.id);
+            } catch {
+            }
+          }
+        }
+
+        if (resolvedItem?.id) {
+          setCartItemId(resolvedItem.id);
+        }
+
+        syncLocalCart(safeQty);
+        setIsAdded(true);
+        if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+        addedTimerRef.current = setTimeout(() => setIsAdded(false), 2500);
+
+        setCartPopup({
+          open: true,
+          type: "success",
+          message: "Added to cart",
+          requiresLogin: false,
+        });
+      }
+
+      return true;
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Failed to update cart."),
+        requiresLogin: err?.response?.status === 401,
+      });
+      return false;
+    } finally {
+      setCartSubmitting(false);
+    }
+  };
+
+  const scheduleCartQuantitySync = (nextQty) => {
+    if (!cartItemId || !authService.isAuthenticated()) return;
+
+    if (qtyUpdateTimerRef.current) {
+      clearTimeout(qtyUpdateTimerRef.current);
+    }
+
+    const activeItemId = cartItemId;
+    const seq = ++qtyUpdateSeqRef.current;
+
+    qtyUpdateTimerRef.current = setTimeout(async () => {
+      try {
+        if (nextQty <= 0) {
+          await cartService.removeCartItem(activeItemId);
+          if (seq !== qtyUpdateSeqRef.current) return;
+          setCartItemId(null);
+          setQuantity(1);
+          syncLocalCart(0);
+          setCartPopup({
+            open: true,
+            type: "success",
+            message: "Updated to cart",
+            requiresLogin: false,
+          });
+        } else {
+          await cartService.updateCartItem(activeItemId, nextQty);
+          if (seq !== qtyUpdateSeqRef.current) return;
+          syncLocalCart(nextQty);
+          setCartPopup({
+            open: true,
+            type: "success",
+            message: "Updated to cart",
+            requiresLogin: false,
+          });
+        }
+      } catch (err) {
+        if (seq !== qtyUpdateSeqRef.current) return;
+        setCartPopup({
+          open: true,
+          type: "error",
+          message: getApiErrorMessage(err, "Failed to update cart quantity."),
+          requiresLogin: err?.response?.status === 401,
+        });
+      }
+    }, 250);
+  };
+
+  const handleDecrement = () => {
+    const minAllowed = cartItemId ? 0 : 1;
+    const nextQty = Math.max(minAllowed, quantity - 1);
+    if (nextQty === quantity) return;
+
+    if (nextQty > 0) {
+      setQuantity(nextQty);
+    }
+    scheduleCartQuantitySync(nextQty);
+  };
+
+  const handleIncrement = () => {
+    const nextQty = Math.min(50, quantity + 1);
+    if (nextQty === quantity) return;
+    setQuantity(nextQty);
+    scheduleCartQuantitySync(nextQty);
   };
 
   const handleGoToCart = () => {
-    handleAddToCart();
     router.push("/cart");
   };
 
-  const handleSnackToggle = (snack) => {
-    setSelectedSnacks((previous) =>
-      previous.includes(snack.id)
-        ? previous.filter((id) => id !== snack.id)
-        : [...previous, snack.id]
-    );
+  const handleViewAll = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else if (relatedCategory) {
+      router.push(`/boxes/${encodeURIComponent(relatedCategory.toLowerCase())}`);
+    } else {
+      router.push("/boxes");
+    }
   };
 
-  const insideBox = SNACK_IMAGES.slice(0, 5);
-  const recommendedSnacks = SNACK_IMAGES.slice(3, 8);
+  const handleAddRecommendedToCart = async (box) => {
+    if (addingRelatedId === box.id) return;
 
-  const productImages = [
-    productImage,
-    ...BOX_THUMBNAILS.filter((image) => image !== productImage),
-  ].slice(0, 3);
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Please login to add items to your cart.",
+        requiresLogin: true,
+      });
+      return;
+    }
+
+    try {
+      setAddingRelatedId(box.id);
+
+      await cartService.addCartItem({
+        item_type: box.item_type || "BIXZO_PRODUCT",
+        reference_id: box.id,
+        quantity: 1,
+      });
+
+      const existingLocal = cartItems.find((item) => item.id === box.id);
+      if (existingLocal) {
+        updateQuantity(box.id, (existingLocal.quantity || 1) + 1);
+      } else {
+        addToCart(
+          {
+            id: box.id,
+            title: box.name,
+            name: box.name,
+            price: box.price,
+            image: box.image,
+            category: box.category || relatedCategory || "Snacks",
+            type: box.type || "Veg",
+          },
+          1
+        );
+      }
+
+      setSelectedSnacks((prev) =>
+        prev.includes(box.id) ? prev : [...prev, box.id]
+      );
+
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Added to cart",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Failed to add item to cart."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setAddingRelatedId(null);
+    }
+  };
+
+  const handleOpenRecommendedBox = (box) => {
+    if (typeof window !== "undefined") {
+      const selected = {
+        ...box,
+        source: "box",
+        categorySlug: relatedCategory || box.category || "",
+      };
+      localStorage.setItem("selectedProduct", JSON.stringify(selected));
+      sessionStorage.setItem("selectedProduct", JSON.stringify(selected));
+    }
+    const categoryQuery = relatedCategory
+      ? `&category=${encodeURIComponent(relatedCategory)}`
+      : "";
+    router.push(`/Product/${encodeURIComponent(box.id)}?source=box${categoryQuery}`);
+  };
+
+  const insideBox =
+    Array.isArray(product.boxItems) && product.boxItems.length > 0
+      ? product.boxItems
+      : SNACK_IMAGES.slice(0, 5);
+  const recommendedSnacks =
+    relatedBoxes !== null ? relatedBoxes : SNACK_IMAGES.slice(3, 8);
+
+  const apiImages = Array.isArray(product.images)
+    ? product.images.filter(Boolean)
+    : [];
+  const productImages =
+    apiImages.length >= 2
+      ? apiImages.slice(0, 3)
+      : [
+          productImage,
+          ...BOX_THUMBNAILS.filter((image) => image !== productImage),
+        ].slice(0, 3);
 
   return (
     <Box
@@ -1107,7 +1582,27 @@ export default function ProductPage() {
       >
         <ProductHeader title={productName} onBack={() => router.back()} />
 
-        {/* TOP PRODUCT SPLIT GRID */}
+        {loadingProduct && !fetchedProduct && (
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
+            <CircularProgress size={18} sx={{ color: BURGUNDY }} />
+            <Typography
+              sx={{
+                fontFamily: "Delight, sans-serif",
+                fontSize: "13px",
+                color: "#5A4D50",
+              }}
+            >
+              Loading product details...
+            </Typography>
+          </Box>
+        )}
+
+        {fetchError && (
+          <Alert severity="warning" sx={{ mb: 2 }}>
+            {fetchError}
+          </Alert>
+        )}
+
         <Box
           sx={{
             width: "100%",
@@ -1138,9 +1633,10 @@ export default function ProductPage() {
             productDescription={productDescription}
             productPrice={productPrice}
             quantity={quantity}
-            onDecrement={() => setQuantity((prev) => Math.max(1, prev - 1))}
-            onIncrement={() => setQuantity((prev) => prev + 1)}
+            onDecrement={handleDecrement}
+            onIncrement={handleIncrement}
             isAdded={isAdded}
+            cartSubmitting={cartSubmitting}
             onAddToCart={handleAddToCart}
             onGoToCart={handleGoToCart}
             productInfoOpen={productInfoOpen}
@@ -1150,51 +1646,59 @@ export default function ProductPage() {
           />
         </Box>
 
-        {/* WHAT'S INSIDE THE BOX */}
         <SnackSection title="What’s inside the box!" items={insideBox} />
 
-        {/* YOU MIGHT ALSO LIKE */}
-        <SnackSection
-          title="YOU MIGHT ALSO LIKE"
-          items={recommendedSnacks}
-          selectable
-          selectedIds={selectedSnacks}
-          onSelectItem={handleSnackToggle}
-          actionButton={
-            <Box
-              sx={{
-                display: "flex !important",
-                justifyContent: "center !important",
-                mt: "24px !important",
-              }}
-            >
-              <Button
-                onClick={() => router.push("/boxes")}
+        {recommendedSnacks.length > 0 && (
+          <SnackSection
+            title="YOU MIGHT ALSO LIKE"
+            items={recommendedSnacks}
+            selectable
+            selectedIds={selectedSnacks}
+            addingId={addingRelatedId}
+            onSelectItem={handleOpenRecommendedBox}
+            onAddItem={handleAddRecommendedToCart}
+            actionButton={
+              <Box
                 sx={{
-                  width: "100%",
-                  maxWidth: "100%",
-                  height: "44px",
-                  borderRadius: "44px",
-                  border: "1px solid #590018 !important",
-                  color: `${BURGUNDY} !important`,
-                  backgroundColor: "transparent",
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: "14px",
-                  fontWeight: 400,
-                  textTransform: "none",
-                  transition: "all 0.25s ease",
-                  "&:hover": {
-                    backgroundColor: `${BURGUNDY} !important`,
-                    color: "#FFFFFF !important",
-                  },
+                  display: "flex !important",
+                  justifyContent: "center !important",
+                  mt: "24px !important",
                 }}
               >
-                View All
-              </Button>
-            </Box>
-          }
-        />
+                <Button
+                  onClick={handleViewAll}
+                  sx={{
+                    width: "100%",
+                    maxWidth: "100%",
+                    height: "44px",
+                    borderRadius: "44px",
+                    border: "1px solid #590018 !important",
+                    color: `${BURGUNDY} !important`,
+                    backgroundColor: "transparent",
+                    fontFamily: "Delight, sans-serif",
+                    fontSize: "14px",
+                    fontWeight: 400,
+                    textTransform: "none",
+                    transition: "all 0.25s ease",
+                    "&:hover": {
+                      backgroundColor: `${BURGUNDY} !important`,
+                      color: "#FFFFFF !important",
+                    },
+                  }}
+                >
+                  View All
+                </Button>
+              </Box>
+            }
+          />
+        )}
       </Container>
+
+      <CartStatusSnackbar
+        popup={cartPopup}
+        onClose={handleClosePopup}
+        fallbackRedirect="/Product"
+      />
     </Box>
   );
 }

@@ -140,7 +140,6 @@ export function Field({
   );
 }
 
-/* Updated StepButtons: Next now invokes onNext directly */
 export function StepButtons({ onNext, onBack, nextLabel = "Next Step" }) {
   return (
     <Box
@@ -180,6 +179,29 @@ export function StepButtons({ onNext, onBack, nextLabel = "Next Step" }) {
       )}
     </Box>
   );
+}
+
+export function formatLocalDate(date) {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+export function getMinimumDeliveryDate() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const localToday = formatLocalDate(today);
+  const utcToday = new Date().toISOString().slice(0, 10);
+  return localToday < utcToday ? utcToday : localToday;
+}
+
+export function getDefaultDeliveryDate() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const formattedTomorrow = formatLocalDate(tomorrow);
+  const minDate = getMinimumDeliveryDate();
+  return formattedTomorrow < minDate ? minDate : formattedTomorrow;
 }
 
 export default function CheckoutShared() {

@@ -1,13 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 
 import { Box, Button, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { useHomeSections } from "./HomePage";
 
-const images = ["/home1.svg", "/home2.svg", "/home3.svg"];
+const fallbackImages = [
+  { url: "/home1.svg", alt: "BIXZO Snack Box 1", linkUrl: null },
+  { url: "/home2.svg", alt: "BIXZO Snack Box 2", linkUrl: null },
+  { url: "/home3.svg", alt: "BIXZO Snack Box 3", linkUrl: null },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -45,15 +50,72 @@ const lineReveal = {
 };
 
 export default function Section1() {
+  const { getSectionByOrder } = useHomeSections();
   const [activeImage, setActiveImage] = useState(0);
 
+  const sectionData = getSectionByOrder(1);
+
+  const sliderImages = useMemo(() => {
+    const apiImages = (sectionData?.images || [])
+      .filter((img) => img.is_active && img.image_url)
+      .sort((a, b) => a.display_order - b.display_order)
+      .map((img) => ({
+        url: img.image_url,
+        alt: img.alt_text || img.title || "BIXZO Snack Box",
+        linkUrl: img.link_url || null,
+      }));
+
+    return apiImages.length > 0 ? apiImages : fallbackImages;
+  }, [sectionData]);
+
+  const headingText =
+    sectionData?.content?.heading || "Create Happiness That Lasts.";
+  const subheadingText =
+    sectionData?.content?.subheading ||
+    "Curated snack boxes made for little moments, big celebrations, thoughtful gifting and everything in between.";
+  const isAutoplay = sectionData?.settings?.autoplay ?? true;
+
   useEffect(() => {
+    if (activeImage >= sliderImages.length) {
+      setActiveImage(0);
+    }
+  }, [sliderImages.length, activeImage]);
+
+  useEffect(() => {
+    if (!isAutoplay || sliderImages.length <= 1) return;
+
     const timer = setInterval(() => {
-      setActiveImage((prev) => (prev + 1) % images.length);
+      setActiveImage((prev) => (prev + 1) % sliderImages.length);
     }, 4000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [isAutoplay, sliderImages.length]);
+
+  const currentSlide = sliderImages[activeImage] || fallbackImages[0];
+
+  const slideImageElement = (
+    <motion.img
+      key={currentSlide.url}
+      src={currentSlide.url}
+      alt={currentSlide.alt}
+      initial={{ opacity: 0, scale: 1.07 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{
+        opacity: { duration: 0.85, ease: "easeInOut" },
+        scale: { duration: 4.2, ease: "easeOut" },
+      }}
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "block",
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        objectPosition: "center",
+      }}
+    />
+  );
 
   return (
     <Box
@@ -90,7 +152,6 @@ export default function Section1() {
         boxSizing: "border-box",
       }}
     >
-      {/* LEFT SECTION - SMOOTH CROSSFADE & KEN BURNS IMAGE SLIDER */}
       <Box
         sx={{
           position: "relative",
@@ -115,70 +176,66 @@ export default function Section1() {
         }}
       >
         <AnimatePresence mode="popLayout">
-          <motion.img
-            key={images[activeImage]}
-            src={images[activeImage]}
-            alt={`BIXZO Snack Box ${activeImage + 1}`}
-            initial={{ opacity: 0, scale: 1.07 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              opacity: { duration: 0.85, ease: "easeInOut" },
-              scale: { duration: 4.2, ease: "easeOut" },
-            }}
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "block",
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center",
-            }}
-          />
+          {currentSlide.linkUrl ? (
+            <Link
+              key={currentSlide.url}
+              href={currentSlide.linkUrl}
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "block",
+                width: "100%",
+                height: "100%",
+              }}
+            >
+              {slideImageElement}
+            </Link>
+          ) : (
+            slideImageElement
+          )}
         </AnimatePresence>
 
-        {/* IMAGE SLIDER INDICATORS */}
-        <Box
-          sx={{
-            position: "absolute",
-            bottom: "18px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "8px",
-            zIndex: 2,
-          }}
-        >
-          {images.map((image, index) => {
-            const isCurrent = activeImage === index;
-            return (
-              <motion.div
-                key={image}
-                onClick={() => setActiveImage(index)}
-                animate={{
-                  width: isCurrent ? 20 : 6,
-                  backgroundColor: isCurrent
-                    ? "#FFFFFF"
-                    : "rgba(255,255,255,0.55)",
-                }}
-                whileHover={{ scale: 1.25 }}
-                whileTap={{ scale: 0.9 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  height: "6px",
-                  borderRadius: "999px",
-                  cursor: "pointer",
-                }}
-              />
-            );
-          })}
-        </Box>
+        {sliderImages.length > 1 && (
+          <Box
+            sx={{
+              position: "absolute",
+              bottom: "18px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              zIndex: 2,
+            }}
+          >
+            {sliderImages.map((image, index) => {
+              const isCurrent = activeImage === index;
+              return (
+                <motion.div
+                  key={`${image.url}-${index}`}
+                  onClick={() => setActiveImage(index)}
+                  animate={{
+                    width: isCurrent ? 20 : 6,
+                    backgroundColor: isCurrent
+                      ? "#FFFFFF"
+                      : "rgba(255,255,255,0.55)",
+                  }}
+                  whileHover={{ scale: 1.25 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    height: "6px",
+                    borderRadius: "999px",
+                    cursor: "pointer",
+                  }}
+                />
+              );
+            })}
+          </Box>
+        )}
       </Box>
 
-      {/* RIGHT SECTION - HERO CONTENT */}
       <Box
         sx={{
           position: "relative",
@@ -214,7 +271,6 @@ export default function Section1() {
           overflow: "hidden",
         }}
       >
-        {/* BOTTOM RIGHT ROTATING DECORATIVE IMAGE */}
         <motion.img
           src="/gold.png"
           alt=""
@@ -239,7 +295,6 @@ export default function Section1() {
           }}
         />
 
-        {/* STAGGERED CONTENT CONTAINER */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -253,7 +308,6 @@ export default function Section1() {
             alignItems: "flex-start",
           }}
         >
-          {/* TOP DECORATIVE LINE */}
           <motion.div
             variants={lineReveal}
             style={{
@@ -265,7 +319,6 @@ export default function Section1() {
             }}
           />
 
-          {/* HEADING */}
           <motion.div variants={fadeUpItem}>
             <Typography
               component="h1"
@@ -284,18 +337,20 @@ export default function Section1() {
                 letterSpacing: "0%",
                 textTransform: "uppercase",
                 color: "#FFFFFF",
+                maxWidth: {
+                  xs: "300px",
+                  sm: "380px",
+                  md: "400px",
+                  lg: "480px",
+                  xl: "540px",
+                },
                 mb: "5px !important",
               }}
             >
-              CREATE
-              <br />
-              HAPPINESS
-              <br />
-              THAT LASTS.
+              {headingText}
             </Typography>
           </motion.div>
 
-          {/* SUBTITLE */}
           <motion.div variants={fadeUpItem}>
             <Typography
               sx={{
@@ -323,12 +378,10 @@ export default function Section1() {
                 },
               }}
             >
-              Curated snack boxes made for little moments, big celebrations,
-              thoughtful gifting and everything in between.
+              {subheadingText}
             </Typography>
           </motion.div>
 
-          {/* CTA BUTTONS */}
           <motion.div
             variants={fadeUpItem}
             style={{
@@ -344,11 +397,10 @@ export default function Section1() {
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-
             >
               <Button
                 component={Link}
-                href="/boxes"
+                href="/boxes/kids"
                 endIcon={
                   <Box
                     className="hero-btn-circle"

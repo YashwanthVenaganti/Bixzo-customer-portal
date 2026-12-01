@@ -15,6 +15,12 @@ import {
 } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { CheckCircleOutlineIcon } from "./ContactIcons";
+import {
+  buildEnquiryPayload,
+  communicationService,
+  extractEnquiryErrorMessage,
+  validateEnquiryPayload,
+} from "@/api/communicationService";
 
 const burgundy = "#4F1524";
 
@@ -137,16 +143,28 @@ export default function ContactEnquiryForm() {
     if (errorMsg) setErrorMsg("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.phoneNumber.trim()) {
-      setErrorMsg("Please enter your Full Name and Phone Number to submit.");
+    if (loading) return;
+    setErrorMsg("");
+
+    const requestBody = buildEnquiryPayload({
+      fullName: formData.fullName,
+      email: formData.emailAddress,
+      phone: formData.phoneNumber,
+      subject: formData.enquiryType,
+      message: formData.message,
+    });
+
+    const validationError = validateEnquiryPayload(requestBody);
+    if (validationError) {
+      setErrorMsg(validationError);
       return;
     }
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      await communicationService.submitEnquiry(requestBody);
       setSubmitted(true);
       setFormData({
         fullName: "",
@@ -156,7 +174,16 @@ export default function ContactEnquiryForm() {
         message: "",
         agreed: false,
       });
-    }, 900);
+    } catch (err) {
+      setErrorMsg(
+        extractEnquiryErrorMessage(
+          err,
+          "Something went wrong. Please try again."
+        )
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -187,7 +214,6 @@ export default function ContactEnquiryForm() {
           mx: "auto !important",
         }}
       >
-        {/* TOP HEADER ROW (SPLIT HEADING LEFT + SUBTITLE RIGHT) */}
         <Box
           sx={{
             width: "100%",
@@ -255,7 +281,6 @@ export default function ContactEnquiryForm() {
           </Box>
         </Box>
 
-        {/* SUCCESS BANNER */}
         {submitted && (
           <Alert
             icon={<CheckCircleOutlineIcon fontSize="inherit" />}
@@ -277,7 +302,6 @@ export default function ContactEnquiryForm() {
           </Alert>
         )}
 
-        {/* ERROR ALERT */}
         {errorMsg && (
           <Alert
             severity="error"
@@ -294,7 +318,6 @@ export default function ContactEnquiryForm() {
           </Alert>
         )}
 
-        {/* FORM COMPONENT */}
         <Box
           component="form"
           onSubmit={handleSubmit}
@@ -304,7 +327,6 @@ export default function ContactEnquiryForm() {
             textAlign: "left !important",
           }}
         >
-          {/* 2-COLUMN INPUT GRID */}
           <Box
             sx={{
               width: "100%",
@@ -317,7 +339,6 @@ export default function ContactEnquiryForm() {
               rowGap: { xs: "20px", sm: "24px", md: "28px" },
             }}
           >
-            {/* Full Name* */}
             <Box sx={{ width: "100%", minWidth: 0 }}>
               <Typography sx={labelStyle}>Full Name*</Typography>
               <TextField
@@ -330,7 +351,6 @@ export default function ContactEnquiryForm() {
               />
             </Box>
 
-            {/* Phone Number* */}
             <Box sx={{ width: "100%", minWidth: 0 }}>
               <Typography sx={labelStyle}>Phone Number*</Typography>
               <TextField
@@ -343,7 +363,6 @@ export default function ContactEnquiryForm() {
               />
             </Box>
 
-            {/* Enquiry Type */}
             <Box sx={{ width: "100%", minWidth: 0 }}>
               <Typography sx={labelStyle}>Enquiry Type</Typography>
               <Select
@@ -436,7 +455,6 @@ export default function ContactEnquiryForm() {
               </Select>
             </Box>
 
-            {/* Email Address */}
             <Box sx={{ width: "100%", minWidth: 0 }}>
               <Typography sx={labelStyle}>Email Address</Typography>
               <TextField
@@ -449,7 +467,6 @@ export default function ContactEnquiryForm() {
               />
             </Box>
 
-            {/* Additional Requirements / Message (Full Width) */}
             <Box sx={{ gridColumn: { xs: "1", md: "1 / -1" }, width: "100%" }}>
               <Typography sx={labelStyle}>
                 Additional Requirements / Message
@@ -518,7 +535,6 @@ export default function ContactEnquiryForm() {
             </Box>
           </Box>
 
-          {/* AGREEMENT CHECKBOX */}
           <Box
             sx={{
               mt: { xs: "20px !important", md: "24px !important" },
@@ -563,7 +579,6 @@ export default function ContactEnquiryForm() {
             />
           </Box>
 
-          {/* SUBMIT BUTTON */}
           <Button
             type="submit"
             variant="contained"

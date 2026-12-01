@@ -27,7 +27,6 @@ const AboutHero = () => {
                
             }}
         >
-            {/* HERO CONTENT */}
             <Box
                 sx={{
                     position: "relative",
@@ -58,7 +57,7 @@ const AboutHero = () => {
                             md: "40px",
                             lg: "44px",
                         },
-                        fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
+                        fontWeight: 400,
                         fontStyle: "normal",
                         color: "#FFFFFF",
                         lineHeight: {

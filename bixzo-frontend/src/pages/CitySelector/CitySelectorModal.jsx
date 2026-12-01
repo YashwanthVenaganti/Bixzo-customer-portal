@@ -13,13 +13,6 @@ import {
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 
-/* -------------------------------------------------------
-   VERTICAL (PORTRAIT) CITY POPUP
-   mobile (xs) : full width minus 32px, height grows with content
-   tablet / laptop (sm+) : 280px wide x 480px tall
-
-   Every padding and margin value carries !important.
-------------------------------------------------------- */
 
 const burgundy = "#550011";
 
@@ -49,7 +42,9 @@ export default function CitySelectorModal({
     const savedCity = localStorage.getItem("bixzo_selected_city");
 
     if (savedCity) {
-      setSelectedCity(savedCity);
+      queueMicrotask(() => {
+        setSelectedCity(savedCity);
+      });
     }
 
     const hasChosen = localStorage.getItem("bixzo_city_chosen");
@@ -88,6 +83,12 @@ export default function CitySelectorModal({
 
   const handleClose = () => {
     if (typeof window !== "undefined") {
+      if (!localStorage.getItem("bixzo_selected_city")) {
+        localStorage.setItem("bixzo_selected_city", "Hyderabad");
+        window.dispatchEvent(
+          new CustomEvent("bixzo_city_change", { detail: "Hyderabad" })
+        );
+      }
       localStorage.setItem("bixzo_city_chosen", "true");
     }
 
@@ -123,7 +124,6 @@ export default function CitySelectorModal({
       }}
       PaperProps={{
         sx: {
-          // NARROWER: 280px wide (was 300px)
           width: {
             xs: "calc(100vw - 32px) !important",
             sm: "280px !important",
@@ -131,13 +131,11 @@ export default function CitySelectorModal({
           maxWidth: "280px !important",
           minWidth: 0,
 
-          // TALLER: at least 480px tall from tablet up (was auto height)
           height: "auto !important",
           minHeight: {
             xs: "0px !important",
             sm: "480px !important",
           },
-          // never taller than the screen, scrolls inside if the screen is short
           maxHeight: "calc(100dvh - 32px) !important",
 
           margin: "16px !important",
@@ -170,11 +168,9 @@ export default function CitySelectorModal({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          // spreads the 4 sections evenly down the tall card
           justifyContent: "space-between",
         }}
       >
-        {/* Title & Subtitle */}
         <Box sx={{ width: "100%", textAlign: "center" }}>
           <Typography
             sx={{
@@ -262,7 +258,6 @@ export default function CitySelectorModal({
                   },
                 }}
               >
-                {/* Current Location Badge */}
                 {isCurrentLocation && (
                   <Box
                     sx={{
@@ -303,7 +298,6 @@ export default function CitySelectorModal({
                   </Box>
                 )}
 
-                {/* City Image */}
                 <Box
                   sx={{
                     width: { xs: "90px", sm: "90px" },
@@ -383,7 +377,6 @@ export default function CitySelectorModal({
           Confirm Location
         </Button>
 
-        {/* Note Box */}
         <Box
           sx={{
             width: "100%",

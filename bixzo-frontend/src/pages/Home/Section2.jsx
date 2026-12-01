@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 
@@ -13,8 +14,9 @@ import {
 import SentimentSatisfiedAltIcon from "@mui/icons-material/SentimentSatisfiedAlt";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import SpaIcon from "@mui/icons-material/Spa";
+import { useHomeSections } from "./HomePage";
 
-const collections = [
+const fallbackCollections = [
     {
         id: 1,
         category: "KIDS",
@@ -139,7 +141,6 @@ function CollectionCard({ item }) {
                         borderRadius: "24px",
                     }}
                 >
-                    {/* FRONT SIDE */}
                     <Box
                         sx={{
                             position: "absolute",
@@ -174,7 +175,6 @@ function CollectionCard({ item }) {
                             },
                         }}
                     >
-                        {/* CATEGORY ICON - TOP */}
                         <Box
                             sx={{
                                 width: "36px",
@@ -214,7 +214,6 @@ function CollectionCard({ item }) {
                             )}
                         </Box>
 
-                        {/* CATEGORY HEADING */}
                         <Box
                             sx={{
                                 width: "100% !important",
@@ -252,7 +251,6 @@ function CollectionCard({ item }) {
                             </Typography>
                         </Box>
 
-                        {/* TITLE AND DESCRIPTION - ALIGNED HORIZONTALLY */}
                         <Box
                             sx={{
                                 width: "100%",
@@ -265,7 +263,6 @@ function CollectionCard({ item }) {
                                 boxSizing: "border-box",
                             }}
                         >
-                            {/* TITLE */}
                             <Typography
                                 sx={{
                                     width: "100%",
@@ -283,7 +280,6 @@ function CollectionCard({ item }) {
                                 {item.title}
                             </Typography>
 
-                            {/* DESCRIPTION */}
                             <Typography
                                 sx={{
                                     width: "100%",
@@ -303,7 +299,6 @@ function CollectionCard({ item }) {
                             </Typography>
                         </Box>
 
-                        {/* FRONT EXPLORE BUTTON */}
                         <Button
                             component={Link}
                             href={item.href}
@@ -336,7 +331,6 @@ function CollectionCard({ item }) {
                         </Button>
                     </Box>
 
-                    {/* BACK SIDE */}
                     <Box
                         sx={{
                             position: "absolute",
@@ -356,7 +350,6 @@ function CollectionCard({ item }) {
                             WebkitBackfaceVisibility: "hidden",
                             px: "16px !important",
 
-                            /* TOP-LEFT HOVER ELLIPSE */
                             "&::before": {
                                 content: '""',
                                 position: "absolute",
@@ -371,7 +364,6 @@ function CollectionCard({ item }) {
                                 zIndex: 0,
                             },
 
-                            /* BOTTOM-RIGHT HOVER ELLIPSE */
                             "&::after": {
                                 content: '""',
                                 position: "absolute",
@@ -387,11 +379,10 @@ function CollectionCard({ item }) {
                             },
                         }}
                     >
-                        {/* SNACK BOX IMAGE */}
                         <Box
                             component="img"
                             src={item.image}
-                            alt={item.title}
+                            alt={item.imageAlt || item.title}
                             sx={{
                                 position: "relative",
                                 zIndex: 1,
@@ -403,7 +394,6 @@ function CollectionCard({ item }) {
                             }}
                         />
 
-                        {/* CATEGORY AND TITLE AT BOTTOM */}
                         <Box
                             sx={{
                                 position: "relative",
@@ -417,7 +407,6 @@ function CollectionCard({ item }) {
                                 mb: "12px !important",
                             }}
                         >
-                            {/* CATEGORY */}
                             <Typography
                                 sx={{
                                     width: "fit-content !important",
@@ -448,7 +437,6 @@ function CollectionCard({ item }) {
                                 {item.category}
                             </Typography>
 
-                            {/* TITLE */}
                             <Typography
                                 sx={{
                                     fontFamily:
@@ -469,7 +457,6 @@ function CollectionCard({ item }) {
                             </Typography>
                         </Box>
 
-                        {/* BACK EXPLORE BUTTON */}
                         <Button
                             component={Link}
                             href={item.href}
@@ -509,6 +496,32 @@ function CollectionCard({ item }) {
 }
 
 export default function CollectionsPage() {
+    const { getSectionByOrder } = useHomeSections();
+
+    const sectionData = getSectionByOrder(2);
+
+    const sectionHeading =
+        sectionData?.content?.heading || "SOMETHING FOR EVERY CRAVING.";
+    const sectionSubheading =
+        sectionData?.content?.subheading ||
+        "Curated for every mood, moment and appetite.";
+
+    const collections = useMemo(() => {
+        const sortedImages = (sectionData?.images || [])
+            .filter((img) => img.is_active && img.image_url)
+            .sort((a, b) => a.display_order - b.display_order);
+
+        return fallbackCollections.map((card, index) => {
+            const apiImage = sortedImages[index];
+            return {
+                ...card,
+                image: apiImage?.image_url || card.image,
+                imageAlt: apiImage?.alt_text || apiImage?.title || card.title,
+                href: apiImage?.link_url || card.href,
+            };
+        });
+    }, [sectionData]);
+
     return (
         <Box
             component="section"
@@ -544,7 +557,6 @@ export default function CollectionsPage() {
                     boxSizing: "border-box",
                 }}
             >
-                {/* SECTION HEADING */}
                 <motion.div
                     variants={headingVariants}
                     initial="hidden"
@@ -579,7 +591,7 @@ export default function CollectionsPage() {
                                 color: "#550011",
                             }}
                         >
-                            SOMETHING FOR EVERY CRAVING.
+                            {sectionHeading}
                         </Typography>
 
                         <Typography
@@ -599,12 +611,11 @@ export default function CollectionsPage() {
                                 mt: "10px !important",
                             }}
                         >
-                            Curated for every mood, moment and appetite.
+                            {sectionSubheading}
                         </Typography>
                     </Box>
                 </motion.div>
 
-                {/* FULL-WIDTH DISTRIBUTED COLLECTION CARDS */}
                 <motion.div
                     variants={gridContainerVariants}
                     initial="hidden"
@@ -636,7 +647,6 @@ export default function CollectionsPage() {
                     </Box>
                 </motion.div>
 
-                {/* EXPLORE ALL COLLECTIONS BUTTON */}
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -652,7 +662,7 @@ export default function CollectionsPage() {
                 >
                     <Button
                         component={Link}
-                        href="/boxes"
+                        href="/boxes/kids"
                         variant="outlined"
                         fullWidth
                         sx={{

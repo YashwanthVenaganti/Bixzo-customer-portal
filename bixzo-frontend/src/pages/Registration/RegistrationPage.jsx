@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -25,6 +25,9 @@ import {
   VisibilityOff,
   Restaurant,
 } from "@mui/icons-material";
+
+import { authService, getApiErrorMessage } from "@/api/authService";
+import { extractAccessToken } from "@/api/axios";
 
 const textFieldStyles = {
   "& .MuiOutlinedInput-root": {
@@ -93,6 +96,7 @@ const defaultTypographyStyles = {
 
 export default function RegistrationPage() {
   const router = useRouter();
+  const redirectTimerRef = useRef(null);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -109,6 +113,14 @@ export default function RegistrationPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
   const calculatePasswordStrength = (pass) => {
     if (!pass) return { score: 0, label: "", color: "" };
@@ -147,6 +159,7 @@ export default function RegistrationPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     setErrorMsg("");
     setSuccessMsg("");
@@ -166,8 +179,8 @@ export default function RegistrationPage() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setErrorMsg("Password should be at least 6 characters long.");
+    if (formData.password.length < 8) {
+      setErrorMsg("Password should be at least 8 characters long.");
       return;
     }
 
@@ -186,33 +199,29 @@ export default function RegistrationPage() {
     try {
       setLoading(true);
 
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      const responseData = await authService.register({
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        password: formData.password,
+        accountType: "CUSTOMER",
+      });
 
-      if (typeof window !== "undefined") {
-        localStorage.setItem(
-          "bixzo_auth_token",
-          "bixzo_registered_jwt_" + Date.now()
-        );
+      setSuccessMsg(
+        responseData?.message ||
+          "Account created successfully! Welcome to Bixzo."
+      );
 
-        localStorage.setItem(
-          "bixzo_user",
-          JSON.stringify({
-            username: formData.fullName,
-            email: formData.email,
-            phone: formData.phone,
-            role: "vip_member",
-          })
-        );
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
       }
-
-      setSuccessMsg("Account created successfully! Welcome to Bixzo.");
-
-      setTimeout(() => {
-        router.push("/login");
+      const nextRoute = extractAccessToken(responseData) ? "/" : "/login";
+      redirectTimerRef.current = setTimeout(() => {
+        router.push(nextRoute);
       }, 1500);
     } catch (err) {
       setErrorMsg(
-        err.message || "Registration failed. Please try again."
+        getApiErrorMessage(err, "Registration failed. Please try again.")
       );
     } finally {
       setLoading(false);
@@ -276,7 +285,6 @@ export default function RegistrationPage() {
             minHeight: { xs: "auto", md: "850px" },
           }}
         >
-          {/* LEFT IMAGE CARD */}
           <Grid
             size={{ xs: 0, md: 6 }}
             sx={{
@@ -306,7 +314,6 @@ export default function RegistrationPage() {
                 },
                 boxSizing: "border-box",
 
-                // Background image occupies only 90% width
                 "&::before": {
                   content: '""',
                   position: "absolute",
@@ -322,7 +329,6 @@ export default function RegistrationPage() {
                 },
               }}
             >
-              {/* Front image occupies the entire section */}
               <Box
                 component="img"
                 src="/register.svg"
@@ -342,7 +348,6 @@ export default function RegistrationPage() {
             </Box>
           </Grid>
 
-          {/* RIGHT REGISTRATION FORM CARD */}
           <Grid
             size={{ xs: 12, md: 6 }}
             sx={{
@@ -394,7 +399,6 @@ export default function RegistrationPage() {
                 boxShadow: "0px 4px 55px 15px #D2D2D240"
               }}
             >
-              {/* FORM HEADER */}
               <Box sx={{ mb: { xs: 2, md: 1.5, lg: 2 } }}>
                 <Box
                   sx={{
@@ -521,7 +525,6 @@ export default function RegistrationPage() {
                 </Alert>
               )}
 
-              {/* FORM FIELDS */}
               <Box
                 component="form"
                 onSubmit={handleSubmit}
@@ -530,7 +533,6 @@ export default function RegistrationPage() {
                   width: "100%",
                 }}
               >
-                {/* FULL NAME */}
                 <Box
                   sx={{
                     mb: {
@@ -560,7 +562,6 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                {/* PHONE NUMBER */}
                 <Box
                   sx={{
                     mb: {
@@ -590,7 +591,6 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                {/* EMAIL ADDRESS */}
                 <Box
                   sx={{
                     mb: {
@@ -621,7 +621,6 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                {/* PASSWORD */}
                 <Box
                   sx={{
                     mb: {
@@ -724,7 +723,6 @@ export default function RegistrationPage() {
                   )}
                 </Box>
 
-                {/* CONFIRM PASSWORD */}
                 <Box
                   sx={{
                     mb: {
@@ -782,7 +780,6 @@ export default function RegistrationPage() {
                   />
                 </Box>
 
-                {/* TERMS AND CONDITIONS */}
                 <FormControlLabel
                   sx={{
                     ml: "-5px !important",
@@ -842,7 +839,6 @@ export default function RegistrationPage() {
                   }
                 />
 
-                {/* CREATE ACCOUNT BUTTON */}
                 <Button
                   type="submit"
                   fullWidth
@@ -886,7 +882,6 @@ export default function RegistrationPage() {
                 </Button>
               </Box>
 
-              {/* LOGIN LINK */}
               <Box
                 sx={{
                   display: "flex",

@@ -57,7 +57,6 @@ export default function FaqAccordionSection({
             boxSizing: "border-box",
           }}
         >
-          {/* CATEGORY TITLE WITH UNDERLINE ACCENT */}
           <Box
             sx={{
               display: "flex",
@@ -96,7 +95,6 @@ export default function FaqAccordionSection({
             
         </Box>
 
-          {/* ACCORDION ITEMS */ }
         < Box
             sx = {{
         display: "flex",
@@ -215,7 +213,6 @@ export default function FaqAccordionSection({
       })}
     </Box>
 
-          {/* OPTIONAL CATEGORY CTA */ }
   {
     cat.cta && (
       <Box
@@ -252,7 +249,6 @@ export default function FaqAccordionSection({
     )
   }
 
-  {/* OPTIONAL CATEGORY NOTE */ }
   {
     cat.note && (
       <Box

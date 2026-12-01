@@ -41,7 +41,6 @@ export default function EnquirySuccessPage() {
             textAlign: "center",
           }}
         >
-          {/* Success Icon */}
           <Box
             sx={{
               width: "55px",
@@ -63,7 +62,6 @@ export default function EnquirySuccessPage() {
             />
           </Box>
 
-          {/* Main Heading */}
           <Typography
             sx={{
               fontFamily: "Alga, serif",
@@ -119,7 +117,6 @@ export default function EnquirySuccessPage() {
               textAlign: "center",
             }}
           >
-            {/* Phone Icon */}
             <Box
               sx={{
                 width: "43px",
@@ -141,7 +138,6 @@ export default function EnquirySuccessPage() {
               />
             </Box>
 
-            {/* Card Heading */}
             <Typography
               sx={{
                 fontFamily: "Delight, sans-serif",

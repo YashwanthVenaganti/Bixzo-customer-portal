@@ -3,7 +3,6 @@
 import React from "react";
 import { SvgIcon } from "@mui/material";
 
-// Premium WhatsApp Icon
 export function WhatsAppIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -15,7 +14,6 @@ export function WhatsAppIcon(props) {
   );
 }
 
-// Premium Phone / Call Icon
 export function PhoneCallIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -27,7 +25,6 @@ export function PhoneCallIcon(props) {
   );
 }
 
-// Premium Email Icon
 export function MailIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -39,7 +36,6 @@ export function MailIcon(props) {
   );
 }
 
-// Premium Support / Headset Icon
 export function CustomerSupportIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -51,7 +47,6 @@ export function CustomerSupportIcon(props) {
   );
 }
 
-// Premium Clock / Availability Icon
 export function ClockIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -63,7 +58,6 @@ export function ClockIcon(props) {
   );
 }
 
-// Premium Location / City Icon
 export function CityPinIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -75,7 +69,6 @@ export function CityPinIcon(props) {
   );
 }
 
-// SVG CheckCircleOutline Icon
 export function CheckCircleOutlineIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -87,7 +80,6 @@ export function CheckCircleOutlineIcon(props) {
   );
 }
 
-// SVG Send Icon
 export function SendIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -99,7 +91,6 @@ export function SendIcon(props) {
   );
 }
 
-// SVG ArrowForward Icon
 export function ArrowForwardIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -111,7 +102,6 @@ export function ArrowForwardIcon(props) {
   );
 }
 
-// SVG NavigateNext Icon
 export function NavigateNextIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">

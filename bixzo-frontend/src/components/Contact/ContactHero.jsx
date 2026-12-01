@@ -49,7 +49,6 @@ export default function ContactHero() {
           boxSizing: "border-box",
         }}
       >
-        {/* LEFT CONTENT */}
         <Box
           sx={{
             gridColumn: {
@@ -68,7 +67,6 @@ export default function ContactHero() {
             },
           }}
         >
-          {/* Top White Accent Line */}
           <Box
             sx={{
               width: { xs: "64px", md: "88px" },
@@ -78,7 +76,6 @@ export default function ContactHero() {
             }}
           />
 
-          {/* Main Heading */}
           <Typography
             component="h1"
             sx={{
@@ -104,7 +101,6 @@ export default function ContactHero() {
             WE&apos;RE HERE.
           </Typography>
 
-          {/* Subtitle */}
           <Typography
             sx={{
               fontFamily: "'Source Serif 4', serif !important",
@@ -126,7 +122,6 @@ export default function ContactHero() {
           </Typography>
         </Box>
 
-        {/* RIGHT STACKED BOXES IMAGE SLOT */}
         <Box
           sx={{
             gridColumn: {
@@ -147,7 +142,7 @@ export default function ContactHero() {
         >
           <Box
             component="img"
-            src="/contact.svg" // <-- Replace with your uploaded image path
+            src="/contact.svg"
             alt="BIXZO stacked gift boxes"
             sx={{
               width: "100%",

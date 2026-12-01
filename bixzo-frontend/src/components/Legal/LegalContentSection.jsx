@@ -12,7 +12,6 @@ export default function LegalContentSection({
 }) {
   return (
     <Box sx={{ mb: { xs: "36px !important", md: "52px !important" } }}>
-      {/* Section Header */}
       <Box sx={{ mb: { xs: "20px !important", md: "28px !important" } }}>
         <Typography
           sx={{
@@ -41,7 +40,6 @@ export default function LegalContentSection({
         </Typography>
       </Box>
 
-      {/* Grid container with size={{ xs: 12, sm: 6, md: 6, lg: 6 }} */}
       <Grid container spacing={{ xs: 2.5, sm: 3 }} sx={{ width: "100% !important", m: "0 auto !important" }}>
         {sections.map((section, index) => {
           const clauseNumber = `${policyCode}.${String(index + 1).padStart(2, "0")}`;
@@ -72,7 +70,6 @@ export default function LegalContentSection({
                 }}
               >
                 <Box>
-                  {/* Clause Badge */}
                   <Stack
                     direction="row"
                     alignItems="center"
@@ -98,7 +95,6 @@ export default function LegalContentSection({
                     </Box>
                   </Stack>
 
-                  {/* Section Title */}
                   <Typography
                     variant="h3"
                     sx={{
@@ -113,7 +109,6 @@ export default function LegalContentSection({
                     {section.title}
                   </Typography>
 
-                  {/* Lead Text */}
                   {section.leadText && (
                     <Typography
                       sx={{
@@ -129,7 +124,6 @@ export default function LegalContentSection({
                     </Typography>
                   )}
 
-                  {/* Content Paragraph */}
                   {section.content && (
                     <Typography
                       sx={{
@@ -147,7 +141,6 @@ export default function LegalContentSection({
                     </Typography>
                   )}
 
-                  {/* Points / Bullet Items with SVG CheckIcon */}
                   {section.points && section.points.length > 0 && (
                     <Stack
                       spacing={1.2}
@@ -188,7 +181,6 @@ export default function LegalContentSection({
                   )}
                 </Box>
 
-                {/* Optional CTA Button (e.g. Contact Us or View Refund Policy) */}
                 {section.ctaText && section.ctaHref && (
                   <Box sx={{ mt: { xs: "20px !important", md: "24px !important" } }}>
                     <Link

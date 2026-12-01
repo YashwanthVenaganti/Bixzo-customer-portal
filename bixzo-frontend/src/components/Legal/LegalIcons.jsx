@@ -3,7 +3,6 @@
 import React from "react";
 import { SvgIcon } from "@mui/material";
 
-// Shield / Privacy Icon
 export function ShieldSecurityIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -15,7 +14,6 @@ export function ShieldSecurityIcon(props) {
   );
 }
 
-// Terms / Contract Icon
 export function TermsDocumentIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -27,7 +25,6 @@ export function TermsDocumentIcon(props) {
   );
 }
 
-// Truck / Delivery Icon
 export function ShippingDeliveryIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -39,7 +36,6 @@ export function ShippingDeliveryIcon(props) {
   );
 }
 
-// Refund / Cancellation Icon
 export function RefundPolicyIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -51,7 +47,6 @@ export function RefundPolicyIcon(props) {
   );
 }
 
-// CheckCircle Icon
 export function CheckIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -63,7 +58,6 @@ export function CheckIcon(props) {
   );
 }
 
-// NavigateNext Icon
 export function NavigateNextIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -75,7 +69,6 @@ export function NavigateNextIcon(props) {
   );
 }
 
-// ArrowForward Icon
 export function ArrowForwardIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -87,7 +80,6 @@ export function ArrowForwardIcon(props) {
   );
 }
 
-// Clock Icon
 export function ClockIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -99,7 +91,6 @@ export function ClockIcon(props) {
   );
 }
 
-// CityPin Icon
 export function CityPinIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">

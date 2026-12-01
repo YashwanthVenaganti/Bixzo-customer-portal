@@ -1,18 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 
 import {
+  Alert,
   Box,
   Button,
+  CircularProgress,
   IconButton,
+  Paper,
+  Snackbar,
   Stack,
   Typography,
 } from '@mui/material';
 
 import { keyframes } from '@mui/material/styles';
 import AddIcon from '@mui/icons-material/Add';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { productBoxService } from '@/api/productBoxService';
+import { cartService } from '@/api/cartService';
+import { authService, getApiErrorMessage } from '@/api/authService';
+import { useCart } from '@/context/CartContext';
+import Link from 'next/link';
 
 const COLORS = {
   bg: '#ffffff',
@@ -28,6 +39,17 @@ const SPLASH_IMAGES = [
   '/home1.svg',
   '/home2.svg',
   '/home3.svg',
+];
+
+const CARD_IMAGE_BGS = [
+  '#E9D3B0',
+  '#D9D4CF',
+  '#E7A9B3',
+  '#EFD9B4',
+  '#CFD3CE',
+  '#5A3A25',
+  '#9CC6EE',
+  '#E8D8B8',
 ];
 
 const COPIES = [0, 1, 2];
@@ -50,100 +72,16 @@ const moveLeft = keyframes`
   }
 `;
 
-const ROW_1 = [
-  {
-    id: 'chips',
-    badge: 'Best Seller',
-    price: 59,
-    unit: 'Per pack',
-    title: 'Masala Chips',
-    img: SPLASH_IMAGES[0],
-    imgBg: '#E9D3B0',
-    imageSide: 'right',
-  },
-  {
-    id: 'cookies',
-    badge: 'Best Seller',
-    price: 89,
-    unit: 'Per pack',
-    title: 'Choco Chip Cookie Trio',
-    img: SPLASH_IMAGES[1],
-    imgBg: '#D9D4CF',
-    imageSide: 'right',
-  },
-  {
-    id: 'gummy',
-    badge: 'Kids Favorite',
-    price: 69,
-    unit: 'Per cup',
-    title: 'Fruit Gummy Bears',
-    img: SPLASH_IMAGES[2],
-    imgBg: '#E7A9B3',
-    imageSide: 'right',
-  },
-  {
-    id: 'butter',
-    badge: 'Filling Fast',
-    price: 49,
-    unit: 'Per cup',
-    title: 'Butter Focaccia Bites',
-    img: SPLASH_IMAGES[0],
-    imgBg: '#EFD9B4',
-    imageSide: 'right',
-  },
+const TABS = [
+  { label: 'Kids', category: 'kids' },
+  { label: 'Healthy', category: 'healthy' },
+  { label: 'Premium', category: 'premium' },
+  { label: 'Normal', category: 'normal' },
 ];
 
-const ROW_2 = [
-  {
-    id: 'fish',
-    badge: 'Best Seller',
-    price: 59,
-    unit: 'Per pack',
-    title: 'Fish Cheese Crackers',
-    img: SPLASH_IMAGES[1],
-    imgBg: '#CFD3CE',
-    imageSide: 'right',
-  },
-  {
-    id: 'popcorn',
-    badge: 'Filling Fast',
-    price: 49,
-    unit: 'Per cup',
-    title: 'Butter Popcorn Cup',
-    img: SPLASH_IMAGES[2],
-    imgBg: '#5A3A25',
-    imageSide: 'right',
-  },
-  {
-    id: 'biscuits',
-    badge: 'Healthy',
-    price: 49,
-    unit: 'Per cup',
-    title: 'Grain Biscuits',
-    img: SPLASH_IMAGES[0],
-    imgBg: '#9CC6EE',
-    imageSide: 'right',
-  },
-  {
-    id: 'oats',
-    badge: 'Healthy',
-    price: 59,
-    unit: 'Per cup',
-    title: 'Oat Cookies',
-    img: SPLASH_IMAGES[1],
-    imgBg: '#E8D8B8',
-    imageSide: 'right',
-  },
-];
-
-const TABS = ['Kids', 'Healthy', 'Premium', 'Normal'];
-
-const PRODUCTS_BY_TAB = {
-  Kids: { row1: ROW_1, row2: ROW_2 },
-  Healthy: { row1: ROW_1, row2: ROW_2 },
-  Premium: { row1: ROW_1, row2: ROW_2 },
-  Normal: { row1: ROW_1, row2: ROW_2 },
-};
+const TAB_CATEGORY_MAP = Object.fromEntries(
+  TABS.map((item) => [item.label, item.category])
+);
 
 const sectionFadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -157,7 +95,63 @@ const sectionFadeUp = {
   },
 };
 
-function ProductCard({ item, active, onHover, onLeave, onAdd }) {
+function mapBoxToCardItem(box, index, tabLabel) {
+  const badge = box.isFeatured
+    ? 'Best Seller'
+    : box.type || tabLabel;
+  const unit = box.subcategory || box.type || 'Per box';
+
+  return {
+    id: box.id,
+    badge,
+    price: Number.isFinite(Number(box.price)) ? Number(box.price) : 0,
+    unit,
+    title: box.title || box.name || 'Product Box',
+    img: box.image || SPLASH_IMAGES[index % SPLASH_IMAGES.length],
+    imgBg: CARD_IMAGE_BGS[index % CARD_IMAGE_BGS.length],
+    imageSide: 'right',
+    box,
+  };
+}
+
+function ensureMarqueeItems(list, minCount = 4) {
+  if (!Array.isArray(list) || list.length === 0) return [];
+  if (list.length >= minCount) return list;
+
+  const repeated = [];
+  while (repeated.length < minCount) {
+    repeated.push(...list);
+  }
+  return repeated.slice(0, minCount);
+}
+
+function splitIntoRows(items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { row1: [], row2: [] };
+  }
+
+  if (items.length === 1) {
+    const padded = ensureMarqueeItems(items);
+    return { row1: padded, row2: padded };
+  }
+
+  if (items.length <= 4) {
+    const first = items.filter((_, idx) => idx % 2 === 0);
+    const second = items.filter((_, idx) => idx % 2 === 1);
+    return {
+      row1: ensureMarqueeItems(first),
+      row2: ensureMarqueeItems(second.length > 0 ? second : first),
+    };
+  }
+
+  const mid = Math.ceil(items.length / 2);
+  return {
+    row1: ensureMarqueeItems(items.slice(0, mid)),
+    row2: ensureMarqueeItems(items.slice(mid)),
+  };
+}
+
+function ProductCard({ item, active, adding, onHover, onLeave, onAdd, onSelect }) {
   const imageLeft = item.imageSide === 'left';
 
   return (
@@ -174,6 +168,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
       }}
     >
       <Box
+        onClick={onSelect}
         sx={{
           position: 'relative',
           width: '100%',
@@ -213,7 +208,6 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
           },
         }}
       >
-        {/* Product image */}
         <Box
           sx={{
             position: 'absolute',
@@ -246,7 +240,6 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
           />
         </Box>
 
-        {/* Product information */}
         <Box
           sx={{
             position: 'absolute',
@@ -281,7 +274,6 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             textAlign: 'left',
           }}
         >
-          {/* Badge */}
           <Box
             component="span"
             className="product-badge"
@@ -297,7 +289,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               gap: '8px',
               borderRadius: { xs: 0, md: '44px' },
               border: active ? '0.5px solid #FFFFFF' : '0.5px solid #000000',
-              padding: '3px !important',
+              padding: '3px 8px !important',
               color: active ? '#FFFFFF' : '#000000',
               fontFamily: 'Source Serif 4',
               fontWeight: 300,
@@ -308,6 +300,8 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               textAlign: 'center',
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
               marginTop: {
                 xs: '8px !important',
                 md: '14px !important',
@@ -371,9 +365,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                 }}
               >
                 <Box component="span">-</Box>
-                <Box component="span">
-                  {item.unit} · Minimum 10 cups
-                </Box>
+                <Box component="span">{item.unit}</Box>
               </Box>
             </Typography>
 
@@ -387,11 +379,16 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                   xs: 14,
                   md: 16.5,
                 },
-                lineHeight: '100%',
+                lineHeight: '110%',
                 letterSpacing: '0%',
                 textAlign: 'left',
                 color: active ? '#FFFFFF' : '#2A2A2A',
                 mt: '6px !important',
+                pr: '12px !important',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
                 transition: 'color 0.3s ease',
               }}
             >
@@ -418,7 +415,6 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
               },
             }}
           >
-            {/* Add To Cart button: slides & fades in on hover */}
             <motion.div
               initial={false}
               animate={{
@@ -436,6 +432,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             >
               <Button
                 onClick={onAdd}
+                disabled={adding}
                 disableElevation
                 endIcon={<AddIcon />}
                 sx={{
@@ -476,11 +473,10 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
                   },
                 }}
               >
-                Add To Cart
+                {adding ? 'Adding...' : 'Add To Cart'}
               </Button>
             </motion.div>
 
-            {/* Default plus button */}
             <motion.div
               initial={false}
               animate={{
@@ -497,6 +493,7 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
             >
               <IconButton
                 onClick={onAdd}
+                disabled={adding}
                 sx={{
                   width: { xs: 22, md: 28 },
                   height: { xs: 22, md: 28 },
@@ -522,13 +519,162 @@ function ProductCard({ item, active, onHover, onLeave, onAdd }) {
 }
 
 export default function Section3() {
+  const router = useRouter();
+  const { addToCart } = useCart();
+
   const [tab, setTab] = useState('Kids');
   const [activeId, setActiveId] = useState(null);
+  const [boxesByCategory, setBoxesByCategory] = useState({});
+  const [loadingCategory, setLoadingCategory] = useState('kids');
+  const [errorByCategory, setErrorByCategory] = useState({});
+  const [retryToken, setRetryToken] = useState(0);
+  const [addingProductId, setAddingProductId] = useState(null);
+  const [cartPopup, setCartPopup] = useState({
+    open: false,
+    type: 'success',
+    message: '',
+    requiresLogin: false,
+  });
 
-  const { row1, row2 } = PRODUCTS_BY_TAB[tab];
+  const abortControllerRef = useRef(null);
+  const activeCategory = TAB_CATEGORY_MAP[tab] || 'kids';
 
-  const handleAdd = (item) => {
-    console.log('Add to cart:', item);
+  const fetchCategoryBoxes = useCallback(async (categorySlug, tabLabel, signal) => {
+    setLoadingCategory((prev) => categorySlug || prev);
+    setErrorByCategory((prev) => ({ ...prev, [categorySlug]: '' }));
+
+    try {
+      const result = await productBoxService.getProductBoxes(
+        {
+          category: categorySlug,
+          page: 1,
+          limit: 12,
+        },
+        { signal }
+      );
+
+      const cards = (result.items || []).map((box, idx) =>
+        mapBoxToCardItem(box, idx, tabLabel)
+      );
+
+      setBoxesByCategory((prev) => ({
+        ...prev,
+        [categorySlug]: cards,
+      }));
+    } catch (err) {
+      if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
+        return;
+      }
+      setErrorByCategory((prev) => ({
+        ...prev,
+        [categorySlug]: getApiErrorMessage(
+          err,
+          `Unable to load ${tabLabel} product boxes.`
+        ),
+      }));
+    } finally {
+      setLoadingCategory((prev) => (prev === categorySlug ? null : prev));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    fetchCategoryBoxes(activeCategory, tab, controller.signal);
+
+    return () => {
+      controller.abort();
+    };
+  }, [activeCategory, tab, retryToken, fetchCategoryBoxes]);
+
+  const handleTabClick = (nextTab) => {
+    setActiveId(null);
+    setTab(nextTab);
+    if (nextTab === tab) {
+      setRetryToken((prev) => prev + 1);
+    }
+  };
+
+  const currentItems = boxesByCategory[activeCategory];
+  const hasLoadedCurrentTab = Array.isArray(currentItems);
+  const isInitialLoading =
+    loadingCategory === activeCategory && !hasLoadedCurrentTab;
+  const currentError = errorByCategory[activeCategory] || '';
+
+  const { row1, row2 } = useMemo(
+    () => splitIntoRows(currentItems || []),
+    [currentItems]
+  );
+
+  const handleClosePopup = (_, reason) => {
+    if (reason === 'clickaway') return;
+    setCartPopup((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleSelectProduct = (item) => {
+    const product = item.box || item;
+    if (typeof window !== 'undefined') {
+      const selected = {
+        ...product,
+        category: product.category || tab,
+        source: 'box',
+      };
+      localStorage.setItem('selectedProduct', JSON.stringify(selected));
+      sessionStorage.setItem('selectedProduct', JSON.stringify(selected));
+    }
+    router.push(
+      `/Product/${encodeURIComponent(
+        item.id
+      )}?source=box&category=${encodeURIComponent(activeCategory)}`
+    );
+  };
+
+  const handleAdd = async (event, item) => {
+    event.stopPropagation();
+    const product = item.box || item;
+    if (addingProductId === item.id) return;
+
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: 'error',
+        message: 'Please login to add items to your cart.',
+        requiresLogin: true,
+      });
+      return;
+    }
+
+    try {
+      setAddingProductId(item.id);
+
+      await cartService.addCartItem({
+        item_type: product.item_type || 'BIXZO_PRODUCT',
+        reference_id: item.id,
+        quantity: 1,
+      });
+
+      addToCart(product, 1);
+
+      setCartPopup({
+        open: true,
+        type: 'success',
+        message: 'ADDED to cart',
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: 'error',
+        message: getApiErrorMessage(err, 'Failed to add item to cart.'),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setAddingProductId(null);
+    }
   };
 
   const renderRow = (items, direction, duration) => (
@@ -539,7 +685,6 @@ export default function Section3() {
         py: '30px !important',
         my: '-30px !important',
 
-        // Pause the moving row while the pointer is over it.
         '&:hover .product-marquee-track': {
           animationPlayState: 'paused',
         },
@@ -575,14 +720,16 @@ export default function Section3() {
               boxSizing: 'border-box',
             }}
           >
-            {items.map((item) => (
+            {items.map((item, idx) => (
               <ProductCard
-                key={`${item.id}-${copy}`}
+                key={`${item.id}-${copy}-${idx}`}
                 item={item}
                 active={activeId === item.id}
+                adding={addingProductId === item.id}
                 onHover={() => setActiveId(item.id)}
                 onLeave={() => setActiveId(null)}
-                onAdd={() => handleAdd(item)}
+                onAdd={(event) => handleAdd(event, item)}
+                onSelect={() => handleSelectProduct(item)}
               />
             ))}
           </Stack>
@@ -643,7 +790,6 @@ export default function Section3() {
           },
         }}
       >
-        {/* Tabs with smooth entrance and spring press */}
         <motion.div
           variants={sectionFadeUp}
           initial="hidden"
@@ -664,10 +810,10 @@ export default function Section3() {
           >
             <Stack
               direction="row"
-              justifyContent="center"
-              alignItems="center"
-              flexWrap="nowrap"
               sx={{
+                justifyContent: 'center',
+                alignItems: 'center',
+                flexWrap: 'nowrap',
                 width: 'fit-content',
                 gap: {
                   xs: '6px !important',
@@ -678,18 +824,18 @@ export default function Section3() {
                 m: '0 !important',
               }}
             >
-              {TABS.map((t) => {
-                const selected = tab === t;
+              {TABS.map(({ label }) => {
+                const selected = tab === label;
 
                 return (
                   <motion.div
-                    key={t}
+                    key={label}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.96 }}
                     transition={{ duration: 0.2 }}
                   >
                     <Button
-                      onClick={() => setTab(t)}
+                      onClick={() => handleTabClick(label)}
                       aria-pressed={selected}
                       disableElevation
                       disableRipple
@@ -744,7 +890,7 @@ export default function Section3() {
                         },
                       }}
                     >
-                      {t}
+                      {label}
                     </Button>
                   </motion.div>
                 );
@@ -753,7 +899,6 @@ export default function Section3() {
           </Box>
         </motion.div>
 
-        {/* Product rows with crossfade transition on tab switch */}
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}
@@ -762,22 +907,95 @@ export default function Section3() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Stack
-              sx={{
-                gap: {
-                  xs: '16px',
-                  md: '26px',
-                },
-              }}
-            >
-              {renderRow(row1, 'right', '45s')}
-              {renderRow(row2, 'left', '45s')}
-            </Stack>
+            {isInitialLoading ? (
+              <Box
+                sx={{
+                  minHeight: { xs: '296px', sm: '336px', md: '410px' },
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <CircularProgress size={32} sx={{ color: COLORS.maroon }} />
+              </Box>
+            ) : currentError && !hasLoadedCurrentTab ? (
+              <Box
+                sx={{
+                  minHeight: { xs: '296px', sm: '336px', md: '410px' },
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '12px',
+                  px: '24px',
+                  textAlign: 'center',
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: 'Source Serif 4',
+                    fontSize: '15px',
+                    color: COLORS.maroonText,
+                  }}
+                >
+                  {currentError}
+                </Typography>
+                <Button
+                  onClick={() => setRetryToken((prev) => prev + 1)}
+                  variant="outlined"
+                  sx={{
+                    borderRadius: '44px',
+                    borderColor: COLORS.maroon,
+                    color: COLORS.maroon,
+                    textTransform: 'none',
+                    px: '20px',
+                    '&:hover': {
+                      bgcolor: COLORS.maroon,
+                      color: '#FFFFFF',
+                      borderColor: COLORS.maroon,
+                    },
+                  }}
+                >
+                  Retry
+                </Button>
+              </Box>
+            ) : row1.length === 0 && row2.length === 0 ? (
+              <Box
+                sx={{
+                  minHeight: { xs: '296px', sm: '336px', md: '410px' },
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  px: '24px',
+                  textAlign: 'center',
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: 'Cormorant Garamond',
+                    fontSize: '20px',
+                    color: '#5E5E5E',
+                  }}
+                >
+                  No {tab} product boxes available right now.
+                </Typography>
+              </Box>
+            ) : (
+              <Stack
+                sx={{
+                  gap: {
+                    xs: '16px',
+                    md: '26px',
+                  },
+                }}
+              >
+                {renderRow(row1, 'right', '45s')}
+                {renderRow(row2, 'left', '45s')}
+              </Stack>
+            )}
           </motion.div>
         </AnimatePresence>
 
-        {/* Explore all products */}
-        {/* Explore all products */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -789,23 +1007,25 @@ export default function Section3() {
           }}
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.99 }}
-          style={{ width: "100%" }}
+          style={{ width: '100%' }}
         >
           <Box
             sx={{
-              width: "100%",
-              boxSizing: "border-box",
+              width: '100%',
+              boxSizing: 'border-box',
               px: {
-                xs: "16px !important",
-                sm: "24px !important",
-                md: "32px !important",
+                xs: '16px !important',
+                sm: '24px !important',
+                md: '32px !important',
               },
             }}
           >
             <Button
-              href="/boxes"
+              component={Link}
+              href="/boxes/kids"
               variant="outlined"
               fullWidth
+              disableRipple={false}
               sx={{
                 width: "100%",
                 minWidth: 0,
@@ -831,6 +1051,9 @@ export default function Section3() {
                 visibility: "visible !important",
                 overflowWrap: "break-word",
                 transition: "all 0.3s ease",
+                cursor: "pointer",
+                position: "relative",
+                zIndex: 2,
 
                 "&&:hover": {
                   border: "0.5px solid #4F1524 !important",
@@ -847,6 +1070,7 @@ export default function Section3() {
                   fontFamily: "inherit !important",
                   fontSize: "inherit !important",
                   fontWeight: "inherit !important",
+                  pointerEvents: "none",
                 }}
               >
                 Explore All Products
@@ -855,6 +1079,65 @@ export default function Section3() {
           </Box>
         </motion.div>
       </Box>
+
+      <Snackbar
+        open={Boolean(cartPopup.open)}
+        autoHideDuration={3000}
+        onClose={handleClosePopup}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        {cartPopup.type === 'success' ? (
+          <Paper
+            elevation={6}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              px: '20px !important',
+              py: '12px !important',
+              borderRadius: '14px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #22C55E',
+              boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.14)',
+            }}
+          >
+            <CheckCircleIcon sx={{ color: '#16A34A', fontSize: 22 }} />
+            <Typography
+              sx={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontSize: '17px',
+                fontWeight: 600,
+                color: '#1B1B1B',
+                lineHeight: 1.2,
+              }}
+            >
+              {cartPopup.message}
+            </Typography>
+          </Paper>
+        ) : (
+          <Alert
+            severity="error"
+            onClose={handleClosePopup}
+            action={
+              cartPopup.requiresLogin ? (
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() => router.push('/login?redirect=/')}
+                >
+                  Login
+                </Button>
+              ) : null
+            }
+            sx={{
+              borderRadius: '12px',
+              boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.14)',
+            }}
+          >
+            {cartPopup.message}
+          </Alert>
+        )}
+      </Snackbar>
     </Box>
   );
 }

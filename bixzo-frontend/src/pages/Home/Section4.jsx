@@ -1,10 +1,12 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 
 import { Box, Grid, Typography, Button } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { useHomeSections } from "./HomePage";
 
 const leftContainerVariants = {
     hidden: { opacity: 0 },
@@ -78,6 +80,23 @@ const pillVariant = {
 };
 
 export default function Section4() {
+    const { getSectionByOrder } = useHomeSections();
+
+    const sectionData = getSectionByOrder(3);
+
+    const headingText = sectionData?.content?.heading || "Your Box.\nYour Rules.";
+    const subheadingText =
+        sectionData?.content?.subheading ||
+        "Pick 6 favourites from our MIXZO menu, mix and match them your way, and create a box made for your people, your occasion, your way.";
+
+    const rightBgImage = useMemo(() => {
+        const activeImages = (sectionData?.images || [])
+            .filter((img) => img.is_active && img.image_url)
+            .sort((a, b) => a.display_order - b.display_order);
+
+        return activeImages[0]?.image_url || "/section4.1.svg";
+    }, [sectionData]);
+
     const steps = [
         "Select Your Snacks",
         "Complete Your Box",
@@ -118,7 +137,6 @@ export default function Section4() {
                     alignItems: "stretch",
                 }}
             >
-                {/* LEFT COLUMN */}
                 <Grid
                     size={{ xs: 12, md: 6 }}
                     sx={{
@@ -166,7 +184,6 @@ export default function Section4() {
                             },
                         }}
                     >
-                        {/* TOP CONTENT */}
                         <motion.div
                             variants={leftContainerVariants}
                             initial="hidden"
@@ -229,6 +246,7 @@ export default function Section4() {
                                             letterSpacing: "0%",
                                             textTransform: "uppercase",
                                             color: "#FFFFFF",
+                                            whiteSpace: "pre-line",
                                             mt: {
                                                 xs: "18px !important",
                                                 sm: "28px !important",
@@ -237,9 +255,7 @@ export default function Section4() {
                                             width: "100%",
                                         }}
                                     >
-                                        Your Box.
-                                        <br />
-                                        Your Rules.
+                                        {headingText}
                                     </Typography>
                                 </motion.div>
 
@@ -269,10 +285,7 @@ export default function Section4() {
                                             color: "#FFFFFF",
                                         }}
                                     >
-                                        Pick 6 favourites from our MIXZO menu,
-                                        mix and match them your way, and create a
-                                        box made for your people, your occasion,
-                                        your way.
+                                        {subheadingText}
                                     </Typography>
                                 </motion.div>
 
@@ -367,7 +380,6 @@ export default function Section4() {
                             </Box>
                         </motion.div>
 
-                        {/* FOUR STEPS */}
                         <motion.div
                             variants={stepsGridVariants}
                             initial="hidden"
@@ -537,7 +549,6 @@ export default function Section4() {
                     </Box>
                 </Grid>
 
-                {/* RIGHT COLUMN */}
                 <Grid
                     size={{ xs: 12, md: 6 }}
                     sx={{
@@ -567,14 +578,13 @@ export default function Section4() {
                                 width: "100%",
                                 flex: 1,
                                 ...viewportHeight,
-                                backgroundImage: "url('/section4.1.svg')",
+                                backgroundImage: `url('${rightBgImage}')`,
                                 backgroundSize: "cover",
                                 backgroundPosition: "center",
                                 backgroundRepeat: "no-repeat",
                                 position: "relative",
                             }}
                         >
-                            {/* BOTTOM RIGHT CONTENT */}
                             <motion.div
                                 variants={pillsContainerVariants}
                                 initial="hidden"
@@ -629,7 +639,6 @@ export default function Section4() {
                                                 whiteSpace: "nowrap",
                                             }}
                                         >
-                                            {/* RED ICON */}
                                             <Box
                                                 sx={{
                                                     width: {
@@ -671,7 +680,6 @@ export default function Section4() {
                                                 />
                                             </Box>
 
-                                            {/* LABEL */}
                                             <Typography
                                                 sx={{
                                                     fontFamily: "Alga, serif",

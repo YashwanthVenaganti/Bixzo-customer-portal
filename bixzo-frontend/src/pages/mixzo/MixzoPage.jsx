@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   Box,
   Container,
@@ -9,6 +15,7 @@ import {
   TextField,
   IconButton,
   InputAdornment,
+  CircularProgress,
 } from "@mui/material";
 
 import SearchIcon from "@mui/icons-material/Search";
@@ -17,257 +24,250 @@ import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { MixzoHero } from "@/components/Mixzo";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
+import { mixzoService } from "@/api/mixzoService";
+import { cartService, normalizeCartResponse } from "@/api/cartService";
+import { authService, getApiErrorMessage } from "@/api/authService";
+import { useCart } from "@/context/CartContext";
+import { seoService, SEO_ENTITY_TYPES } from "@/api";
+import usePageSeo from "@/hooks/usePageSeo";
 
 const burgundy = "#650015";
+const FALLBACK_IMAGE = "/section2.1.svg";
+const CITY_STORAGE_KEY = "bixzo_selected_city";
+const CITY_CHANGE_EVENT = "bixzo_city_change";
+const DEFAULT_CITY = "Hyderabad";
 
-const categories = [
-  "Burgers",
-  "Sandwiches",
-  "Snacks",
-  "Wraps & Rolls",
-  "Mini Pizzas",
-  "Nachos",
-  "Pastas",
-  "Fresh Juices",
-  "Chocolates",
-  "Beverages",
-  "Fruits",
-  "Dry Fruits & Nuts",
-  "Donuts",
-  "Glass Desserts",
-];
+function subscribeCity(callback) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener(CITY_CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CITY_CHANGE_EVENT, callback);
+  };
+}
 
-const products = [
-  // Sandwiches (6 items)
-  {
-    id: 1,
-    name: "Veg Sandwich",
-    category: "Sandwiches",
-    price: 789,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 2,
-    name: "Grilled Cheese Sandwich",
-    category: "Sandwiches",
-    price: 789,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 3,
-    name: "Spicy Paneer Sandwich",
-    category: "Sandwiches",
-    price: 789,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 4,
-    name: "Crispy Sandwich",
-    category: "Sandwiches",
-    price: 699,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 5,
-    name: "Corn & Spinach Sandwich",
-    category: "Sandwiches",
-    price: 749,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 6,
-    name: "Club Veg Sandwich",
-    category: "Sandwiches",
-    price: 829,
-    image: "/section2.1.svg",
-  },
+function getCitySnapshot() {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem(CITY_STORAGE_KEY)?.trim() || DEFAULT_CITY;
+}
 
-  // Mini Pizzas (6 items)
-  {
-    id: 7,
-    name: "Margherita Pizza",
-    category: "Mini Pizzas",
-    price: 789,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 8,
-    name: "Barbeque Veg Pizza",
-    category: "Mini Pizzas",
-    price: 849,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 9,
-    name: "Paneer Tikka Pizza",
-    category: "Mini Pizzas",
-    price: 899,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 10,
-    name: "Paneer Mini Pizza",
-    category: "Mini Pizzas",
-    price: 849,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 11,
-    name: "Farmhouse Mini Pizza",
-    category: "Mini Pizzas",
-    price: 879,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 12,
-    name: "Cheese Burst Mini Pizza",
-    category: "Mini Pizzas",
-    price: 919,
-    image: "/section2.1.svg",
-  },
-
-  // Burgers (5 items)
-  {
-    id: 13,
-    name: "Classic Veg Burger",
-    category: "Burgers",
-    price: 599,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 14,
-    name: "Cheese Burger",
-    category: "Burgers",
-    price: 699,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 15,
-    name: "Paneer Burger",
-    category: "Burgers",
-    price: 749,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 16,
-    name: "Crispy Aloo Tikki Burger",
-    category: "Burgers",
-    price: 549,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 17,
-    name: "Peri Peri Veg Burger",
-    category: "Burgers",
-    price: 679,
-    image: "/section2.1.svg",
-  },
-
-  // Wraps & Rolls (5 items)
-  {
-    id: 18,
-    name: "Mexican Veg Wrap",
-    category: "Wraps & Rolls",
-    price: 649,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 19,
-    name: "Paneer Tikka Wrap",
-    category: "Wraps & Rolls",
-    price: 749,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 20,
-    name: "Crispy Falafel Roll",
-    category: "Wraps & Rolls",
-    price: 699,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 21,
-    name: "Cheesy Corn Roll",
-    category: "Wraps & Rolls",
-    price: 629,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 22,
-    name: "Schezwan Veg Wrap",
-    category: "Wraps & Rolls",
-    price: 679,
-    image: "/section2.1.svg",
-  },
-
-  // Snacks (5 items)
-  {
-    id: 23,
-    name: "Crispy Corn Nuggets",
-    category: "Snacks",
-    price: 499,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 24,
-    name: "Peri Peri French Fries",
-    category: "Snacks",
-    price: 399,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 25,
-    name: "Cheese Garlic Bread",
-    category: "Snacks",
-    price: 549,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 26,
-    name: "Jalapeno Cheese Poppers",
-    category: "Snacks",
-    price: 579,
-    image: "/section2.1.svg",
-  },
-  {
-    id: 27,
-    name: "Loaded Potato Wedges",
-    category: "Snacks",
-    price: 469,
-    image: "/section2.1.svg",
-  },
-];
+function getCityServerSnapshot() {
+  return "";
+}
 
 export default function MixzoPage({ onStartBuilding }) {
-  const [activeCategories, setActiveCategories] = useState([
-    "Sandwiches",
-    "Mini Pizzas",
-  ]);
+   const seo = usePageSeo(
+    SEO_ENTITY_TYPES.PAGE,
+    "Mixzo",
+    "Mixzo"
+  );
 
-  const [selectedProducts, setSelectedProducts] = useState([2, 3, 3]);
+  const selectedCity = useSyncExternalStore(
+    subscribeCity,
+    getCitySnapshot,
+    getCityServerSnapshot
+  );
+  const { replaceCart } = useCart();
 
+  const [subcategories, setSubcategories] = useState([]);
+  const [activeSubcategories, setActiveSubcategories] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [productsById, setProductsById] = useState({});
+  const [activeTemplate, setActiveTemplate] = useState(null);
+  const [boxTemplates, setBoxTemplates] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
+
+  const [selectedProducts, setSelectedProducts] = useState([]);
   const [search, setSearch] = useState("");
-
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [showMore, setShowMore] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [cartPopup, setCartPopup] = useState({
+    open: false,
+    type: "success",
+    message: "",
+    requiresLogin: false,
+  });
 
   const [flyingItems, setFlyingItems] = useState([]);
   const [landingSlotIndex, setLandingSlotIndex] = useState(null);
 
   const productImgRefs = useRef({});
   const slotRefs = useRef([]);
+  const hasMountedSearchRef = useRef(false);
+  const flyIdCounterRef = useRef(0);
 
   const maxItems = 6;
 
-  const toggleCategory = (category) => {
-    setActiveCategories((previous) =>
-      previous.includes(category)
-        ? previous.filter((item) => item !== category)
-        : [...previous, category]
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    queueMicrotask(async () => {
+      if (cancelled) return;
+      setLoading(true);
+      setCatalogError("");
+
+      try {
+        const [subcatsResult, productsResult, templatesResult] =
+          await Promise.all([
+            mixzoService.getSubcategories(),
+            mixzoService.getProducts({
+              limit: 100,
+              ...(selectedCity ? { city: selectedCity } : {}),
+            }),
+            mixzoService.getBoxTemplates(),
+          ]);
+
+        if (cancelled) return;
+
+        const templates = Array.isArray(templatesResult) ? templatesResult : [];
+        setBoxTemplates(templates);
+        const preferredTemplate =
+          templates.find((item) => item.is_active && item.max_items === 6) ||
+          templates.find((item) => item.is_active && item.max_items >= 6) ||
+          templates.find((item) => item.is_active) ||
+          templates[0] ||
+          null;
+
+        let resolvedTemplate = preferredTemplate;
+        if (preferredTemplate?.id) {
+          try {
+            const detail = await mixzoService.getBoxTemplateById(
+              preferredTemplate.id
+            );
+            if (!cancelled && detail) {
+              resolvedTemplate = detail;
+            }
+          } catch {
+          }
+        }
+        if (cancelled) return;
+        setActiveTemplate(resolvedTemplate);
+
+        let loadedProducts = productsResult?.products || [];
+        if (
+          loadedProducts.length === 0 &&
+          resolvedTemplate?.allowed_products?.length > 0
+        ) {
+          loadedProducts = resolvedTemplate.allowed_products;
+        }
+        setProducts(loadedProducts);
+        setProductsById((prev) => {
+          const next = { ...prev };
+          loadedProducts.forEach((product) => {
+            if (product?.id) next[product.id] = product;
+          });
+          return next;
+        });
+
+        let resolvedSubcategories = (subcatsResult || []).filter(
+          (item) => item && item.is_active !== false
+        );
+        if (resolvedSubcategories.length === 0 && loadedProducts.length > 0) {
+          const derivedMap = new Map();
+          loadedProducts.forEach((product) => {
+            const key = product.subcategory_id || product.subcategory;
+            if (key && !derivedMap.has(key)) {
+              derivedMap.set(key, {
+                id: product.subcategory_id || product.subcategory,
+                name: product.subcategory || product.subcategory_id,
+              });
+            }
+          });
+          resolvedSubcategories = Array.from(derivedMap.values());
+        }
+        setSubcategories(resolvedSubcategories);
+
+        setActiveSubcategories((previous) => {
+          const validPrev = previous.filter((id) =>
+            resolvedSubcategories.some((sub) => sub.id === id)
+          );
+          if (validPrev.length > 0) return validPrev;
+
+          const withProducts = resolvedSubcategories.filter((sub) =>
+            loadedProducts.some(
+              (product) =>
+                product.subcategory_id === sub.id ||
+                (sub.name &&
+                  product.subcategory?.toLowerCase() === sub.name.toLowerCase())
+            )
+          );
+          const initialSubs =
+            withProducts.length > 0 ? withProducts : resolvedSubcategories;
+          return initialSubs.slice(0, 2).map((sub) => sub.id);
+        });
+      } catch (err) {
+        if (!cancelled) {
+          setCatalogError(
+            getApiErrorMessage(err, "Unable to load MIXZO menu right now.")
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCity]);
+
+  useEffect(() => {
+    if (!hasMountedSearchRef.current) {
+      hasMountedSearchRef.current = true;
+      return;
+    }
+
+    let cancelled = false;
+    queueMicrotask(async () => {
+      try {
+        const result = await mixzoService.getProducts({
+          limit: 100,
+          ...(selectedCity ? { city: selectedCity } : {}),
+          ...(debouncedSearch ? { search: debouncedSearch } : {}),
+        });
+        if (cancelled) return;
+        const fetched = result?.products || [];
+        setProducts(fetched);
+        setProductsById((prev) => {
+          const next = { ...prev };
+          fetched.forEach((product) => {
+            if (product?.id) next[product.id] = product;
+          });
+          return next;
+        });
+      } catch {
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [debouncedSearch, selectedCity]);
+
+  const toggleSubcategory = (subcategoryId) => {
+    setActiveSubcategories((previous) =>
+      previous.includes(subcategoryId)
+        ? previous.filter((item) => item !== subcategoryId)
+        : [...previous, subcategoryId]
     );
   };
 
   const triggerFlyAnimation = (productId, targetSlotIndex) => {
-    const product = products.find((item) => item.id === productId);
+    const product =
+      productsById[productId] || products.find((item) => item.id === productId);
     const sourceEl = productImgRefs.current[productId];
     const targetEl = slotRefs.current[targetSlotIndex];
 
@@ -281,13 +281,14 @@ export default function MixzoPage({ onStartBuilding }) {
     const endX = targetRect.left + targetRect.width / 2;
     const endY = targetRect.top + targetRect.height / 2;
 
-    const flyId = `${productId}-${Date.now()}-${Math.random()}`;
+    flyIdCounterRef.current += 1;
+    const flyId = `${productId}-${flyIdCounterRef.current}`;
 
     setFlyingItems((prev) => [
       ...prev,
       {
         id: flyId,
-        image: product.image,
+        image: product.image || FALLBACK_IMAGE,
         name: product.name,
         startX,
         startY,
@@ -338,29 +339,143 @@ export default function MixzoPage({ onStartBuilding }) {
     );
   };
 
-  const selectedItems = selectedProducts
-    .map((id, index) => {
-      const product = products.find((item) => item.id === id);
+  const selectedItems = useMemo(
+    () =>
+      selectedProducts
+        .map((id, index) => {
+          const product =
+            productsById[id] || products.find((item) => item.id === id);
 
-      return product ? { ...product, selectionIndex: index } : null;
-    })
-    .filter(Boolean);
+          return product ? { ...product, selectionIndex: index } : null;
+        })
+        .filter(Boolean),
+    [selectedProducts, productsById, products]
+  );
 
   const isProductSelected = (productId) =>
     selectedProducts.includes(productId);
 
-  const getCategoryProducts = (category) =>
-    products.filter(
-      (product) =>
-        product.category === category &&
-        product.name.toLowerCase().includes(search.toLowerCase())
+  const getSubcategoryProducts = (subcategory) =>
+    products.filter((product) => {
+      const matchesSubcategory =
+        product.subcategory_id === subcategory.id ||
+        (subcategory.name &&
+          product.subcategory?.toLowerCase() === subcategory.name.toLowerCase());
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
+      return matchesSubcategory && matchesSearch;
+    });
+
+  const handleCloseCartPopup = () => {
+    setCartPopup((previous) => ({ ...previous, open: false }));
+  };
+
+  const handleContinue = async () => {
+    const selectedCount = selectedProducts.length;
+    if (selectedCount !== maxItems || submitting) {
+      return;
+    }
+
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Please log in to create your MIXZO box and add it to cart.",
+        requiresLogin: true,
+      });
+      return;
+    }
+
+    const matchingTemplate =
+      boxTemplates.find(
+        (template) =>
+          template.is_active !== false &&
+          template.max_items === maxItems &&
+          template.min_items <= selectedCount
+      ) ||
+      boxTemplates.find(
+        (template) =>
+          template.is_active !== false &&
+          selectedCount >= template.min_items &&
+          selectedCount <= template.max_items
+      ) ||
+      activeTemplate ||
+      boxTemplates[0] ||
+      null;
+
+    if (!matchingTemplate?.id) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message:
+          "No MIXZO box template is available right now. Please try again.",
+        requiresLogin: false,
+      });
+      return;
+    }
+
+    const quantityByProductId = new Map();
+    selectedProducts.forEach((productId) => {
+      quantityByProductId.set(
+        productId,
+        (quantityByProductId.get(productId) || 0) + 1
+      );
+    });
+
+    const itemsPayload = Array.from(quantityByProductId.entries()).map(
+      ([product_id, quantity]) => ({ product_id, quantity })
     );
 
-  const handleContinue = () => {
-    if (selectedProducts.length !== maxItems) return;
+    setSubmitting(true);
+    try {
+      const createdBox = await mixzoService.createCustomBox({
+        template_id: matchingTemplate.id,
+        box_name: matchingTemplate.name || "My Custom MIXZO Box",
+        quantity: 1,
+        items: itemsPayload,
+      });
 
-    if (onStartBuilding) {
-      onStartBuilding(selectedItems);
+      if (onStartBuilding) {
+        onStartBuilding(selectedItems, createdBox);
+      }
+
+      if (!createdBox?.id) {
+        throw new Error("Created custom box did not return an ID.");
+      }
+
+      await cartService.addCartItem({
+        item_type: "MIXZO_CUSTOM_BOX",
+        reference_id: createdBox.id,
+        quantity: 1,
+      });
+
+      try {
+        const cartRes = await cartService.getCart();
+        const normalized = normalizeCartResponse(cartRes);
+        replaceCart(normalized.items);
+      } catch {
+      }
+
+      setSelectedProducts([]);
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Your custom MIXZO box has been created and added to cart.",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(
+          err,
+          "Failed to create and add MIXZO box to cart."
+        ),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -368,7 +483,6 @@ export default function MixzoPage({ onStartBuilding }) {
     <>
       <MixzoHero />
 
-      {/* FLYING PRODUCT OVERLAY LAYER */}
       {flyingItems.map((fly) => (
         <Box
           key={fly.id}
@@ -410,7 +524,6 @@ export default function MixzoPage({ onStartBuilding }) {
         </Box>
       ))}
 
-      {/* OUTER SECTION */}
       <Box
         sx={{
           width: "100%",
@@ -442,7 +555,6 @@ export default function MixzoPage({ onStartBuilding }) {
             margin: "0 auto !important",
           }}
         >
-          {/* CATEGORY BUTTONS */}
           <Box
             sx={{
               width: "100%",
@@ -458,13 +570,13 @@ export default function MixzoPage({ onStartBuilding }) {
               marginBottom: "18px !important",
             }}
           >
-            {categories.map((category) => {
-              const active = activeCategories.includes(category);
+            {subcategories.map((subcategory) => {
+              const active = activeSubcategories.includes(subcategory.id);
 
               return (
                 <Button
-                  key={category}
-                  onClick={() => toggleCategory(category)}
+                  key={subcategory.id}
+                  onClick={() => toggleSubcategory(subcategory.id)}
                   aria-pressed={active}
                   sx={{
                     width: {
@@ -522,7 +634,16 @@ export default function MixzoPage({ onStartBuilding }) {
                     },
                   }}
                 >
-                  {category}
+                  <Box
+                    component="span"
+                    sx={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {subcategory.name}
+                  </Box>
 
                   {active && (
                     <CloseIcon
@@ -539,7 +660,6 @@ export default function MixzoPage({ onStartBuilding }) {
             })}
           </Box>
 
-          {/* MAIN GRID */}
           <Box
             sx={{
               width: "100%",
@@ -555,7 +675,6 @@ export default function MixzoPage({ onStartBuilding }) {
               alignItems: "start",
             }}
           >
-            {/* LEFT PRODUCT PANEL */}
             <Box
               sx={{
                 width: "100%",
@@ -570,7 +689,6 @@ export default function MixzoPage({ onStartBuilding }) {
                 boxShadow: "0px 5px 25px rgba(60,0,10,0.06)",
               }}
             >
-              {/* STEP 01 */}
               <Box
                 sx={{
                   display: "flex",
@@ -593,11 +711,10 @@ export default function MixzoPage({ onStartBuilding }) {
                     letterSpacing: "0% !important",
                   }}
                 >
-                  Choose any 6 items from our MIXZO menu.
+                  Choose any {maxItems} items from our MIXZO menu.
                 </Typography>
               </Box>
 
-              {/* SEARCH BAR */}
               <TextField
                 fullWidth
                 value={search}
@@ -673,291 +790,357 @@ export default function MixzoPage({ onStartBuilding }) {
                 }}
               />
 
-              {/* CATEGORY PRODUCT LISTS */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: {
-                    xs: "18px !important",
-                    sm: "22px !important",
-                  },
-                }}
-              >
-                {categories
-                  .filter((category) => activeCategories.includes(category))
-                  .map((category) => {
-                    const categoryProducts = getCategoryProducts(category);
-
-                    if (!categoryProducts.length) return null;
-
-                    const expanded = Boolean(showMore[category]);
-
-                    const visibleProducts = expanded
-                      ? categoryProducts
-                      : categoryProducts.slice(0, 4);
-
-                    return (
-                      <Box key={category}>
-                        <Typography
-                          sx={{
-                            fontFamily: "'Cormorant Garamond', serif !important",
-                            fontWeight: "400 !important",
-                            fontStyle: "normal !important",
-                            fontSize: "16px !important",
-                            color: "#282020",
-                            lineHeight: "100% !important",
-                            letterSpacing: "0% !important",
-                            marginBottom: "9px !important",
-                          }}
-                        >
-                          {category}
-                        </Typography>
-
-                        <Box
-                          sx={{
-                            display: "grid",
-                            gridTemplateColumns: {
-                              xs: "repeat(2, minmax(0, 1fr))",
-                              sm: "repeat(3, minmax(0, 1fr))",
-                              md: "repeat(4, minmax(0, 1fr))",
-                            },
-                            gap: {
-                              xs: "6px !important",
-                              sm: "8px !important",
-                            },
-                          }}
-                        >
-                          {visibleProducts.map((product) => {
-                            const selected = isProductSelected(product.id);
-
-                            return (
-                              <Box
-                                key={product.id}
-                                onClick={() => {
-                                  if (selected) {
-                                    const index = selectedProducts.indexOf(product.id);
-                                    removeProduct(index);
-                                  } else {
-                                    addProduct(product.id);
-                                  }
-                                }}
-                                sx={{
-                                  width: "100%",
-                                  minWidth: 0,
-                                  height: {
-                                    xs: "180px !important",
-                                    sm: "192px !important",
-                                    md: "200px !important",
-                                  },
-                                  position: "relative",
-                                  display: "flex",
-                                  flexDirection: "column",
-                                  justifyContent: "space-between",
-                                  backgroundColor: selected ? "#ECFFF3" : "#F7F7F7",
-                                  border: selected
-                                    ? "1px solid #9BE7B5"
-                                    : "1px solid transparent",
-                                  borderRadius: "12px",
-                                  padding: {
-                                    xs: "8px !important",
-                                    sm: "10px !important",
-                                  },
-                                  boxSizing: "border-box",
-                                  overflow: "hidden",
-                                  cursor:
-                                    !selected && selectedProducts.length >= maxItems
-                                      ? "not-allowed"
-                                      : "pointer",
-                                  transition:
-                                    "transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease",
-                                  "&:hover": {
-                                    transform: "translateY(-3px)",
-                                  },
-                                }}
-                              >
-                                <Box
-                                  ref={(el) => {
-                                    productImgRefs.current[product.id] = el;
-                                  }}
-                                  sx={{
-                                    width: "100%",
-                                    height: {
-                                      xs: "95px",
-                                      sm: "108px",
-                                      md: "115px",
-                                    },
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                  }}
-                                >
-                                  <Box
-                                    component="img"
-                                    src={product.image}
-                                    alt={product.name}
-                                    loading="lazy"
-                                    sx={{
-                                      width: "100%",
-                                      height: "100%",
-                                      objectFit: "contain",
-                                    }}
-                                  />
-                                </Box>
-
-                                <Box
-                                  sx={{
-                                    width: "100%",
-                                    paddingRight: "26px !important",
-                                    boxSizing: "border-box",
-                                  }}
-                                >
-                                  <Typography
-                                    sx={{
-                                      fontFamily: "'Cormorant Garamond', serif !important",
-                                      fontWeight: "400 !important",
-                                      fontStyle: "normal !important",
-                                      fontSize: { xs: "13px !important", md: "13.5px !important" },
-                                      color: "#292020",
-                                      lineHeight: "110% !important",
-                                      letterSpacing: "0% !important",
-                                      marginBottom: "4px !important",
-                                      whiteSpace: "nowrap",
-                                      overflow: "hidden",
-                                      textOverflow: "ellipsis",
-                                    }}
-                                  >
-                                    {product.name}
-                                  </Typography>
-
-                                  <Typography
-                                    sx={{
-                                      fontFamily: "'Source Serif 4', serif !important",
-                                      fontSize: { xs: "11px !important", md: "11.5px !important" },
-                                      fontWeight: "300 !important",
-                                      fontStyle: "normal !important",
-                                      color: "#333333",
-                                      lineHeight: "100% !important",
-                                      letterSpacing: "0% !important",
-                                      textTransform: "uppercase",
-                                    }}
-                                  >
-                                    ₹{product.price} / Pack
-                                  </Typography>
-                                </Box>
-
-                                <IconButton
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    if (selected) {
-                                      const index = selectedProducts.indexOf(product.id);
-                                      removeProduct(index);
-                                    } else {
-                                      addProduct(product.id);
-                                    }
-                                  }}
-                                  disabled={
-                                    !selected && selectedProducts.length >= maxItems
-                                  }
-                                  sx={{
-                                    position: "absolute",
-                                    right: "8px",
-                                    bottom: "8px",
-                                    width: "22px !important",
-                                    height: "22px !important",
-                                    padding: "0px !important",
-                                    backgroundColor: selected ? "#00A94F" : burgundy,
-                                    color: "#FFFFFF",
-                                    transition:
-                                      "transform 0.2s ease, background-color 0.2s ease",
-                                    "&:hover": {
-                                      backgroundColor: selected ? "#008D42" : "#85001D",
-                                      transform: "scale(1.1)",
-                                    },
-                                    "&.Mui-disabled": {
-                                      backgroundColor: "#AAAAAA",
-                                      color: "#FFFFFF",
-                                    },
-                                  }}
-                                >
-                                  {selected ? (
-                                    <CheckIcon
-                                      sx={{
-                                        fontSize: "15px !important",
-                                        color: "#FFFFFF !important",
-                                        strokeWidth: 3,
-                                      }}
-                                    />
-                                  ) : (
-                                    <AddIcon sx={{ fontSize: "15px" }} />
-                                  )}
-                                </IconButton>
-                              </Box>
-                            );
-                          })}
-                        </Box>
-
-                        {categoryProducts.length > 4 && (
-                          <Button
-                            fullWidth
-                            onClick={() =>
-                              setShowMore((previous) => ({
-                                ...previous,
-                                [category]: !previous[category],
-                              }))
-                            }
-                            sx={{
-                              height: "38px !important",
-                              minHeight: "38px !important",
-                              padding: "3px !important",
-                              border: "1px solid #D8AEB5 !important",
-                              borderRadius: "30px !important",
-                              color: "#750015 !important",
-                              fontFamily: "Alga, serif",
-                              fontSize: {
-                                xs: "14px",
-                                sm: "16px",
-                                md: "14px",
-                                lg: "16px",
-                              },
-                              fontWeight: 400,
-                              fontStyle: "normal",
-                              lineHeight: "100%",
-                              letterSpacing: "0%",
-                              textTransform: "none",
-                              marginTop: "12px !important",
-                              "&:hover": {
-                                backgroundColor: "#FFF5F6",
-                                borderColor: "#750015 !important",
-                              },
-                            }}
-                          >
-                            {expanded ? "View Less" : "View More"}
-                          </Button>
-                        )}
-                      </Box>
-                    );
-                  })}
-              </Box>
-
-              {activeCategories.every(
-                (category) => !getCategoryProducts(category).length
-              ) && (
+              {loading ? (
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    py: "40px !important",
+                    gap: "12px",
+                  }}
+                >
+                  <CircularProgress size={28} sx={{ color: burgundy }} />
+                  <Typography
+                    sx={{
+                      fontFamily: "Delight, sans-serif",
+                      fontSize: "13px",
+                      color: "#666666",
+                    }}
+                  >
+                    Loading MIXZO menu...
+                  </Typography>
+                </Box>
+              ) : catalogError ? (
                 <Typography
                   sx={{
                     fontFamily: "Delight, sans-serif",
                     fontSize: "13px",
-                    color: "#777777",
+                    color: "#B3261E",
                     textAlign: "center",
                     padding: "25px !important",
                   }}
                 >
-                  No products found. Select a category to explore.
+                  {catalogError}
                 </Typography>
+              ) : (
+                <>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: {
+                        xs: "18px !important",
+                        sm: "22px !important",
+                      },
+                    }}
+                  >
+                    {subcategories
+                      .filter((subcategory) =>
+                        activeSubcategories.includes(subcategory.id)
+                      )
+                      .map((subcategory) => {
+                        const subcategoryProducts =
+                          getSubcategoryProducts(subcategory);
+
+                        if (!subcategoryProducts.length) return null;
+
+                        const expanded = Boolean(showMore[subcategory.id]);
+
+                        const visibleProducts = expanded
+                          ? subcategoryProducts
+                          : subcategoryProducts.slice(0, 4);
+
+                        return (
+                          <Box key={subcategory.id}>
+                            <Typography
+                              sx={{
+                                fontFamily:
+                                  "'Cormorant Garamond', serif !important",
+                                fontWeight: "400 !important",
+                                fontStyle: "normal !important",
+                                fontSize: "16px !important",
+                                color: "#282020",
+                                lineHeight: "100% !important",
+                                letterSpacing: "0% !important",
+                                marginBottom: "9px !important",
+                              }}
+                            >
+                              {subcategory.name}
+                            </Typography>
+
+                            <Box
+                              sx={{
+                                display: "grid",
+                                gridTemplateColumns: {
+                                  xs: "repeat(2, minmax(0, 1fr))",
+                                  sm: "repeat(3, minmax(0, 1fr))",
+                                  md: "repeat(4, minmax(0, 1fr))",
+                                },
+                                gap: {
+                                  xs: "6px !important",
+                                  sm: "8px !important",
+                                },
+                              }}
+                            >
+                              {visibleProducts.map((product) => {
+                                const selected = isProductSelected(product.id);
+
+                                return (
+                                  <Box
+                                    key={product.id}
+                                    onClick={() => {
+                                      if (selected) {
+                                        const index = selectedProducts.indexOf(
+                                          product.id
+                                        );
+                                        removeProduct(index);
+                                      } else {
+                                        addProduct(product.id);
+                                      }
+                                    }}
+                                    sx={{
+                                      width: "100%",
+                                      minWidth: 0,
+                                      height: {
+                                        xs: "180px !important",
+                                        sm: "192px !important",
+                                        md: "200px !important",
+                                      },
+                                      position: "relative",
+                                      display: "flex",
+                                      flexDirection: "column",
+                                      justifyContent: "space-between",
+                                      backgroundColor: selected
+                                        ? "#ECFFF3"
+                                        : "#F7F7F7",
+                                      border: selected
+                                        ? "1px solid #9BE7B5"
+                                        : "1px solid transparent",
+                                      borderRadius: "12px",
+                                      padding: {
+                                        xs: "8px !important",
+                                        sm: "10px !important",
+                                      },
+                                      boxSizing: "border-box",
+                                      overflow: "hidden",
+                                      cursor:
+                                        !selected &&
+                                        selectedProducts.length >= maxItems
+                                          ? "not-allowed"
+                                          : "pointer",
+                                      transition:
+                                        "transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease",
+                                      "&:hover": {
+                                        transform: "translateY(-3px)",
+                                      },
+                                    }}
+                                  >
+                                    <Box
+                                      ref={(el) => {
+                                        productImgRefs.current[product.id] = el;
+                                      }}
+                                      sx={{
+                                        width: "100%",
+                                        height: {
+                                          xs: "95px",
+                                          sm: "108px",
+                                          md: "115px",
+                                        },
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                      }}
+                                    >
+                                      <Box
+                                        component="img"
+                                        src={product.image || FALLBACK_IMAGE}
+                                        alt={product.name}
+                                        loading="lazy"
+                                        sx={{
+                                          width: "100%",
+                                          height: "100%",
+                                          objectFit: "contain",
+                                        }}
+                                      />
+                                    </Box>
+
+                                    <Box
+                                      sx={{
+                                        width: "100%",
+                                        paddingRight: "26px !important",
+                                        boxSizing: "border-box",
+                                      }}
+                                    >
+                                      <Typography
+                                        sx={{
+                                          fontFamily:
+                                            "'Cormorant Garamond', serif !important",
+                                          fontWeight: "400 !important",
+                                          fontStyle: "normal !important",
+                                          fontSize: {
+                                            xs: "13px !important",
+                                            md: "13.5px !important",
+                                          },
+                                          color: "#292020",
+                                          lineHeight: "110% !important",
+                                          letterSpacing: "0% !important",
+                                          marginBottom: "4px !important",
+                                          whiteSpace: "nowrap",
+                                          overflow: "hidden",
+                                          textOverflow: "ellipsis",
+                                        }}
+                                      >
+                                        {product.name}
+                                      </Typography>
+
+                                      <Typography
+                                        sx={{
+                                          fontFamily:
+                                            "'Source Serif 4', serif !important",
+                                          fontSize: {
+                                            xs: "11px !important",
+                                            md: "11.5px !important",
+                                          },
+                                          fontWeight: "300 !important",
+                                          fontStyle: "normal !important",
+                                          color: "#333333",
+                                          lineHeight: "100% !important",
+                                          letterSpacing: "0% !important",
+                                          textTransform: "uppercase",
+                                        }}
+                                      >
+                                        ₹{product.price} / Pack
+                                      </Typography>
+                                    </Box>
+
+                                    <IconButton
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (selected) {
+                                          const index =
+                                            selectedProducts.indexOf(
+                                              product.id
+                                            );
+                                          removeProduct(index);
+                                        } else {
+                                          addProduct(product.id);
+                                        }
+                                      }}
+                                      disabled={
+                                        !selected &&
+                                        selectedProducts.length >= maxItems
+                                      }
+                                      sx={{
+                                        position: "absolute",
+                                        right: "8px",
+                                        bottom: "8px",
+                                        width: "22px !important",
+                                        height: "22px !important",
+                                        padding: "0px !important",
+                                        backgroundColor: selected
+                                          ? "#00A94F"
+                                          : burgundy,
+                                        color: "#FFFFFF",
+                                        transition:
+                                          "transform 0.2s ease, background-color 0.2s ease",
+                                        "&:hover": {
+                                          backgroundColor: selected
+                                            ? "#008D42"
+                                            : "#85001D",
+                                          transform: "scale(1.1)",
+                                        },
+                                        "&.Mui-disabled": {
+                                          backgroundColor: "#AAAAAA",
+                                          color: "#FFFFFF",
+                                        },
+                                      }}
+                                    >
+                                      {selected ? (
+                                        <CheckIcon
+                                          sx={{
+                                            fontSize: "15px !important",
+                                            color: "#FFFFFF !important",
+                                            strokeWidth: 3,
+                                          }}
+                                        />
+                                      ) : (
+                                        <AddIcon sx={{ fontSize: "15px" }} />
+                                      )}
+                                    </IconButton>
+                                  </Box>
+                                );
+                              })}
+                            </Box>
+
+                            {subcategoryProducts.length > 4 && (
+                              <Button
+                                fullWidth
+                                onClick={() =>
+                                  setShowMore((previous) => ({
+                                    ...previous,
+                                    [subcategory.id]: !previous[subcategory.id],
+                                  }))
+                                }
+                                sx={{
+                                  height: "38px !important",
+                                  minHeight: "38px !important",
+                                  padding: "3px !important",
+                                  border: "1px solid #D8AEB5 !important",
+                                  borderRadius: "30px !important",
+                                  color: "#750015 !important",
+                                  fontFamily: "Alga, serif",
+                                  fontSize: {
+                                    xs: "14px",
+                                    sm: "16px",
+                                    md: "14px",
+                                    lg: "16px",
+                                  },
+                                  fontWeight: 400,
+                                  fontStyle: "normal",
+                                  lineHeight: "100%",
+                                  letterSpacing: "0%",
+                                  textTransform: "none",
+                                  marginTop: "12px !important",
+                                  "&:hover": {
+                                    backgroundColor: "#FFF5F6",
+                                    borderColor: "#750015 !important",
+                                  },
+                                }}
+                              >
+                                {expanded ? "View Less" : "View More"}
+                              </Button>
+                            )}
+                          </Box>
+                        );
+                      })}
+                  </Box>
+
+                  {subcategories
+                    .filter((subcategory) =>
+                      activeSubcategories.includes(subcategory.id)
+                    )
+                    .every(
+                      (subcategory) =>
+                        !getSubcategoryProducts(subcategory).length
+                    ) && (
+                    <Typography
+                      sx={{
+                        fontFamily: "Delight, sans-serif",
+                        fontSize: "13px",
+                        color: "#777777",
+                        textAlign: "center",
+                        padding: "25px !important",
+                      }}
+                    >
+                      No products found. Select a subcategory to explore.
+                    </Typography>
+                  )}
+                </>
               )}
             </Box>
 
-            {/* RIGHT SELECTED BOX PANEL - STICKY WITH SCROLL */}
             <Box
               sx={{
                 position: {
@@ -981,7 +1164,6 @@ export default function MixzoPage({ onStartBuilding }) {
                 zIndex: 10,
               }}
             >
-              {/* STEP 02 HEADER */}
               <Box
                 sx={{
                   display: "flex",
@@ -1016,7 +1198,7 @@ export default function MixzoPage({ onStartBuilding }) {
                       letterSpacing: "0% !important",
                     }}
                   >
-                    Add 6 favourites to build your box.
+                    Add {maxItems} favourites to build your box.
                   </Typography>
                 </Box>
 
@@ -1045,12 +1227,11 @@ export default function MixzoPage({ onStartBuilding }) {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    Total {selectedProducts.length}/6
+                    Total {selectedProducts.length}/{maxItems}
                   </Typography>
                 </Box>
               </Box>
 
-              {/* 6 BOX SLOTS */}
               <Box
                 sx={{
                   width: "100%",
@@ -1147,7 +1328,7 @@ export default function MixzoPage({ onStartBuilding }) {
                           >
                             <Box
                               component="img"
-                              src={product.image}
+                              src={product.image || FALLBACK_IMAGE}
                               alt={product.name}
                               loading="lazy"
                               sx={{
@@ -1203,9 +1384,10 @@ export default function MixzoPage({ onStartBuilding }) {
                         <Button
                           disabled={selectedProducts.length >= maxItems}
                           onClick={() => {
-                            const availableProduct = products.find(
-                              (item) => !isProductSelected(item.id)
-                            );
+                            const availableProduct =
+                              products.find(
+                                (item) => !isProductSelected(item.id)
+                              ) || products[0];
 
                             if (availableProduct) {
                               addProduct(availableProduct.id);
@@ -1245,10 +1427,9 @@ export default function MixzoPage({ onStartBuilding }) {
                 })}
               </Box>
 
-              {/* CONTINUE BUTTON */}
               <Button
                 fullWidth
-                disabled={selectedProducts.length !== maxItems}
+                disabled={selectedProducts.length !== maxItems || submitting}
                 onClick={handleContinue}
                 endIcon={<ArrowForwardIcon sx={{ fontSize: "14px !important" }} />}
                 sx={{
@@ -1273,12 +1454,18 @@ export default function MixzoPage({ onStartBuilding }) {
                   },
                 }}
               >
-                Continue
+                {submitting ? "Adding..." : "Continue"}
               </Button>
             </Box>
           </Box>
         </Container>
       </Box>
+
+      <CartStatusSnackbar
+        popup={cartPopup}
+        onClose={handleCloseCartPopup}
+        fallbackRedirect="/mixzo"
+      />
     </>
   );
 }

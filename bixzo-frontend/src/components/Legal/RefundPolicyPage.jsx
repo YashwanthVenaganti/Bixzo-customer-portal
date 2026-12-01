@@ -39,7 +39,6 @@ export default function RefundPolicyPage() {
           overflowX: "hidden",
         }}
       >
-        {/* 1. Hero Header */}
         <LegalHero
           code={refundPolicyData.code}
           title={refundPolicyData.title}
@@ -48,7 +47,6 @@ export default function RefundPolicyPage() {
           lastUpdated={refundPolicyData.lastUpdated}
         />
 
-        {/* 2. Main Content Container - Full Width without maxWidth */}
         <Container
           maxWidth={false}
           sx={{
@@ -63,17 +61,14 @@ export default function RefundPolicyPage() {
             boxSizing: "border-box !important",
           }}
         >
-          {/* Quick Policy Switcher (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalNavTabs activeId="refund-policy" />
 
-          {/* Refund Clauses (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalContentSection
             sections={refundPolicyData.sections}
             policyCode={refundPolicyData.code}
             policyTitle={refundPolicyData.title}
           />
 
-          {/* Assistance Banner (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalHelpBanner />
         </Container>
       </Box>

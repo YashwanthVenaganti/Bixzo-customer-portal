@@ -63,7 +63,7 @@ const headingSx = {
   letterSpacing: "0% !important",
   color: "#ffff",
   mb: "0px",
-  fontSize: "24px"
+  fontSize: "24px",
 };
 
 const navigationSections = [
@@ -75,9 +75,6 @@ const navigationSections = [
       { label: "BIXZO Boxes", href: "/boxes" },
       { label: "MIXZO", href: "/mixzo" },
       { label: "Occasions", href: "/occasions" },
-      { label: "About Us", href: "/about" },
-      { label: "Contact Us", href: "/contact" },
-      { label: "FAQs", href: "/faqs" },
     ],
   },
   {
@@ -91,22 +88,12 @@ const navigationSections = [
     ],
   },
   {
-    title: "Businesses",
+    title: "Company",
     size: { xs: 6, md: 2 },
     links: [
-      {
-        label: "Corporate & Bulk Orders",
-        href: "/businesses/corporate-orders",
-      },
-      {
-        label: "Corporate Gifting",
-        href: "/businesses/corporate-gifting",
-      },
-      { label: "Events", href: "/businesses/events" },
-      {
-        label: "Customization",
-        href: "/businesses/customization",
-      },
+      { label: "About Us", href: "/about" },
+      { label: "Contact Us", href: "/contact" },
+      { label: "FAQs", href: "/faqs" },
     ],
   },
 ];
@@ -164,12 +151,10 @@ export default function Footer() {
         boxSizing: "border-box",
       }}
     >
-      {/* Main Footer Content */}
       <Container
         maxWidth={false}
         disableGutters
         sx={{
-
           width: "100%",
           flex: "1 0 auto",
           display: "flex",
@@ -194,34 +179,27 @@ export default function Footer() {
           mt: "20px !important",
         }}
       >
-        {/* Navigation and Help Section */}
         <Grid
           container
           columnSpacing={{ xs: 3, sm: 3, md: 4 }}
           rowSpacing={{ xs: 4, sm: 3, md: 0 }}
-          alignItems="flex-start"
           sx={{
+            alignItems: "flex-start",
             mt: "0px !important",
             pt: 0,
           }}
         >
           {navigationSections.map((section) => (
             <Grid key={section.title} size={section.size}>
-              <Typography sx={headingSx}>
-                {section.title}
-              </Typography>
+              <Typography sx={headingSx}>{section.title}</Typography>
 
-              <Stack
-                spacing="8px"
-
-              >
+              <Stack spacing="8px">
                 {section.links.map((item) => (
                   <Typography
                     key={item.label}
                     component={Link}
                     href={item.href}
                     sx={linkSx}
-
                   >
                     {item.label}
                   </Typography>
@@ -230,14 +208,12 @@ export default function Footer() {
             </Grid>
           ))}
 
-          {/* Connect */}
           <Grid size={{ xs: 6, md: 2 }}>
             <Typography sx={headingSx}>Connect</Typography>
 
             <Stack
               spacing="16px"
               sx={{
-
                 width: "100%",
                 maxWidth: "155px",
               }}
@@ -257,12 +233,10 @@ export default function Footer() {
                     gap: "12px",
                     px: "20px",
                     boxSizing: "border-box",
-
                     color: "#F5EDEF",
                     textDecoration: "none",
                     transition: "background-color 0.2s ease",
-
-                    mt: "10px !important"
+                    mt: "10px !important",
                   }}
                 >
                   <Box
@@ -298,7 +272,6 @@ export default function Footer() {
             </Stack>
           </Grid>
 
-          {/* Help Card */}
           <Grid size={{ xs: 12, md: 3 }}>
             <Box
               sx={{
@@ -312,7 +285,6 @@ export default function Footer() {
                 padding: "0 !important",
               }}
             >
-              {/* Help Content */}
               <Box
                 sx={{
                   padding: {
@@ -327,7 +299,7 @@ export default function Footer() {
                     ...headingSx,
                     color: "#000000",
                     mb: "8px !important",
-                    fontSize: "24px"
+                    fontSize: "24px",
                   }}
                 >
                   Need Help?
@@ -342,8 +314,6 @@ export default function Footer() {
                     lineHeight: "100% !important",
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
-                    // maxWidth: "300px !important",
-                    
                   }}
                 >
                   Have a question or planning something special?
@@ -361,7 +331,6 @@ export default function Footer() {
                     borderRadius: "44px !important",
                     border: "0.5px solid rgba(255,255,255,0.55) !important",
                     backgroundColor: "#4F1524 !important",
-
                     color: "#FFFFFF !important",
                     fontFamily: "'Cormorant Garamond', serif !important",
                     fontWeight: "400 !important",
@@ -396,7 +365,6 @@ export default function Footer() {
                 }}
               />
 
-              {/* Delivery Cities */}
               <Box
                 sx={{
                   padding: {
@@ -416,8 +384,6 @@ export default function Footer() {
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
                     position: "relative",
-                    
-                    
                   }}
                 >
                   Delivery Cities: Bengaluru, Chennai, Hyderabad
@@ -427,18 +393,16 @@ export default function Footer() {
           </Grid>
         </Grid>
 
-        {/* Logo and Policy Links */}
         <Grid
           container
-          alignItems="center"
           columnSpacing={4}
           rowSpacing={2}
           sx={{
+            alignItems: "center",
             width: "100%",
             mt: { xs: "36px", md: "40px !important" },
           }}
         >
-          {/* BIXZO Logo */}
           <Grid
             size={{ xs: 12, md: 3 }}
             sx={{
@@ -458,7 +422,7 @@ export default function Footer() {
                 md: "0 0 459px !important",
               },
               boxSizing: "border-box",
-              mb: "20px !important"
+              mb: "20px !important",
             }}
           >
             <Box
@@ -470,7 +434,7 @@ export default function Footer() {
                 textDecoration: "none",
                 width: "100% !important",
                 height: "100% !important",
-                mt:{xs:"20px !important",md:"0px !important"}
+                mt: { xs: "20px !important", md: "0px !important" },
               }}
             >
               <Box
@@ -488,7 +452,6 @@ export default function Footer() {
             </Box>
           </Grid>
 
-          {/* Policy Links */}
           <Grid
             size={{ xs: 12, md: 7 }}
             sx={{
@@ -501,8 +464,6 @@ export default function Footer() {
           >
             <Stack
               direction="row"
-              alignItems="center"
-              justifyContent="flex-start"
               divider={
                 <Divider
                   orientation="vertical"
@@ -520,6 +481,7 @@ export default function Footer() {
                 display: "flex",
                 flexDirection: { xs: "column", sm: "row" },
                 alignItems: { xs: "flex-start", sm: "center" },
+                justifyContent: "flex-start",
                 flexWrap: { xs: "nowrap", sm: "wrap", md: "nowrap" },
                 columnGap: { xs: 0, sm: "24px", md: "10px" },
                 rowGap: "20px",
@@ -555,7 +517,6 @@ export default function Footer() {
         </Grid>
       </Container>
 
-
       <Box
         component="div"
         sx={{
@@ -579,16 +540,15 @@ export default function Footer() {
       >
         <Grid
           container
-          alignItems="center"
-          justifyContent="space-between"
           columnSpacing={0}
           wrap="nowrap"
           sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
             width: "100%",
             minHeight: "40px",
           }}
         >
-          {/* Copyright - Left */}
           <Grid
             size={{ xs: "auto", sm: 6 }}
             sx={{
@@ -618,7 +578,6 @@ export default function Footer() {
             </Typography>
           </Grid>
 
-          {/* Developer Credit - Right */}
           <Grid
             size={{ xs: "auto", sm: 6 }}
             sx={{

@@ -18,7 +18,6 @@ import {
   backButtonStyles,
 } from "./checkoutStyles";
 
-/* CARD TEXTFIELD STYLES */
 const cardFieldStyles = {
   width: "100%",
   "& .MuiOutlinedInput-root": {
@@ -56,7 +55,6 @@ const cardFieldStyles = {
   },
 };
 
-/* UPI TEXTFIELD STYLES */
 const upiFieldStyles = {
   width: "100%",
   "& .MuiOutlinedInput-root": {
@@ -94,7 +92,6 @@ const upiFieldStyles = {
   },
 };
 
-/* LABEL STYLES */
 const cardLabelStyles = {
   fontFamily: "Delight, sans-serif",
   fontSize: "10px",
@@ -111,7 +108,6 @@ const upiLabelStyles = {
   mb: "7px !important",
 };
 
-/* REUSABLE CARD FIELD */
 function CardField({
   label,
   value,
@@ -190,7 +186,6 @@ export default function PaymentStep({
         mt: { xs: "65px !important", sm: "80px !important", md: "100px !important" },
       }}
     >
-      {/* PAYMENT TITLE */}
       <Box sx={{ mb: "16px !important" }}>
         <Typography
           sx={{
@@ -225,7 +220,6 @@ export default function PaymentStep({
       </Box>
 
       <Box component="form" onSubmit={submit}>
-        {/* PAYMENT GRID */}
         <Box
           sx={{
             display: "grid",
@@ -241,7 +235,6 @@ export default function PaymentStep({
             width: "100%",
           }}
         >
-          {/* CREDIT / DEBIT CARD */}
           <Box
             sx={{
               width: "100%",
@@ -258,7 +251,6 @@ export default function PaymentStep({
               boxSizing: "border-box",
             }}
           >
-            {/* CARD HEADER */}
             <Box
               onClick={() => setMethod("card")}
               sx={{
@@ -305,13 +297,11 @@ export default function PaymentStep({
               </svg>
             </Box>
 
-            {/* CARD FORM */}
             <Box
               sx={{
                 p: { xs: "16px 11px 14px !important", md: "24px 11px 14px !important" },
               }}
             >
-              {/* RESPONSIVE CARD FIELDS GRID */}
               <Box
                 sx={{
                   display: "grid",
@@ -419,7 +409,6 @@ export default function PaymentStep({
                 />
               </Box>
 
-              {/* PERSONAL INFORMATION */}
               <Typography
                 sx={{
                   fontFamily: "Delight, sans-serif",
@@ -508,7 +497,6 @@ export default function PaymentStep({
             </Box>
           </Box>
 
-          {/* UPI SECTION */}
           <Box
             sx={{
               width: "100%",
@@ -520,7 +508,6 @@ export default function PaymentStep({
               border: { xs: "1px solid #EAE5E5", sm: "none" },
             }}
           >
-            {/* UPI HEADER */}
             <Box
               onClick={() => setMethod("upi")}
               sx={{
@@ -547,7 +534,6 @@ export default function PaymentStep({
                 UPI
               </Typography>
 
-              {/* UPI LOGOS */}
               <Box
                 sx={{
                   display: "flex",
@@ -599,7 +585,6 @@ export default function PaymentStep({
               </Box>
             </Box>
 
-            {/* UPI FORM */}
             <Box
               sx={{
                 p: { xs: "14px !important", md: "18px 14px !important" },
@@ -620,7 +605,6 @@ export default function PaymentStep({
                 sx={upiFieldStyles}
               />
 
-              {/* UPI ACCOUNT */}
               <Box
                 sx={{
                   display: "flex",
@@ -673,7 +657,6 @@ export default function PaymentStep({
           </Box>
         </Box>
 
-        {/* PAYMENT BUTTONS */}
         <Box
           sx={{
             display: "grid",

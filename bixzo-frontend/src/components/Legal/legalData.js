@@ -36,7 +36,6 @@ export const legalNavTabs = [
   },
 ];
 
-// 10.01 Privacy Policy Data
 export const privacyPolicyData = {
   code: "10.01",
   title: "Privacy Policy",
@@ -81,7 +80,6 @@ export const privacyPolicyData = {
   ],
 };
 
-// 10.02 Terms & Conditions Data
 export const termsData = {
   code: "10.02",
   title: "Terms & Conditions",
@@ -149,7 +147,6 @@ export const termsData = {
   ],
 };
 
-// 10.03 Shipping & Delivery Policy Data
 export const shippingPolicyData = {
   code: "10.03",
   title: "Shipping & Delivery Policy",
@@ -212,7 +209,6 @@ export const shippingPolicyData = {
   ],
 };
 
-// 10.04 Cancellation & Refund Policy Data
 export const refundPolicyData = {
   code: "10.04",
   title: "Cancellation & Refund Policy",

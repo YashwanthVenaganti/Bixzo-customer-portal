@@ -63,7 +63,6 @@ export default function OccasionsHero() {
               zIndex: 2,
             }}
           >
-            {/* Main Heading */}
             <Typography
               component="h1"
               sx={{
@@ -88,7 +87,6 @@ export default function OccasionsHero() {
               EVERY MOMENT.
             </Typography>
 
-            {/* Description */}
             <Typography
               sx={{
                 fontFamily: "'Source Serif 4', serif !important",
@@ -112,7 +110,6 @@ export default function OccasionsHero() {
           </Box>
         </Container>
 
-        {/* Foreground Image */}
         <Box
           component="img"
           src="/occasions.svg"

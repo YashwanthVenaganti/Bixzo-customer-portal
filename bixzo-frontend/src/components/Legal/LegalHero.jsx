@@ -93,7 +93,6 @@ export default function LegalHero({
           textAlign: "center !important",
         }}
       >
-        {/* Breadcrumbs - Centered */}
         <Breadcrumbs
           separator={
             <NavigateNextIcon
@@ -149,7 +148,6 @@ export default function LegalHero({
           </Typography>
         </Breadcrumbs>
 
-        {/* Section Code Badge + Last Updated - Centered */}
         <Stack
           direction="row"
           spacing={1.5}
@@ -193,7 +191,6 @@ export default function LegalHero({
           </Stack>
         </Stack>
 
-        {/* Page Title - Centered & Full Width */}
         <Typography
           variant="h1"
           sx={{
@@ -211,7 +208,6 @@ export default function LegalHero({
           {title}
         </Typography>
 
-        {/* Hero Subtitle - Centered & Full Width */}
         <Typography
           sx={{
             fontFamily: "Alga, serif",
@@ -227,7 +223,6 @@ export default function LegalHero({
           {heroSubtitle}
         </Typography>
 
-        {/* Hero Description - Centered & Full Width */}
         <Typography
           sx={{
             fontFamily: "Delight, sans-serif",

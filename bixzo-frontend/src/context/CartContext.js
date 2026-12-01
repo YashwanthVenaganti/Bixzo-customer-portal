@@ -23,6 +23,7 @@ const DEFAULT_CART_CONTEXT = {
   removeFromCart: () => {},
   updateQuantity: () => {},
   clearCart: () => {},
+  replaceCart: () => {},
 };
 
 function subscribe(callback) {
@@ -47,7 +48,6 @@ function getServerSnapshot() {
 export function CartProvider({ children }) {
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
 
-  // Synchronize cart state with localStorage safely across SSR and client
   const cartJson = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -118,6 +118,13 @@ export function CartProvider({ children }) {
     updateStorage([]);
   }, [updateStorage]);
 
+  const replaceCart = useCallback(
+    (items) => {
+      updateStorage(Array.isArray(items) ? items : []);
+    },
+    [updateStorage]
+  );
+
   const totalItemsCount = useMemo(() => {
     return cartItems.reduce(
       (total, item) => total + (item.quantity || 1),
@@ -146,6 +153,7 @@ export function CartProvider({ children }) {
         removeFromCart,
         updateQuantity,
         clearCart,
+        replaceCart,
       }}
     >
       {children}

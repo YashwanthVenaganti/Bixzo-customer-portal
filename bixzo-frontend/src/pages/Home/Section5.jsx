@@ -1,50 +1,32 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Box, Typography, Button, Container } from "@mui/material";
+import {
+    Alert,
+    Box,
+    Typography,
+    Button,
+    CircularProgress,
+    Container,
+    Paper,
+    Snackbar,
+} from "@mui/material";
 
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { productBoxService } from "@/api/productBoxService";
+import { cartService } from "@/api/cartService";
+import { authService, getApiErrorMessage } from "@/api/authService";
+import { useCart } from "@/context/CartContext";
+import { useSelectedCity } from "@/components/BoxPage/useProductBoxCatalog";
 
 const HOVER_BG_IMAGE = "/section5.svg";
-
-const favourites = [
-    {
-        title: "The Wellness Edit",
-        subtitle: "WELLNESS · OFFICES · EVERYDAY",
-        hoverSubtitle:
-            "Roasted almonds, trail mix, dark chocolate,\nberry bites and spiced cashews.",
-        image:
-            "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=900&q=85&auto=format&fit=crop",
-        price: "₹449",
-        items: "05",
-        minimum: "10 Boxes",
-    },
-    {
-        title: "The Celebration Box",
-        subtitle: "FESTIVE · WEDDINGS · LUXURY",
-        hoverSubtitle:
-            "Truffles, baklava, biscotti,\nmacarons and gilded almonds.",
-        image:
-            "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&q=85&auto=format&fit=crop",
-        price: "₹699",
-        items: "06",
-        minimum: "10 Boxes",
-    },
-    {
-        title: "The Little Joy",
-        subtitle: "KIDS · PARTIES · RETURN GIFTS",
-        hoverSubtitle:
-            "Choco chip cookies, caramel popcorn,\nfruit chews and mini brownies.",
-        image:
-            "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=900&q=85&auto=format&fit=crop",
-        price: "₹449",
-        items: "05",
-        minimum: "10 Boxes",
-    },
-];
+const CURATED_CATEGORY_SLUG = "curated-boxes";
 
 const headingVariants = {
     hidden: { opacity: 0, y: 24 },
@@ -82,11 +64,66 @@ const cardRevealVariants = {
     },
 };
 
-/* -------------------------------------------------------
-   CURATED FAVOURITE CARD
-------------------------------------------------------- */
+function mapCuratedBoxToCard(box) {
+    const subtitleParts = [box.type, box.subcategory]
+        .map((val) => String(val || "").trim())
+        .filter(Boolean);
 
-function FavouriteCard({ item }) {
+    const uniqueSubtitleParts = [];
+    subtitleParts.forEach((part) => {
+        if (
+            !uniqueSubtitleParts.some(
+                (existing) => existing.toLowerCase() === part.toLowerCase()
+            )
+        ) {
+            uniqueSubtitleParts.push(part);
+        }
+    });
+
+    const subtitle =
+        uniqueSubtitleParts.length > 0
+            ? uniqueSubtitleParts.join(" · ").toUpperCase()
+            : "CURATED BOX";
+
+    const itemNames = Array.isArray(box.boxItems)
+        ? box.boxItems.map((entry) => entry?.name).filter(Boolean)
+        : [];
+
+    const hoverSubtitle =
+        box.shortDescription ||
+        box.description ||
+        (itemNames.length > 0
+            ? itemNames.join(", ")
+            : "Handcrafted snack box assembled for freshness.");
+
+    const rawCount =
+        Array.isArray(box.boxItems) && box.boxItems.length > 0
+            ? box.boxItems.length
+            : box.items_count ?? box.item_count ?? box.total_items;
+
+    const items =
+        rawCount != null && Number.isFinite(Number(rawCount)) && Number(rawCount) > 0
+            ? String(Number(rawCount)).padStart(2, "0")
+            : "--";
+
+    const minQty =
+        box.min_order_qty ?? box.minimum_quantity ?? box.min_quantity ?? 10;
+
+    return {
+        id: box.id,
+        title: box.title || box.name || "Curated Box",
+        subtitle,
+        hoverSubtitle,
+        image: box.image || "/curated.svg",
+        price: `₹${Number.isFinite(Number(box.price)) ? Number(box.price) : 0}`,
+        items,
+        minimum: `${minQty} Boxes`,
+        box,
+    };
+}
+
+
+function FavouriteCard({ item, adding, onAdd, onSelect }) {
     const details = [
         { Icon: AttachMoneyIcon, label: "PRICE", value: item.price },
         { Icon: LayersOutlinedIcon, label: "ITEMS", value: item.items },
@@ -106,6 +143,7 @@ function FavouriteCard({ item }) {
             }}
         >
             <Box
+                onClick={onSelect}
                 sx={{
                     width: {
                         xs: "100% !important",
@@ -158,9 +196,6 @@ function FavouriteCard({ item }) {
                     },
                 }}
             >
-                {/* =====================================================
-                    DEFAULT STATE
-                ====================================================== */}
                 <Box
                     className="default-card-view"
                     sx={{
@@ -173,7 +208,6 @@ function FavouriteCard({ item }) {
                             "opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease",
                     }}
                 >
-                    {/* TOP SNACK IMAGE */}
                     <Box
                         sx={{
                             position: "absolute",
@@ -208,7 +242,6 @@ function FavouriteCard({ item }) {
                         }}
                     />
 
-                    {/* CARD CONTENT */}
                     <Box
                         sx={{
                             position: "absolute",
@@ -247,6 +280,10 @@ function FavouriteCard({ item }) {
                                 letterSpacing: "0%",
                                 textAlign: "center",
                                 color: "#000000",
+                                maxWidth: "100%",
+                                whiteSpace: "nowrap",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
                             }}
                         >
                             {item.title}
@@ -267,13 +304,15 @@ function FavouriteCard({ item }) {
                                     xs: "6px !important",
                                     md: "8px !important",
                                 },
-                                whiteSpace: "pre-line",
+                                maxWidth: "100%",
+                                whiteSpace: "nowrap",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
                             }}
                         >
                             {item.subtitle}
                         </Typography>
 
-                        {/* DETAILS ROW */}
                         <Box
                             sx={{
                                 width: "100%",
@@ -411,8 +450,9 @@ function FavouriteCard({ item }) {
                         </Box>
                     </Box>
 
-                    {/* DEFAULT BOTTOM PILL BUTTON */}
                     <Button
+                        onClick={onAdd}
+                        disabled={adding}
                         sx={{
                             position: "absolute",
                             bottom: {
@@ -450,13 +490,10 @@ function FavouriteCard({ item }) {
                             },
                         }}
                     >
-                        Add To Cart
+                        {adding ? "Adding..." : "Add To Cart"}
                     </Button>
                 </Box>
 
-                {/* =====================================================
-                    HOVER STATE
-                ====================================================== */}
                 <Box
                     className="hover-card-view"
                     sx={{
@@ -472,7 +509,6 @@ function FavouriteCard({ item }) {
                         transition: "opacity 0.4s ease, visibility 0.4s ease",
                     }}
                 >
-                    {/* FULL-BLEED BACKGROUND IMAGE WITH SUBTLE ZOOM */}
                     <Box
                         className="hover-bg-layer"
                         sx={{
@@ -488,7 +524,6 @@ function FavouriteCard({ item }) {
                         }}
                     />
 
-                    {/* CENTERED WHITE TYPOGRAPHY & CREAM BUTTON */}
                     <Box
                         className="hover-content-layer"
                         sx={{
@@ -551,12 +586,18 @@ function FavouriteCard({ item }) {
                                 },
                                 whiteSpace: "pre-line",
                                 maxWidth: "100%",
+                                display: "-webkit-box",
+                                WebkitLineClamp: 3,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden",
                             }}
                         >
                             {item.hoverSubtitle}
                         </Typography>
 
                         <Button
+                            onClick={onAdd}
+                            disabled={adding}
                             sx={{
                                 position: {
                                     xs: "relative",
@@ -597,7 +638,7 @@ function FavouriteCard({ item }) {
                                 },
                             }}
                         >
-                            Add To Cart
+                            {adding ? "Adding..." : "Add To Cart"}
                         </Button>
                     </Box>
                 </Box>
@@ -607,6 +648,146 @@ function FavouriteCard({ item }) {
 }
 
 export default function Section5() {
+    const router = useRouter();
+    const { addToCart } = useCart();
+    const selectedCity = useSelectedCity();
+
+    const [favourites, setFavourites] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [errorMsg, setErrorMsg] = useState("");
+    const [retryToken, setRetryToken] = useState(0);
+    const [addingProductId, setAddingProductId] = useState(null);
+    const [cartPopup, setCartPopup] = useState({
+        open: false,
+        type: "success",
+        message: "",
+        requiresLogin: false,
+    });
+
+    useEffect(() => {
+        const controller = new AbortController();
+        let active = true;
+
+        queueMicrotask(() => {
+            if (!active) return;
+            setLoading(true);
+            setErrorMsg("");
+
+            const params = {
+                category: CURATED_CATEGORY_SLUG,
+                page: 1,
+                limit: 3,
+            };
+            if (selectedCity) {
+                params.city = selectedCity;
+            }
+
+            productBoxService
+                .getProductBoxes(params, { signal: controller.signal })
+                .then((result) => {
+                    if (!active) return;
+                    setFavourites((result.items || []).map(mapCuratedBoxToCard));
+                    setErrorMsg("");
+                })
+                .catch((err) => {
+                    if (
+                        !active ||
+                        err?.name === "CanceledError" ||
+                        err?.code === "ERR_CANCELED"
+                    ) {
+                        return;
+                    }
+                    setErrorMsg(
+                        getApiErrorMessage(err, "Unable to load curated boxes.")
+                    );
+                    setFavourites([]);
+                })
+                .finally(() => {
+                    if (active) {
+                        setLoading(false);
+                    }
+                });
+        });
+
+        return () => {
+            active = false;
+            controller.abort();
+        };
+    }, [retryToken, selectedCity]);
+
+    const handleRetry = () => {
+        setLoading(true);
+        setErrorMsg("");
+        setRetryToken((prev) => prev + 1);
+    };
+
+    const handleClosePopup = (_, reason) => {
+        if (reason === "clickaway") return;
+        setCartPopup((prev) => ({ ...prev, open: false }));
+    };
+
+    const handleSelectProduct = (item) => {
+        const product = item.box || item;
+        if (typeof window !== "undefined") {
+            const selected = {
+                ...product,
+                category: product.category || "Curated Boxes",
+                source: "box",
+            };
+            localStorage.setItem("selectedProduct", JSON.stringify(selected));
+            sessionStorage.setItem("selectedProduct", JSON.stringify(selected));
+        }
+        router.push(
+            `/Product/${encodeURIComponent(
+                item.id
+            )}?source=box&category=${encodeURIComponent(CURATED_CATEGORY_SLUG)}`
+        );
+    };
+
+    const handleAdd = async (event, item) => {
+        event.stopPropagation();
+        const product = item.box || item;
+        if (addingProductId === item.id) return;
+
+        if (!authService.isAuthenticated()) {
+            setCartPopup({
+                open: true,
+                type: "error",
+                message: "Please login to add items to your cart.",
+                requiresLogin: true,
+            });
+            return;
+        }
+
+        try {
+            setAddingProductId(item.id);
+
+            await cartService.addCartItem({
+                item_type: product.item_type || "BIXZO_PRODUCT",
+                reference_id: item.id,
+                quantity: 1,
+            });
+
+            addToCart(product, 1);
+
+            setCartPopup({
+                open: true,
+                type: "success",
+                message: "ADDED to cart",
+                requiresLogin: false,
+            });
+        } catch (err) {
+            setCartPopup({
+                open: true,
+                type: "error",
+                message: getApiErrorMessage(err, "Failed to add item to cart."),
+                requiresLogin: err?.response?.status === 401,
+            });
+        } finally {
+            setAddingProductId(null);
+        }
+    };
+
     return (
         <Box
             component="section"
@@ -646,7 +827,6 @@ export default function Section5() {
                     },
                 }}
             >
-                {/* SECTION HEADING */}
                 <motion.div
                     variants={headingVariants}
                     initial="hidden"
@@ -719,38 +899,115 @@ export default function Section5() {
                     </Box>
                 </motion.div>
 
-                {/* CARDS GRID WITH 5PX GAP */}
-                <motion.div
-                    variants={gridContainerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.15 }}
-                    style={{ width: "100%" }}
-                >
+                {loading ? (
                     <Box
                         sx={{
-                            width: "100%",
-                            display: "grid",
-                            gridTemplateColumns: {
-                                xs: "minmax(0, 1fr)",
-                                sm: "repeat(2, auto)",
-                                md: "repeat(3, auto)",
-                            },
+                            minHeight: { xs: "340px", sm: "360px", lg: "400px" },
+                            display: "flex",
+                            alignItems: "center",
                             justifyContent: "center",
-                            gap: {
-                                xs: "24px !important",
-                                sm: "50px !important",
-                            },
-                            alignItems: "stretch",
                         }}
                     >
-                        {favourites.map((item) => (
-                            <FavouriteCard key={item.title} item={item} />
-                        ))}
+                        <CircularProgress size={34} sx={{ color: "#4F1524" }} />
                     </Box>
-                </motion.div>
+                ) : errorMsg ? (
+                    <Box
+                        sx={{
+                            minHeight: { xs: "260px", md: "320px" },
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "12px",
+                            textAlign: "center",
+                        }}
+                    >
+                        <Typography
+                            sx={{
+                                fontFamily: "'Source Serif 4', serif",
+                                fontSize: "15px",
+                                color: "#7A1626",
+                            }}
+                        >
+                            {errorMsg}
+                        </Typography>
+                        <Button
+                            onClick={handleRetry}
+                            variant="outlined"
+                            sx={{
+                                borderRadius: "30px",
+                                borderColor: "#4F1524",
+                                color: "#4F1524",
+                                textTransform: "none",
+                                px: "22px",
+                                "&:hover": {
+                                    bgcolor: "#4F1524",
+                                    color: "#FFFFFF",
+                                    borderColor: "#4F1524",
+                                },
+                            }}
+                        >
+                            Retry
+                        </Button>
+                    </Box>
+                ) : favourites.length === 0 ? (
+                    <Box
+                        sx={{
+                            minHeight: { xs: "220px", md: "260px" },
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            textAlign: "center",
+                        }}
+                    >
+                        <Typography
+                            sx={{
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontSize: "20px",
+                                color: "#5E5E5E",
+                            }}
+                        >
+                            No curated boxes available right now.
+                        </Typography>
+                    </Box>
+                ) : (
+                    <motion.div
+                        variants={gridContainerVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.15 }}
+                        style={{ width: "100%" }}
+                    >
+                        <Box
+                            sx={{
+                                width: "100%",
+                                display: "grid",
+                                gridTemplateColumns: {
+                                    xs: "minmax(0, 1fr)",
+                                    sm: "repeat(2, auto)",
+                                    md: "repeat(3, auto)",
+                                },
+                                justifyContent: "center",
+                                gap: {
+                                    xs: "24px !important",
+                                    sm: "50px !important",
+                                },
+                                alignItems: "stretch",
+                            }}
+                        >
+                            {favourites.map((item) => (
+                                <FavouriteCard
+                                    key={item.id}
+                                    item={item}
+                                    adding={addingProductId === item.id}
+                                    onAdd={(event) => handleAdd(event, item)}
+                                    onSelect={() => handleSelectProduct(item)}
+                                />
+                            ))}
+                        </Box>
+                    </motion.div>
+                )}
 
-                {/* VIEW ALL BUTTON */}
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -765,6 +1022,8 @@ export default function Section5() {
                     style={{ width: "100%" }}
                 >
                     <Button
+                        component={Link}
+                        href="/boxes/curated"
                         fullWidth
                         sx={{
                             mt: {
@@ -786,6 +1045,7 @@ export default function Section5() {
                                 md: "16px",
                             },
                             textTransform: "none",
+                            textDecoration: "none",
                             backgroundColor: "rgba(255,255,255,0.5)",
                             transition: "all 0.3s ease",
                             "&:hover": {
@@ -800,6 +1060,65 @@ export default function Section5() {
                     </Button>
                 </motion.div>
             </Container>
+
+            <Snackbar
+                open={Boolean(cartPopup.open)}
+                autoHideDuration={3000}
+                onClose={handleClosePopup}
+                anchorOrigin={{ vertical: "top", horizontal: "center" }}
+            >
+                {cartPopup.type === "success" ? (
+                    <Paper
+                        elevation={6}
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "10px",
+                            px: "20px !important",
+                            py: "12px !important",
+                            borderRadius: "14px",
+                            backgroundColor: "#FFFFFF",
+                            border: "1px solid #22C55E",
+                            boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.14)",
+                        }}
+                    >
+                        <CheckCircleIcon sx={{ color: "#16A34A", fontSize: 22 }} />
+                        <Typography
+                            sx={{
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontSize: "17px",
+                                fontWeight: 600,
+                                color: "#1B1B1B",
+                                lineHeight: 1.2,
+                            }}
+                        >
+                            {cartPopup.message}
+                        </Typography>
+                    </Paper>
+                ) : (
+                    <Alert
+                        severity="error"
+                        onClose={handleClosePopup}
+                        action={
+                            cartPopup.requiresLogin ? (
+                                <Button
+                                    color="inherit"
+                                    size="small"
+                                    onClick={() => router.push("/login?redirect=/")}
+                                >
+                                    Login
+                                </Button>
+                            ) : null
+                        }
+                        sx={{
+                            borderRadius: "12px",
+                            boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.14)",
+                        }}
+                    >
+                        {cartPopup.message}
+                    </Alert>
+                )}
+            </Snackbar>
         </Box>
     );
 }

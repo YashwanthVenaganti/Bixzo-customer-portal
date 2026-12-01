@@ -1,34 +1,217 @@
 import apiClient from "./axios";
 
-export const cartService = {
-  // Get cart for user
-  async getUserCart(userId = 1) {
-    try {
-      const response = await apiClient.get(`/carts/user/${userId}`);
-      return response.data;
-    } catch (error) {
-      console.warn("Could not fetch remote cart, using client state", error?.message);
-      return [];
+function extractCartItemsArray(responseData) {
+  if (!responseData || typeof responseData !== "object") return [];
+  const payload =
+    responseData.data && typeof responseData.data === "object"
+      ? responseData.data
+      : responseData;
+
+  if (Array.isArray(responseData.data)) return responseData.data;
+  if (Array.isArray(payload.items)) return payload.items;
+  if (Array.isArray(payload.cart?.items)) return payload.cart.items;
+  if (Array.isArray(responseData.items)) return responseData.items;
+  if (Array.isArray(responseData)) return responseData;
+
+  if (payload.item && typeof payload.item === "object" && payload.item.id) {
+    return [payload.item];
+  }
+  if (
+    payload.id &&
+    (payload.reference_id || payload.product_id || payload.quantity != null)
+  ) {
+    return [payload];
+  }
+  return [];
+}
+
+export function findCartItemByReference(responseData, referenceId) {
+  if (!referenceId) return null;
+  const target = String(referenceId);
+  const items = extractCartItemsArray(responseData);
+
+  return (
+    items.find(
+      (item) =>
+        String(
+          item?.reference_id ?? item?.product_id ?? item?.product?.id ?? ""
+        ) === target
+    ) || null
+  );
+}
+
+function resolveSnapshotImage(snap, item) {
+  const candidates = [
+    snap?.image_url,
+    snap?.image,
+    item?.image_url,
+    item?.image,
+  ];
+  if (Array.isArray(snap?.images) && snap.images.length > 0) {
+    const first = snap.images[0];
+    candidates.push(
+      typeof first === "string" ? first : first?.image_url || first?.url
+    );
+  }
+  return candidates.find((val) => typeof val === "string" && val.trim()) || "/kids.svg";
+}
+
+function resolveSnapshotSubtext(snap, item) {
+  if (Array.isArray(snap?.items) && snap.items.length > 0) {
+    const names = snap.items
+      .map((entry) => entry?.name || entry?.product?.name)
+      .filter(Boolean);
+    if (names.length > 0) {
+      return names.slice(0, 3).join(", ");
     }
+  }
+  return (
+    snap?.subcategory ||
+    snap?.short_description ||
+    snap?.box_name ||
+    item?.item_type?.replaceAll("_", " ") ||
+    ""
+  );
+}
+
+export function normalizeCartItem(item) {
+  if (!item || typeof item !== "object") return null;
+  const snap =
+    item.item_snapshot && typeof item.item_snapshot === "object"
+      ? item.item_snapshot
+      : {};
+
+  const quantity = Math.max(1, Number(item.quantity ?? 1) || 1);
+  const rawUnitPrice = Number(
+    item.discounted_unit_price ?? item.unit_price ?? snap.price ?? item.price ?? 0
+  );
+  const unitPrice = Number.isFinite(rawUnitPrice) ? rawUnitPrice : 0;
+
+  const rawLineTotal = Number(
+    item.discounted_line_total ?? item.line_total ?? unitPrice * quantity
+  );
+  const lineTotal = Number.isFinite(rawLineTotal)
+    ? rawLineTotal
+    : unitPrice * quantity;
+
+  const itemType = item.item_type || "BIXZO_PRODUCT";
+  const tag =
+    itemType === "MIXZO_CUSTOM_BOX" || itemType === "MIXZO_PRODUCT"
+      ? "MIXZO"
+      : null;
+
+  return {
+    ...item,
+    id: item.id,
+    reference_id: item.reference_id ?? item.product_id ?? null,
+    item_type: itemType,
+    name: snap.name || snap.box_name || snap.title || item.name || "BIXZO Box",
+    image: resolveSnapshotImage(snap, item),
+    subtext: resolveSnapshotSubtext(snap, item),
+    price: unitPrice,
+    unit_price: Number(item.unit_price ?? unitPrice) || unitPrice,
+    quantity,
+    subtotal: lineTotal,
+    line_total: Number(item.line_total ?? lineTotal) || lineTotal,
+    discount_amount: Number(item.discount_amount ?? 0) || 0,
+    tag,
+  };
+}
+
+export function normalizeCartResponse(responseData) {
+  const payload =
+    responseData?.data && typeof responseData.data === "object"
+      ? responseData.data
+      : responseData || {};
+
+  const rawItems = extractCartItemsArray(responseData);
+  const items = rawItems.map(normalizeCartItem).filter(Boolean);
+
+  const computedSubtotal = items.reduce(
+    (sum, item) => sum + (Number(item.line_total ?? item.subtotal) || 0),
+    0
+  );
+
+  const subtotal =
+    payload.subtotal != null ? Number(payload.subtotal) : computedSubtotal;
+  const discountAmount =
+    payload.discount_amount != null ? Number(payload.discount_amount) : 0;
+  const totalAfterDiscount =
+    payload.total_after_discount != null
+      ? Number(payload.total_after_discount)
+      : Math.max(0, subtotal - discountAmount);
+
+  return {
+    items,
+    subtotal: Number.isFinite(subtotal) ? subtotal : 0,
+    discount_amount: Number.isFinite(discountAmount) ? discountAmount : 0,
+    total_after_discount: Number.isFinite(totalAfterDiscount)
+      ? totalAfterDiscount
+      : 0,
+    coupon: payload.coupon || null,
+    total_items: Number(payload.total_items ?? items.length) || 0,
+  };
+}
+
+export const cartService = {
+  async getCart(config = {}) {
+    const response = await apiClient.get("/orders/cart", config);
+    return response.data;
   },
 
-  // Add item to remote cart
-  async addToRemoteCart(userId = 1, products = []) {
-    return apiClient.post("/carts", {
-      userId,
-      date: new Date().toISOString(),
-      products,
-    });
+  async addCartItem(
+    { item_type = "PRODUCT_BOX", reference_id, quantity = 1 },
+    config = {}
+  ) {
+    const response = await apiClient.post(
+      "/orders/cart/items",
+      {
+        item_type,
+        reference_id,
+        quantity,
+      },
+      config
+    );
+    return response.data;
   },
 
-  // Update remote cart
-  async updateRemoteCart(cartId, products) {
-    return apiClient.put(`/carts/${cartId}`, { products });
+  async updateCartItem(itemId, quantity, config = {}) {
+    const response = await apiClient.put(
+      `/orders/cart/items/${encodeURIComponent(itemId)}`,
+      { quantity },
+      config
+    );
+    return response.data;
   },
 
-  // Delete remote cart
-  async deleteRemoteCart(cartId) {
-    return apiClient.delete(`/carts/${cartId}`);
+  async removeCartItem(itemId, config = {}) {
+    const response = await apiClient.delete(
+      `/orders/cart/items/${encodeURIComponent(itemId)}`,
+      config
+    );
+    return response.data;
+  },
+
+  async clearCart(config = {}) {
+    const response = await apiClient.delete("/orders/cart", config);
+    return response.data;
+  },
+
+  async applyCoupon(code, config = {}) {
+    const response = await apiClient.post(
+      "/orders/cart/apply-coupon",
+      { code: String(code || "").trim() },
+      config
+    );
+    return response.data;
+  },
+
+  async removeCoupon(config = {}) {
+    const response = await apiClient.delete(
+      "/orders/cart/remove-coupon",
+      config
+    );
+    return response.data;
   },
 };
 

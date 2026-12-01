@@ -110,7 +110,6 @@ export default function BoxesPage() {
           },
         }}
       >
-        {/* Hero Section */}
         <Box
           sx={{
             width: "100%",
@@ -124,7 +123,6 @@ export default function BoxesPage() {
             overflow: "hidden",
           }}
         >
-          {/* Decorative glow */}
           <Box
             sx={{
               position: "absolute",
@@ -139,7 +137,6 @@ export default function BoxesPage() {
           />
 
           <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-            {/* Breadcrumb */}
             <Breadcrumbs
               separator={
                 <NavigateNextIcon
@@ -258,7 +255,6 @@ export default function BoxesPage() {
           </Container>
         </Box>
 
-        {/* The 4 Collections Grid */}
         <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 } }}>
           <Grid container spacing={{ xs: 3, md: 4 }}>
             {collections.map((col) => {
@@ -283,7 +279,6 @@ export default function BoxesPage() {
                       },
                     }}
                   >
-                    {/* Top Image */}
                     <Box
                       sx={{
                         position: "relative",
@@ -338,7 +333,6 @@ export default function BoxesPage() {
                       </Box>
                     </Box>
 
-                    {/* Card Content */}
                     <Box sx={{ p: { xs: 3, sm: 3.5 }, display: "flex", flexDirection: "column", flexGrow: 1 }}>
                       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
                         <Box

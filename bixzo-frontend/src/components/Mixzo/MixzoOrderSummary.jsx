@@ -111,7 +111,6 @@ export default function MixzoOrderSummary({
         Personalized 6-compartment snack configuration.
       </Typography>
 
-      {/* Selected Items Checklist */}
       <Box
         sx={{
           backgroundColor: "#FAFAF8",
@@ -206,7 +205,6 @@ export default function MixzoOrderSummary({
         )}
       </Box>
 
-      {/* Pricing Breakdown */}
       <Stack spacing={1.2} sx={{ mb: "18px !important" }}>
         <Stack direction="row" justifyContent="space-between">
           <Typography
@@ -230,7 +228,6 @@ export default function MixzoOrderSummary({
           </Typography>
         </Stack>
 
-        {/* Quantity selector (Minimum 10) */}
         <Stack
           direction="row"
           justifyContent="space-between"
@@ -310,7 +307,6 @@ export default function MixzoOrderSummary({
 
         <Divider sx={{ my: "8px !important" }} />
 
-        {/* Total Price */}
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography
             sx={{
@@ -335,7 +331,6 @@ export default function MixzoOrderSummary({
         </Stack>
       </Stack>
 
-      {/* Add To Cart CTA */}
       <Button
         fullWidth
         variant="contained"
@@ -368,7 +363,6 @@ export default function MixzoOrderSummary({
             } to Proceed`}
       </Button>
 
-      {/* Added confirmation */}
       {addedSuccess && (
         <Alert
           severity="success"
@@ -382,7 +376,6 @@ export default function MixzoOrderSummary({
         </Alert>
       )}
 
-      {/* Reassurance pills */}
       <Stack
         spacing={1}
         sx={{

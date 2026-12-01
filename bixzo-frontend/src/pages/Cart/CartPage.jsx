@@ -1,81 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import {
+  Alert,
   Box,
   Typography,
   Button,
   Checkbox,
+  CircularProgress,
   IconButton,
   TextField,
   Divider,
   Stack,
 } from "@mui/material";
-
-const initialCartItems = [
-  {
-    id: 1,
-    name: "Kids",
-    price: 1560,
-    quantity: 14,
-    subtotal: 2300,
-    image:
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&auto=format&fit=crop&q=85",
-    selected: false,
-  },
-  {
-    id: 2,
-    name: "Wellness Edit",
-    price: 890,
-    quantity: 12,
-    subtotal: 3412,
-    image:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?w=300&auto=format&fit=crop&q=85",
-    selected: false,
-  },
-  {
-    id: 3,
-    name: "Veg sandwich",
-    price: 760,
-    quantity: 11,
-    subtotal: 1300,
-    image:
-      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&auto=format&fit=crop&q=85",
-    selected: true,
-    tag: "MIXZO",
-  },
-  {
-    id: 4,
-    name: "Healthy",
-    price: 1560,
-    quantity: 14,
-    subtotal: 2300,
-    image:
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&auto=format&fit=crop&q=85",
-    selected: false,
-  },
-  {
-    id: 5,
-    name: "Normal",
-    price: 890,
-    quantity: 12,
-    subtotal: 3412,
-    image:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?w=300&auto=format&fit=crop&q=85",
-    selected: false,
-  },
-  {
-    id: 6,
-    name: "Premium",
-    price: 760,
-    quantity: 18,
-    subtotal: 1300,
-    image:
-      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&auto=format&fit=crop&q=85",
-    selected: false,
-  },
-];
+import {
+  cartService,
+  normalizeCartResponse,
+} from "@/api/cartService";
+import { orderService, saveCheckoutSession } from "@/api/orderService";
+import { authService, getApiErrorMessage } from "@/api/authService";
+import { useCart } from "@/context/CartContext";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 const formatPrice = (price) =>
   `₹${Number(price).toLocaleString("en-IN")}`;
@@ -88,10 +35,11 @@ const fontRegular = {
   letterSpacing: "0%",
 };
 
-function QuantityButton({ children, onClick }) {
+function QuantityButton({ children, onClick, disabled = false }) {
   return (
     <IconButton
       onClick={onClick}
+      disabled={disabled}
       size="small"
       sx={{
         color: "inherit",
@@ -108,10 +56,11 @@ function QuantityButton({ children, onClick }) {
   );
 }
 
-function DeleteButton({ onClick, selected }) {
+function DeleteButton({ onClick, selected, disabled = false }) {
   return (
     <IconButton
       onClick={onClick}
+      disabled={disabled}
       size="small"
       aria-label="Delete item"
       sx={{
@@ -164,7 +113,6 @@ function DeleteButton({ onClick, selected }) {
   );
 }
 
-// Same grid columns and horizontal padding are used for both header and cart rows
 const cartGridColumns = {
   xs: "minmax(0, 1fr) 82px",
   sm: "minmax(0, 1.8fr) minmax(70px, 0.7fr) minmax(96px, 0.9fr) minmax(105px, 0.9fr)",
@@ -192,46 +140,351 @@ const headerTypography = {
 };
 
 export default function CartPage() {
-  const [cartItems, setCartItems] = useState(initialCartItems);
+  const router = useRouter();
+  const { replaceCart } = useCart();
+
+  const [cartItems, setCartItems] = useState([]);
+  const [cartSummary, setCartSummary] = useState({
+    subtotal: 0,
+    discount_amount: 0,
+    total_after_discount: 0,
+    coupon: null,
+    total_items: 0,
+  });
+  const [loading, setLoading] = useState(true);
+  const [isUnauthenticated, setIsUnauthenticated] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [busyItemId, setBusyItemId] = useState(null);
+  const [clearingCart, setClearingCart] = useState(false);
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+
   const [coupon, setCoupon] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
+  const [cartPopup, setCartPopup] = useState({
+    open: false,
+    type: "success",
+    message: "",
+    requiresLogin: false,
+  });
 
-  const updateQuantity = (id, change) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id
-          ? {
-            ...item,
-            quantity: Math.max(1, item.quantity + change),
-          }
-          : item
-      )
-    );
+  const handleClosePopup = (_, reason) => {
+    if (reason === "clickaway") return;
+    setCartPopup((prev) => ({ ...prev, open: false }));
+  };
+
+  const applyCartSnapshot = useCallback(
+    async (responseData) => {
+      let raw = responseData;
+      const payload =
+        raw?.data && typeof raw.data === "object" ? raw.data : raw;
+
+      const hasItemsList =
+        Array.isArray(raw?.data) ||
+        Array.isArray(payload?.items) ||
+        Array.isArray(payload?.cart?.items) ||
+        Array.isArray(raw?.items) ||
+        Array.isArray(raw);
+
+      if (!hasItemsList) {
+        raw = await cartService.getCart();
+      }
+
+      const normalized = normalizeCartResponse(raw);
+
+      setCartItems((prev) => {
+        const selectedById = new Map(
+          prev.map((item) => [item.id, Boolean(item.selected)])
+        );
+        return normalized.items.map((item) => ({
+          ...item,
+          selected: selectedById.get(item.id) ?? false,
+        }));
+      });
+
+      setCartSummary({
+        subtotal: normalized.subtotal,
+        discount_amount: normalized.discount_amount,
+        total_after_discount: normalized.total_after_discount,
+        coupon: normalized.coupon,
+        total_items: normalized.total_items,
+      });
+
+      const appliedCode =
+        typeof normalized.coupon === "string"
+          ? normalized.coupon
+          : normalized.coupon?.code || "";
+      if (appliedCode) {
+        setCoupon(appliedCode);
+        setCouponApplied(true);
+      } else {
+        setCouponApplied(false);
+      }
+
+      replaceCart(normalized.items);
+    },
+    [replaceCart]
+  );
+
+  const loadCart = useCallback(
+    async (signal) => {
+      if (!authService.isAuthenticated()) {
+        setIsUnauthenticated(true);
+        setCartItems([]);
+        setLoading(false);
+        return;
+      }
+
+      setIsUnauthenticated(false);
+      setLoading(true);
+      setErrorMsg("");
+
+      try {
+        const res = await cartService.getCart(signal ? { signal } : {});
+        await applyCartSnapshot(res);
+      } catch (err) {
+        if (err?.name === "CanceledError" || err?.code === "ERR_CANCELED") {
+          return;
+        }
+        if (err?.response?.status === 401) {
+          setIsUnauthenticated(true);
+        } else {
+          setErrorMsg(getApiErrorMessage(err, "Unable to load your cart."));
+        }
+      } finally {
+        setLoading(false);
+      }
+    },
+    [applyCartSnapshot]
+  );
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+
+    queueMicrotask(() => {
+      if (active) {
+        loadCart(controller.signal);
+      }
+    });
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [loadCart]);
+
+  const updateQuantity = async (itemId, change) => {
+    if (busyItemId === itemId) return;
+    const current = cartItems.find((item) => item.id === itemId);
+    if (!current) return;
+
+    const nextQty = Math.min(50, Math.max(1, current.quantity + change));
+    if (nextQty === current.quantity) return;
+
+    try {
+      setBusyItemId(itemId);
+      const res = await cartService.updateCartItem(itemId, nextQty);
+      await applyCartSnapshot(res);
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Updated to cart",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Failed to update cart quantity."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setBusyItemId(null);
+    }
   };
 
   const toggleSelection = (id) => {
     setCartItems((items) =>
       items.map((item) =>
-        item.id === id
-          ? { ...item, selected: !item.selected }
-          : item
+        item.id === id ? { ...item, selected: !item.selected } : item
       )
     );
   };
 
-  const removeItem = (id) => {
-    setCartItems((items) =>
-      items.filter((item) => item.id !== id)
-    );
+  const removeItem = async (itemId) => {
+    if (busyItemId === itemId) return;
+    try {
+      setBusyItemId(itemId);
+      const res = await cartService.removeCartItem(itemId);
+      await applyCartSnapshot(res);
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Removed from cart",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Failed to remove item from cart."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setBusyItemId(null);
+    }
   };
 
-  const clearCart = () => {
-    setCartItems([]);
+  const clearCart = async () => {
+    if (clearingCart || cartItems.length === 0) return;
+    try {
+      setClearingCart(true);
+      await cartService.clearCart();
+      setCartItems([]);
+      setCartSummary({
+        subtotal: 0,
+        discount_amount: 0,
+        total_after_discount: 0,
+        coupon: null,
+        total_items: 0,
+      });
+      setCoupon("");
+      setCouponApplied(false);
+      replaceCart([]);
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Shopping cart cleared",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Failed to clear shopping cart."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setClearingCart(false);
+    }
   };
 
-  const applyCoupon = () => {
-    if (coupon.trim()) {
+  const applyCoupon = async () => {
+    const code = coupon.trim();
+    if (!code || couponLoading) return;
+
+    if (code.length < 3 || code.length > 50) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Coupon code must be between 3 and 50 characters.",
+        requiresLogin: false,
+      });
+      return;
+    }
+
+    try {
+      setCouponLoading(true);
+      const res = await cartService.applyCoupon(code);
+      await applyCartSnapshot(res);
       setCouponApplied(true);
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Coupon applied",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCouponApplied(false);
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Invalid or inapplicable coupon code."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const removeCouponHandler = async () => {
+    if (couponLoading) return;
+    if (!couponApplied && !cartSummary.coupon) {
+      setCoupon("");
+      return;
+    }
+
+    try {
+      setCouponLoading(true);
+      const res = await cartService.removeCoupon();
+      setCoupon("");
+      setCouponApplied(false);
+      await applyCartSnapshot(res);
+      setCartPopup({
+        open: true,
+        type: "success",
+        message: "Coupon removed",
+        requiresLogin: false,
+      });
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Failed to remove coupon."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const handleProceedToCheckout = async () => {
+    if (checkoutLoading || loading) return;
+
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Please login to proceed to checkout.",
+        requiresLogin: true,
+      });
+      return;
+    }
+
+    if (cartItems.length === 0) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Your cart is empty.",
+        requiresLogin: false,
+      });
+      return;
+    }
+
+    const selectedIds = cartItems
+      .filter((item) => item.selected && item.id)
+      .map((item) => item.id);
+
+    const payload = {};
+    if (selectedIds.length > 0) {
+      payload.cart_item_ids = selectedIds;
+    }
+
+    try {
+      setCheckoutLoading(true);
+      const res = await orderService.proceedToCheckout(payload);
+      saveCheckoutSession(res, selectedIds);
+      router.push("/checkout");
+    } catch (err) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: getApiErrorMessage(err, "Unable to proceed to checkout."),
+        requiresLogin: err?.response?.status === 401,
+      });
+    } finally {
+      setCheckoutLoading(false);
     }
   };
 
@@ -249,7 +502,6 @@ export default function CartPage() {
         overflowX: "hidden",
       }}
     >
-      {/* PAGE HEADING */}
       <Box
         sx={{
           width: "100%",
@@ -311,7 +563,6 @@ export default function CartPage() {
         </Typography>
       </Box>
 
-      {/* MAIN CART LAYOUT - EQUAL SURROUNDING PADDING & EQUAL GAP */}
       <Box
         sx={{
           width: "100%",
@@ -339,9 +590,7 @@ export default function CartPage() {
           boxSizing: "border-box",
         }}
       >
-        {/* LEFT TABLE + COUPON SECTION */}
         <Box sx={{ minWidth: 0, width: "100%" }}>
-          {/* TABLE HEADER */}
           <Box
             sx={{
               minHeight: {
@@ -418,287 +667,357 @@ export default function CartPage() {
             </Box>
           </Box>
 
-          {/* CART ITEMS */}
-          {cartItems.map((item) => (
+          {loading ? (
             <Box
-              key={item.id}
               sx={{
-                height: {
-                  xs: "92px !important",
-                  sm: "96px !important",
-                  md: "100px !important",
-                },
-                minHeight: {
-                  xs: "92px !important",
-                  sm: "96px !important",
-                  md: "100px !important",
-                },
-                maxHeight: {
-                  xs: "92px !important",
-                  sm: "96px !important",
-                  md: "100px !important",
-                },
-                display: "grid",
-                gridTemplateColumns: cartGridColumns,
+                display: "flex",
+                justifyContent: "center",
                 alignItems: "center",
-                px: { xs: cartGridPadding, md: "10px !important" },
-                columnGap: "8px",
-                borderBottom: item.selected
-                  ? "1px solid transparent"
-                  : "1px solid #E0E0E0",
-                background: item.selected
-                  ? "linear-gradient(105deg, #700015 0%, #350006 100%)"
-                  : "#FFFFFF",
-                color: item.selected ? "#FFFFFF" : "#111111",
-                transition: "background 0.2s ease",
-                boxSizing: "border-box",
+                py: "56px !important",
               }}
             >
-              {/* COLUMN 1: CHECKBOX + IMAGE + NAME */}
-              <Box
+              <CircularProgress sx={{ color: "#650014" }} />
+            </Box>
+          ) : isUnauthenticated ? (
+            <Alert
+              severity="info"
+              action={
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() => router.push("/login?redirect=/cart")}
+                >
+                  Login
+                </Button>
+              }
+              sx={{ mt: "16px !important" }}
+            >
+              Please login to view and manage your cart.
+            </Alert>
+          ) : errorMsg ? (
+            <Alert
+              severity="error"
+              action={
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() => loadCart()}
+                >
+                  Retry
+                </Button>
+              }
+              sx={{ mt: "16px !important" }}
+            >
+              {errorMsg}
+            </Alert>
+          ) : cartItems.length === 0 ? (
+            <Box
+              sx={{
+                py: "48px !important",
+                textAlign: "center",
+                borderBottom: "1px solid #E0E0E0",
+              }}
+            >
+              <Typography
                 sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  minWidth: 0,
-                  width: "100%",
-                  gap: {
-                    xs: "6px",
-                    sm: "10px",
-                    md: "12px",
-                    lg: "14px",
-                  },
+                  fontFamily: "'Cormorant Garamond', serif !important",
+                  fontSize: "20px",
+                  color: "#4A4545",
                 }}
               >
-                <Checkbox
-                  checked={item.selected}
-                  onChange={() => toggleSelection(item.id)}
-                  size="small"
-                  sx={{
-                    p: "3px !important",
-                    flexShrink: 0,
-                    color: item.selected ? "#FFFFFF" : "#BDBDBD",
-                    "&.Mui-checked": {
-                      color: item.selected ? "#FFFFFF" : "#800014",
-                    },
-                    "& .MuiSvgIcon-root": {
-                      fontSize: {
-                        xs: "15px",
-                        sm: "16px",
-                        md: "18px",
-                      },
-                    },
-                  }}
-                />
-
-                <Box
-                  component="img"
-                  src={item.image}
-                  alt={item.name}
-                  sx={{
-                    width: {
-                      xs: "42px",
-                      sm: "48px",
-                      md: "52px",
-                      lg: "54px",
-                    },
-                    height: {
-                      xs: "42px",
-                      sm: "48px",
-                      md: "52px",
-                      lg: "54px",
-                    },
-                    borderRadius: "50%",
-                    objectFit: "cover",
-                    flexShrink: 0,
-                  }}
-                />
-
+                Your cart is empty.
+              </Typography>
+            </Box>
+          ) : (
+            cartItems.map((item) => (
+              <Box
+                key={item.id}
+                sx={{
+                  height: {
+                    xs: "92px !important",
+                    sm: "96px !important",
+                    md: "100px !important",
+                  },
+                  minHeight: {
+                    xs: "92px !important",
+                    sm: "96px !important",
+                    md: "100px !important",
+                  },
+                  maxHeight: {
+                    xs: "92px !important",
+                    sm: "96px !important",
+                    md: "100px !important",
+                  },
+                  display: "grid",
+                  gridTemplateColumns: cartGridColumns,
+                  alignItems: "center",
+                  px: { xs: cartGridPadding, md: "10px !important" },
+                  columnGap: "8px",
+                  borderBottom: item.selected
+                    ? "1px solid transparent"
+                    : "1px solid #E0E0E0",
+                  background: item.selected
+                    ? "linear-gradient(105deg, #700015 0%, #350006 100%)"
+                    : "#FFFFFF",
+                  color: item.selected ? "#FFFFFF" : "#111111",
+                  transition: "background 0.2s ease",
+                  boxSizing: "border-box",
+                }}
+              >
                 <Box
                   sx={{
+                    display: "flex",
+                    alignItems: "center",
                     minWidth: 0,
-                    flex: 1,
-                    overflow: "hidden",
+                    width: "100%",
+                    gap: {
+                      xs: "6px",
+                      sm: "10px",
+                      md: "12px",
+                      lg: "14px",
+                    },
                   }}
                 >
-                  {item.tag && (
-                    <Typography
-                      sx={{
-                        display: "inline-block",
-                        backgroundColor: "#A50019",
-                        color: "#FFFFFF",
-                        borderRadius: "10px",
-                        px: "7px !important",
-                        py: "2px !important",
-                        fontFamily: "'Source Serif 4', serif !important",
-                        fontSize: "8px",
-                        lineHeight: 1,
-                        mb: "4px !important",
-                      }}
-                    >
-                      {item.tag}
-                    </Typography>
-                  )}
-
-                  <Typography
+                  <Checkbox
+                    checked={item.selected}
+                    onChange={() => toggleSelection(item.id)}
+                    size="small"
                     sx={{
-                      fontFamily: "'Cormorant Garamond', serif !important",
-                      fontWeight: 500,
-                      fontStyle: "normal",
-                      fontSize: {
-                        xs: "14px",
-                        sm: "15px",
-                        md: "16px",
-                        lg: "17px",
+                      p: "3px !important",
+                      flexShrink: 0,
+                      color: item.selected ? "#FFFFFF" : "#BDBDBD",
+                      "&.Mui-checked": {
+                        color: item.selected ? "#FFFFFF" : "#800014",
                       },
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
-                      whiteSpace: "nowrap",
+                      "& .MuiSvgIcon-root": {
+                        fontSize: {
+                          xs: "15px",
+                          sm: "16px",
+                          md: "18px",
+                        },
+                      },
+                    }}
+                  />
+
+                  <Box
+                    component="img"
+                    src={item.image}
+                    alt={item.name}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/kids.svg";
+                    }}
+                    sx={{
+                      width: {
+                        xs: "42px",
+                        sm: "48px",
+                        md: "52px",
+                        lg: "54px",
+                      },
+                      height: {
+                        xs: "42px",
+                        sm: "48px",
+                        md: "52px",
+                        lg: "54px",
+                      },
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      flexShrink: 0,
+                    }}
+                  />
+
+                  <Box
+                    sx={{
+                      minWidth: 0,
+                      flex: 1,
                       overflow: "hidden",
-                      textOverflow: "ellipsis",
                     }}
                   >
-                    {item.name}
-                  </Typography>
+                    {item.tag && (
+                      <Typography
+                        sx={{
+                          display: "inline-block",
+                          backgroundColor: "#A50019",
+                          color: "#FFFFFF",
+                          borderRadius: "10px",
+                          px: "7px !important",
+                          py: "2px !important",
+                          fontFamily: "'Source Serif 4', serif !important",
+                          fontSize: "8px",
+                          lineHeight: 1,
+                          mb: "4px !important",
+                        }}
+                      >
+                        {item.tag}
+                      </Typography>
+                    )}
+
+                    <Typography
+                      sx={{
+                        fontFamily: "'Cormorant Garamond', serif !important",
+                        fontWeight: 500,
+                        fontStyle: "normal",
+                        fontSize: {
+                          xs: "14px",
+                          sm: "15px",
+                          md: "16px",
+                          lg: "17px",
+                        },
+                        lineHeight: "100%",
+                        letterSpacing: "0%",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {item.name}
+                    </Typography>
+
+                    {item.subtext && (
+                      <Typography
+                        sx={{
+                          ...fontRegular,
+                          fontFamily: "'Source Serif 4', serif !important",
+                          fontWeight: 300,
+                          fontSize: {
+                            xs: "11px",
+                            sm: "12px",
+                            md: "13px",
+                          },
+                          lineHeight: "125%",
+                          color: item.selected ? "#D5BFC2" : "#0000005E",
+                          mt: "4px !important",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {item.subtext}
+                      </Typography>
+                    )}
+                  </Box>
+
+                  <Box
+                    sx={{
+                      display: { xs: "flex", sm: "none" },
+                      alignItems: "center",
+                      justifyContent: "flex-end",
+                      ml: "auto !important",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <DeleteButton
+                      onClick={() => removeItem(item.id)}
+                      selected={item.selected}
+                      disabled={busyItemId === item.id}
+                    />
+                  </Box>
+                </Box>
+
+                <Typography
+                  sx={{
+                    display: { xs: "none", sm: "block" },
+                    ...fontRegular,
+                    fontFamily: "'Source Serif 4', serif !important",
+                    fontSize: { sm: "13px", md: "14px" },
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {formatPrice(item.price)}
+                </Typography>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    justifySelf: "center",
+                    width: {
+                      xs: "76px",
+                      sm: "88px",
+                      md: "96px",
+                      lg: "103px",
+                    },
+                    maxWidth: "100%",
+                    height: {
+                      xs: "32px",
+                      sm: "36px",
+                      md: "40px",
+                      lg: "42px",
+                    },
+                    border: item.selected
+                      ? "1px solid rgba(255,255,255,0.35)"
+                      : "1px solid #EAEAEA",
+                    borderRadius: "30px",
+                    flexShrink: 0,
+                    boxSizing: "border-box",
+                  }}
+                >
+                  <QuantityButton
+                    onClick={() => updateQuantity(item.id, -1)}
+                    disabled={busyItemId === item.id || item.quantity <= 1}
+                  >
+                    −
+                  </QuantityButton>
 
                   <Typography
                     sx={{
                       ...fontRegular,
                       fontFamily: "'Source Serif 4', serif !important",
-                      fontWeight: 300,
                       fontSize: {
-                        xs: "11px",
-                        sm: "12px",
-                        md: "13px",
+                        xs: "12px",
+                        sm: "13px",
+                        md: "14px",
                       },
-                      lineHeight: "125%",
-                      color: item.selected ? "#D5BFC2" : "#0000005E",
-                      mt: "4px !important",
-                      whiteSpace: "normal",
+                      fontWeight: 500,
+                      minWidth: "18px",
+                      textAlign: "center",
+                      flex: 1,
                     }}
                   >
-                    Item 01, Item 02...
-                    <br />
-                    Item 03........
+                    {item.quantity}
                   </Typography>
+
+                  <QuantityButton
+                    onClick={() => updateQuantity(item.id, 1)}
+                    disabled={busyItemId === item.id || item.quantity >= 50}
+                  >
+                    +
+                  </QuantityButton>
                 </Box>
 
-                {/* MOBILE DELETE BUTTON */}
                 <Box
                   sx={{
-                    display: { xs: "flex", sm: "none" },
+                    display: { xs: "none", sm: "flex" },
                     alignItems: "center",
                     justifyContent: "flex-end",
-                    ml: "auto !important",
-                    flexShrink: 0,
+                    width: "100%",
+                    minWidth: 0,
                   }}
                 >
+                  <Typography
+                    sx={{
+                      ...fontRegular,
+                      fontFamily: "'Source Serif 4', serif !important",
+                      fontSize: { sm: "13px", md: "14px" },
+                      whiteSpace: "nowrap",
+                      minWidth: { sm: "48px", md: "56px" },
+                      textAlign: "right",
+                    }}
+                  >
+                    {formatPrice(item.subtotal)}
+                  </Typography>
+
                   <DeleteButton
                     onClick={() => removeItem(item.id)}
                     selected={item.selected}
+                    disabled={busyItemId === item.id}
                   />
                 </Box>
               </Box>
+            ))
+          )}
 
-              {/* COLUMN 2: PRICE */}
-              <Typography
-                sx={{
-                  display: { xs: "none", sm: "block" },
-                  ...fontRegular,
-                  fontFamily: "'Source Serif 4', serif !important",
-                  fontSize: { sm: "13px", md: "14px" },
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {formatPrice(item.price)}
-              </Typography>
-
-              {/* COLUMN 3: QUANTITY */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  justifySelf: "center",
-                  width: {
-                    xs: "76px",
-                    sm: "88px",
-                    md: "96px",
-                    lg: "103px",
-                  },
-                  maxWidth: "100%",
-                  height: {
-                    xs: "32px",
-                    sm: "36px",
-                    md: "40px",
-                    lg: "42px",
-                  },
-                  border: item.selected
-                    ? "1px solid rgba(255,255,255,0.35)"
-                    : "1px solid #EAEAEA",
-                  borderRadius: "30px",
-                  flexShrink: 0,
-                  boxSizing: "border-box",
-                }}
-              >
-                <QuantityButton onClick={() => updateQuantity(item.id, -1)}>
-                  −
-                </QuantityButton>
-
-                <Typography
-                  sx={{
-                    ...fontRegular,
-                    fontFamily: "'Source Serif 4', serif !important",
-                    fontSize: {
-                      xs: "12px",
-                      sm: "13px",
-                      md: "14px",
-                    },
-                    fontWeight: 500,
-                    minWidth: "18px",
-                    textAlign: "center",
-                    flex: 1,
-                  }}
-                >
-                  {item.quantity}
-                </Typography>
-
-                <QuantityButton onClick={() => updateQuantity(item.id, 1)}>
-                  +
-                </QuantityButton>
-              </Box>
-
-              {/* COLUMN 4: SUBTOTAL + DELETE ICON */}
-              <Box
-                sx={{
-                  display: { xs: "none", sm: "flex" },
-                  alignItems: "center",
-                  justifyContent: "flex-end",
-                  width: "100%",
-                  minWidth: 0,
-                }}
-              >
-                <Typography
-                  sx={{
-                    ...fontRegular,
-                    fontFamily: "'Source Serif 4', serif !important",
-                    fontSize: { sm: "13px", md: "14px" },
-                    whiteSpace: "nowrap",
-                    minWidth: { sm: "48px", md: "56px" },
-                    textAlign: "right",
-                  }}
-                >
-                  {formatPrice(item.subtotal)}
-                </Typography>
-
-                <DeleteButton
-                  onClick={() => removeItem(item.id)}
-                  selected={item.selected}
-                />
-              </Box>
-            </Box>
-          ))}
-
-          {/* COUPON BAR & CLEAR CART */}
           <Box
             sx={{
               display: "flex",
@@ -752,6 +1071,7 @@ export default function CartPage() {
 
             <Button
               onClick={applyCoupon}
+              disabled={couponLoading || !coupon.trim()}
               sx={{
                 width: {
                   xs: "calc(50% - 5px)",
@@ -776,10 +1096,8 @@ export default function CartPage() {
             </Button>
 
             <Button
-              onClick={() => {
-                setCoupon("");
-                setCouponApplied(false);
-              }}
+              onClick={removeCouponHandler}
+              disabled={couponLoading}
               sx={{
                 width: {
                   xs: "calc(50% - 5px)",
@@ -809,6 +1127,7 @@ export default function CartPage() {
 
             <Button
               onClick={clearCart}
+              disabled={clearingCart || cartItems.length === 0}
               sx={{
                 color: "#111111",
                 textDecoration: "underline",
@@ -839,7 +1158,6 @@ export default function CartPage() {
           )}
         </Box>
 
-        {/* RIGHT ORDER SUMMARY + CHECKOUT NOTES */}
         <Box
           sx={{
             width: "100%",
@@ -855,7 +1173,6 @@ export default function CartPage() {
             boxSizing: "border-box !important",
           }}
         >
-          {/* ORDER SUMMARY */}
           <Box
             sx={{
               backgroundColor: "#FFFFFF !important",
@@ -883,14 +1200,19 @@ export default function CartPage() {
             <Divider sx={{ borderColor: "#E5E5E5 !important" }} />
 
             {[
-              { label: "Subtotal", value: "₹4590" },
-              { label: "Shipping", value: "₹130" },
+              { label: "Subtotal", value: formatPrice(cartSummary.subtotal) },
               {
                 label: "Coupon Discount",
-                value: "-₹30",
+                value:
+                  cartSummary.discount_amount > 0
+                    ? `-${formatPrice(cartSummary.discount_amount)}`
+                    : formatPrice(0),
                 discount: true,
               },
-              { label: "Total", value: "₹4600" },
+              {
+                label: "Total",
+                value: formatPrice(cartSummary.total_after_discount),
+              },
             ].map((item) => (
               <Box
                 key={item.label}
@@ -976,8 +1298,14 @@ export default function CartPage() {
           </Box>
 
           <Button
-            component={Link}
-            href="/checkout"
+            type="button"
+            onClick={handleProceedToCheckout}
+            disabled={
+              checkoutLoading ||
+              loading ||
+              isUnauthenticated ||
+              cartItems.length === 0
+            }
             fullWidth
             sx={{
               width: "100%",
@@ -993,26 +1321,27 @@ export default function CartPage() {
               justifyContent: "center",
               textDecoration: "none !important",
 
-              "&:link": {
-                color: "#FFFFFF !important",
-              },
-              "&:visited": {
-                color: "#FFFFFF !important",
-              },
               "&:hover": {
                 backgroundColor: "#850019",
                 color: "#FFFFFF !important",
                 textDecoration: "none !important",
               },
-              "&:active": {
+              "&.Mui-disabled": {
+                backgroundColor: "#B58A91",
                 color: "#FFFFFF !important",
               },
             }}
           >
-            Proceed To Checkout
+            {checkoutLoading ? (
+              <CircularProgress size={18} sx={{ color: "#FFFFFF" }} />
+            ) : (
+              "Proceed To Checkout"
+            )}
           </Button>
 
           <Button
+            component={Link}
+            href="/boxes"
             fullWidth
             sx={{
               width: "100%",
@@ -1028,7 +1357,6 @@ export default function CartPage() {
             Continue Shopping
           </Button>
 
-          {/* BEFORE YOU CHECKOUT CARD */}
           <Box
             sx={{
               width: "100%",
@@ -1100,6 +1428,12 @@ export default function CartPage() {
           </Box>
         </Box>
       </Box>
+
+      <CartStatusSnackbar
+        popup={cartPopup}
+        onClose={handleClosePopup}
+        fallbackRedirect="/cart"
+      />
     </Box>
   );
 }

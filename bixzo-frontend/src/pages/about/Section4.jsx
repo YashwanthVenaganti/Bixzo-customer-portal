@@ -41,7 +41,6 @@ const AboutFooter = () => {
                 boxSizing: "border-box",
             }}
         >
-            {/* HERO CONTENT */}
             <Box
                 sx={{
                     position: "relative",
@@ -75,7 +74,6 @@ const AboutFooter = () => {
                     boxSizing: "border-box",
                 }}
             >
-                {/* TOP BURGUNDY ACCENT LINE */}
                 <Box
                     sx={{
                         width: { xs: "64px", md: "88px" },
@@ -85,7 +83,6 @@ const AboutFooter = () => {
                     }}
                 />
 
-                {/* HEADING */}
                 <Typography
                     component="h1"
                     sx={{
@@ -141,7 +138,6 @@ const AboutFooter = () => {
                     IMPRESSION MATTERS.
                 </Typography>
 
-                {/* SUBTITLE */}
                 <Typography
                     sx={{
                         fontFamily: "'Source Serif 4', serif",
@@ -165,7 +161,6 @@ const AboutFooter = () => {
                     Every BIXZO is carefully packed to look as good as it feels to open.
                 </Typography>
 
-                {/* ACTION BUTTONS */}
                 <Box
                     sx={{
                         display: "flex",
@@ -179,7 +174,6 @@ const AboutFooter = () => {
                         mt: { xs: "22px !important", md: "28px !important" },
                     }}
                 >
-                    {/* PRIMARY SOLID BUTTON */}
                     <Button
                         component={Link}
                         href="/boxes"
@@ -261,7 +255,6 @@ const AboutFooter = () => {
                         </Box>
                     </Button>
 
-                    {/* SECONDARY OUTLINED BUTTON */}
                     <Button
                         component={Link}
                         href="/mixzo"

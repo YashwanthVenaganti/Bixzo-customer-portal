@@ -40,7 +40,6 @@ export default function MixzoSlotTray({
         mb: { xs: "24px !important", md: "32px !important" },
       }}
     >
-      {/* Tray Header */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         justifyContent="space-between"
@@ -134,7 +133,6 @@ export default function MixzoSlotTray({
         </Stack>
       </Stack>
 
-      {/* Visual 6 Slots Grid: Uses Grid container and size={{ xs: 12, md: 6 }} or responsive slots */}
       <Grid container spacing={{ xs: 1.5, sm: 2 }}>
         {Array.from({ length: maxSlots }).map((_, idx) => {
           const item = slots[idx];
@@ -158,7 +156,6 @@ export default function MixzoSlotTray({
                     transition: "all 0.2s ease",
                   }}
                 >
-                  {/* Slot Number Tag */}
                   <Box
                     sx={{
                       position: "absolute",
@@ -177,7 +174,6 @@ export default function MixzoSlotTray({
                     #{idx + 1}
                   </Box>
 
-                  {/* Remove Button */}
                   <IconButton
                     size="small"
                     onClick={() => onRemoveSlot(idx)}
@@ -199,7 +195,6 @@ export default function MixzoSlotTray({
                     <CloseIcon sx={{ fontSize: "14px" }} />
                   </IconButton>
 
-                  {/* Image */}
                   <Box
                     sx={{
                       position: "relative",
@@ -220,7 +215,6 @@ export default function MixzoSlotTray({
                     />
                   </Box>
 
-                  {/* Title */}
                   <Typography
                     sx={{
                       fontFamily: "Alga, serif",
@@ -252,7 +246,6 @@ export default function MixzoSlotTray({
             );
           }
 
-          // Empty Slot
           return (
             <Grid size={{ xs: 6, sm: 4, md: 4 }} key={`empty-slot-${idx}`}>
               <Box

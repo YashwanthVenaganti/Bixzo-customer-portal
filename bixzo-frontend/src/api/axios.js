@@ -1,53 +1,144 @@
 import axios from "axios";
 
-// Base API URL: Defaults to FakeStoreAPI (for live mock eCommerce products) or your custom backend URL
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://fakestoreapi.com";
+export const AUTH_TOKEN_KEY = "bixzo_auth_token";
+export const AUTH_USER_KEY = "bixzo_user";
+export const AUTH_CHANGE_EVENT = "bixzo_auth_change";
 
-// Create custom Axios instance
+function resolveApiBaseUrl() {
+  const rawUrl = (
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+  ).trim();
+  const normalized = rawUrl.replace(/\/+$/, "");
+  return normalized.endsWith("/api/v1")
+    ? normalized
+    : `${normalized}/api/v1`;
+}
+
+export function getStoredAuthToken() {
+  if (typeof window === "undefined") return null;
+  return (
+    localStorage.getItem(AUTH_TOKEN_KEY) ||
+    sessionStorage.getItem(AUTH_TOKEN_KEY)
+  );
+}
+
+export function setStoredAuthToken(token) {
+  if (typeof window === "undefined" || !token) return;
+  localStorage.setItem(AUTH_TOKEN_KEY, token);
+}
+
+export function clearAuthStorage() {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  localStorage.removeItem(AUTH_USER_KEY);
+  sessionStorage.removeItem(AUTH_TOKEN_KEY);
+  sessionStorage.removeItem(AUTH_USER_KEY);
+  window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
+}
+
+export function extractAccessToken(responseData) {
+  if (!responseData || typeof responseData !== "object") return null;
+  const payload =
+    responseData.data && typeof responseData.data === "object"
+      ? responseData.data
+      : responseData;
+
+  return (
+    payload.accessToken ||
+    payload.access_token ||
+    payload.token ||
+    payload.tokens?.accessToken ||
+    payload.tokens?.access_token ||
+    responseData.accessToken ||
+    responseData.access_token ||
+    responseData.token ||
+    null
+  );
+}
+
+const BASE_URL = resolveApiBaseUrl();
+
 const apiClient = axios.create({
   baseURL: BASE_URL,
   timeout: 15000,
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
   },
 });
 
-// Request Interceptor: Attach Auth Token if available
+let refreshPromise = null;
+
+async function refreshAccessToken() {
+  if (!refreshPromise) {
+    refreshPromise = apiClient
+      .post("/auth/refresh-token", undefined, { _skipAuthRefresh: true })
+      .then((res) => {
+        const nextToken = extractAccessToken(res.data);
+        if (!nextToken) {
+          throw new Error("Refresh response did not include an access token.");
+        }
+        setStoredAuthToken(nextToken);
+        return nextToken;
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+}
+
+function isAuthCredentialEndpoint(url = "") {
+  return (
+    url.includes("/auth/login") ||
+    url.includes("/auth/register") ||
+    url.includes("/auth/refresh-token")
+  );
+}
+
 apiClient.interceptors.request.use(
   (config) => {
-    if (typeof window !== "undefined") {
-      const token =
-        localStorage.getItem("bixzo_auth_token") ||
-        sessionStorage.getItem("bixzo_auth_token");
-
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
+    const token = getStoredAuthToken();
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Global Error Handling & Normalized Responses
 apiClient.interceptors.response.use(
-  (response) => {
-    return response;
-  },
-  (error) => {
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+
     if (error.response) {
       const { status, data } = error.response;
 
+      if (
+        status === 401 &&
+        originalRequest &&
+        !originalRequest._retry &&
+        !originalRequest._skipAuthRefresh &&
+        !isAuthCredentialEndpoint(originalRequest.url) &&
+        getStoredAuthToken()
+      ) {
+        originalRequest._retry = true;
+        try {
+          const newToken = await refreshAccessToken();
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return apiClient(originalRequest);
+        } catch (refreshError) {
+          clearAuthStorage();
+          return Promise.reject(refreshError);
+        }
+      }
+
       switch (status) {
         case 401:
-          // Unauthorized - Session expired or invalid token
-          if (typeof window !== "undefined") {
-            localStorage.removeItem("bixzo_auth_token");
-            localStorage.removeItem("bixzo_user");
+          if (!isAuthCredentialEndpoint(originalRequest?.url) || originalRequest?.url?.includes("/auth/refresh-token")) {
+            clearAuthStorage();
           }
           console.warn("[API 401]: Session expired or unauthorized.");
           break;

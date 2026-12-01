@@ -1,7 +1,9 @@
 'use client';
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Box, Typography, Button } from "@mui/material";
+import { apiClient } from "@/api";
 
 function InstagramIcon() {
     return (
@@ -21,6 +23,33 @@ function InstagramIcon() {
         </svg>
     );
 }
+
+const fallbackImages = [
+    {
+        id: "fallback-1",
+        src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=90&auto=format&fit=crop",
+        href: "https://www.instagram.com/",
+        shape: "circle",
+    },
+    {
+        id: "fallback-2",
+        src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200&q=90&auto=format&fit=crop",
+        href: "https://www.instagram.com/",
+        shape: "square",
+    },
+    {
+        id: "fallback-3",
+        src: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=1200&q=90&auto=format&fit=crop",
+        href: "https://www.instagram.com/",
+        shape: "circle",
+    },
+    {
+        id: "fallback-4",
+        src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=1200&q=90&auto=format&fit=crop",
+        href: "https://www.instagram.com/",
+        shape: "square",
+    },
+];
 
 const headerContainerVariants = {
     hidden: { opacity: 0 },
@@ -59,24 +88,52 @@ const marqueeRevealVariant = {
 };
 
 export default function Section10() {
-    const images = [
-        {
-            src: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200&q=90&auto=format&fit=crop",
-            shape: "circle",
-        },
-        {
-            src: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200&q=90&auto=format&fit=crop",
-            shape: "square",
-        },
-        {
-            src: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=1200&q=90&auto=format&fit=crop",
-            shape: "circle",
-        },
-        {
-            src: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=1200&q=90&auto=format&fit=crop",
-            shape: "square",
-        },
-    ];
+    const [images, setImages] = useState(fallbackImages);
+
+    useEffect(() => {
+        let active = true;
+
+        const fetchSocialMedia = async () => {
+            try {
+                const response = await apiClient.get("/social-media/public");
+                if (!active) return;
+
+                const rawList = Array.isArray(response?.data?.data)
+                    ? response.data.data
+                    : Array.isArray(response?.data)
+                        ? response.data
+                        : [];
+
+                const activeSorted = rawList
+                    .filter((item) => item?.is_active !== false && item?.image_url)
+                    .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
+
+                if (activeSorted.length > 0) {
+                    const balancedList =
+                        activeSorted.length % 2 === 1
+                            ? [...activeSorted, ...activeSorted]
+                            : activeSorted;
+
+                    const mappedImages = balancedList.map((item, idx) => ({
+                        id: `${item.id}-${idx}`,
+                        src: item.image_url,
+                        href: item.href || "https://www.instagram.com/",
+                        shape: idx % 2 === 0 ? "circle" : "square",
+                    }));
+
+                    setImages(mappedImages);
+                }
+            } catch (error) {
+                console.error("Error fetching social media:", error);
+            }
+        };
+
+        fetchSocialMedia();
+
+        return () => {
+            active = false;
+        };
+    }, []);
 
     return (
         <Box
@@ -114,7 +171,6 @@ export default function Section10() {
                 px: "0px !important",
             }}
         >
-            {/* HEADER CONTENT */}
             <motion.div
                 variants={headerContainerVariants}
                 initial="hidden"
@@ -198,7 +254,6 @@ export default function Section10() {
                         </Typography>
                     </motion.div>
 
-                    {/* BUTTONS */}
                     <motion.div variants={fadeUpItem}>
                         <Box
                             sx={{
@@ -230,6 +285,10 @@ export default function Section10() {
                                 }}
                             >
                                 <Button
+                                    component="a"
+                                    href="https://www.instagram.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     variant="contained"
                                     sx={{
                                         width: {
@@ -242,10 +301,10 @@ export default function Section10() {
                                             md: "54px",
                                         },
                                         borderRadius: "44px",
-                                        backgroundColor: "#550011",
-                                        color: "#FFFFFF",
-                                        fontFamily: "Alga, serif",
-                                        fontWeight: 400,
+                                        backgroundColor: "#550011 !important",
+                                        color: "#FFFFFF !important",
+                                        WebkitTextFillColor: "#FFFFFF !important",
+                                        fontFamily: "Alga, serif !important",
                                         fontStyle: "normal",
                                         fontSize: {
                                             xs: "13.5px !important",
@@ -257,13 +316,25 @@ export default function Section10() {
                                         letterSpacing: "0%",
                                         textAlign: "center",
                                         textTransform: "none",
+                                        textDecoration: "none !important",
                                         boxShadow: "none",
-                                        transition:
-                                            "background-color 0.3s ease, box-shadow 0.3s ease",
-                                        "&:hover": {
-                                            backgroundColor: "#6B0015",
-                                            boxShadow:
-                                                "0 8px 20px rgba(85, 0, 17, 0.22)",
+                                        transition: "background-color 0.3s ease, box-shadow 0.3s ease",
+
+                                        "&, &:link, &:visited, &:active": {
+                                            color: "#FFFFFF !important",
+                                            WebkitTextFillColor: "#FFFFFF !important",
+                                            textDecoration: "none !important",
+                                        },
+
+                                        "&&:hover": {
+                                            backgroundColor: "#6B0015 !important",
+                                            color: "#FFFFFF !important",
+                                            WebkitTextFillColor: "#FFFFFF !important",
+                                            boxShadow: "0 8px 20px rgba(85, 0, 17, 0.22)",
+                                        },
+
+                                        "& .MuiButton-label": {
+                                            color: "#FFFFFF !important",
                                         },
                                     }}
                                 >
@@ -278,71 +349,75 @@ export default function Section10() {
                                     duration: 0.25,
                                     ease: "easeOut",
                                 }}
-                            ><Button
-                                variant="outlined"
-                                startIcon={<InstagramIcon />}
-                                sx={{
-                                    width: {
-                                        xs: "100%",
-                                        sm: "235px",
-                                    },
-                                    maxWidth: "235px",
-                                    height: {
-                                        xs: "48px",
-                                        md: "54px",
-                                    },
-                                    borderRadius: "44px",
-                                    border: "0.5px solid #999999 !important",
-                                    color: "#292323 !important",
-                                    fontFamily: "Alga, serif",
-                                    fontWeight: 400,
-                                    fontStyle: "normal",
-                                    fontSize: {
-                                        xs: "13.5px !important",
-                                        md: "14.5px !important",
-                                        lg: "15px !important",
-                                    },
-                                    fontWeight: "400 !important",
-                                    lineHeight: "100%",
-                                    letterSpacing: "0%",
-                                    textAlign: "center",
-                                    textTransform: "none",
-                                    backgroundColor: "transparent !important",
-                                    backgroundImage: "none !important",
-                                    whiteSpace: "nowrap",
-                                    transition:
-                                        "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
-
-                                    "&&:hover": {
-                                        border: "0.5px solid #550011 !important",
-                                        backgroundColor: "#550011 !important",
-                                        backgroundImage: "none !important",
-                                        color: "#FFFFFF !important",
-                                        boxShadow: "0 6px 16px rgba(85, 0, 17, 0.22)",
-
-                                        "& .MuiButton-startIcon svg": {
-                                            stroke: "#FFFFFF",
-                                        },
-
-                                        "& .MuiButton-startIcon svg circle:last-of-type": {
-                                            fill: "#FFFFFF",
-                                        },
-                                    },
-
-                                    "& .MuiButton-startIcon": {
-                                        marginRight: "11px !important",
-
-                                        "& svg": {
-                                            fontSize: "28px !important",
-                                            transition: "stroke 0.3s ease, fill 0.3s ease",
-                                        },
-
-                                        "& svg circle": {
-                                            transition: "stroke 0.3s ease, fill 0.3s ease",
-                                        },
-                                    },
-                                }}
                             >
+                                <Button
+                                    component="a"
+                                    href="https://www.instagram.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    variant="outlined"
+                                    startIcon={<InstagramIcon />}
+                                    sx={{
+                                        width: {
+                                            xs: "100%",
+                                            sm: "235px",
+                                        },
+                                        maxWidth: "235px",
+                                        height: {
+                                            xs: "48px",
+                                            md: "54px",
+                                        },
+                                        borderRadius: "44px",
+                                        border: "0.5px solid #999999 !important",
+                                        color: "#292323 !important",
+                                        fontFamily: "Alga, serif",
+                                        fontStyle: "normal",
+                                        fontSize: {
+                                            xs: "13.5px !important",
+                                            md: "14.5px !important",
+                                            lg: "15px !important",
+                                        },
+                                        fontWeight: "400 !important",
+                                        lineHeight: "100%",
+                                        letterSpacing: "0%",
+                                        textAlign: "center",
+                                        textTransform: "none",
+                                        backgroundColor: "transparent !important",
+                                        backgroundImage: "none !important",
+                                        whiteSpace: "nowrap",
+                                        transition:
+                                            "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
+
+                                        "&&:hover": {
+                                            border: "0.5px solid #550011 !important",
+                                            backgroundColor: "#550011 !important",
+                                            backgroundImage: "none !important",
+                                            color: "#FFFFFF !important",
+                                            boxShadow: "0 6px 16px rgba(85, 0, 17, 0.22)",
+
+                                            "& .MuiButton-startIcon svg": {
+                                                stroke: "#FFFFFF",
+                                            },
+
+                                            "& .MuiButton-startIcon svg circle:last-of-type": {
+                                                fill: "#FFFFFF",
+                                            },
+                                        },
+
+                                        "& .MuiButton-startIcon": {
+                                            marginRight: "11px !important",
+
+                                            "& svg": {
+                                                fontSize: "28px !important",
+                                                transition: "stroke 0.3s ease, fill 0.3s ease",
+                                            },
+
+                                            "& svg circle": {
+                                                transition: "stroke 0.3s ease, fill 0.3s ease",
+                                            },
+                                        },
+                                    }}
+                                >
                                     Follow Us on Instagram
                                 </Button>
                             </motion.div>
@@ -351,7 +426,6 @@ export default function Section10() {
                 </Box>
             </motion.div>
 
-            {/* EDGE-TO-EDGE FULL-SCREEN MARQUEE */}
             <motion.div
                 variants={marqueeRevealVariant}
                 initial="hidden"
@@ -379,7 +453,7 @@ export default function Section10() {
                             display: "flex",
                             alignItems: "center",
                             width: "max-content",
-                            animation: "bixzoMarquee 28s linear infinite",
+                            animation: `bixzoMarquee ${Math.max(24, images.length * 4)}s linear infinite`,
                             animationPlayState: "running",
 
                             "&:has(.marquee-image:hover)": {
@@ -422,7 +496,7 @@ export default function Section10() {
 
                                     return (
                                         <motion.div
-                                            key={`${group}-${index}`}
+                                            key={`${group}-${image.id}-${index}`}
                                             whileHover={{ y: -6 }}
                                             transition={{
                                                 duration: 0.35,
@@ -431,8 +505,14 @@ export default function Section10() {
                                             style={{ flexShrink: 0 }}
                                         >
                                             <Box
+                                                component="a"
+                                                href={image.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
                                                 className="marquee-image"
                                                 sx={{
+                                                    display: "block",
+                                                    textDecoration: "none",
                                                     width: isCircle
                                                         ? {
                                                             xs: "165px",
@@ -516,6 +596,7 @@ export default function Section10() {
                                                 />
 
                                                 <Button
+                                                    component="span"
                                                     className="view-post-button"
                                                     sx={{
                                                         position: "absolute",

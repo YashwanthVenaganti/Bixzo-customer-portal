@@ -1,4 +1,3 @@
-// OccasionsContent.jsx
 "use client";
 
 import React from "react";
@@ -13,30 +12,35 @@ import {
 const occasions = [
   {
     title: "OFFICE MEETINGS",
+    enquiryType: "Office Meetings",
     description: "Fresh snacks for better meetings.",
     image:
       "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700&auto=format&fit=crop",
   },
   {
     title: "CORPORATE EVENTS",
+    enquiryType: "Corporate Events",
     description: "Impress guests with thoughtful gifting.",
     image:
       "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=700&auto=format&fit=crop",
   },
   {
     title: "BIRTHDAY CELEBRATIONS",
+    enquiryType: "Birthday Celebrations",
     description: "Make the moment a little sweeter.",
     image:
       "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=80",
   },
   {
     title: "KIDS PARTIES",
+    enquiryType: "Kids Parties",
     description: "Little boxes. Big smiles.",
     image:
       "https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=700&auto=format&fit=crop",
   },
   {
     title: "FESTIVALS",
+    enquiryType: "Festivals",
     description: "Celebrate. Share. Unbox.",
     image:
       "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700&auto=format&fit=crop",
@@ -44,9 +48,9 @@ const occasions = [
 ];
 
 export default function OccasionsContent({ onConnectClick }) {
-  const handleConnectClick = () => {
+  const handleConnectClick = (occasionType) => {
     if (typeof onConnectClick === "function") {
-      onConnectClick();
+      onConnectClick(occasionType);
       return;
     }
 
@@ -194,7 +198,6 @@ export default function OccasionsContent({ onConnectClick }) {
                   },
                 }}
               >
-                {/* Background Image */}
                 <Box
                   component="img"
                   src={occasion.image}
@@ -213,7 +216,6 @@ export default function OccasionsContent({ onConnectClick }) {
                   }}
                 />
 
-                {/* Image Overlay */}
                 <Box
                   className="occasion-overlay"
                   sx={{
@@ -226,7 +228,6 @@ export default function OccasionsContent({ onConnectClick }) {
                   }}
                 />
 
-                {/* Content - Visible Immediately */}
                 <Box
                   className="occasion-content"
                   sx={{
@@ -245,7 +246,6 @@ export default function OccasionsContent({ onConnectClick }) {
                     transition: "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
-                  {/* Occasion Title */}
                   <Typography
                     className="occasion-title"
                     sx={{
@@ -267,7 +267,6 @@ export default function OccasionsContent({ onConnectClick }) {
                     {occasion.title}
                   </Typography>
 
-                  {/* Occasion Description */}
                   <Typography
                     className="occasion-description"
                     sx={{
@@ -288,10 +287,9 @@ export default function OccasionsContent({ onConnectClick }) {
                     {occasion.description}
                   </Typography>
 
-                  {/* Connect With Us Button */}
                   <Button
                     type="button"
-                    onClick={handleConnectClick}
+                    onClick={() => handleConnectClick(occasion.enquiryType)}
                     className="occasion-button"
                     variant="outlined"
                     sx={{

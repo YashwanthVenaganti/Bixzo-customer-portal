@@ -80,7 +80,6 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
           textAlign: "center !important",
         }}
       >
-        {/* Breadcrumbs - Centered */}
         <Breadcrumbs
           separator={
             <NavigateNextIcon
@@ -121,7 +120,6 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
           </Typography>
         </Breadcrumbs>
 
-        {/* Badge - Centered */}
         <Chip
           label="✨ Help Center &amp; Guides"
           sx={{
@@ -139,7 +137,6 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
           }}
         />
 
-        {/* Header Title - Centered & Full Width */}
         <Typography
           variant="h1"
           sx={{
@@ -156,7 +153,6 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
           FAQ&apos;s PAGE
         </Typography>
 
-        {/* Subtitle - Centered & Full Width */}
         <Typography
           sx={{
             fontFamily: "Delight, sans-serif",
@@ -172,7 +168,6 @@ export default function FaqHero({ searchTerm, onSearchChange }) {
           delivery, payments and your BIXZO experience.
         </Typography>
 
-        {/* Search Bar Input - Centered */}
         <Box sx={{ width: "100%", maxWidth: { xs: "100%", sm: "640px" }, mx: "auto !important" }}>
           <TextField
             placeholder="Search questions (e.g. minimum order, 10 hours, lead time, MIXZO)..."

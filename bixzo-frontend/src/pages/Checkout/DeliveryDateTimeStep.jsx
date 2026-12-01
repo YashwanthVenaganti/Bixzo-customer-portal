@@ -1,28 +1,60 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Box, Typography, Button, Divider } from "@mui/material";
 import { PRIMARY, BG } from "./checkoutStyles";
 import { InfoIcon } from "./CheckoutIcons";
-import { StepButtons } from "./CheckoutShared";
+import {
+  StepButtons,
+  formatLocalDate,
+  getMinimumDeliveryDate,
+} from "./CheckoutShared";
+
+const DAY_NAMES = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+const TOTAL_UPCOMING_DAYS = 30;
+
+function buildUpcomingDates(daysCount = TOTAL_UPCOMING_DAYS) {
+  const minDateStr = getMinimumDeliveryDate();
+  const [year, month, day] = minDateStr.split("-").map(Number);
+  const start = new Date(year, month - 1, day);
+
+  return Array.from({ length: daysCount }, (_, index) => {
+    const current = new Date(start);
+    current.setDate(start.getDate() + index);
+
+    return {
+      day: DAY_NAMES[current.getDay()],
+      date: String(current.getDate()).padStart(2, "0"),
+      year: String(current.getFullYear()),
+      value: formatLocalDate(current),
+    };
+  });
+}
 
 export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, onNext, onBack }) {
-  const [selectedDate, setSelectedDate] = useState(
-    data?.date || "2026-11-14"
-  );
+  const dates = useMemo(() => buildUpcomingDates(TOTAL_UPCOMING_DAYS), []);
+  const minDateValue = dates[0]?.value || "";
+  const [localSelectedDate, setLocalSelectedDate] = useState(minDateValue);
 
-  const dates = [
-    { day: "MON", date: "12" },
-    { day: "TUE", date: "13" },
-    { day: "WED", date: "14" },
-    { day: "THU", date: "15" },
-    { day: "FRI", date: "16" },
-    { day: "SAT", date: "17" },
-    { day: "SUN", date: "17" },
-    { day: "MON", date: "18", disabled: true },
-    { day: "TUE", date: "19", disabled: true },
-    { day: "WED", date: "20", disabled: true },
-  ];
+  const hasValidPropDate =
+    typeof data?.date === "string" && data.date >= minDateValue;
+  const selectedDate = hasValidPropDate
+    ? data.date
+    : data?.date
+      ? minDateValue
+      : localSelectedDate;
+
+  useEffect(() => {
+    if (data?.date && minDateValue && data.date < minDateValue) {
+      onChange("date", minDateValue);
+    }
+  }, [data?.date, minDateValue, onChange]);
+
+  const selectedDateItem = dates.find((item) => item.value === selectedDate);
+  const displayYear =
+    selectedDateItem?.year ||
+    dates[0]?.year ||
+    String(new Date().getFullYear());
 
   const slots = [
     "10:00 AM - 11:00AM",
@@ -73,34 +105,38 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
             fontFamily: "Delight",
           }}
         >
-          2026
+          {displayYear}
         </Typography>
       </Box>
 
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: {
-            xs: "repeat(10, minmax(60px, 1fr))",
-            md: "repeat(10, minmax(72px, 1fr))",
+          gridAutoFlow: "column",
+          gridAutoColumns: {
+            xs: "minmax(60px, 1fr)",
+            md: "minmax(72px, 1fr)",
           },
           gap: { xs: "7px", md: "9px" },
           overflowX: "auto",
+          WebkitOverflowScrolling: "touch",
           pb: "8px !important",
+          "&::-webkit-scrollbar": { height: "4px" },
+          "&::-webkit-scrollbar-thumb": {
+            backgroundColor: "#E0CCD0",
+            borderRadius: "4px",
+          },
         }}
       >
-        {dates.map((item, index) => {
-          const dateValue = `2026-11-${item.date}`;
-          const active = selectedDate === dateValue;
+        {dates.map((item) => {
+          const active = selectedDate === item.value;
 
           return (
             <Box
-              key={`${item.day}-${item.date}-${index}`}
+              key={item.value}
               onClick={() => {
-                if (!item.disabled) {
-                  setSelectedDate(dateValue);
-                  onChange("date", dateValue);
-                }
+                setLocalSelectedDate(item.value);
+                onChange("date", item.value);
               }}
               sx={{
                 minWidth: { xs: "60px", md: "72px" },
@@ -111,14 +147,9 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                cursor: item.disabled ? "default" : "pointer",
+                cursor: "pointer",
                 backgroundColor: active ? PRIMARY : "#FFFFFF",
-                color: active
-                  ? "#FFFFFF"
-                  : item.disabled
-                    ? "#BDB6B6"
-                    : "#171313",
-                opacity: item.disabled ? 0.55 : 1,
+                color: active ? "#FFFFFF" : "#171313",
               }}
             >
               <Typography
@@ -203,7 +234,6 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
         })}
       </Box>
 
-      {/* Next now calls the parent next() function and opens Order Summary */}
       <StepButtons onNext={onNext} onBack={onBack} />
 
       <Box

@@ -13,6 +13,13 @@ import {
   MenuItem,
 } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
+import {
+  buildEnquiryPayload,
+  communicationService,
+  extractEnquiryErrorMessage,
+  validateEnquiryPayload,
+} from "@/api/communicationService";
 
 const burgundy = "#4F1524";
 
@@ -20,6 +27,8 @@ const OCCASION_TYPES = [
   "Office Meetings",
   "Corporate Events",
   "Birthday Celebrations",
+  "Kids Parties",
+  "Festivals",
   "Weddings & Festive",
   "Return Gifts",
   "Other",
@@ -130,7 +139,10 @@ function FormField({ label, placeholder, type = "text", value, onChange, require
   );
 }
 
-export default function Enquiry() {
+export default function Enquiry({
+  occasionType: controlledOccasionType,
+  onOccasionChange,
+}) {
   const router = useRouter();
   const [formData, setFormData] = useState({
     fullName: "",
@@ -144,18 +156,90 @@ export default function Enquiry() {
     message: "",
     agreed: false,
   });
+  const [loading, setLoading] = useState(false);
+  const [popup, setPopup] = useState({
+    open: false,
+    type: "error",
+    message: "",
+  });
+
+  const activeOccasionType = controlledOccasionType || formData.occasionType;
 
   const updateField = (field, value) => {
+    if (field === "occasionType" && typeof onOccasionChange === "function") {
+      onOccasionChange(value);
+      return;
+    }
     setFormData((prev) => ({
       ...prev,
       [field]: value,
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleClosePopup = (_, reason) => {
+    if (reason === "clickaway") return;
+    setPopup((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Enquiry submitted:", formData);
-    router.push("/enquiry-success");
+    if (loading) return;
+
+    const requestBody = buildEnquiryPayload({
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      subject: activeOccasionType,
+      message: formData.message,
+      extraDetails: [
+        formData.organization?.trim() &&
+          `Organization: ${formData.organization.trim()}`,
+        formData.deliveryCity?.trim() &&
+          `Delivery City: ${formData.deliveryCity.trim()}`,
+        formData.eventDate?.trim() &&
+          `Event Date: ${formData.eventDate.trim()}`,
+        formData.budgetPerBox?.trim() &&
+          `Budget Per Box: ${formData.budgetPerBox.trim()}`,
+      ],
+    });
+
+    const validationError = validateEnquiryPayload(requestBody);
+    if (validationError) {
+      setPopup({ open: true, type: "error", message: validationError });
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await communicationService.submitEnquiry(requestBody);
+      if (typeof onOccasionChange === "function") {
+        onOccasionChange("Office Meetings");
+      }
+      setFormData({
+        fullName: "",
+        phone: "",
+        occasionType: "Office Meetings",
+        email: "",
+        deliveryCity: "Bangalore",
+        eventDate: "",
+        budgetPerBox: "",
+        organization: "",
+        message: "",
+        agreed: false,
+      });
+      router.push("/enquiry-success");
+    } catch (err) {
+      setPopup({
+        open: true,
+        type: "error",
+        message: extractEnquiryErrorMessage(
+          err,
+          "Something went wrong. Please try again."
+        ),
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -187,13 +271,13 @@ export default function Enquiry() {
       <Box
         component="form"
         onSubmit={handleSubmit}
+        noValidate
         sx={{
           width: "100%",
           maxWidth: "1310px",
           mx: "auto !important",
         }}
       >
-        {/* HEADER SECTION */}
         <Box
           sx={{
             width: "100%",
@@ -248,7 +332,6 @@ export default function Enquiry() {
           </Typography>
         </Box>
 
-        {/* FORM GRID */}
         <Box
           sx={{
             width: "100%",
@@ -261,7 +344,6 @@ export default function Enquiry() {
             rowGap: { xs: "20px", sm: "24px", md: "28px" },
           }}
         >
-          {/* Row 1: Full Name* & Phone Number* */}
           <FormField
             label="Full Name*"
             placeholder="Enter your full name"
@@ -278,13 +360,12 @@ export default function Enquiry() {
             onChange={(e) => updateField("phone", e.target.value)}
           />
 
-          {/* Row 2: Occasion Type & Email Address */}
           <Box sx={{ width: "100%", minWidth: 0 }}>
             <Typography sx={labelStyle}>Occasion Type</Typography>
 
             <Select
               fullWidth
-              value={formData.occasionType}
+              value={activeOccasionType}
               onChange={(e) => updateField("occasionType", e.target.value)}
               IconComponent={CircularSelectIcon}
               MenuProps={{
@@ -394,7 +475,6 @@ export default function Enquiry() {
             onChange={(e) => updateField("email", e.target.value)}
           />
 
-          {/* Row 3: Delivery City & Event Date */}
           <Box sx={{ width: "100%", minWidth: 0 }}>
             <Typography sx={labelStyle}>Delivery City</Typography>
 
@@ -508,7 +588,6 @@ export default function Enquiry() {
             onChange={(e) => updateField("eventDate", e.target.value)}
           />
 
-          {/* Row 4: Budget Per Box & Organisation Name */}
           <FormField
             label="Budget Per Box"
             placeholder="Ex:800"
@@ -523,7 +602,6 @@ export default function Enquiry() {
             onChange={(e) => updateField("organization", e.target.value)}
           />
 
-          {/* Row 5: Additional Requirements / Message (Full Width) */}
           <Box sx={{ gridColumn: { xs: "1", md: "1 / -1" }, width: "100%" }}>
             <Typography sx={labelStyle}>
               Additional Requirements / Message
@@ -604,7 +682,6 @@ export default function Enquiry() {
           </Box>
         </Box>
 
-        {/* AGREEMENT CHECKBOX */}
         <Box
           sx={{
             mt: { xs: "20px !important", md: "26px !important" },
@@ -644,11 +721,10 @@ export default function Enquiry() {
           />
         </Box>
 
-        {/* SUBMIT BUTTON */}
         <Button
           type="submit"
           variant="contained"
-          disabled={!formData.agreed}
+          disabled={loading || !formData.agreed}
           sx={{
             width: { xs: "100%", sm: "210px", md: "224px" },
             height: { xs: "48px", md: "54px" },
@@ -681,6 +757,12 @@ export default function Enquiry() {
           </Box>
         </Button>
       </Box>
+
+      <CartStatusSnackbar
+        popup={popup}
+        onClose={handleClosePopup}
+        fallbackRedirect="/occasions"
+      />
     </Box>
   );
 }

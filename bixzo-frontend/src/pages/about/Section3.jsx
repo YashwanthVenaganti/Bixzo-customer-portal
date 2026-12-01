@@ -21,7 +21,6 @@ const AboutVideoHero = () => {
                 borderRadius: "0px",
             }}
         >
-            {/* YOUTUBE VIDEO BACKGROUND */}
             <Box
                 component="iframe"
                 src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=1&rel=0&playsinline=1`}
@@ -47,7 +46,6 @@ const AboutVideoHero = () => {
                 }}
             />
 
-            {/* DARK BURGUNDY OVERLAY */}
             <Box
                 sx={{
                     position: "absolute",
@@ -59,7 +57,6 @@ const AboutVideoHero = () => {
                 }}
             />
 
-            {/* ORIGINAL TEXT */}
             <Box
                 sx={{
                     position: "absolute",
@@ -79,7 +76,6 @@ const AboutVideoHero = () => {
                     pointerEvents: "none",
                 }}
             >
-                {/* RED LINE */}
                 <Box
                     sx={{
                         width: "91px",
@@ -100,7 +96,7 @@ const AboutVideoHero = () => {
                             md: "30px",
                             lg: "34px",
                         },
-                        fontWeight: 400, // Use 300 if your Alga Light font face is registered at 300
+                        fontWeight: 400,
                         fontStyle: "normal",
                         color: "#FFFFFF",
                         lineHeight: {

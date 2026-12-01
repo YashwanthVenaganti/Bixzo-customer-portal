@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -24,10 +24,21 @@ import {
   ArrowBack,
 } from "@mui/icons-material";
 
-import { authService } from "@/api/authService";
+import { authService, getApiErrorMessage } from "@/api/authService";
+
+function getSafeRedirectTarget() {
+  if (typeof window === "undefined") return "/";
+  const params = new URLSearchParams(window.location.search);
+  const redirect = params.get("redirect") || params.get("next");
+  if (redirect && redirect.startsWith("/") && !redirect.startsWith("//")) {
+    return redirect;
+  }
+  return "/";
+}
 
 export default function LoginPage() {
   const router = useRouter();
+  const redirectTimerRef = useRef(null);
 
   const [formData, setFormData] = useState({
     usernameOrEmail: "",
@@ -38,6 +49,14 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -52,11 +71,14 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     setErrorMsg("");
     setSuccessMsg("");
 
-    if (!formData.usernameOrEmail.trim()) {
+    const identifier = formData.usernameOrEmail.trim();
+
+    if (!identifier) {
       setErrorMsg("Please enter your email address or phone number.");
       return;
     }
@@ -69,19 +91,20 @@ export default function LoginPage() {
     try {
       setLoading(true);
 
-      await authService.login(
-        formData.usernameOrEmail,
-        formData.password
-      );
+      await authService.login(identifier, formData.password);
 
       setSuccessMsg("Welcome back to BIXZO! Redirecting...");
 
-      setTimeout(() => {
-        router.push("/");
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+      const targetPath = getSafeRedirectTarget();
+      redirectTimerRef.current = setTimeout(() => {
+        router.push(targetPath);
       }, 1200);
     } catch (err) {
       setErrorMsg(
-        err.message || "Invalid credentials. Please try again."
+        getApiErrorMessage(err, "Invalid credentials. Please try again.")
       );
     } finally {
       setLoading(false);
@@ -130,7 +153,6 @@ export default function LoginPage() {
         overflow: { xs: "visible", md: "hidden" },
       }}
     >
-      {/* Top-Right Back Button */}
       <Button
         onClick={handleBack}
         startIcon={<ArrowBack sx={{ fontSize: "16px !important" }} />}
@@ -179,7 +201,6 @@ export default function LoginPage() {
             height: { xs: "auto", md: "100%" },
           }}
         >
-          {/* Left Vertical Rectangle Card */}
           <Grid
             size={{ xs: 0, md: 5 }}
             sx={{
@@ -208,7 +229,6 @@ export default function LoginPage() {
                 boxSizing: "border-box",
               }}
             >
-              {/* Top Snack Box Image (Vertical Rectangle Proportion) */}
               <Box
                 sx={{
                   width: "100%",
@@ -236,7 +256,6 @@ export default function LoginPage() {
                 />
               </Box>
 
-              {/* Bottom Maroon Callout Section */}
               <Box
                 sx={{
                   width: "100%",
@@ -331,7 +350,6 @@ export default function LoginPage() {
             </Box>
           </Grid>
 
-          {/* Right Login Form Section */}
           <Grid
             size={{ xs: 12, md: 7 }}
             sx={{
@@ -415,7 +433,6 @@ export default function LoginPage() {
                   textAlign: "left !important",
                 }}
               >
-                {/* Email / Phone Number */}
                 <Box sx={{ mb: "18px !important", textAlign: "left !important" }}>
                   <Typography
                     sx={{
@@ -488,7 +505,6 @@ export default function LoginPage() {
                   />
                 </Box>
 
-                {/* Password */}
                 <Box sx={{ mb: "12px !important", textAlign: "left !important" }}>
                   <Typography
                     sx={{
@@ -591,7 +607,6 @@ export default function LoginPage() {
                   />
                 </Box>
 
-                {/* Forgot Password */}
                 <Box
                   sx={{
                     display: "flex",
@@ -616,38 +631,83 @@ export default function LoginPage() {
                   </Typography>
                 </Box>
 
-                {/* Login Button */}
-                <Button
-                  type="submit"
-                  fullWidth
-                  disabled={loading}
-                  variant="contained"
+                <Box
                   sx={{
-                    height: "48px",
-                    borderRadius: "30px",
-                    backgroundColor: "#850015",
-                    color: "#FFFFFF",
-                    fontFamily: "Alga, serif",
-                    fontSize: "16px",
-                    fontWeight: 400,
-                    textTransform: "none",
-                    boxShadow: "none",
-                    "&:hover": {
-                      backgroundColor: "#550011",
-                      boxShadow: "none",
-                    },
-                    "&.Mui-disabled": {
-                      backgroundColor: "#B88A91",
-                      color: "#FFFFFF",
-                    },
+                    display: "flex",
+                    flexDirection: { xs: "column", sm: "row" },
+                    alignItems: "center",
+                    gap: "12px",
+                    width: "100%",
                   }}
                 >
-                  {loading ? (
-                    <CircularProgress size={22} sx={{ color: "#FFFFFF" }} />
-                  ) : (
-                    "Login"
-                  )}
-                </Button>
+                  <Button
+                    component={Link}
+                    href="/registration"
+                    fullWidth
+                    variant="outlined"
+                    sx={{
+                      height: "48px",
+                      borderRadius: "30px",
+                      border: "1px solid #850015",
+                      backgroundColor: "transparent",
+                      color: "#850015 !important",
+                      fontFamily: "Alga, serif",
+                      fontSize: "16px",
+                      fontWeight: 400,
+                      textTransform: "none",
+                      textDecoration: "none",
+                      boxShadow: "none",
+
+                      "&:hover": {
+                        border: "1px solid #550011",
+                        backgroundColor: "#550011",
+                        color: "#FFFFFF !important",
+                        boxShadow: "none",
+                      },
+
+                      "&:hover .MuiButton-label": {
+                        color: "#FFFFFF !important",
+                      },
+
+                      "&:visited": {
+                        color: "#850015",
+                      },
+                    }}
+                  >
+                    Create Account
+                  </Button>
+                  <Button
+                    type="submit"
+                    fullWidth
+                    disabled={loading}
+                    variant="contained"
+                    sx={{
+                      height: "48px",
+                      borderRadius: "30px",
+                      backgroundColor: "#850015",
+                      color: "#FFFFFF",
+                      fontFamily: "Alga, serif",
+                      fontSize: "16px",
+                      fontWeight: 400,
+                      textTransform: "none",
+                      boxShadow: "none",
+                      "&:hover": {
+                        backgroundColor: "#550011",
+                        boxShadow: "none",
+                      },
+                      "&.Mui-disabled": {
+                        backgroundColor: "#B88A91",
+                        color: "#FFFFFF",
+                      },
+                    }}
+                  >
+                    {loading ? (
+                      <CircularProgress size={22} sx={{ color: "#FFFFFF" }} />
+                    ) : (
+                      "Login"
+                    )}
+                  </Button>
+                </Box>
               </Box>
             </Box>
           </Grid>

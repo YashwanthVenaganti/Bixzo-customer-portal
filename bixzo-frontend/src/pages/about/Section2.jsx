@@ -58,7 +58,6 @@ const BixzoDifference = () => {
         boxSizing: "border-box",
       }}
     >
-      {/* MAIN CONTENT */}
       <Box
         sx={{
           position: "relative",
@@ -76,7 +75,6 @@ const BixzoDifference = () => {
           boxSizing: "border-box",
         }}
       >
-        {/* SECTION HEADING */}
         <Box
           sx={{
             display: "flex",
@@ -139,7 +137,6 @@ const BixzoDifference = () => {
           </Typography>
         </Box>
 
-        {/* DIFFERENCE CARDS */}
         <Grid container spacing={{ xs: 2, md: 2.5 }}>
           {differenceItems.map((item) => {
             const Icon = item.IconComponent;
@@ -197,7 +194,6 @@ const BixzoDifference = () => {
                     },
                   }}
                 >
-                  {/* CIRCULAR ICON BADGE */}
                   <Box
                     sx={{
                       width: {
@@ -224,7 +220,6 @@ const BixzoDifference = () => {
                     <Icon size={22} strokeWidth={1.6} />
                   </Box>
 
-                  {/* CARD TEXT */}
                   <Box
                     sx={{
                       minWidth: 0,

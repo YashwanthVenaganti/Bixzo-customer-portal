@@ -40,7 +40,6 @@ export default function MixzoHero({ onStartBuilding }) {
         overflow: "hidden",
       }}
     >
-      {/* LEFT CONTENT - 60% */}
       <Box
         sx={{
           width: {
@@ -142,7 +141,6 @@ export default function MixzoHero({ onStartBuilding }) {
               },
             }}
           >
-            {/* Favourites Badge */}
             <Box
               sx={{
                 width: {
@@ -201,7 +199,6 @@ export default function MixzoHero({ onStartBuilding }) {
               </Typography>
             </Box>
 
-            {/* Minimum Order Badge */}
             <Box
               sx={{
                 width: {
@@ -264,7 +261,6 @@ export default function MixzoHero({ onStartBuilding }) {
         </Box>
       </Box>
 
-      {/* RIGHT IMAGE - 40% */}
       <Box
         sx={{
           width: {

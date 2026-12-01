@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Box, Typography, Button } from "@mui/material";
 import { Phone, Mail } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const galleryImages = [
   {
@@ -48,7 +49,6 @@ const galleryImages = [
   },
 ];
 
-// Triple the list so scrolling past the start or end wraps seamlessly
 const loopedGalleryImages = [
   ...galleryImages,
   ...galleryImages,
@@ -99,14 +99,12 @@ export default function MadeForEveryMoment() {
   const isAdjustingRef = useRef(false);
   const activeIndexRef = useRef(TOTAL_ITEMS + 2);
 
-  // Start on item index 2 inside the middle copy (TOTAL_ITEMS + 2)
   const initialIndex = TOTAL_ITEMS + 2;
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [isPaused, setIsPaused] = useState(false);
 
   activeIndexRef.current = activeIndex;
 
-  // Center the initial active card in the middle set
   useEffect(() => {
     const gallery = galleryRef.current;
     const activeCard = cardRefs.current[initialIndex];
@@ -119,7 +117,6 @@ export default function MadeForEveryMoment() {
       gallery.clientWidth / 2;
   }, [initialIndex]);
 
-  // Automatically advance to the next card every 3 seconds (pauses on hover/touch)
   useEffect(() => {
     if (isPaused) return;
 
@@ -167,7 +164,6 @@ export default function MadeForEveryMoment() {
 
     const singleSetWidth = track.scrollWidth / 3;
 
-    // Seamless wrap when scrolling into the first or third clone set
     if (singleSetWidth > 0) {
       if (gallery.scrollLeft < singleSetWidth * 0.5) {
         isAdjustingRef.current = true;
@@ -190,7 +186,6 @@ export default function MadeForEveryMoment() {
       }
     }
 
-    // Highlight the card closest to the horizontal center of the viewport
     const galleryCenter =
       gallery.getBoundingClientRect().left + gallery.clientWidth / 2;
 
@@ -214,6 +209,7 @@ export default function MadeForEveryMoment() {
       previous === closestIndex ? previous : closestIndex
     );
   };
+  const router = useRouter();
 
   return (
     <Box
@@ -244,7 +240,6 @@ export default function MadeForEveryMoment() {
         mb: "0px !important",
       }}
     >
-      {/* HEADING */}
       <motion.div
         variants={headingVariants}
         initial="hidden"
@@ -306,7 +301,6 @@ export default function MadeForEveryMoment() {
         </Box>
       </motion.div>
 
-      {/* INFINITE HORIZONTAL SCROLLING GALLERY */}
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -384,7 +378,6 @@ export default function MadeForEveryMoment() {
                     cursor: "pointer",
                   }}
                 >
-                  {/* IMAGE CONTAINER */}
                   <motion.div
                     animate={{
                       height: isActive ? 429 : 331,
@@ -453,7 +446,6 @@ export default function MadeForEveryMoment() {
         </Box>
       </motion.div>
 
-      {/* CONTACT BUTTONS */}
       <motion.div
         variants={buttonsContainerVariants}
         initial="hidden"
@@ -481,15 +473,21 @@ export default function MadeForEveryMoment() {
             },
           }}
         >
+          {/* Contact Page */}
           <motion.div
             variants={buttonItemVariants}
             whileHover={{ y: -3, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
-            <ContactButton icon={<Phone size={15} />} label="Call Us Now" />
+            <ContactButton
+              icon={<Phone size={15} />}
+              label="Call Us Now"
+              onClick={() => router.push("/contact")}
+            />
           </motion.div>
 
+          {/* Enquiry Page */}
           <motion.div
             variants={buttonItemVariants}
             whileHover={{ y: -3, scale: 1.02 }}
@@ -500,9 +498,11 @@ export default function MadeForEveryMoment() {
               icon={<Mail size={16} />}
               label="Send Enquiry Form"
               primary
+              onClick={() => router.push("/enquiry")}
             />
           </motion.div>
 
+          {/* WhatsApp */}
           <motion.div
             variants={buttonItemVariants}
             whileHover={{ y: -3, scale: 1.02 }}
@@ -521,11 +521,12 @@ export default function MadeForEveryMoment() {
   );
 }
 
-/* CONTACT BUTTON */
 
-function ContactButton({ icon, label, primary, whatsapp }) {
+function ContactButton({ icon, label, primary, whatsapp, onClick }) {
   return (
     <Button
+      type="button"
+      onClick={onClick}
       startIcon={
         <Box
           className="contact-btn-icon"
@@ -574,7 +575,9 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         border: primary
           ? "0.5px solid #650018 !important"
           : "0.5px solid #D7D7D7 !important",
-        backgroundColor: primary ? "#650018 !important" : "transparent !important",
+        backgroundColor: primary
+          ? "#650018 !important"
+          : "transparent !important",
         backgroundImage: "none !important",
         color: primary ? "#FFFFFF !important" : "#292323 !important",
         fontFamily: "'Cormorant Garamond', serif",
@@ -586,6 +589,7 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         textTransform: "none",
         boxShadow: "none",
         whiteSpace: "nowrap",
+        cursor: "pointer",
         transition:
           "background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
 
@@ -597,9 +601,13 @@ function ContactButton({ icon, label, primary, whatsapp }) {
         },
 
         "&&:hover": {
-          backgroundColor: primary ? "#850022 !important" : "#650018 !important",
+          backgroundColor: primary
+            ? "#850022 !important"
+            : "#650018 !important",
           backgroundImage: "none !important",
-          borderColor: primary ? "#850022 !important" : "#650018 !important",
+          borderColor: primary
+            ? "#850022 !important"
+            : "#650018 !important",
           color: "#FFFFFF !important",
           boxShadow: "0px 6px 18px rgba(101, 0, 24, 0.22)",
 
@@ -614,7 +622,6 @@ function ContactButton({ icon, label, primary, whatsapp }) {
   );
 }
 
-/* WHATSAPP ICON */
 
 function WhatsAppIcon() {
   return (

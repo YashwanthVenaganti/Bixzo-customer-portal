@@ -1,14 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import { Box, Container, Typography } from "@mui/material";
 import FaqCategoriesNav from "./FaqCategoriesNav";
 import FaqAccordionSection from "./FaqAccordionSection";
 import FaqHelpBanner from "./FaqHelpBanner";
 import { faqCategories } from "./faqsData";
+import { seoService, SEO_ENTITY_TYPES } from "@/api";
+import usePageSeo from "@/hooks/usePageSeo";
 
 export default function FaqsPage() {
+  const seo = usePageSeo(
+    SEO_ENTITY_TYPES.PAGE,
+    "FAQ",
+    "FAQ"
+  );
+
   const [selectedCategory, setSelectedCategory] = useState("mixzo");
 
   const handleSelectCategory = (categoryId) => {
@@ -65,7 +73,6 @@ export default function FaqsPage() {
             boxSizing: "border-box !important",
           }}
         >
-          {/* CENTERED HEADER */}
           <Box
             sx={{
               display: "flex",
@@ -114,20 +121,17 @@ export default function FaqsPage() {
             </Typography>
           </Box>
 
-          {/* CATEGORY PILL FILTER BAR */}
           <FaqCategoriesNav
             categories={faqCategories}
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
           />
 
-          {/* ACCORDION SECTION */}
           <FaqAccordionSection
             categories={faqCategories}
             selectedCategory={selectedCategory}
           />
 
-          {/* STILL HAVE QUESTIONS BANNER */}
           <Box sx={{ mt: { xs: "40px !important", md: "56px !important" } }}>
             <FaqHelpBanner />
           </Box>

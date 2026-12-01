@@ -24,7 +24,6 @@ export default function MixzoFeaturesSection() {
         my: { xs: "32px !important", md: "48px !important" },
       }}
     >
-      {/* Section Header */}
       <Box sx={{ mb: { xs: "24px !important", md: "36px !important" } }}>
         <Typography
           sx={{
@@ -53,7 +52,6 @@ export default function MixzoFeaturesSection() {
         </Typography>
       </Box>
 
-      {/* Grid container with size={{ xs: 12, md: 6 }} */}
       <Grid container spacing={{ xs: 2.5, sm: 3 }}>
         {mixzoFeatures.map((feat, idx) => {
           const Icon = stepIcons[idx] || BentoBoxIcon;

@@ -38,9 +38,7 @@ export default function LegalHelpBanner() {
         },
       }}
     >
-      {/* Grid container with size={{ xs: 12, sm: 12, md: 6, lg: 6 }} */}
       <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center" sx={{ width: "100% !important", m: "0 auto !important" }}>
-        {/* Left Column: Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} */}
         <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
           <Box sx={{ position: "relative", zIndex: 1 }}>
             <Typography
@@ -87,7 +85,6 @@ export default function LegalHelpBanner() {
           </Box>
         </Grid>
 
-        {/* Right Column: Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} */}
         <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
           <Stack
             direction={{ xs: "column", sm: "row" }}

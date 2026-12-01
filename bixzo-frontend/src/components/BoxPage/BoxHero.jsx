@@ -30,7 +30,6 @@ export default function BoxHero({
           },
           position: "relative",
           overflow: "hidden",
-          // backgroundImage: "url('/boxhero.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -38,7 +37,6 @@ export default function BoxHero({
           color: "#FFFFFF",
         }}
       >
-        {/* Foreground Image */}
         <Box
           component="img"
           src={frontImage}
@@ -63,7 +61,7 @@ export default function BoxHero({
             height: {
               xs: "calc(100% - 20px)",
               sm: "calc(100% - 28px)",
-              md: "calc(100% - 35px)",
+              md: "calc(100%)",
             },
             objectFit: "cover",
             objectPosition: "center",
@@ -75,7 +73,6 @@ export default function BoxHero({
           }}
         />
 
-        {/* Left Text Content */}
         <Box
           sx={{
             position: "absolute",
@@ -97,7 +94,6 @@ export default function BoxHero({
             alignItems: "flex-start",
           }}
         >
-          {/* Title */}
           <Typography
             sx={{
               fontFamily: "Alga, serif",
@@ -118,7 +114,6 @@ export default function BoxHero({
             {title}
           </Typography>
 
-          {/* Subtitle */}
           {subtitle && (
             <Typography
               sx={{

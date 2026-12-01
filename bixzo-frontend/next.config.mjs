@@ -47,6 +47,14 @@ const nextConfig = {
         destination: "/Checkout",
       },
       {
+        source: "/product",
+        destination: "/Product",
+      },
+      {
+        source: "/product/:id",
+        destination: "/Product/:id",
+      },
+      {
         source: "/enquiry",
         destination: "/enquiry",
       },

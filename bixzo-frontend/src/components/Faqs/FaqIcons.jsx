@@ -3,7 +3,6 @@
 import React from "react";
 import { SvgIcon } from "@mui/material";
 
-// ExpandMore Icon
 export function ExpandMoreIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -15,7 +14,6 @@ export function ExpandMoreIcon(props) {
   );
 }
 
-// Search Icon
 export function SearchIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -27,7 +25,6 @@ export function SearchIcon(props) {
   );
 }
 
-// Clear Icon
 export function ClearIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -39,7 +36,6 @@ export function ClearIcon(props) {
   );
 }
 
-// NavigateNext Icon
 export function NavigateNextIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -51,7 +47,6 @@ export function NavigateNextIcon(props) {
   );
 }
 
-// ArrowForward Icon
 export function ArrowForwardIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -63,7 +58,6 @@ export function ArrowForwardIcon(props) {
   );
 }
 
-// Help / Question Icon
 export function HelpCircleIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -75,7 +69,6 @@ export function HelpCircleIcon(props) {
   );
 }
 
-// WhatsApp Icon
 export function WhatsAppIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -87,7 +80,6 @@ export function WhatsAppIcon(props) {
   );
 }
 
-// 01. Ordering Icon
 export function OrderingIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -99,7 +91,6 @@ export function OrderingIcon(props) {
   );
 }
 
-// 02. Minimum Order Icon
 export function MinimumOrderIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -111,7 +102,6 @@ export function MinimumOrderIcon(props) {
   );
 }
 
-// 03. Lead Time Icon
 export function LeadTimeIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -123,7 +113,6 @@ export function LeadTimeIcon(props) {
   );
 }
 
-// 04. MIXZO Icon
 export function MixzoIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -135,7 +124,6 @@ export function MixzoIcon(props) {
   );
 }
 
-// 05. Customization Icon
 export function CustomizationIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -150,7 +138,6 @@ export function CustomizationIcon(props) {
   );
 }
 
-// 06. Corporate & Bulk Orders Icon
 export function CorporateBulkIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -162,7 +149,6 @@ export function CorporateBulkIcon(props) {
   );
 }
 
-// 07. Delivery Icon
 export function DeliveryIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -174,7 +160,6 @@ export function DeliveryIcon(props) {
   );
 }
 
-// 08. Payments & Invoices Icon
 export function PaymentIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -186,7 +171,6 @@ export function PaymentIcon(props) {
   );
 }
 
-// 09. Orders & Order Management Icon
 export function OrderManagementIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -198,7 +182,6 @@ export function OrderManagementIcon(props) {
   );
 }
 
-// 10. Cancellation & Refunds Icon
 export function RefundIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">
@@ -210,7 +193,6 @@ export function RefundIcon(props) {
   );
 }
 
-// 11. Products & Food Information Icon
 export function FoodInfoIcon(props) {
   return (
     <SvgIcon {...props} viewBox="0 0 24 24">

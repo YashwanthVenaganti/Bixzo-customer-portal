@@ -33,7 +33,6 @@ export default function OrderSummaryStep({
           alignItems: "start",
         }}
       >
-        {/* Product Items */}
         <Box
           sx={{
             display: "grid",
@@ -148,7 +147,6 @@ export default function OrderSummaryStep({
           ))}
         </Box>
 
-        {/* Order Summary */}
         <Box
           sx={{
             borderRadius: "7px",
@@ -232,7 +230,6 @@ export default function OrderSummaryStep({
         </Box>
       </Box>
 
-      {/* Navigation Buttons */}
       <StepButtons
         onNext={onNext}
         onBack={onBack}

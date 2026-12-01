@@ -39,7 +39,6 @@ export default function TermsPage() {
           overflowX: "hidden",
         }}
       >
-        {/* 1. Hero Header */}
         <LegalHero
           code={termsData.code}
           title={termsData.title}
@@ -48,7 +47,6 @@ export default function TermsPage() {
           lastUpdated={termsData.lastUpdated}
         />
 
-        {/* 2. Main Content Container - Full Width without maxWidth */}
         <Container
           maxWidth={false}
           sx={{
@@ -63,17 +61,14 @@ export default function TermsPage() {
             boxSizing: "border-box !important",
           }}
         >
-          {/* Quick Policy Switcher (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalNavTabs activeId="terms-and-conditions" />
 
-          {/* Terms Clauses (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalContentSection
             sections={termsData.sections}
             policyCode={termsData.code}
             policyTitle={termsData.title}
           />
 
-          {/* Assistance Banner (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalHelpBanner />
         </Container>
       </Box>

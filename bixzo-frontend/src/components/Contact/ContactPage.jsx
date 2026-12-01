@@ -34,10 +34,8 @@ export default function ContactPage() {
           overflowX: "hidden",
         }}
       >
-        {/* 1. Hero Section */}
         <ContactHero />
 
-        {/* 2. Main Content: Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} */}
         <Container
           maxWidth={false}
           sx={{
@@ -53,12 +51,10 @@ export default function ContactPage() {
             alignItems="stretch"
             sx={{ width: "100% !important", m: "0 auto !important" }}
           >
-            {/* Column 1: Enquiry Form */}
             <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
               <ContactEnquiryForm />
             </Grid>
 
-            {/* Column 2: Direct Contact Channels (Still Need Help?) */}
             
           </Grid>
         </Container>

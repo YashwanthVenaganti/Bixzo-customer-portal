@@ -19,7 +19,6 @@ export default function MixzoFaqSection() {
     setExpanded(isExpanded ? panel : false);
   };
 
-  // Split FAQs into two columns for Grid size={{ xs: 12, md: 6 }}
   const midPoint = Math.ceil(mixzoFaqs.length / 2);
   const leftFaqs = mixzoFaqs.slice(0, midPoint);
   const rightFaqs = mixzoFaqs.slice(midPoint);
@@ -59,9 +58,7 @@ export default function MixzoFaqSection() {
         </Typography>
       </Box>
 
-      {/* Grid container with size={{ xs: 12, md: 6 }} */}
       <Grid container spacing={{ xs: 2, sm: 2.5 }}>
-        {/* Left Column: Grid size={{ xs: 12, md: 6 }} */}
         <Grid size={{ xs: 12, md: 6 }}>
           {leftFaqs.map((faq) => {
             const isPanelOpen = expanded === faq.id;
@@ -130,7 +127,6 @@ export default function MixzoFaqSection() {
           })}
         </Grid>
 
-        {/* Right Column: Grid size={{ xs: 12, md: 6 }} */}
         <Grid size={{ xs: 12, md: 6 }}>
           {rightFaqs.map((faq) => {
             const isPanelOpen = expanded === faq.id;

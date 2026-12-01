@@ -39,7 +39,6 @@ export default function ShippingPolicyPage() {
           overflowX: "hidden",
         }}
       >
-        {/* 1. Hero Header */}
         <LegalHero
           code={shippingPolicyData.code}
           title={shippingPolicyData.title}
@@ -48,7 +47,6 @@ export default function ShippingPolicyPage() {
           lastUpdated={shippingPolicyData.lastUpdated}
         />
 
-        {/* 2. Main Content Container - Full Width without maxWidth */}
         <Container
           maxWidth={false}
           sx={{
@@ -63,17 +61,14 @@ export default function ShippingPolicyPage() {
             boxSizing: "border-box !important",
           }}
         >
-          {/* Quick Policy Switcher (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalNavTabs activeId="shipping-policy" />
 
-          {/* Shipping Clauses (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalContentSection
             sections={shippingPolicyData.sections}
             policyCode={shippingPolicyData.code}
             policyTitle={shippingPolicyData.title}
           />
 
-          {/* Assistance Banner (Grid size={{ xs: 12, md: 6 }}) */}
           <LegalHelpBanner />
         </Container>
       </Box>

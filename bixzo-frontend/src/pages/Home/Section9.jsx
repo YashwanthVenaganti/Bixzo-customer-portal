@@ -1,31 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Box, Container, Typography } from "@mui/material";
+import { apiClient } from "@/api";
 
-const testimonials = [
-  {
-    quote:
-      "We ordered 120 Office Picks for our quarterly town hall. The boxes looked like gifts, not catering. Three teams asked where they came from",
-    name: "Ananya Rao",
-    role: "People Operations · Tech Company, Bengaluru",
-    variant: "dark",
-  },
-  {
-    quote:
-      "The Little Joy boxes were the hit of the party. Parents messaged me afterwards about the packaging. The kids just cared about the gummies.",
-    name: "Rohan Mehta",
-    role: "Father of Two · Birthday Return Gifts",
-    variant: "light",
-  },
-  {
-    quote:
-      "The Celebration Box did exactly what we needed for clients: it felt festive and expensive without being loud. Delivery was on time to the hour.",
-    name: "Priya Krishnan",
-    role: "Events Lead · Diwali Client Gifting",
-    variant: "outlined",
-  },
-];
+const CARD_VARIANTS = ["dark", "light", "outlined"];
 
 const headingVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -64,6 +44,61 @@ const cardItemVariants = {
 };
 
 export default function Section9() {
+  const [testimonials, setTestimonials] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchTestimonials = async () => {
+      try {
+        const response = await apiClient.get("/testimonials/public");
+        if (!active) return;
+
+        console.log("Raw testimonials API response:", response?.data);
+
+        const payload = response?.data?.data ?? response?.data;
+
+        const rawList = Array.isArray(payload)
+          ? payload
+          : Array.isArray(payload?.testimonials)
+            ? payload.testimonials
+            : Array.isArray(payload?.items)
+              ? payload.items
+              : Array.isArray(payload?.rows)
+                ? payload.rows
+                : [];
+
+        const topThree = rawList
+          .filter((item) => item?.is_active !== false)
+          .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0))
+          .slice(0, 3)
+          .map((item, idx) => ({
+            id: item.id || `testimonial-${idx}`,
+            quote: String(item.testimonial || item.quote || "")
+              .replace(/^[“"\s]+|[”"\s]+$/g, "")
+              .trim(),
+            name: item.customer_name || item.name || "",
+            role: item.organization || item.role || "",
+            variant: CARD_VARIANTS[idx % CARD_VARIANTS.length],
+          }));
+
+        setTestimonials(topThree);
+      } catch (error) {
+        console.error("Error fetching testimonials:", error);
+      }
+    };
+
+    fetchTestimonials();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (testimonials.length === 0) {
+    return null;
+  }
+
   return (
     <Box
       component="section"
@@ -101,7 +136,6 @@ export default function Section9() {
           },
         }}
       >
-        {/* SECTION HEADING */}
         <motion.div
           variants={headingVariants}
           initial="hidden"
@@ -168,12 +202,12 @@ export default function Section9() {
           </Box>
         </motion.div>
 
-        {/* FLUID FULL-WIDTH TESTIMONIAL CARDS ROW */}
         <motion.div
+          key={testimonials.map((t) => t.id).join("-")}
           variants={gridContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.1 }}
           style={{ width: "100%" }}
         >
           <Box
@@ -207,7 +241,7 @@ export default function Section9() {
           >
             {testimonials.map((item, index) => (
               <motion.div
-                key={item.name}
+                key={item.id || item.name}
                 variants={cardItemVariants}
                 style={{
                   width: "100%",
@@ -286,7 +320,6 @@ export default function Section9() {
                     },
                   }}
                 >
-                  {/* TOP QUOTE ICON + QUOTE TEXT */}
                   <Box>
                     <Typography
                       component="div"
@@ -343,7 +376,6 @@ export default function Section9() {
                     </Typography>
                   </Box>
 
-                  {/* BOTTOM DIVIDER + AUTHOR DETAILS */}
                   <Box sx={{ width: "100%" }}>
                     <Box
                       sx={{

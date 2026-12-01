@@ -31,7 +31,6 @@ export default function OrderCompleteView({
                 mt: { xs: "70px !important", md: "100px !important" },
             }}
         >
-            {/* SUCCESS ICON */}
             <Box
                 sx={{
                     width: "32px",
@@ -49,7 +48,6 @@ export default function OrderCompleteView({
                 ✓
             </Box>
 
-            {/* THANK YOU HEADING */}
             <Typography
                 sx={{
                     fontFamily: "Alga",
@@ -86,7 +84,6 @@ export default function OrderCompleteView({
                 make your occasion a little more delicious!
             </Typography>
 
-            {/* ORDER INFORMATION */}
             <Box
                 sx={{
                     mt: { xs: "22px !important", md: "35px !important" },
@@ -156,7 +153,6 @@ export default function OrderCompleteView({
                     </Box>
                 ))}
 
-                {/* DOWNLOAD INVOICE */}
                 <Button
                     onClick={() => window.print()}
                     sx={{
@@ -182,7 +178,6 @@ export default function OrderCompleteView({
                 </Button>
             </Box>
 
-            {/* ORDER DETAILS */}
             <Box
                 sx={{
                     width: "100%",
@@ -196,7 +191,6 @@ export default function OrderCompleteView({
                     boxSizing: "border-box",
                 }}
             >
-                {/* ORDER DETAILS HEADER */}
                 <Box
                     sx={{
                         display: "flex",
@@ -238,7 +232,6 @@ export default function OrderCompleteView({
                     </Button>
                 </Box>
 
-                {/* PRODUCTS AND ORDER SUMMARY */}
                 <Box
                     sx={{
                         display: "grid",
@@ -250,7 +243,6 @@ export default function OrderCompleteView({
                         alignItems: "start",
                     }}
                 >
-                    {/* PRODUCT LIST */}
                     <Box
                         sx={{
                             display: "grid",
@@ -276,7 +268,6 @@ export default function OrderCompleteView({
                                     boxSizing: "border-box",
                                 }}
                             >
-                                {/* PRODUCT IMAGE */}
                                 <Box
                                     component="img"
                                     src={item.image}
@@ -290,7 +281,6 @@ export default function OrderCompleteView({
                                     }}
                                 />
 
-                                {/* PRODUCT DETAILS */}
                                 <Box
                                     sx={{
                                         flex: 1,
@@ -339,7 +329,6 @@ export default function OrderCompleteView({
                                     </Typography>
                                 </Box>
 
-                                {/* PRICE AND QUANTITY */}
                                 <Box
                                     sx={{
                                         textAlign: "right",
@@ -391,7 +380,6 @@ export default function OrderCompleteView({
                         ))}
                     </Box>
 
-                    {/* ORDER SUMMARY */}
                     <Box
                         sx={{
                             width: "100%",
@@ -518,7 +506,6 @@ export default function OrderCompleteView({
                 </Box>
             </Box>
 
-            {/* CONTINUE SHOPPING */}
             <Box
                 sx={{
                     mt: "20px !important",

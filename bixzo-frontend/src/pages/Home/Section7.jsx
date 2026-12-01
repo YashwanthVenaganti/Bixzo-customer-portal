@@ -153,7 +153,6 @@ export default function Section7() {
           boxSizing: "border-box !important",
         }}
       >
-        {/* Left Content & Promise Cards */}
         <Box
           sx={{
             position: "relative !important",
@@ -384,7 +383,6 @@ export default function Section7() {
           </motion.div>
         </Box>
 
-        {/* Right Overlapping Snack Images — Moved further downside */}
         <Box
           sx={{
             position: "absolute !important",
@@ -426,7 +424,6 @@ export default function Section7() {
             pointerEvents: "none !important",
           }}
         >
-          {/* Image 1 */}
           <motion.div
             custom={0.18}
             variants={imageRevealVariants}
@@ -468,7 +465,6 @@ export default function Section7() {
             />
           </motion.div>
 
-          {/* Image 2 */}
           <motion.div
             custom={0.32}
             variants={imageRevealVariants}

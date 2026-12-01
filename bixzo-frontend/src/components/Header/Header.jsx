@@ -44,6 +44,7 @@ const boxCategories = [
   { label: "Healthy", href: "/boxes/healthy" },
   { label: "Premium", href: "/boxes/premium" },
   { label: "Normal", href: "/boxes/normal" },
+  { label: "Curated Boxes", href: "/boxes/curated" },
 ];
 
 const cities = [
@@ -70,7 +71,6 @@ export default function Header() {
   const [selectedCity, setSelectedCity] = useState("Hyderabad");
   const [cityAnchor, setCityAnchor] = useState(null);
 
-  // Desktop hover dropdown states
   const [cityHoverOpen, setCityHoverOpen] = useState(false);
   const [boxesHoverOpen, setBoxesHoverOpen] = useState(false);
   const cityCloseTimer = useRef(null);
@@ -104,6 +104,11 @@ export default function Header() {
         queueMicrotask(() => {
           setSelectedCity(savedCity);
         });
+      } else {
+        localStorage.setItem("bixzo_selected_city", "Hyderabad");
+        window.dispatchEvent(
+          new CustomEvent("bixzo_city_change", { detail: "Hyderabad" })
+        );
       }
 
       const onCityChange = (e) => {
@@ -112,10 +117,23 @@ export default function Header() {
         }
       };
 
-      window.addEventListener("bixzo_city_change", onCityChange);
+      const onStorage = (e) => {
+        if (
+          e.key === "bixzo_selected_city" &&
+          e.newValue &&
+          cities.some((city) => city.name === e.newValue)
+        ) {
+          setSelectedCity(e.newValue);
+        }
+      };
 
-      return () =>
+      window.addEventListener("bixzo_city_change", onCityChange);
+      window.addEventListener("storage", onStorage);
+
+      return () => {
         window.removeEventListener("bixzo_city_change", onCityChange);
+        window.removeEventListener("storage", onStorage);
+      };
     }
   }, []);
 
@@ -126,7 +144,6 @@ export default function Header() {
     };
   }, []);
 
-  // Desktop City Hover Handlers
   const handleDesktopCityEnter = () => {
     if (cityCloseTimer.current) clearTimeout(cityCloseTimer.current);
     setBoxesHoverOpen(false);
@@ -139,7 +156,6 @@ export default function Header() {
     }, 150);
   };
 
-  // Desktop BIXZO Boxes Hover Handlers
   const handleDesktopBoxesEnter = () => {
     if (boxesCloseTimer.current) clearTimeout(boxesCloseTimer.current);
     setCityHoverOpen(false);
@@ -152,7 +168,6 @@ export default function Header() {
     }, 150);
   };
 
-  // Close all desktop dropdowns immediately when moving to another nav item
   const closeAllDesktopDropdowns = () => {
     if (cityCloseTimer.current) clearTimeout(cityCloseTimer.current);
     if (boxesCloseTimer.current) clearTimeout(boxesCloseTimer.current);
@@ -203,7 +218,6 @@ export default function Header() {
   const selectedCityData =
     cities.find((city) => city.name === selectedCity) || cities[0];
 
-  // Mobile Click Menu for City Selector
   const mobileCityMenu = (
     <Menu
       anchorEl={cityAnchor}
@@ -361,7 +375,6 @@ export default function Header() {
               : "height 0.15s cubic-bezier(0.4, 0, 0.2, 1), min-height 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
           }}
         >
-          {/* Logo */}
           <Box
             component={Link}
             href="/"
@@ -400,7 +413,6 @@ export default function Header() {
             </Box>
           </Box>
 
-          {/* Desktop City Selector (Hover Dropdown) */}
 
 
           <Box
@@ -591,7 +603,6 @@ export default function Header() {
 
 
 
-          {/* Desktop Navigation */}
           <Box
             sx={{
               display: { xs: "none", lg: "flex" },
@@ -675,7 +686,6 @@ export default function Header() {
                       />
                     </Button>
 
-                    {/* Hover Dropdown Panel for BIXZO Boxes */}
                     {boxesHoverOpen && (
                       <Box
                         sx={{
@@ -781,7 +791,6 @@ export default function Header() {
               flexShrink: 0,
             }}
           >
-            {/* Shopping Cart */}
             <IconButton
               component={Link}
               href="/cart"
@@ -808,7 +817,6 @@ export default function Header() {
               />
             </IconButton>
 
-            {/* Login Button */}
             <Button
               component={Link}
               href="/login"
@@ -855,7 +863,6 @@ export default function Header() {
               </Box>
             </Button>
 
-            {/* Call Us Button */}
             <Button
               component={Link}
               href="/contact"
@@ -912,7 +919,6 @@ export default function Header() {
         </Toolbar>
       </AppBar>
 
-      {/* Mobile Navigation Drawer */}
       <Drawer
         anchor="top"
         open={mobileOpen}
@@ -952,7 +958,6 @@ export default function Header() {
             color: "#FFFFFF",
           }}
         >
-          {/* Drawer Header */}
           <Box
             sx={{
               width: "100%",
@@ -1000,7 +1005,6 @@ export default function Header() {
             }}
           />
 
-          {/* Mobile City Selector */}
           <Box
             sx={{
               mt: "20px !important",
@@ -1068,7 +1072,6 @@ export default function Header() {
             }}
           />
 
-          {/* Navigation Links */}
           <List
             disablePadding
             sx={{
@@ -1243,7 +1246,6 @@ export default function Header() {
             }}
           />
 
-          {/* Action Buttons */}
           <Box
             sx={{
               width: "100%",
@@ -1258,7 +1260,6 @@ export default function Header() {
               mt: "22px !important",
             }}
           >
-            {/* Cart */}
             <Button
               component={Link}
               href="/cart"
@@ -1289,7 +1290,6 @@ export default function Header() {
               Cart
             </Button>
 
-            {/* Login */}
             <Button
               component={Link}
               href="/login"
@@ -1320,7 +1320,6 @@ export default function Header() {
               Login
             </Button>
 
-            {/* Call Us */}
             <Button
               component={Link}
               href="/contact"

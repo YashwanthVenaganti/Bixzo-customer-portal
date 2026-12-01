@@ -1,7 +1,10 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion } from "motion/react";
 import { Box, Typography, Button } from "@mui/material";
+import { useHomeSections } from "./HomePage";
+import { useRouter } from "next/navigation";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -39,6 +42,25 @@ const fadeUpItem = {
 };
 
 export default function Section11() {
+  const { getSectionByOrder } = useHomeSections();
+
+  const sectionData = getSectionByOrder(5);
+
+  const headingText =
+    sectionData?.content?.heading || "LET’S CREATE\nSOMETHING DELICIOUS.";
+  const subheadingText =
+    sectionData?.content?.subheading ||
+    "Planning an event, gifting your team, or simply looking for the right BIXZO box?";
+
+  const bgImage = useMemo(() => {
+    const activeImages = (sectionData?.images || [])
+      .filter((img) => img.is_active && img.image_url)
+      .sort((a, b) => a.display_order - b.display_order);
+
+    return activeImages[0]?.image_url || "/section11.svg";
+  }, [sectionData]);
+  const router = useRouter();
+
   return (
     <Box
       component="section"
@@ -56,7 +78,7 @@ export default function Section11() {
         overflow: "hidden",
         boxSizing: "border-box",
         backgroundColor: "#FBF0E1",
-        backgroundImage: 'url("/section11.svg")',
+        backgroundImage: `url("${bgImage}")`,
         backgroundSize: "100% 100%",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -76,7 +98,6 @@ export default function Section11() {
         },
       }}
     >
-      {/* LEFT CONTENT */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -90,7 +111,6 @@ export default function Section11() {
           alignItems: "flex-start",
         }}
       >
-        {/* TOP ACCENT BAR */}
         <motion.div
           variants={lineReveal}
           style={{
@@ -103,7 +123,6 @@ export default function Section11() {
           }}
         />
 
-        {/* HEADING */}
         <motion.div variants={fadeUpItem}>
           <Typography
             component="h2"
@@ -121,17 +140,19 @@ export default function Section11() {
               letterSpacing: "0% !important",
               color: "#000000 !important",
               textTransform: "uppercase !important",
+              whiteSpace: "pre-line",
+              maxWidth: {
+                xs: "100%",
+                md: "700px",
+              },
               width: "100% !important",
               mb: "10px !important",
             }}
           >
-            LET’S CREATE
-            <br />
-            SOMETHING DELICIOUS.
+            {headingText}
           </Typography>
         </motion.div>
 
-        {/* SUBTITLE */}
         <motion.div variants={fadeUpItem}>
           <Typography
             sx={{
@@ -150,12 +171,10 @@ export default function Section11() {
               mb: "18px !important",
             }}
           >
-            Planning an event, gifting your team, or simply looking for the right
-            BIXZO box?
+            {subheadingText}
           </Typography>
         </motion.div>
 
-        {/* CTA BUTTONS */}
         <motion.div
           variants={fadeUpItem}
           style={{ width: "100%" }}
@@ -173,7 +192,7 @@ export default function Section11() {
               mt: "20px !important",
             }}
           >
-            {/* GET IN TOUCH */}
+            {/* Get In Touch */}
             <motion.div
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
@@ -185,6 +204,7 @@ export default function Section11() {
             >
               <Button
                 variant="contained"
+                onClick={() => router.push("/contact")}
                 endIcon={
                   <Box
                     className="btn-arrow-circle"
@@ -238,6 +258,7 @@ export default function Section11() {
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
                   px: "24px !important",
+                  cursor: "pointer",
                   transition: "background-color 0.3s ease, box-shadow 0.3s ease",
 
                   "&:hover": {
@@ -261,7 +282,7 @@ export default function Section11() {
               </Button>
             </motion.div>
 
-            {/* ENQUIRE FOR BULK ORDERS */}
+            {/* Enquire For Bulk Orders */}
             <motion.div
               whileHover={{ y: -3, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
@@ -273,6 +294,7 @@ export default function Section11() {
             >
               <Button
                 variant="outlined"
+                onClick={() => router.push("/enquiry")}
                 endIcon={
                   <Box
                     className="btn-outline-arrow"
@@ -325,6 +347,7 @@ export default function Section11() {
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
                   px: "24px !important",
+                  cursor: "pointer",
                   transition:
                     "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
 
