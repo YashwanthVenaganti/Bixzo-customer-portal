@@ -46,8 +46,8 @@ const boxCategories = [
   { label: "Kids", href: "/boxes/kids" },
   { label: "Healthy", href: "/boxes/healthy" },
   { label: "Premium", href: "/boxes/premium" },
-  { label: "Normal", href: "/boxes/normal" },
-  { label: "Curated Boxes", href: "/boxes/curated" },
+  { label: "Classic", href: "/boxes/normal" },
+  // { label: "Curated Boxes", href: "/boxes/curated" },
 ];
 
 const cities = [
@@ -425,7 +425,7 @@ export default function Header() {
               }}
             >
               <Image
-                src="/Logo.svg"
+                src="/logo.jpeg"
                 alt="BIXZO"
                 width={226}
                 height={61}

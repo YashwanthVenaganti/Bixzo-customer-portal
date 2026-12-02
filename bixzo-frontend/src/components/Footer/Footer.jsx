@@ -236,7 +236,7 @@ export default function Footer() {
                     color: "#F5EDEF",
                     textDecoration: "none",
                     transition: "background-color 0.2s ease",
-                    mt: "10px !important",
+                    mt: "5px !important",
                   }}
                 >
                   <Box
@@ -255,12 +255,12 @@ export default function Footer() {
 
                   <Typography
                     sx={{
-                      fontFamily: "Delight, sans-serif",
+                      fontFamily: "'Source Serif 4', serif !important",
                       fontWeight: 300,
-                      fontSize: FONT_BODY,
                       fontStyle: "normal",
-                      lineHeight: 1,
-                      letterSpacing: 0,
+                      fontSize: "18px",
+                      lineHeight: "100%",
+                      letterSpacing: "0%",
                       color: "#F5EDEF",
                       whiteSpace: "nowrap",
                     }}

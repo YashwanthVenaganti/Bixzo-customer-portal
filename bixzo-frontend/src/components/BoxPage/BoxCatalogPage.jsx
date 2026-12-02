@@ -154,10 +154,10 @@ export default function BoxCatalogPage({
             position: isScrolled ? "sticky" : "relative",
             top: isScrolled
               ? {
-                  xs: "58px !important",
-                  sm: "62px !important",
-                  md: "70px !important",
-                }
+                xs: "58px !important",
+                sm: "62px !important",
+                md: "70px !important",
+              }
               : "auto !important",
             zIndex: 20,
             width: "calc(100% - 8px) !important",
@@ -438,7 +438,7 @@ export default function BoxCatalogPage({
                     <Box
                       sx={{
                         width: "100%",
-                        textAlign: "center",
+                        textAlign: "left",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
@@ -482,11 +482,11 @@ export default function BoxCatalogPage({
                       border: "0.5px solid #FFFFFF8C !important",
                     },
 
-                    "&:hover": {
-                      backgroundColor: "rgba(255, 255, 255, 0.14) !important",
+                    "&&:hover": {
+                      backgroundColor: "#4F1524 !important",
                     },
 
-                    "&:hover .MuiOutlinedInput-notchedOutline": {
+                    "&&:hover .MuiOutlinedInput-notchedOutline": {
                       border: "0.5px solid #FFFFFF !important",
                     },
 
@@ -497,9 +497,9 @@ export default function BoxCatalogPage({
                     "&& .MuiSelect-select": {
                       display: "flex !important",
                       alignItems: "center !important",
-                      justifyContent: "center !important",
-                      textAlign: "center !important",
-                      paddingLeft: "12px !important",
+                      justifyContent: "flex-start !important",
+                      textAlign: "left !important",
+                      paddingLeft: "16px !important",
                       paddingRight: "28px !important",
                       paddingTop: "0px !important",
                       paddingBottom: "0px !important",
@@ -529,52 +529,25 @@ export default function BoxCatalogPage({
                       vertical: "top",
                       horizontal: "center",
                     },
-                    PaperProps: {
-                      sx: {
-                        mt: "6px",
-                        borderRadius: "16px",
-                        backgroundColor: "#FFFFFF !important",
-                        border: "1px solid rgba(79, 21, 36, 0.16)",
-                        boxShadow: "0px 10px 26px rgba(79, 21, 36, 0.18)",
-                        minWidth: {
-                          xs: "136px",
-                          sm: "152px",
-                          md: "170px",
-                        },
-                        "& .MuiList-root": {
-                          padding: "5px !important",
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: "3px",
-                        },
-                        "& .MuiMenuItem-root": {
-                          display: "flex !important",
-                          alignItems: "center !important",
-                          justifyContent: "center !important",
-                          textAlign: "center !important",
-                          width: "100% !important",
-                          px: "12px !important",
-                          py: "8px !important",
-                          borderRadius: "11px",
-                          fontFamily: "'Cormorant Garamond', serif !important",
-                          fontSize: {
-                            xs: "13px",
-                            sm: "14px",
-                            md: "15px",
+                    slotProps: {
+                      paper: {
+                        sx: {
+                          mt: "6px",
+                          borderRadius: "16px",
+                          backgroundColor: "#FFFFFF !important",
+                          backgroundImage: "none !important",
+                          border: "1px solid rgba(79, 21, 36, 0.16)",
+                          boxShadow: "0px 10px 26px rgba(79, 21, 36, 0.18)",
+                          minWidth: {
+                            xs: "136px",
+                            sm: "152px",
+                            md: "170px",
                           },
-                          color: "#292020 !important",
-                          transition: "all 0.2s ease",
-                          "&:hover": {
-                            backgroundColor: "#FDF6F0 !important",
-                            color: "#4F1524 !important",
-                          },
-                          "&.Mui-selected": {
-                            backgroundColor: "#4F1524 !important",
-                            color: "#FFFFFF !important",
-                            "&:hover": {
-                              backgroundColor: "#650015 !important",
-                              color: "#FFFFFF !important",
-                            },
+                          "& .MuiList-root": {
+                            padding: "4px !important",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "1px",
                           },
                         },
                       },
@@ -586,8 +559,46 @@ export default function BoxCatalogPage({
                       key={option.value}
                       value={option.value}
                       sx={{
-                        justifyContent: "center !important",
-                        textAlign: "center !important",
+                        display: "flex !important",
+                        alignItems: "center !important",
+                        justifyContent: "flex-start !important",
+                        textAlign: "left !important",
+                        width: "calc(100% - 10px) !important",
+                        marginLeft: "10px !important",
+                        minHeight: "30px !important",
+                        px: "12px !important",
+                        py: "4px !important",
+                        lineHeight: "1.2 !important",
+                        borderRadius: "9px",
+                        fontFamily: "'Cormorant Garamond', serif !important",
+                        fontSize: {
+                          xs: "13px",
+                          sm: "14px",
+                          md: "15px",
+                        },
+                        color: "#292020 !important",
+                        backgroundColor: "transparent !important",
+                        transition: "all 0.2s ease",
+
+                        "&&:hover": {
+                          backgroundColor: "#4F1524 !important",
+                          color: "#FFFFFF !important",
+                        },
+
+                        "&&.Mui-focusVisible": {
+                          backgroundColor: "#4F1524 !important",
+                          color: "#FFFFFF !important",
+                        },
+
+                        "&&.Mui-selected": {
+                          backgroundColor: "#4F1524 !important",
+                          color: "#FFFFFF !important",
+                        },
+
+                        "&&.Mui-selected:hover": {
+                          backgroundColor: "#650015 !important",
+                          color: "#FFFFFF !important",
+                        },
                       }}
                     >
                       {option.label}
@@ -736,7 +747,7 @@ export default function BoxCatalogPage({
                   gridTemplateColumns: {
                     xs: "repeat(1, minmax(0, 1fr))",
                     sm: "repeat(2, minmax(0, 1fr))",
-                    md: "repeat(4, minmax(0, 1fr))",
+                    md: "repeat(5, minmax(0, 1fr))",
                   },
                   gap: {
                     xs: "16px",
@@ -786,22 +797,22 @@ export default function BoxCatalogPage({
                         xs: "100%",
                       },
                       height: {
-                        xs: "310px",
-                        sm: "390px",
-                        md: "402px",
+                        xs: "295px",
+                        sm: "340px",
+                        md: "330px",
                       },
                       minHeight: {
-                        xs: "310px",
-                        sm: "390px",
-                        md: "402px",
+                        xs: "295px",
+                        sm: "340px",
+                        md: "330px",
                       },
                       opacity: 1,
                       backgroundColor: "#FFFFFF",
                       borderRadius: "24px",
                       padding: {
-                        xs: "12px 12px 16px !important",
-                        sm: "14px 14px 18px !important",
-                        md: "16px 16px 20px !important",
+                        xs: "12px 12px 14px !important",
+                        sm: "14px 14px 16px !important",
+                        md: "14px 14px 16px !important",
                       },
                       boxSizing: "border-box",
                       display: "flex",
@@ -840,14 +851,14 @@ export default function BoxCatalogPage({
                         },
                         maxWidth: "100%",
                         height: {
-                          xs: "160px",
-                          sm: "175px",
-                          md: "187px",
+                          xs: "145px",
+                          sm: "155px",
+                          md: "150px",
                         },
                         minHeight: {
-                          xs: "160px",
-                          sm: "175px",
-                          md: "187px",
+                          xs: "145px",
+                          sm: "155px",
+                          md: "150px",
                         },
                         opacity: 1,
                         borderRadius: "24px",
@@ -870,8 +881,8 @@ export default function BoxCatalogPage({
                         transition: "color 0.2s ease",
                         lineHeight: "100% !important",
                         letterSpacing: "0% !important",
-                        mt: { xs: "10px !important", md: "28px !important" },
-                        mb: "12px !important",
+                        mt: { xs: "10px !important", md: "14px !important" },
+                        mb: "8px !important",
                         whiteSpace: "nowrap",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -953,14 +964,14 @@ export default function BoxCatalogPage({
                         width: "90%",
                         maxWidth: "100%",
                         height: {
-                          xs: "42px",
-                          sm: "45px",
-                          md: "48px",
+                          xs: "40px",
+                          sm: "42px",
+                          md: "42px",
                         },
                         minHeight: {
-                          xs: "42px",
-                          sm: "45px",
-                          md: "48px",
+                          xs: "40px",
+                          sm: "42px",
+                          md: "42px",
                         },
                         padding: "0px 10px !important",
                         borderRadius: "44px",
@@ -974,7 +985,7 @@ export default function BoxCatalogPage({
                         letterSpacing: "0% !important",
                         textTransform: "none",
                         boxShadow: "none",
-                        mt: "16px !important",
+                        mt: "12px !important",
                         transition: "background-color 0.2s ease, color 0.2s ease",
                         "& .MuiButton-endIcon": {
                           marginLeft: {

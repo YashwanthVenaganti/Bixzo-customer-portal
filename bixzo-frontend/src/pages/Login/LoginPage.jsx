@@ -14,6 +14,7 @@ import {
   IconButton,
   InputAdornment,
   Alert,
+  Snackbar,
   CircularProgress,
 } from "@mui/material";
 
@@ -25,7 +26,6 @@ import {
 } from "@mui/icons-material";
 
 import { authService, getApiErrorMessage } from "@/api/authService";
-import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 function getSafeRedirectTarget() {
   if (typeof window === "undefined") return "/";
@@ -48,8 +48,11 @@ export default function LoginPage() {
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "info",
+  });
 
   useEffect(() => {
     return () => {
@@ -59,6 +62,19 @@ export default function LoginPage() {
     };
   }, []);
 
+  const showSnackbar = (message, severity = "info") => {
+    setSnackbar({
+      open: true,
+      message,
+      severity,
+    });
+  };
+
+  const handleCloseSnackbar = (_event, reason) => {
+    if (reason === "clickaway") return;
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -67,25 +83,24 @@ export default function LoginPage() {
       [name]: value,
     }));
 
-    if (errorMsg) setErrorMsg("");
+    if (snackbar.open && snackbar.severity === "error") {
+      setSnackbar((prev) => ({ ...prev, open: false }));
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return;
 
-    setErrorMsg("");
-    setSuccessMsg("");
-
     const identifier = formData.usernameOrEmail.trim();
 
     if (!identifier) {
-      setErrorMsg("Please enter your email address or phone number.");
+      showSnackbar("Please enter your email address or phone number.", "error");
       return;
     }
 
     if (!formData.password) {
-      setErrorMsg("Please enter your password.");
+      showSnackbar("Please enter your password.", "error");
       return;
     }
 
@@ -94,7 +109,7 @@ export default function LoginPage() {
 
       await authService.login(identifier, formData.password);
 
-      setSuccessMsg("Welcome back to BIXZO! Redirecting...");
+      showSnackbar("Welcome back to BIXZO! Redirecting...", "success");
 
       if (redirectTimerRef.current) {
         clearTimeout(redirectTimerRef.current);
@@ -104,8 +119,9 @@ export default function LoginPage() {
         router.push(targetPath);
       }, 1200);
     } catch (err) {
-      setErrorMsg(
-        getApiErrorMessage(err, "Invalid credentials. Please try again.")
+      showSnackbar(
+        getApiErrorMessage(err, "Invalid credentials. Please try again."),
+        "error"
       );
     } finally {
       setLoading(false);
@@ -132,7 +148,7 @@ export default function LoginPage() {
           minHeight: "100svh",
         },
         width: "100%",
-        backgroundImage: "url('/login.jpg')",
+        backgroundColor: "#FDF6F0",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -195,9 +211,9 @@ export default function LoginPage() {
         <Grid
           container
           spacing={{ xs: 0, md: 4, lg: 6 }}
-          alignItems="stretch"
-          justifyContent="center"
           sx={{
+            alignItems: "stretch",
+            justifyContent: "center",
             width: "100%",
             height: { xs: "auto", md: "100%" },
           }}
@@ -406,33 +422,15 @@ export default function LoginPage() {
                   color: "#171717",
                   textTransform: "uppercase",
                   textAlign: "left !important",
-                  mb: { xs: "24px !important", md: "22px !important", lg: "28px !important" },
+                  mb: {
+                    xs: "24px !important",
+                    md: "22px !important",
+                    lg: "28px !important",
+                  },
                 }}
               >
                 WELCOME BACK!, GOOD TO SEE YOU AGAIN.
               </Typography>
-
-              {errorMsg && (
-                <Alert
-                  severity="error"
-                  sx={{
-                    mb: "16px !important",
-                    px: "14px !important",
-                    py: "10px !important",
-                    borderRadius: "8px",
-                    "& .MuiAlert-icon": {
-                      mr: "10px !important",
-                      py: "0px !important",
-                      alignItems: "center",
-                    },
-                    "& .MuiAlert-message": {
-                      py: "0px !important",
-                    },
-                  }}
-                >
-                  {errorMsg}
-                </Alert>
-              )}
 
               <Box
                 component="form"
@@ -629,12 +627,22 @@ export default function LoginPage() {
                     component={Link}
                     href="/forgot-password"
                     sx={{
-                      fontFamily: "Montserrat, sans-serif",
+                      fontFamily: "Montserrat, sans-serif !important",
                       fontSize: "11px",
-                      color: "#333333",
+                      color: "#333333 !important",
+                      WebkitTextFillColor: "#333333",
                       textDecoration: "underline",
+                      cursor: "pointer",
+
+                      "&:link, &:visited, &:active": {
+                        color: "#333333 !important",
+                        WebkitTextFillColor: "#333333",
+                        textDecoration: "underline",
+                      },
+
                       "&:hover": {
-                        color: "#550011",
+                        color: "#550011 !important",
+                        WebkitTextFillColor: "#550011",
                       },
                     }}
                   >
@@ -724,18 +732,29 @@ export default function LoginPage() {
           </Grid>
         </Grid>
       </Container>
-      <CartStatusSnackbar
-        popup={{
-          open: Boolean(successMsg),
-          type: "success",
-          message: successMsg,
-        }}
-        onClose={(_, reason) => {
-          if (reason === "clickaway") return;
-          setSuccessMsg("");
-        }}
-        fallbackRedirect="/login"
-      />
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: "top", horizontal: "right" }}
+      >
+        <Alert
+          onClose={handleCloseSnackbar}
+          severity={snackbar.severity}
+          variant="filled"
+          sx={{
+            width: "100%",
+            borderRadius: "10px",
+            fontFamily: "Delight, sans-serif",
+            fontSize: "14px",
+            boxShadow: "0 10px 28px rgba(53, 0, 6, 0.2)",
+            height: "auto",
+          }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
