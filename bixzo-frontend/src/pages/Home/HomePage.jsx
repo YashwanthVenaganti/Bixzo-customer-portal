@@ -15,12 +15,14 @@ import MadeForEveryMoment from "./Section6";
 import Section7 from "./Section7";
 import Section8 from "./Section8";
 import Section9 from "./Section9";
-import { apiClient, seoService, SEO_ENTITY_TYPES } from "@/api";
+import { apiClient, SEO_ENTITY_TYPES } from "@/api";
+import { usePageSeo } from "@/hooks/usePageSeo";
 
 const HomeSectionsContext = createContext({
   sections: [],
   loading: true,
   getSectionByOrder: () => null,
+  seo: null,
 });
 
 export const useHomeSections = () => useContext(HomeSectionsContext);
@@ -37,6 +39,8 @@ const pageVariants = {
 };
 
 export default function HomePage() {
+  const { seo } = usePageSeo(SEO_ENTITY_TYPES.PAGE, "home", "home");
+
   const [sections, setSections] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -51,10 +55,8 @@ export default function HomePage() {
     try {
       setLoading(true);
       const response = await apiClient.get("/cms/pages/public/home");
-      
-    
+
       const fetchedSections = response?.data?.data?.sections || [];
-      console.log("Fetched sections:", fetchedSections); 
       setSections(fetchedSections);
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -65,22 +67,6 @@ export default function HomePage() {
 
   useEffect(() => {
     fetchData();
-
-    const controller = new AbortController();
-    seoService
-      .getPublicSeoByTitle(SEO_ENTITY_TYPES.PAGE, "Home", {
-        signal: controller.signal,
-      })
-      .catch((err) => {
-        if (err?.name !== "CanceledError" && err?.code !== "ERR_CANCELED") {
-          console.warn(
-            "Failed to fetch Home SEO:",
-            err?.response?.data?.message || err?.message
-          );
-        }
-      });
-
-    return () => controller.abort();
   }, []);
 
   const getSectionByOrder = (order) => {
@@ -93,7 +79,7 @@ export default function HomePage() {
 
   return (
     <HomeSectionsContext.Provider
-      value={{ sections, loading, getSectionByOrder }}
+      value={{ sections, loading, getSectionByOrder, seo }}
     >
       <motion.div
         variants={pageVariants}
@@ -101,6 +87,7 @@ export default function HomePage() {
         animate="visible"
         style={{ width: "100%" }}
       >
+        {/* Smooth Top Scroll Progress Indicator */}
         <motion.div
           style={{
             scaleX: smoothProgress,

@@ -6,6 +6,32 @@ import {
 
 const DEFAULT_PRODUCT_IMAGE = "/kids.svg";
 
+function extractProductsArray(responseData) {
+  if (Array.isArray(responseData)) return responseData;
+  if (!responseData || typeof responseData !== "object") return [];
+
+  const payload =
+    responseData.data && typeof responseData.data === "object"
+      ? responseData.data
+      : responseData;
+
+  const candidates = [
+    responseData.data,
+    payload.products,
+    payload.items,
+    payload.rows,
+    responseData.products,
+    responseData.items,
+    responseData.rows,
+  ];
+
+  for (const list of candidates) {
+    if (Array.isArray(list)) return list;
+  }
+
+  return [];
+}
+
 function normalizeCatalogProduct(raw, source = "product") {
   if (!raw || typeof raw !== "object") return null;
 
@@ -57,6 +83,50 @@ function normalizeCatalogProduct(raw, source = "product") {
 }
 
 export const productService = {
+  async getPublicProducts(params = {}, config = {}) {
+    const query = {};
+    if (params.page != null) query.page = Number(params.page) || 1;
+    if (params.limit != null) query.limit = Number(params.limit) || 50;
+    if (params.search && String(params.search).trim()) {
+      query.search = String(params.search).trim();
+    }
+    if (params.status) {
+      query.status = params.status;
+    }
+
+    const requestConfig = {
+      ...config,
+      params: query,
+    };
+
+    let response;
+    try {
+      response = await apiClient.get("/products/public", requestConfig);
+    } catch (err) {
+      if (
+        err?.name === "CanceledError" ||
+        err?.code === "ERR_CANCELED" ||
+        err?.response?.status !== 404
+      ) {
+        throw err;
+      }
+      response = await apiClient.get("/products", requestConfig);
+    }
+
+    const rawList = extractProductsArray(response.data);
+    return rawList
+      .filter((item) => {
+        if (!item || typeof item !== "object") return false;
+        if (item.status && String(item.status).toUpperCase() !== "ACTIVE") {
+          return false;
+        }
+        if (item.is_active === false) return false;
+        return true;
+      })
+      .map((item) => normalizeCatalogProduct(item, "product"))
+      .filter(Boolean);
+  },
+
   async getPublicProductById(id, config = {}) {
     const response = await apiClient.get(
       `/products/public/${encodeURIComponent(id)}`,

@@ -33,6 +33,7 @@ import { productBoxService } from "@/api/productBoxService";
 import { cartService, findCartItemByReference } from "@/api/cartService";
 import { authService, getApiErrorMessage } from "@/api/authService";
 import CartStatusSnackbar from "@/components/CartStatusSnackbar";
+import CustomiseBoxDialog from "@/components/CustomiseBoxDialog";
 
 const BURGUNDY = "#590018";
 const DARK_BURGUNDY = "#4A000E";
@@ -530,7 +531,7 @@ function ProductDetails({
   isAdded,
   cartSubmitting = false,
   onAddToCart,
-  onGoToCart,
+  onCustomise,
   productInfoOpen,
   onToggleProductInfo,
   deliveryOpen,
@@ -774,7 +775,7 @@ function ProductDetails({
 
         <Button
           fullWidth
-          onClick={onGoToCart}
+          onClick={onCustomise}
           variant="outlined"
           sx={{
             width: "100%",
@@ -798,7 +799,7 @@ function ProductDetails({
             },
           }}
         >
-          Go To Cart
+          Customise
         </Button>
       </Box>
 
@@ -1058,6 +1059,8 @@ export default function ProductPage() {
   const [addingRelatedId, setAddingRelatedId] = useState(null);
   const [cartItemId, setCartItemId] = useState(null);
   const [cartSubmitting, setCartSubmitting] = useState(false);
+  const [customiseOpen, setCustomiseOpen] = useState(false);
+  const [customizedBox, setCustomizedBox] = useState(null);
   const [cartPopup, setCartPopup] = useState({
     open: false,
     type: "success",
@@ -1113,6 +1116,8 @@ export default function ProductPage() {
       if (!active) return;
       setLoadingProduct(true);
       setFetchError("");
+      setCustomizedBox(null);
+      setCustomiseOpen(false);
     });
 
     productService
@@ -1197,7 +1202,9 @@ export default function ProductPage() {
   }, [fetchedProduct, storedProduct, routeId]);
 
   const productName = product.name || product.title || DEFAULT_PRODUCT.name;
-  const productPrice = product.price ?? DEFAULT_PRODUCT.price;
+  const productPrice = customizedBox
+    ? customizedBox.total_price
+    : (product.price ?? DEFAULT_PRODUCT.price);
   const productImage = product.image || DEFAULT_PRODUCT.image;
   const productDescription =
     product.description || DEFAULT_PRODUCT.description;
@@ -1440,8 +1447,8 @@ export default function ProductPage() {
     scheduleCartQuantitySync(nextQty);
   };
 
-  const handleGoToCart = () => {
-    router.push("/cart");
+  const handleOpenCustomise = () => {
+    setCustomiseOpen(true);
   };
 
   const handleViewAll = () => {
@@ -1532,10 +1539,20 @@ export default function ProductPage() {
     router.push(`/Product/${encodeURIComponent(box.id)}?source=box${categoryQuery}`);
   };
 
-  const insideBox =
-    Array.isArray(product.boxItems) && product.boxItems.length > 0
+  const insideBox = useMemo(() => {
+    if (customizedBox && Array.isArray(customizedBox.items)) {
+      return customizedBox.items.map((item) => ({
+        id: item.product_id || item.id,
+        name: item.name,
+        price: item.unit_price,
+        image: item.image,
+        quantity: item.quantity,
+      }));
+    }
+    return Array.isArray(product.boxItems) && product.boxItems.length > 0
       ? product.boxItems
       : SNACK_IMAGES.slice(0, 5);
+  }, [customizedBox, product.boxItems]);
   const recommendedSnacks =
     relatedBoxes !== null ? relatedBoxes : SNACK_IMAGES.slice(3, 8);
 
@@ -1638,7 +1655,7 @@ export default function ProductPage() {
             isAdded={isAdded}
             cartSubmitting={cartSubmitting}
             onAddToCart={handleAddToCart}
-            onGoToCart={handleGoToCart}
+            onCustomise={handleOpenCustomise}
             productInfoOpen={productInfoOpen}
             onToggleProductInfo={() => setProductInfoOpen((prev) => !prev)}
             deliveryOpen={deliveryOpen}
@@ -1693,6 +1710,14 @@ export default function ProductPage() {
           />
         )}
       </Container>
+
+      <CustomiseBoxDialog
+        open={customiseOpen}
+        onClose={() => setCustomiseOpen(false)}
+        boxId={targetId || product.id}
+        productName={productName}
+        onCustomizedBoxChange={setCustomizedBox}
+      />
 
       <CartStatusSnackbar
         popup={cartPopup}

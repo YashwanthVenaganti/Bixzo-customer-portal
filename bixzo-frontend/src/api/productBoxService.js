@@ -44,6 +44,65 @@ function normalizeBoxItem(item) {
   };
 }
 
+function normalizeCustomizedBoxItem(item) {
+  if (!item || typeof item !== "object") return null;
+  const prod = item.product && typeof item.product === "object" ? item.product : {};
+  const images = extractImageGallery(
+    prod.images,
+    prod.image_url || prod.image || item.image_url || item.image || ""
+  );
+  const unitPrice = Number(
+    item.unit_price ?? prod.sale_price ?? prod.base_price ?? prod.price ?? 0
+  );
+  const quantity = Math.max(1, Number(item.quantity ?? 1) || 1);
+  const lineTotal = Number(item.line_total ?? unitPrice * quantity);
+
+  return {
+    id: item.id || item.product_id || prod.id,
+    product_id: item.product_id || prod.id || item.id,
+    name: prod.name || prod.title || item.name || "Snack Item",
+    quantity,
+    original_quantity: Number(item.original_quantity ?? 0) || 0,
+    unit_price: Number.isFinite(unitPrice) ? unitPrice : 0,
+    line_total: Number.isFinite(lineTotal) ? lineTotal : 0,
+    is_extra: Boolean(item.is_extra),
+    sort_order: Number(item.sort_order ?? 0) || 0,
+    image: images[0] || DEFAULT_BOX_IMAGE,
+    product: item.product || null,
+  };
+}
+
+export function normalizeCustomizedProductBox(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const payload =
+    raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)
+      ? raw.data
+      : raw;
+
+  const basePrice = Number(payload.base_price ?? payload.productBox?.price ?? 0);
+  const removedAmount = Number(payload.removed_amount ?? 0);
+  const extraAmount = Number(payload.extra_amount ?? 0);
+  const totalPrice = Number(payload.total_price ?? payload.price ?? basePrice);
+
+  const items = Array.isArray(payload.items)
+    ? payload.items.map(normalizeCustomizedBoxItem).filter(Boolean)
+    : [];
+
+  return {
+    id: payload.id || "",
+    user_id: payload.user_id || "",
+    product_box_id: payload.product_box_id || payload.productBox?.id || "",
+    base_price: Number.isFinite(basePrice) ? basePrice : 0,
+    removed_amount: Number.isFinite(removedAmount) ? removedAmount : 0,
+    extra_amount: Number.isFinite(extraAmount) ? extraAmount : 0,
+    total_price: Number.isFinite(totalPrice) ? totalPrice : 0,
+    price: Number.isFinite(totalPrice) ? totalPrice : 0,
+    status: payload.status || "ACTIVE",
+    productBox: payload.productBox || null,
+    items,
+  };
+}
+
 export function normalizeProductBox(box) {
   if (!box || typeof box !== "object") return null;
 
@@ -318,6 +377,35 @@ export const productBoxService = {
     );
     const payload = response.data?.data ?? response.data;
     return normalizeProductBox(payload);
+  },
+
+  async getCustomizedProductBox(boxId, config = {}) {
+    const response = await apiClient.get(
+      `/product-boxes/${encodeURIComponent(boxId)}/customise`,
+      config
+    );
+    return normalizeCustomizedProductBox(response.data);
+  },
+
+  async addProductToCustomizedBox(
+    boxId,
+    { product_id, quantity = 1 },
+    config = {}
+  ) {
+    const response = await apiClient.post(
+      `/product-boxes/${encodeURIComponent(boxId)}/customise/products`,
+      { product_id, quantity },
+      config
+    );
+    return normalizeCustomizedProductBox(response.data);
+  },
+
+  async removeProductFromCustomizedBox(boxId, productId, config = {}) {
+    const response = await apiClient.delete(
+      `/product-boxes/${encodeURIComponent(boxId)}/customise/products/${encodeURIComponent(productId)}`,
+      config
+    );
+    return normalizeCustomizedProductBox(response.data);
   },
 
   async getPublicCategories(params = {}, config = {}) {

@@ -10,25 +10,14 @@ import BixzoDifference from "./Section2";
 import AboutVideoHero from "./Section3";
 import AboutFooter from "./Section4";
 import { seoService, SEO_ENTITY_TYPES } from "@/api";
+import usePageSeo from "@/hooks/usePageSeo";
 
 export default function AboutPage() {
-  useEffect(() => {
-    const controller = new AbortController();
-    seoService
-      .getPublicSeoByTitle(SEO_ENTITY_TYPES.PAGE, "About Us", {
-        signal: controller.signal,
-      })
-      .catch((err) => {
-        if (err?.name !== "CanceledError" && err?.code !== "ERR_CANCELED") {
-          console.warn(
-            "Failed to fetch About Us SEO:",
-            err?.response?.data?.message || err?.message
-          );
-        }
-      });
-
-    return () => controller.abort();
-  }, []);
+  const seo = usePageSeo(
+    SEO_ENTITY_TYPES.PAGE,
+    "About Us",
+    "About Us"
+  );
 
   return (
     <>
