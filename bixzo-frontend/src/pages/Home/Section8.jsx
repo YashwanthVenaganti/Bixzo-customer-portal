@@ -130,8 +130,8 @@ export default function Section8() {
                     px: {
                         xs: "20px !important",
                         sm: "35px !important",
-                        md: "4% !important",
-                        lg: "5% !important",
+                        md: "2.5% !important",
+                        lg: "2.5% !important",
                     },
                     pt: "0px !important",
                     pb: "0px !important",

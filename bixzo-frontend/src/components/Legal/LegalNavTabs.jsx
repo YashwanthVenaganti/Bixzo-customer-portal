@@ -42,13 +42,27 @@ export default function LegalNavTabs({ activeId = "privacy-policy" }) {
         </Typography>
       </Box>
 
-      <Grid container spacing={{ xs: 2, sm: 2.5 }} sx={{ width: "100% !important", m: "0 auto !important" }}>
+      <Grid
+        container
+        spacing={{ xs: 2, sm: 2.5 }}
+        sx={{
+          width: "100% !important",
+          m: "0 auto !important",
+        }}
+      >
         {legalNavTabs.map((tab) => {
           const isActive = tab.id === activeId;
           const Icon = tab.icon;
 
           return (
-            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }} key={tab.id} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
+            <Grid
+              size={{ xs: 12, sm: 6, md: 6, lg: 6 }}
+              key={tab.id}
+              sx={{
+                width: "100% !important",
+                boxSizing: "border-box !important",
+              }}
+            >
               <Link
                 href={tab.href}
                 style={{ textDecoration: "none", display: "block" }}
@@ -76,7 +90,18 @@ export default function LegalNavTabs({ activeId = "privacy-policy" }) {
                     },
                   }}
                 >
-                  <Stack direction="row" spacing={2} alignItems="center">
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    sx={{
+                      display: "flex",
+                      columnGap: {
+                        xs: "16px !important",
+                        sm: "20px !important",
+                        md: "24px !important",
+                      },
+                    }}
+                  >
                     <Box
                       sx={{
                         width: { xs: "40px", sm: "46px" },
@@ -94,6 +119,7 @@ export default function LegalNavTabs({ activeId = "privacy-policy" }) {
                     >
                       <Icon sx={{ fontSize: { xs: "22px", sm: "24px" } }} />
                     </Box>
+
                     <Box>
                       <Typography
                         sx={{
@@ -108,6 +134,7 @@ export default function LegalNavTabs({ activeId = "privacy-policy" }) {
                       >
                         Clause {tab.code}
                       </Typography>
+
                       <Typography
                         sx={{
                           fontFamily: "Alga, serif",

@@ -28,6 +28,7 @@ import {
 
 import { authService, getApiErrorMessage } from "@/api/authService";
 import { extractAccessToken } from "@/api/axios";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 const textFieldStyles = {
   "& .MuiOutlinedInput-root": {
@@ -501,27 +502,24 @@ export default function RegistrationPage() {
                 <Alert
                   severity="error"
                   sx={{
-                    mb: 1.5,
-                    py: 0,
-                    backgroundColor: "rgba(211,47,47,0.15)",
+                    mb: "12px !important",
+                    px: "14px !important",
+                    py: "10px !important",
+                    borderRadius: "8px",
+                    backgroundColor: "rgba(211,47,47,0.18)",
                     color: "#FFFFFF",
-                    fontSize: "11px",
+                    fontSize: "12px",
+                    "& .MuiAlert-icon": {
+                      mr: "10px !important",
+                      py: "0px !important",
+                      alignItems: "center",
+                    },
+                    "& .MuiAlert-message": {
+                      py: "0px !important",
+                    },
                   }}
                 >
                   {errorMsg}
-                </Alert>
-              )}
-
-              {successMsg && (
-                <Alert
-                  severity="success"
-                  sx={{
-                    mb: 1.5,
-                    py: 0,
-                    fontSize: "11px",
-                  }}
-                >
-                  {successMsg}
                 </Alert>
               )}
 
@@ -956,6 +954,18 @@ export default function RegistrationPage() {
           </Grid>
         </Grid>
       </Container>
+      <CartStatusSnackbar
+        popup={{
+          open: Boolean(successMsg),
+          type: "success",
+          message: successMsg,
+        }}
+        onClose={(_, reason) => {
+          if (reason === "clickaway") return;
+          setSuccessMsg("");
+        }}
+        fallbackRedirect="/registration"
+      />
     </Box>
   );
 }

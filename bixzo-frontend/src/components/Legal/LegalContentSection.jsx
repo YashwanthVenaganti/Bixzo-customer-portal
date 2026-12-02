@@ -40,12 +40,20 @@ export default function LegalContentSection({
         </Typography>
       </Box>
 
-      <Grid container spacing={{ xs: 2.5, sm: 3 }} sx={{ width: "100% !important", m: "0 auto !important" }}>
+      <Grid
+        container
+        spacing={{ xs: 2.5, sm: 3 }}
+        sx={{ width: "100% !important", m: "0 auto !important" }}
+      >
         {sections.map((section, index) => {
           const clauseNumber = `${policyCode}.${String(index + 1).padStart(2, "0")}`;
 
           return (
-            <Grid size={{ xs: 12, sm: 6, md: 6, lg: 6 }} key={section.id || index} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
+            <Grid
+              size={{ xs: 12, sm: 6, md: 6, lg: 6 }}
+              key={section.id || index}
+              sx={{ width: "100% !important", boxSizing: "border-box !important" }}
+            >
               <Box
                 id={section.id}
                 sx={{
@@ -72,9 +80,9 @@ export default function LegalContentSection({
                 <Box>
                   <Stack
                     direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
                     sx={{
+                      alignItems: "center",
+                      justifyContent: "space-between",
                       mb: { xs: "12px !important", md: "16px !important" },
                     }}
                   >
@@ -133,7 +141,7 @@ export default function LegalContentSection({
                         color: "#555555",
                         lineHeight: 1.7,
                         mb: section.points
-                          ? "12px !important"
+                          ? "14px !important"
                           : "0px !important",
                       }}
                     >
@@ -143,8 +151,8 @@ export default function LegalContentSection({
 
                   {section.points && section.points.length > 0 && (
                     <Stack
-                      spacing={1.2}
                       sx={{
+                        gap: "12px",
                         mt: section.content
                           ? "8px !important"
                           : "0px !important",
@@ -154,14 +162,16 @@ export default function LegalContentSection({
                         <Stack
                           key={pIdx}
                           direction="row"
-                          spacing={1.25}
-                          alignItems="flex-start"
+                          sx={{
+                            alignItems: "flex-start",
+                            gap: "12px",
+                          }}
                         >
                           <CheckIcon
                             sx={{
                               fontSize: "18px",
                               color: "#D1960F",
-                              mt: "2px !important",
+                              mt: "3px !important",
                               flexShrink: 0,
                             }}
                           />
@@ -183,34 +193,32 @@ export default function LegalContentSection({
 
                 {section.ctaText && section.ctaHref && (
                   <Box sx={{ mt: { xs: "20px !important", md: "24px !important" } }}>
-                    <Link
+                    <Button
+                      component={Link}
                       href={section.ctaHref}
-                      style={{ textDecoration: "none" }}
+                      variant="outlined"
+                      endIcon={<ArrowForwardIcon sx={{ fontSize: "16px" }} />}
+                      sx={{
+                        borderColor: "#7A1626",
+                        color: "#7A1626",
+                        fontFamily: "Delight, sans-serif",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        textTransform: "none",
+                        textDecoration: "none",
+                        borderRadius: "8px",
+                        px: "16px !important",
+                        py: "8px !important",
+                        transition: "all 0.2s ease",
+                        "&:hover": {
+                          borderColor: "#350006",
+                          backgroundColor: "rgba(122, 22, 38, 0.06)",
+                          transform: "translateX(2px)",
+                        },
+                      }}
                     >
-                      <Button
-                        variant="outlined"
-                        endIcon={<ArrowForwardIcon sx={{ fontSize: "16px" }} />}
-                        sx={{
-                          borderColor: "#7A1626",
-                          color: "#7A1626",
-                          fontFamily: "Delight, sans-serif",
-                          fontSize: "13px",
-                          fontWeight: 600,
-                          textTransform: "none",
-                          borderRadius: "8px",
-                          px: "16px !important",
-                          py: "8px !important",
-                          transition: "all 0.2s ease",
-                          "&:hover": {
-                            borderColor: "#350006",
-                            backgroundColor: "rgba(122, 22, 38, 0.06)",
-                            transform: "translateX(2px)",
-                          },
-                        }}
-                      >
-                        {section.ctaText}
-                      </Button>
-                    </Link>
+                      {section.ctaText}
+                    </Button>
                   </Box>
                 )}
               </Box>

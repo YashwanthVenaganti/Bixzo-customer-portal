@@ -193,13 +193,13 @@ export default function Enquiry({
       message: formData.message,
       extraDetails: [
         formData.organization?.trim() &&
-          `Organization: ${formData.organization.trim()}`,
+        `Organization: ${formData.organization.trim()}`,
         formData.deliveryCity?.trim() &&
-          `Delivery City: ${formData.deliveryCity.trim()}`,
+        `Delivery City: ${formData.deliveryCity.trim()}`,
         formData.eventDate?.trim() &&
-          `Event Date: ${formData.eventDate.trim()}`,
+        `Event Date: ${formData.eventDate.trim()}`,
         formData.budgetPerBox?.trim() &&
-          `Budget Per Box: ${formData.budgetPerBox.trim()}`,
+        `Budget Per Box: ${formData.budgetPerBox.trim()}`,
       ],
     });
 
@@ -659,13 +659,10 @@ export default function Enquiry({
                   },
                   color: "#171313",
                   padding: {
-                    xs: "16px !important",
-                    md: "20px !important",
+                    xs: "16px 10px !important",
+                    md: "20px 10px !important",
                   },
-                  paddingLeft: {
-                    xs: "36px !important",
-                    md: "40px !important",
-                  },
+                  paddingLeft: "10px !important",
                   boxSizing: "border-box",
                   textAlign: "left !important",
                   lineHeight: 1.6,
@@ -675,6 +672,36 @@ export default function Enquiry({
                   color: "#BDBDBD",
                   opacity: 1,
                   fontFamily: "'Source Serif 4', serif !important",
+                },
+                "& .MuiOutlinedInput-input": {
+                  width: "100% !important",
+                  boxSizing: "border-box !important",
+                  textAlign: "left !important",
+                  direction: "ltr !important",
+                  fontFamily: "Delight, sans-serif",
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  fontSize: "16px",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  padding: "12px 8px 12px 16px !important",
+                  color: "#222222",
+                },
+                "& .MuiOutlinedInput-input::placeholder": {
+                  textAlign: "left !important",
+                  direction: "ltr !important",
+                  fontFamily: "Delight, sans-serif",
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  fontSize: "13x",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  color: "#AAAAAA",
+                  opacity: "1 !important",
+                },
+                "& .MuiInputAdornment-root": {
+                  marginLeft: "0px !important",
+                  marginRight: "4px !important",
                 },
               }}
             />

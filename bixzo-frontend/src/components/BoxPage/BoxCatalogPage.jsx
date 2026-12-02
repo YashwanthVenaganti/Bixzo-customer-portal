@@ -118,18 +118,21 @@ export default function BoxCatalogPage({
     loadingMore,
     errorMsg,
     isScrolled,
+    heroRef,
     loadMoreRef,
     retryLoad,
   } = useProductBoxCatalog(categorySlug);
 
   return (
     <>
-      <BoxHero
-        title={heroTitle}
-        subtitle={heroSubtitle}
-        frontImage={heroImage}
-        frontImageAlt={heroImageAlt}
-      />
+      <Box ref={heroRef}>
+        <BoxHero
+          title={heroTitle}
+          subtitle={heroSubtitle}
+          frontImage={heroImage}
+          frontImageAlt={heroImageAlt}
+        />
+      </Box>
 
       <Box
         sx={{
@@ -138,7 +141,7 @@ export default function BoxCatalogPage({
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          pt: "0px !important",
+          pt: "24px !important",
           pb: {
             xs: "36px !important",
             sm: "44px !important",
@@ -148,26 +151,23 @@ export default function BoxCatalogPage({
       >
         <Box
           sx={{
-            position: "sticky",
+            position: isScrolled ? "sticky" : "relative",
             top: isScrolled
               ? {
-                  xs: "56px !important",
-                  md: "64px !important",
+                  xs: "58px !important",
+                  sm: "62px !important",
+                  md: "70px !important",
                 }
-              : {
-                  xs: "64px !important",
-                  md: "80px !important",
-                },
+              : "auto !important",
             zIndex: 20,
             width: "calc(100% - 8px) !important",
             backgroundColor: "#FDF6F0",
-            pt: isScrolled ? "0px !important" : "32px !important",
+            pt: "8px !important",
             pb: "12px !important",
             ml: "4px !important",
             mr: "4px !important",
             px: "0px !important",
             boxSizing: "border-box",
-            transition: "top 0.25s ease, padding-top 0.25s ease",
           }}
         >
           <Paper

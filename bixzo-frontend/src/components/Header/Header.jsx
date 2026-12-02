@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { AUTH_CHANGE_EVENT, getStoredAuthToken } from "@/api/axios";
 
 import {
   AppBar,
@@ -11,6 +12,7 @@ import {
   Box,
   Button,
   IconButton,
+  Badge,
   Drawer,
   List,
   ListItem,
@@ -24,6 +26,7 @@ import {
   Typography,
   Paper,
 } from "@mui/material";
+import { useCart } from "@/context/CartContext";
 
 import {
   ShoppingCartOutlined,
@@ -64,8 +67,32 @@ const cities = [
 
 const CITY_SELECTOR_WIDTH = "150px";
 
+function subscribeAuth(callback) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener(AUTH_CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(AUTH_CHANGE_EVENT, callback);
+  };
+}
+
+function getAuthSnapshot() {
+  return Boolean(getStoredAuthToken());
+}
+
+function getAuthServerSnapshot() {
+  return false;
+}
+
 export default function Header() {
   const router = useRouter();
+  const { totalItemsCount } = useCart();
+  const isLoggedIn = useSyncExternalStore(
+    subscribeAuth,
+    getAuthSnapshot,
+    getAuthServerSnapshot
+  );
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("Hyderabad");
@@ -812,59 +839,82 @@ export default function Header() {
                 },
               }}
             >
-              <ShoppingCartOutlined
+              <Badge
+                badgeContent={totalItemsCount}
+                max={99}
+                overlap="circular"
                 sx={{
-                  fontSize: isScrolled ? 24 : 28,
-                  transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
-                }}
-              />
-            </IconButton>
-
-            <Button
-              component={Link}
-              href="/login"
-              sx={{
-                width: "111px",
-                height: isScrolled ? "36px" : "40px",
-                minWidth: "111px",
-                padding: "0 !important",
-                color: "#000000 !important",
-                backgroundColor: "#FDF6F0",
-                borderRadius: "44px",
-                fontFamily: "Cormorant Garamond, serif",
-                fontWeight: 400,
-                fontStyle: "normal",
-                fontSize: "18px",
-                lineHeight: "100%",
-                letterSpacing: "0%",
-                textTransform: "none",
-                whiteSpace: "nowrap",
-                transition:
-                  "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
-
-                "&:hover": {
-                  backgroundColor: "#FDF6F0",
-                  color: "#000000 !important",
-                },
-
-                "& .MuiButton-startIcon, & .MuiButton-endIcon": {
-                  color: "#000000 !important",
-                },
-              }}
-            >
-              <Box
-                component="span"
-                sx={{
-                  color: "#000000 !important",
-                  fontFamily: "Cormorant Garamond, serif",
-                  fontWeight: 400,
-                  fontSize: "18px",
-                  lineHeight: "100%",
+                  "& .MuiBadge-badge": {
+                    backgroundColor: "#D9A441",
+                    color: "#350006",
+                    fontFamily: "'Source Serif 4', serif",
+                    fontWeight: 700,
+                    fontSize: "11px",
+                    minWidth: "18px",
+                    height: "18px",
+                    padding: "0 5px",
+                    border: "1.5px solid #5C1628",
+                    top: "2px",
+                    right: "2px",
+                  },
                 }}
               >
-                Login
-              </Box>
-            </Button>
+                <ShoppingCartOutlined
+                  sx={{
+                    fontSize: isScrolled ? 24 : 28,
+                    transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  }}
+                />
+              </Badge>
+            </IconButton>
+
+            {!isLoggedIn && (
+              <Button
+                component={Link}
+                href="/login"
+                sx={{
+                  width: "111px",
+                  height: isScrolled ? "36px" : "40px",
+                  minWidth: "111px",
+                  padding: "0 !important",
+                  color: "#000000 !important",
+                  backgroundColor: "#FDF6F0",
+                  borderRadius: "44px",
+                  fontFamily: "Cormorant Garamond, serif",
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  fontSize: "18px",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  textTransform: "none",
+                  whiteSpace: "nowrap",
+                  transition:
+                    "height 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease",
+
+                  "&:hover": {
+                    backgroundColor: "#FDF6F0",
+                    color: "#000000 !important",
+                  },
+
+                  "& .MuiButton-startIcon, & .MuiButton-endIcon": {
+                    color: "#000000 !important",
+                  },
+                }}
+              >
+                <Box
+                  component="span"
+                  sx={{
+                    color: "#000000 !important",
+                    fontFamily: "Cormorant Garamond, serif",
+                    fontWeight: 400,
+                    fontSize: "18px",
+                    lineHeight: "100%",
+                  }}
+                >
+                  Login
+                </Box>
+              </Button>
+            )}
 
             <Button
               component={Link}
@@ -902,23 +952,72 @@ export default function Header() {
           </Box>
 
 
-          <IconButton
-            onClick={toggleDrawer}
-            aria-label="Open navigation menu"
+          <Box
             sx={{
               display: { xs: "flex", lg: "none" },
-              color: "#FFFFFF",
-              padding: isScrolled ? "4px" : "8px",
-              transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+              alignItems: "center",
+              gap: "4px",
+              flexShrink: 0,
             }}
           >
-            <MenuIcon
+            <IconButton
+              component={Link}
+              href="/cart"
+              aria-label="Shopping cart"
               sx={{
-                fontSize: isScrolled ? "26px" : "28px",
-                transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                display: { xs: "flex", sm: "none" },
+                color: "#F5E6D0",
+                padding: isScrolled ? "4px" : "8px",
+                transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                "&:hover": {
+                  color: "#D9A441",
+                },
               }}
-            />
-          </IconButton>
+            >
+              <Badge
+                badgeContent={totalItemsCount}
+                max={99}
+                overlap="circular"
+                sx={{
+                  "& .MuiBadge-badge": {
+                    backgroundColor: "#D9A441",
+                    color: "#350006",
+                    fontFamily: "'Source Serif 4', serif",
+                    fontWeight: 700,
+                    fontSize: "10px",
+                    minWidth: "16px",
+                    height: "16px",
+                    padding: "0 4px",
+                    border: "1.5px solid #5C1628",
+                  },
+                }}
+              >
+                <ShoppingCartOutlined
+                  sx={{
+                    fontSize: isScrolled ? "22px" : "24px",
+                    transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  }}
+                />
+              </Badge>
+            </IconButton>
+
+            <IconButton
+              onClick={toggleDrawer}
+              aria-label="Open navigation menu"
+              sx={{
+                color: "#FFFFFF",
+                padding: isScrolled ? "4px" : "8px",
+                transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+              }}
+            >
+              <MenuIcon
+                sx={{
+                  fontSize: isScrolled ? "26px" : "28px",
+                  transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                }}
+              />
+            </IconButton>
+          </Box>
         </Toolbar>
       </AppBar>
 
@@ -1266,7 +1365,26 @@ export default function Header() {
             <Button
               component={Link}
               href="/cart"
-              startIcon={<ShoppingCartOutlined />}
+              startIcon={
+                <Badge
+                  badgeContent={totalItemsCount}
+                  max={99}
+                  sx={{
+                    "& .MuiBadge-badge": {
+                      backgroundColor: "#D9A441",
+                      color: "#350006",
+                      fontFamily: "'Source Serif 4', serif",
+                      fontWeight: 700,
+                      fontSize: "10px",
+                      minWidth: "16px",
+                      height: "16px",
+                      padding: "0 4px",
+                    },
+                  }}
+                >
+                  <ShoppingCartOutlined />
+                </Badge>
+              }
               onClick={closeDrawer}
               sx={{
                 width: {
@@ -1293,35 +1411,37 @@ export default function Header() {
               Cart
             </Button>
 
-            <Button
-              component={Link}
-              href="/login"
-              onClick={closeDrawer}
-              sx={{
-                width: {
-                  xs: "100% !important",
-                  sm: "auto !important",
-                },
-                minHeight: "46px",
-                px: "20px !important",
-                py: "10px !important",
-                justifyContent: "flex-start",
-                color: "#FFFFFF",
-                backgroundColor: "rgba(255,255,255,0.12)",
-                border: "1px solid rgba(255,255,255,0.5)",
-                borderRadius: "5px",
-                fontFamily: "Alga, serif",
-                fontSize: "16px",
-                fontWeight: 400,
-                textTransform: "none",
+            {!isLoggedIn && (
+              <Button
+                component={Link}
+                href="/login"
+                onClick={closeDrawer}
+                sx={{
+                  width: {
+                    xs: "100% !important",
+                    sm: "auto !important",
+                  },
+                  minHeight: "46px",
+                  px: "20px !important",
+                  py: "10px !important",
+                  justifyContent: "flex-start",
+                  color: "#FFFFFF",
+                  backgroundColor: "rgba(255,255,255,0.12)",
+                  border: "1px solid rgba(255,255,255,0.5)",
+                  borderRadius: "5px",
+                  fontFamily: "Alga, serif",
+                  fontSize: "16px",
+                  fontWeight: 400,
+                  textTransform: "none",
 
-                "&:hover": {
-                  backgroundColor: "rgba(255,255,255,0.2)",
-                },
-              }}
-            >
-              Login
-            </Button>
+                  "&:hover": {
+                    backgroundColor: "rgba(255,255,255,0.2)",
+                  },
+                }}
+              >
+                Login
+              </Button>
+            )}
 
             <Button
               component={Link}

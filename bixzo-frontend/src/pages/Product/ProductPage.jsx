@@ -1302,7 +1302,11 @@ export default function ProductPage() {
       removeFromCart(product.id);
       return;
     }
-    const existingLocal = cartItems.find((item) => item.id === product.id);
+    const existingLocal = cartItems.find(
+      (item) =>
+        item.id === product.id ||
+        (item.reference_id && item.reference_id === product.id)
+    );
     if (existingLocal) {
       updateQuantity(product.id, nextQty);
     } else {
@@ -1486,7 +1490,11 @@ export default function ProductPage() {
         quantity: 1,
       });
 
-      const existingLocal = cartItems.find((item) => item.id === box.id);
+      const existingLocal = cartItems.find(
+        (item) =>
+          item.id === box.id ||
+          (item.reference_id && item.reference_id === box.id)
+      );
       if (existingLocal) {
         updateQuantity(box.id, (existingLocal.quantity || 1) + 1);
       } else {

@@ -71,6 +71,10 @@ function resolveSnapshotImage(snap, item) {
   const candidates = [
     snap?.image_url,
     snap?.image,
+    snap?.template?.image_url,
+    snap?.template?.image,
+    snap?.box_template?.image_url,
+    snap?.box_template?.image,
     item?.image_url,
     item?.image,
   ];
@@ -86,7 +90,13 @@ function resolveSnapshotImage(snap, item) {
 function resolveSnapshotSubtext(snap, item) {
   if (Array.isArray(snap?.items) && snap.items.length > 0) {
     const names = snap.items
-      .map((entry) => entry?.name || entry?.product?.name)
+      .map(
+        (entry) =>
+          entry?.name ||
+          entry?.product?.name ||
+          entry?.mixzo_product?.name ||
+          entry?.MixzoProduct?.name
+      )
       .filter(Boolean);
     if (names.length > 0) {
       return names.slice(0, 3).join(", ");
@@ -106,6 +116,9 @@ export function normalizeCartItem(item) {
   const hydratedSource =
     (item.product_box && typeof item.product_box === "object"
       ? item.product_box
+      : null) ||
+    (item.mixzo_custom_box && typeof item.mixzo_custom_box === "object"
+      ? item.mixzo_custom_box
       : null) ||
     (item.product && typeof item.product === "object" ? item.product : null) ||
     (item.mixzo_product && typeof item.mixzo_product === "object"

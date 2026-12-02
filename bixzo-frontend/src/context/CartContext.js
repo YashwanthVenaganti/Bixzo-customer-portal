@@ -6,8 +6,11 @@ import React, {
   useState,
   useMemo,
   useCallback,
+  useEffect,
   useSyncExternalStore,
 } from "react";
+import { AUTH_CHANGE_EVENT } from "@/api/axios";
+import { cartService, normalizeCartResponse } from "@/api/cartService";
 
 const CartContext = createContext(null);
 
@@ -45,6 +48,15 @@ function getServerSnapshot() {
   return "[]";
 }
 
+function matchesCartItem(item, targetId) {
+  if (!item || targetId == null) return false;
+  const target = String(targetId);
+  return (
+    String(item.id ?? "") === target ||
+    (item.reference_id != null && String(item.reference_id) === target)
+  );
+}
+
 export function CartProvider({ children }) {
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
 
@@ -73,13 +85,48 @@ export function CartProvider({ children }) {
     }
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+
+    const syncCartFromApi = async () => {
+      try {
+        const res = await cartService.getCart({ signal: controller.signal });
+        if (!active) return;
+        const normalized = normalizeCartResponse(res);
+        updateStorage(normalized.items);
+      } catch (err) {
+        if (err?.name === "CanceledError" || err?.code === "ERR_CANCELED") {
+          return;
+        }
+      }
+    };
+
+    syncCartFromApi();
+
+    const handleAuthChange = () => {
+      if (active) {
+        syncCartFromApi();
+      }
+    };
+
+    window.addEventListener(AUTH_CHANGE_EVENT, handleAuthChange);
+    return () => {
+      active = false;
+      controller.abort();
+      window.removeEventListener(AUTH_CHANGE_EVENT, handleAuthChange);
+    };
+  }, [updateStorage]);
+
   const addToCart = useCallback(
     (product, quantity = 1) => {
-      const existing = cartItems.find((item) => item.id === product.id);
+      const existing = cartItems.find((item) =>
+        matchesCartItem(item, product.id)
+      );
       let newItems;
       if (existing) {
         newItems = cartItems.map((item) =>
-          item.id === product.id
+          matchesCartItem(item, product.id)
             ? { ...item, quantity: (item.quantity || 1) + quantity }
             : item
         );
@@ -94,7 +141,9 @@ export function CartProvider({ children }) {
 
   const removeFromCart = useCallback(
     (productId) => {
-      const newItems = cartItems.filter((item) => item.id !== productId);
+      const newItems = cartItems.filter(
+        (item) => !matchesCartItem(item, productId)
+      );
       updateStorage(newItems);
     },
     [cartItems, updateStorage]
@@ -107,7 +156,7 @@ export function CartProvider({ children }) {
         return;
       }
       const newItems = cartItems.map((item) =>
-        item.id === productId ? { ...item, quantity } : item
+        matchesCartItem(item, productId) ? { ...item, quantity } : item
       );
       updateStorage(newItems);
     },

@@ -38,8 +38,19 @@ export default function LegalHelpBanner() {
         },
       }}
     >
-      <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center" sx={{ width: "100% !important", m: "0 auto !important" }}>
-        <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
+      <Grid
+        container
+        spacing={{ xs: 3, md: 4 }}
+        sx={{
+          alignItems: "center",
+          width: "100% !important",
+          m: "0 auto !important",
+        }}
+      >
+        <Grid
+          size={{ xs: 12, sm: 12, md: 6, lg: 6 }}
+          sx={{ width: "100% !important", boxSizing: "border-box !important" }}
+        >
           <Box sx={{ position: "relative", zIndex: 1 }}>
             <Typography
               sx={{
@@ -85,67 +96,75 @@ export default function LegalHelpBanner() {
           </Box>
         </Grid>
 
-        <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6 }} sx={{ width: "100% !important", boxSizing: "border-box !important" }}>
+        <Grid
+          size={{ xs: 12, sm: 12, md: 6, lg: 6 }}
+          sx={{ width: "100% !important", boxSizing: "border-box !important" }}
+        >
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            justifyContent={{ xs: "flex-start", md: "flex-end" }}
-            alignItems={{ xs: "stretch", sm: "center" }}
-            sx={{ position: "relative", zIndex: 1 }}
+            sx={{
+              position: "relative",
+              zIndex: 1,
+              gap: "16px",
+              justifyContent: { xs: "flex-start", md: "flex-end" },
+              alignItems: { xs: "stretch", sm: "center" },
+            }}
           >
-            <Link href="/contact" style={{ textDecoration: "none" }}>
-              <Button
-                variant="contained"
-                endIcon={<ArrowForwardIcon sx={{ fontSize: "16px" }} />}
-                sx={{
-                  backgroundColor: "#D1960F",
-                  color: "#350006",
-                  fontWeight: 700,
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: "14px",
-                  borderRadius: "10px",
-                  px: "24px !important",
-                  py: "12px !important",
-                  textTransform: "none",
-                  boxShadow: "0 6px 20px rgba(209, 150, 15, 0.35)",
-                  width: { xs: "100%", sm: "auto" },
-                  transition: "all 0.25s ease",
-                  "&:hover": {
-                    backgroundColor: "#FCD878",
-                    transform: "translateY(-2px)",
-                    boxShadow: "0 8px 24px rgba(209, 150, 15, 0.45)",
-                  },
-                }}
-              >
-                Contact Us
-              </Button>
-            </Link>
+            <Button
+              component={Link}
+              href="/contact"
+              variant="contained"
+              endIcon={<ArrowForwardIcon sx={{ fontSize: "16px" }} />}
+              sx={{
+                backgroundColor: "#D1960F",
+                color: "#350006",
+                fontWeight: 700,
+                fontFamily: "Delight, sans-serif",
+                fontSize: "14px",
+                borderRadius: "10px",
+                px: "24px !important",
+                py: "12px !important",
+                textTransform: "none",
+                textDecoration: "none",
+                boxShadow: "0 6px 20px rgba(209, 150, 15, 0.35)",
+                width: { xs: "100%", sm: "auto" },
+                transition: "all 0.25s ease",
+                "&:hover": {
+                  backgroundColor: "#FCD878",
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 8px 24px rgba(209, 150, 15, 0.45)",
+                },
+              }}
+            >
+              Contact Us
+            </Button>
 
-            <Link href="/faqs" style={{ textDecoration: "none" }}>
-              <Button
-                variant="outlined"
-                sx={{
-                  borderColor: "rgba(255, 255, 255, 0.4)",
-                  color: "#FFFFFF",
-                  fontWeight: 600,
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: "14px",
-                  borderRadius: "10px",
-                  px: "22px !important",
-                  py: "12px !important",
-                  textTransform: "none",
-                  width: { xs: "100%", sm: "auto" },
-                  transition: "all 0.25s ease",
-                  "&:hover": {
-                    borderColor: "#FFFFFF",
-                    backgroundColor: "rgba(255, 255, 255, 0.08)",
-                    transform: "translateY(-2px)",
-                  },
-                }}
-              >
-                Browse FAQs
-              </Button>
-            </Link>
+            <Button
+              component={Link}
+              href="/faqs"
+              variant="outlined"
+              sx={{
+                borderColor: "rgba(255, 255, 255, 0.4)",
+                color: "#FFFFFF",
+                fontWeight: 600,
+                fontFamily: "Delight, sans-serif",
+                fontSize: "14px",
+                borderRadius: "10px",
+                px: "22px !important",
+                py: "12px !important",
+                textTransform: "none",
+                textDecoration: "none",
+                width: { xs: "100%", sm: "auto" },
+                transition: "all 0.25s ease",
+                "&:hover": {
+                  borderColor: "#FFFFFF",
+                  backgroundColor: "rgba(255, 255, 255, 0.08)",
+                  transform: "translateY(-2px)",
+                },
+              }}
+            >
+              Browse FAQs
+            </Button>
           </Stack>
         </Grid>
       </Grid>

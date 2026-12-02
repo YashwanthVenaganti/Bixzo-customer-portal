@@ -126,6 +126,12 @@ export default function Section4() {
                 color: "#FFFFFF",
                 boxSizing: "border-box",
                 overflow: "hidden",
+                paddingLeft: {
+                    xs: "16px !important",
+
+                    md: "15px !important",
+                },
+
             }}
         >
             <Grid
@@ -415,6 +421,7 @@ export default function Section4() {
                                     },
                                     padding: "10px !important",
 
+
                                     "&::before": {
                                         content: '""',
                                         display: {
@@ -592,12 +599,15 @@ export default function Section4() {
                                 viewport={{ once: true, amount: 0.2 }}
                                 style={{
                                     position: "absolute",
-                                    right: "20px",
+                                    right: "35px",
                                     bottom: "20px",
                                     display: "flex",
                                     flexDirection: "column",
                                     alignItems: "flex-end",
                                     gap: "8px",
+                                     
+                                    
+
                                 }}
                             >
                                 {[
@@ -634,6 +644,7 @@ export default function Section4() {
                                                     xs: "4px !important",
                                                     md: "5px !important",
                                                 },
+
                                                 boxShadow:
                                                     "0 4px 14px rgba(0, 0, 0, 0.12)",
                                                 whiteSpace: "nowrap",

@@ -80,7 +80,7 @@ export default function BoxHero({
             left: {
               xs: "20px",
               sm: "30px",
-              md: "50px",
+              
             },
             top: "50%",
             transform: "translateY(-50%)",

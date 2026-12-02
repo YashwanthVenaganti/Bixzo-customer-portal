@@ -132,7 +132,35 @@ apiClient.interceptors.request.use(
 );
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const headerGuestToken =
+      response?.headers?.["x-guest-token"] ||
+      response?.headers?.get?.("x-guest-token");
+    const payload =
+      response?.data?.data && typeof response.data.data === "object"
+        ? response.data.data
+        : response?.data;
+
+    if (payload && typeof payload === "object" && payload.is_guest === false) {
+      clearGuestToken();
+    } else {
+      const bodyGuestToken =
+        payload?.guest_token ||
+        payload?.cart?.guest_token ||
+        payload?.custom_box?.guest_token ||
+        payload?.customBox?.guest_token ||
+        response?.data?.guest_token;
+      const resolvedGuestToken =
+        (typeof headerGuestToken === "string" && headerGuestToken.trim()) ||
+        (typeof bodyGuestToken === "string" && bodyGuestToken.trim()) ||
+        "";
+      if (resolvedGuestToken && !getStoredAuthToken()) {
+        setStoredGuestToken(resolvedGuestToken);
+      }
+    }
+
+    return response;
+  },
   async (error) => {
     const originalRequest = error.config;
 

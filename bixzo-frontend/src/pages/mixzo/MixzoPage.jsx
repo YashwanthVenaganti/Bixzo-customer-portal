@@ -27,7 +27,7 @@ import { MixzoHero } from "@/components/Mixzo";
 import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 import { mixzoService } from "@/api/mixzoService";
 import { cartService, normalizeCartResponse } from "@/api/cartService";
-import { authService, getApiErrorMessage } from "@/api/authService";
+import { getApiErrorMessage } from "@/api/authService";
 import { useCart } from "@/context/CartContext";
 import { seoService, SEO_ENTITY_TYPES } from "@/api";
 import usePageSeo from "@/hooks/usePageSeo";
@@ -377,16 +377,6 @@ export default function MixzoPage({ onStartBuilding }) {
       return;
     }
 
-    if (!authService.isAuthenticated()) {
-      setCartPopup({
-        open: true,
-        type: "error",
-        message: "Please log in to create your MIXZO box and add it to cart.",
-        requiresLogin: true,
-      });
-      return;
-    }
-
     const matchingTemplate =
       boxTemplates.find(
         (template) =>
@@ -404,17 +394,6 @@ export default function MixzoPage({ onStartBuilding }) {
       boxTemplates[0] ||
       null;
 
-    if (!matchingTemplate?.id) {
-      setCartPopup({
-        open: true,
-        type: "error",
-        message:
-          "No MIXZO box template is available right now. Please try again.",
-        requiresLogin: false,
-      });
-      return;
-    }
-
     const quantityByProductId = new Map();
     selectedProducts.forEach((productId) => {
       quantityByProductId.set(
@@ -427,14 +406,18 @@ export default function MixzoPage({ onStartBuilding }) {
       ([product_id, quantity]) => ({ product_id, quantity })
     );
 
+    const createPayload = {
+      box_name: matchingTemplate?.name || "My Custom MIXZO Box",
+      quantity: 1,
+      items: itemsPayload,
+    };
+    if (matchingTemplate?.id) {
+      createPayload.template_id = matchingTemplate.id;
+    }
+
     setSubmitting(true);
     try {
-      const createdBox = await mixzoService.createCustomBox({
-        template_id: matchingTemplate.id,
-        box_name: matchingTemplate.name || "My Custom MIXZO Box",
-        quantity: 1,
-        items: itemsPayload,
-      });
+      const createdBox = await mixzoService.createCustomBox(createPayload);
 
       if (onStartBuilding) {
         onStartBuilding(selectedItems, createdBox);
@@ -553,6 +536,16 @@ export default function MixzoPage({ onStartBuilding }) {
               md: "20px !important",
             },
             margin: "0 auto !important",
+            paddingLeft: {
+              xs: "16px !important",
+              sm: "24px !important",
+              md: "32px !important",
+            },
+            paddingRight: {
+              xs: "16px !important",
+              sm: "24px !important",
+              md: "37px !important",
+            },
           }}
         >
           <Box
@@ -670,7 +663,7 @@ export default function MixzoPage({ onStartBuilding }) {
               },
               gap: {
                 xs: "16px !important",
-                md: "12px !important",
+                md: "16px !important",
               },
               alignItems: "start",
             }}

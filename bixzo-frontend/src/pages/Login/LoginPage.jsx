@@ -25,6 +25,7 @@ import {
 } from "@mui/icons-material";
 
 import { authService, getApiErrorMessage } from "@/api/authService";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 function getSafeRedirectTarget() {
   if (typeof window === "undefined") return "/";
@@ -412,14 +413,24 @@ export default function LoginPage() {
               </Typography>
 
               {errorMsg && (
-                <Alert severity="error" sx={{ mb: 2 }}>
+                <Alert
+                  severity="error"
+                  sx={{
+                    mb: "16px !important",
+                    px: "14px !important",
+                    py: "10px !important",
+                    borderRadius: "8px",
+                    "& .MuiAlert-icon": {
+                      mr: "10px !important",
+                      py: "0px !important",
+                      alignItems: "center",
+                    },
+                    "& .MuiAlert-message": {
+                      py: "0px !important",
+                    },
+                  }}
+                >
                   {errorMsg}
-                </Alert>
-              )}
-
-              {successMsg && (
-                <Alert severity="success" sx={{ mb: 2 }}>
-                  {successMsg}
                 </Alert>
               )}
 
@@ -713,6 +724,18 @@ export default function LoginPage() {
           </Grid>
         </Grid>
       </Container>
+      <CartStatusSnackbar
+        popup={{
+          open: Boolean(successMsg),
+          type: "success",
+          message: successMsg,
+        }}
+        onClose={(_, reason) => {
+          if (reason === "clickaway") return;
+          setSuccessMsg("");
+        }}
+        fallbackRedirect="/login"
+      />
     </Box>
   );
 }

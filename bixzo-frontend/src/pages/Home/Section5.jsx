@@ -5,25 +5,22 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
-    Alert,
     Box,
     Typography,
     Button,
     CircularProgress,
     Container,
-    Paper,
-    Snackbar,
 } from "@mui/material";
 
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { productBoxService } from "@/api/productBoxService";
 import { cartService } from "@/api/cartService";
 import { getApiErrorMessage } from "@/api/authService";
 import { useCart } from "@/context/CartContext";
 import { useSelectedCity } from "@/components/BoxPage/useProductBoxCatalog";
+import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 const HOVER_BG_IMAGE = "/section5.svg";
 const CURATED_CATEGORY_SLUG = "curated-boxes";
@@ -367,18 +364,18 @@ function FavouriteCard({ item, adding, onAdd, onSelect }) {
                                             sx={{
                                                 width: {
                                                     xs: "18px",
-                                                    sm: "20px",
-                                                    lg: "22px",
+                                                    sm: "30px",
+                                                    lg: "30px",
                                                 },
                                                 height: {
                                                     xs: "18px",
-                                                    sm: "20px",
-                                                    lg: "22px",
+                                                    sm: "30px",
+                                                    lg: "30px",
                                                 },
                                                 minWidth: {
                                                     xs: "18px",
-                                                    sm: "20px",
-                                                    lg: "22px",
+                                                    sm: "30px",
+                                                    lg: "30px",
                                                 },
                                                 borderRadius: "50%",
                                                 backgroundColor: "#650018",
@@ -391,7 +388,7 @@ function FavouriteCard({ item, adding, onAdd, onSelect }) {
                                                 sx={{
                                                     fontSize: {
                                                         xs: "11px",
-                                                        md: "13px",
+                                                        md: "18px",
                                                     },
                                                     color: "#FFFFFF",
                                                 }}
@@ -798,6 +795,7 @@ export default function Section5() {
                     sm: "56px !important",
                     md: "64px !important",
                 },
+                
                 mt: "0px !important",
                 mb: "0px !important",
                 overflow: "hidden",
@@ -813,8 +811,9 @@ export default function Section5() {
                     px: {
                         xs: "16px !important",
                         sm: "24px !important",
-                        md: "32px !important",
+                        md: "28px !important",
                     },
+                    
                 }}
             >
                 <motion.div
@@ -983,6 +982,7 @@ export default function Section5() {
                                     sm: "50px !important",
                                 },
                                 alignItems: "stretch",
+                                
                             }}
                         >
                             {favourites.map((item) => (
@@ -1051,64 +1051,11 @@ export default function Section5() {
                 </motion.div>
             </Container>
 
-            <Snackbar
-                open={Boolean(cartPopup.open)}
-                autoHideDuration={3000}
+            <CartStatusSnackbar
+                popup={cartPopup}
                 onClose={handleClosePopup}
-                anchorOrigin={{ vertical: "top", horizontal: "center" }}
-            >
-                {cartPopup.type === "success" ? (
-                    <Paper
-                        elevation={6}
-                        sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "10px",
-                            px: "20px !important",
-                            py: "12px !important",
-                            borderRadius: "14px",
-                            backgroundColor: "#FFFFFF",
-                            border: "1px solid #22C55E",
-                            boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.14)",
-                        }}
-                    >
-                        <CheckCircleIcon sx={{ color: "#16A34A", fontSize: 22 }} />
-                        <Typography
-                            sx={{
-                                fontFamily: "'Cormorant Garamond', serif",
-                                fontSize: "17px",
-                                fontWeight: 600,
-                                color: "#1B1B1B",
-                                lineHeight: 1.2,
-                            }}
-                        >
-                            {cartPopup.message}
-                        </Typography>
-                    </Paper>
-                ) : (
-                    <Alert
-                        severity="error"
-                        onClose={handleClosePopup}
-                        action={
-                            cartPopup.requiresLogin ? (
-                                <Button
-                                    color="inherit"
-                                    size="small"
-                                    onClick={() => router.push("/login?redirect=/")}
-                                >
-                                    Login
-                                </Button>
-                            ) : null
-                        }
-                        sx={{
-                            borderRadius: "12px",
-                            boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.14)",
-                        }}
-                    >
-                        {cartPopup.message}
-                    </Alert>
-                )}
-            </Snackbar>
+                fallbackRedirect="/"
+            />
         </Box>
     );
 }

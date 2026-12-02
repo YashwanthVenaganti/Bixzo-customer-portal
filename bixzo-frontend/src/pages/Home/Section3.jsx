@@ -5,24 +5,21 @@ import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 
 import {
-  Alert,
   Box,
   Button,
   CircularProgress,
   IconButton,
-  Paper,
-  Snackbar,
   Stack,
   Typography,
 } from '@mui/material';
 
 import { keyframes } from '@mui/material/styles';
 import AddIcon from '@mui/icons-material/Add';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { productBoxService } from '@/api/productBoxService';
 import { cartService } from '@/api/cartService';
 import { getApiErrorMessage } from '@/api/authService';
 import { useCart } from '@/context/CartContext';
+import CartStatusSnackbar from '@/components/CartStatusSnackbar';
 import Link from 'next/link';
 
 const COLORS = {
@@ -1070,64 +1067,11 @@ export default function Section3() {
         </motion.div>
       </Box>
 
-      <Snackbar
-        open={Boolean(cartPopup.open)}
-        autoHideDuration={3000}
+      <CartStatusSnackbar
+        popup={cartPopup}
         onClose={handleClosePopup}
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-      >
-        {cartPopup.type === 'success' ? (
-          <Paper
-            elevation={6}
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              px: '20px !important',
-              py: '12px !important',
-              borderRadius: '14px',
-              backgroundColor: '#FFFFFF',
-              border: '1px solid #22C55E',
-              boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.14)',
-            }}
-          >
-            <CheckCircleIcon sx={{ color: '#16A34A', fontSize: 22 }} />
-            <Typography
-              sx={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: '17px',
-                fontWeight: 600,
-                color: '#1B1B1B',
-                lineHeight: 1.2,
-              }}
-            >
-              {cartPopup.message}
-            </Typography>
-          </Paper>
-        ) : (
-          <Alert
-            severity="error"
-            onClose={handleClosePopup}
-            action={
-              cartPopup.requiresLogin ? (
-                <Button
-                  color="inherit"
-                  size="small"
-                  onClick={() => router.push('/login?redirect=/')}
-                >
-                  Login
-                </Button>
-              ) : null
-            }
-            sx={{
-              borderRadius: '12px',
-              boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.14)',
-            }}
-          >
-            {cartPopup.message}
-          </Alert>
-        )}
-      </Snackbar>
+        fallbackRedirect="/"
+      />
     </Box>
   );
 }

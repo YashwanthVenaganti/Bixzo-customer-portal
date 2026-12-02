@@ -112,6 +112,7 @@ export function useProductBoxCatalog(categorySlug) {
   const [errorMsg, setErrorMsg] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const heroRef = useRef(null);
   const loadMoreRef = useRef(null);
   const requestSeqRef = useRef(0);
   const abortControllerRef = useRef(null);
@@ -124,13 +125,25 @@ export function useProductBoxCatalog(categorySlug) {
   }, [search]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+    const updateHeroVisibility = () => {
+      const heroEl = heroRef.current;
+      if (!heroEl) {
+        setIsScrolled(false);
+        return;
+      }
+      const headerHeight =
+        window.innerWidth < 600 ? 58 : window.innerWidth < 900 ? 62 : 70;
+      const rect = heroEl.getBoundingClientRect();
+      setIsScrolled(rect.bottom <= headerHeight);
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateHeroVisibility();
+    window.addEventListener("scroll", updateHeroVisibility, { passive: true });
+    window.addEventListener("resize", updateHeroVisibility, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateHeroVisibility);
+      window.removeEventListener("resize", updateHeroVisibility);
+    };
   }, []);
 
   useEffect(() => {
@@ -596,6 +609,7 @@ export function useProductBoxCatalog(categorySlug) {
     loadingMore,
     errorMsg,
     isScrolled,
+    heroRef,
     loadMoreRef,
     retryLoad,
   };

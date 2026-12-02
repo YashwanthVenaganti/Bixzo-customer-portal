@@ -70,11 +70,17 @@ export default function OccasionsContent({ onConnectClick }) {
           sm: "45px !important",
           md: "55px !important",
         },
-        px: {
+        paddingLeft: {
           xs: "16px !important",
-          sm: "20px !important",
-          md: "30px !important",
+          sm: "24px !important",
+          md: "32px !important",
         },
+        paddingRight: {
+          xs: "16px !important",
+          sm: "24px !important",
+          md: "38px !important",
+        },
+
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",
@@ -144,10 +150,22 @@ export default function OccasionsContent({ onConnectClick }) {
 
         <Grid
           container
-          spacing={{
+          rowSpacing={{
             xs: 2,
             sm: 1.5,
             md: 1.5,
+          }}
+          columnSpacing={{
+            xs: 2,
+            sm: 1.5,
+            md: 1.5,
+          }}
+          sx={{
+            pb: {
+              xs: 2,
+              sm: 1.5,
+              md: 1.5,
+            },
           }}
         >
           {occasions.map((occasion) => (

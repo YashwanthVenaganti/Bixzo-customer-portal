@@ -60,8 +60,8 @@ export default function MixzoHero({ onStartBuilding }) {
             xs: "22px !important",
             sm: "40px !important",
             md: "35px !important",
-            lg: "55px !important",
-            xl: "75px !important",
+            
+            
           },
           py: {
             xs: "35px !important",

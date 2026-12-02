@@ -44,8 +44,8 @@ export default function OccasionsHero() {
             px: {
               xs: "18px !important",
               sm: "30px !important",
-              md: "45px !important",
-              lg: "55px !important",
+              
+             
             },
             position: "relative",
             zIndex: 2,

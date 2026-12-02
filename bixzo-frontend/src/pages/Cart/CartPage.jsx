@@ -124,7 +124,7 @@ const cartGridPadding = {
   xs: "0px 10px !important",
   sm: "0px 16px !important",
   md: "0px 18px !important",
-  lg: "0px 24px !important",
+  
 };
 
 const headerTypography = {
@@ -585,7 +585,7 @@ export default function CartPage() {
             xs: "16px !important",
             sm: "24px !important",
             md: "28px !important",
-            lg: "36px !important",
+           
           },
           display: "grid",
           gridTemplateColumns: {
@@ -615,7 +615,7 @@ export default function CartPage() {
               display: "grid",
               gridTemplateColumns: cartGridColumns,
               alignItems: "center",
-              px: cartGridPadding,
+              // px: cartGridPadding,
               py: "0px !important",
               color: "#FFFFFF",
               columnGap: "8px",
@@ -1443,7 +1443,7 @@ export default function CartPage() {
                     fontSize: {
                       xs: "13px",
                       sm: "14px",
-                      md: "15px",
+                      md: "16px",
                     },
                     lineHeight: "130%",
                     letterSpacing: "0%",
