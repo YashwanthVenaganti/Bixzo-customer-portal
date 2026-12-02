@@ -147,7 +147,7 @@ export default function CustomerDetailsStep({ data = {}, onChange = () => {}, on
             fontWeight: 400,
             fontStyle: "normal",
             fontSize: { xs: "12px", sm: "14px", md: "16px" },
-            lineHeight: { xs: "140%", md: "100%" },
+            lineHeight: { xs: "140%", md: "140%" },
             letterSpacing: "0%",
           }}
         >

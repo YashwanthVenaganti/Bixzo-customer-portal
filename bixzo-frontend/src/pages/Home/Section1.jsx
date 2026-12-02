@@ -330,7 +330,7 @@ export default function Section1() {
                   xs: "26px",
                   sm: "34px",
                   md: "38px",
-                  lg: "54px",
+                  lg: "64px",
                   xl: "64px",
                 },
                 lineHeight: "100%",

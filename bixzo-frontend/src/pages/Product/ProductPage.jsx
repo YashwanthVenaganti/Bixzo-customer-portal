@@ -31,7 +31,7 @@ import { useCart } from "@/context/CartContext";
 import { productService } from "@/api/productService";
 import { productBoxService } from "@/api/productBoxService";
 import { cartService, findCartItemByReference } from "@/api/cartService";
-import { authService, getApiErrorMessage } from "@/api/authService";
+import { getApiErrorMessage } from "@/api/authService";
 import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 import CustomiseBoxDialog from "@/components/CustomiseBoxDialog";
 
@@ -137,7 +137,7 @@ const DELIVERY_INFO_ITEMS = [
 ];
 
 function subscribe(callback) {
-  if (typeof window === "undefined") return () => {};
+  if (typeof window === "undefined") return () => { };
 
   window.addEventListener("storage", callback);
   window.addEventListener("bixzo_product_selected", callback);
@@ -573,7 +573,7 @@ function ProductDetails({
           fontFamily: "'Source Serif 4', serif !important",
           fontSize: { xs: "13px", md: "14.5px" },
           fontWeight: 300,
-          color: "#3A2E31",
+          color: "#000000",
           lineHeight: "150%",
           textAlign: "left !important",
           mt: "10px !important",
@@ -696,7 +696,16 @@ function ProductDetails({
         <IconButton
           size="small"
           onClick={onDecrement}
-          sx={{ width: "28px", height: "28px", color: BURGUNDY }}
+          disabled={quantity <= 1}
+          sx={{
+            width: "28px",
+            height: "28px",
+            color: BURGUNDY,
+            "&.Mui-disabled": {
+              color: "#C5B5B8",
+              cursor: "not-allowed",
+            },
+          }}
         >
           <RemoveIcon sx={{ fontSize: "17px" }} />
         </IconButton>
@@ -717,7 +726,16 @@ function ProductDetails({
         <IconButton
           size="small"
           onClick={onIncrement}
-          sx={{ width: "28px", height: "28px", color: BURGUNDY }}
+          disabled={quantity >= 10}
+          sx={{
+            width: "28px",
+            height: "28px",
+            color: BURGUNDY,
+            "&.Mui-disabled": {
+              color: "#C5B5B8",
+              cursor: "not-allowed",
+            },
+          }}
         >
           <AddIcon sx={{ fontSize: "17px" }} />
         </IconButton>
@@ -1154,7 +1172,7 @@ export default function ProductPage() {
   }, [router.isReady, targetId, targetSource]);
 
   useEffect(() => {
-    if (!router.isReady || !targetId || !authService.isAuthenticated()) {
+    if (!router.isReady || !targetId) {
       return;
     }
 
@@ -1306,16 +1324,6 @@ export default function ProductPage() {
   const handleAddToCart = async () => {
     if (cartSubmitting) return false;
 
-    if (!authService.isAuthenticated()) {
-      setCartPopup({
-        open: true,
-        type: "error",
-        message: "Please login to add items to your cart.",
-        requiresLogin: true,
-      });
-      return false;
-    }
-
     const safeQty = Math.min(50, Math.max(1, Number(quantity) || 1));
 
     try {
@@ -1383,7 +1391,7 @@ export default function ProductPage() {
   };
 
   const scheduleCartQuantitySync = (nextQty) => {
-    if (!cartItemId || !authService.isAuthenticated()) return;
+    if (!cartItemId) return;
 
     if (qtyUpdateTimerRef.current) {
       clearTimeout(qtyUpdateTimerRef.current);
@@ -1440,12 +1448,17 @@ export default function ProductPage() {
     scheduleCartQuantitySync(nextQty);
   };
 
+  // const handleIncrement = () => {
+  //   const nextQty = Math.min(50, quantity + 1);
+  //   if (nextQty === quantity) return;
+  //   setQuantity(nextQty);
+  //   scheduleCartQuantitySync(nextQty);
+  // };
+
   const handleIncrement = () => {
-    const nextQty = Math.min(50, quantity + 1);
-    if (nextQty === quantity) return;
-    setQuantity(nextQty);
-    scheduleCartQuantitySync(nextQty);
+    setQuantity((prev) => Math.min(10, prev + 1));
   };
+
 
   const handleOpenCustomise = () => {
     setCustomiseOpen(true);
@@ -1463,16 +1476,6 @@ export default function ProductPage() {
 
   const handleAddRecommendedToCart = async (box) => {
     if (addingRelatedId === box.id) return;
-
-    if (!authService.isAuthenticated()) {
-      setCartPopup({
-        open: true,
-        type: "error",
-        message: "Please login to add items to your cart.",
-        requiresLogin: true,
-      });
-      return;
-    }
 
     try {
       setAddingRelatedId(box.id);
@@ -1563,9 +1566,9 @@ export default function ProductPage() {
     apiImages.length >= 2
       ? apiImages.slice(0, 3)
       : [
-          productImage,
-          ...BOX_THUMBNAILS.filter((image) => image !== productImage),
-        ].slice(0, 3);
+        productImage,
+        ...BOX_THUMBNAILS.filter((image) => image !== productImage),
+      ].slice(0, 3);
 
   return (
     <Box
@@ -1579,9 +1582,10 @@ export default function ProductPage() {
       }}
     >
       <Container
-        maxWidth="xl"
+        maxWidth={false}
         sx={{
           width: "100%",
+          maxWidth: "1200px !important",
           mx: "auto !important",
           boxSizing: "border-box",
           textAlign: "left !important",

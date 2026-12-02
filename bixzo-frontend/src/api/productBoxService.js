@@ -26,9 +26,12 @@ export function extractImageGallery(images, primaryFallback = "") {
 
 function normalizeBoxItem(item) {
   if (!item || typeof item !== "object") return null;
-  const prod = item.product && typeof item.product === "object" ? item.product : item;
+  const prod =
+    (item.product && typeof item.product === "object" ? item.product : null) ||
+    (item.Product && typeof item.Product === "object" ? item.Product : null) ||
+    item;
   const images = extractImageGallery(
-    prod.images,
+    prod.images || prod.ProductImages || prod.product_images || prod.productImages,
     prod.image_url || prod.image || ""
   );
   const priceValue = Number(
@@ -46,9 +49,12 @@ function normalizeBoxItem(item) {
 
 function normalizeCustomizedBoxItem(item) {
   if (!item || typeof item !== "object") return null;
-  const prod = item.product && typeof item.product === "object" ? item.product : {};
+  const prod =
+    (item.product && typeof item.product === "object" ? item.product : null) ||
+    (item.Product && typeof item.Product === "object" ? item.Product : null) ||
+    {};
   const images = extractImageGallery(
-    prod.images,
+    prod.images || prod.ProductImages || prod.product_images || prod.productImages,
     prod.image_url || prod.image || item.image_url || item.image || ""
   );
   const unitPrice = Number(
@@ -68,7 +74,7 @@ function normalizeCustomizedBoxItem(item) {
     is_extra: Boolean(item.is_extra),
     sort_order: Number(item.sort_order ?? 0) || 0,
     image: images[0] || DEFAULT_BOX_IMAGE,
-    product: item.product || null,
+    product: item.product || item.Product || null,
   };
 }
 
@@ -79,26 +85,37 @@ export function normalizeCustomizedProductBox(raw) {
       ? raw.data
       : raw;
 
-  const basePrice = Number(payload.base_price ?? payload.productBox?.price ?? 0);
+  const boxObj =
+    payload.productBox || payload.product_box || payload.ProductBox || null;
+
+  const basePrice = Number(
+    payload.base_price ?? boxObj?.price ?? payload.price ?? 0
+  );
   const removedAmount = Number(payload.removed_amount ?? 0);
   const extraAmount = Number(payload.extra_amount ?? 0);
-  const totalPrice = Number(payload.total_price ?? payload.price ?? basePrice);
+  const totalPrice = Number(
+    payload.total_price ?? payload.price ?? basePrice
+  );
 
-  const items = Array.isArray(payload.items)
-    ? payload.items.map(normalizeCustomizedBoxItem).filter(Boolean)
+  const rawItems = Array.isArray(payload.items)
+    ? payload.items
+    : Array.isArray(boxObj?.items)
+    ? boxObj.items
     : [];
 
+  const items = rawItems.map(normalizeCustomizedBoxItem).filter(Boolean);
+
   return {
-    id: payload.id || "",
+    id: payload.id || boxObj?.id || "",
     user_id: payload.user_id || "",
-    product_box_id: payload.product_box_id || payload.productBox?.id || "",
+    product_box_id: payload.product_box_id || boxObj?.id || "",
     base_price: Number.isFinite(basePrice) ? basePrice : 0,
     removed_amount: Number.isFinite(removedAmount) ? removedAmount : 0,
     extra_amount: Number.isFinite(extraAmount) ? extraAmount : 0,
     total_price: Number.isFinite(totalPrice) ? totalPrice : 0,
     price: Number.isFinite(totalPrice) ? totalPrice : 0,
     status: payload.status || "ACTIVE",
-    productBox: payload.productBox || null,
+    productBox: boxObj,
     items,
   };
 }
@@ -131,8 +148,11 @@ export function normalizeProductBox(box) {
     "";
 
   const resolvedSubSubcategory =
+    (typeof box.sub_subcategory_label === "string"
+      ? box.sub_subcategory_label.trim()
+      : "") ||
     (typeof box.sub_subcategory === "string"
-      ? box.sub_subcategory
+      ? box.sub_subcategory.trim()
       : box.sub_subcategory?.name) ||
     box.sub_subcategory_details?.name ||
     box.subSubcategory?.name ||
@@ -178,6 +198,7 @@ export function normalizeProductBox(box) {
       null,
     subcategory: resolvedSubcategory,
     sub_subcategory: resolvedSubSubcategory,
+    sub_subcategory_label: resolvedSubSubcategory,
     city: box.city || "",
     boxItems,
     isFeatured: Boolean(box.is_featured ?? box.isFeatured),
@@ -341,6 +362,7 @@ export const productBoxService = {
       sub_subcategory_id: params.sub_subcategory_id,
       subcategory: params.subcategory,
       sub_subcategory: params.sub_subcategory,
+      sub_subcategory_label: params.sub_subcategory_label,
       city: params.city,
       featured: params.featured,
       search: params.search,
@@ -362,10 +384,20 @@ export const productBoxService = {
   },
 
   async getProductBoxById(id, config = {}) {
-    const response = await apiClient.get(
-      `/product-boxes/public/${encodeURIComponent(id)}`,
-      config
-    );
+    const encodedId = encodeURIComponent(id);
+    let response;
+    try {
+      response = await apiClient.get(`/product-boxes/${encodedId}`, config);
+    } catch (err) {
+      if (
+        err?.name === "CanceledError" ||
+        err?.code === "ERR_CANCELED" ||
+        err?.response?.status !== 404
+      ) {
+        throw err;
+      }
+      response = await apiClient.get(`/product-boxes/public/${encodedId}`, config);
+    }
     const payload = response.data?.data ?? response.data;
     return normalizeProductBox({ ...payload, source: "box" });
   },

@@ -2,8 +2,10 @@ import apiClient, {
   AUTH_CHANGE_EVENT,
   AUTH_USER_KEY,
   clearAuthStorage,
+  clearGuestToken,
   extractAccessToken,
   getStoredAuthToken,
+  getStoredGuestToken,
   setStoredAuthToken,
 } from "./axios";
 
@@ -168,11 +170,17 @@ export const authService = {
   },
 
   async login(identifier, password, deviceType) {
-    const response = await apiClient.post("/auth/login", {
+    const guestToken = getStoredGuestToken();
+    const payload = {
       identifier: String(identifier || "").trim(),
       password,
       device_type: detectDeviceType(deviceType),
-    });
+    };
+    if (guestToken) {
+      payload.guest_token = guestToken;
+    }
+
+    const response = await apiClient.post("/auth/login", payload);
 
     const responseData = response.data;
     if (responseData?.success === false) {
@@ -180,6 +188,7 @@ export const authService = {
     }
 
     await persistAuthSession(responseData, () => this.getMe());
+    clearGuestToken();
     return responseData;
   },
 

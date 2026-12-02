@@ -209,7 +209,7 @@ export default function RegistrationPage() {
 
       setSuccessMsg(
         responseData?.message ||
-          "Account created successfully! Welcome to Bixzo."
+        "Account created successfully! Welcome to Bixzo."
       );
 
       if (redirectTimerRef.current) {
@@ -662,7 +662,7 @@ export default function RegistrationPage() {
                               sx={{
                                 color: "rgba(255,255,255,0.7)",
                                 padding: "6px",
-                                mr: "2px",
+                                mr: "10px !important",
                               }}
                             >
                               {showPassword ? (
@@ -764,7 +764,7 @@ export default function RegistrationPage() {
                               sx={{
                                 color: "rgba(255,255,255,0.7)",
                                 padding: "6px",
-                                mr: "2px",
+                                mr: "10px !important",
                               }}
                             >
                               {showConfirmPassword ? (
@@ -789,15 +789,20 @@ export default function RegistrationPage() {
                       md: "8px !important",
                       lg: "12px !important",
                     },
+                    display: "flex",
                     alignItems: "center",
+                    gap: "4px",
+
+                    "& .MuiCheckbox-root": {
+                      p: "5px",
+                      transform: "translateY(-1px)",
+                      alignSelf: "center",
+                    },
+
                     "& .MuiFormControlLabel-label": {
-                      ...defaultTypographyStyles,
-                      fontSize: {
-                        xs: "12px",
-                        sm: "13px",
-                        lg: "14px",
-                      },
-                      color: "#FFFFFF",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      lineHeight: "1.4",
                     },
                   }}
                   control={
@@ -808,6 +813,7 @@ export default function RegistrationPage() {
                       size="small"
                       sx={{
                         color: "rgba(255,255,255,0.7)",
+                        mb: "8px !important",
                         padding: "5px",
                         "&.Mui-checked": {
                           color: "#FFFFFF",
@@ -817,6 +823,7 @@ export default function RegistrationPage() {
                   }
                   label={
                     <Typography
+                      component="span"
                       sx={{
                         ...defaultTypographyStyles,
                         fontSize: {
@@ -825,16 +832,40 @@ export default function RegistrationPage() {
                           lg: "14px",
                         },
                         color: "#FFFFFF",
+                        lineHeight: "1.4",
                       }}
                     >
                       I agree to the{" "}
                       <Box
-                        component="span"
-                        sx={{ textDecoration: "underline" }}
+                        component={Link}
+                        href="/terms-and-conditions"
+                        sx={{
+                          color: "#FFFFFF",
+                          textDecoration: "underline",
+                          cursor: "pointer",
+                          "&:hover": {
+                            color: "#FFFFFF",
+                          },
+                        }}
                       >
                         Terms &amp; Conditions
                       </Box>{" "}
-                      and Privacy Policy.
+                      and{" "}
+                      <Box
+                        component={Link}
+                        href="/privacy-policy"
+                        sx={{
+                          color: "#FFFFFF",
+                          textDecoration: "underline",
+                          cursor: "pointer",
+                          "&:hover": {
+                            color: "#FFFFFF",
+                          },
+                        }}
+                      >
+                        Privacy Policy
+                      </Box>
+                      .
                     </Typography>
                   }
                 />

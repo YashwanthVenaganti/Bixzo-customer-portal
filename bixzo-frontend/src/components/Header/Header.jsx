@@ -626,9 +626,8 @@ export default function Header() {
                     }}
                   >
                     <Button
-                      component={Link}
-                      href={item.href}
-                      onClick={() => setBoxesHoverOpen(false)}
+                      type="button"
+                      onClick={() => setBoxesHoverOpen((prev) => !prev)}
                       sx={{
                         position: "relative",
                         width: "100%",
@@ -644,6 +643,10 @@ export default function Header() {
                         textTransform: "none",
                         whiteSpace: "nowrap",
                         backgroundColor: "transparent",
+
+                        "&:hover": {
+                          backgroundColor: "transparent",
+                        },
 
                         "&:hover .boxes-label": {
                           background:

@@ -58,6 +58,7 @@ export default function CustomiseBoxDialog({
 
   const [mutatingProductId, setMutatingProductId] = useState(null);
   const [actionError, setActionError] = useState("");
+  const [actionRequiresLogin, setActionRequiresLogin] = useState(false);
 
   const redirectToLogin = useCallback(() => {
     const redirectPath = router.asPath || "/Product";
@@ -66,13 +67,6 @@ export default function CustomiseBoxDialog({
 
   const loadCustomizationData = useCallback(
     async (signal) => {
-      if (!authService.isAuthenticated()) {
-        setRequiresLogin(true);
-        setLoadingBox(false);
-        setBoxError("");
-        return;
-      }
-
       if (!boxId) {
         setBoxError("Product box ID is missing.");
         setLoadingBox(false);
@@ -80,6 +74,7 @@ export default function CustomiseBoxDialog({
       }
 
       setRequiresLogin(false);
+      setActionRequiresLogin(false);
       setCustomizedBox((prev) =>
         prev && String(prev.product_box_id) === String(boxId) ? prev : null
       );
@@ -170,13 +165,15 @@ export default function CustomiseBoxDialog({
     if (!boxId || !productId || mutatingProductId) return;
 
     if (!authService.isAuthenticated()) {
-      setRequiresLogin(true);
+      setActionRequiresLogin(true);
+      setActionError("Please login to customise snacks in this box.");
       return;
     }
 
     try {
       setMutatingProductId(productId);
       setActionError("");
+      setActionRequiresLogin(false);
       const updated = await productBoxService.addProductToCustomizedBox(boxId, {
         product_id: productId,
         quantity: 1,
@@ -185,7 +182,7 @@ export default function CustomiseBoxDialog({
       onCustomizedBoxChange?.(updated);
     } catch (err) {
       if (err?.response?.status === 401) {
-        setRequiresLogin(true);
+        setActionRequiresLogin(true);
       }
       setActionError(
         getApiErrorMessage(err, "Failed to add snack to your box.")
@@ -199,13 +196,15 @@ export default function CustomiseBoxDialog({
     if (!boxId || !productId || mutatingProductId) return;
 
     if (!authService.isAuthenticated()) {
-      setRequiresLogin(true);
+      setActionRequiresLogin(true);
+      setActionError("Please login to customise snacks in this box.");
       return;
     }
 
     try {
       setMutatingProductId(productId);
       setActionError("");
+      setActionRequiresLogin(false);
       const updated = await productBoxService.removeProductFromCustomizedBox(
         boxId,
         productId
@@ -214,7 +213,7 @@ export default function CustomiseBoxDialog({
       onCustomizedBoxChange?.(updated);
     } catch (err) {
       if (err?.response?.status === 401) {
-        setRequiresLogin(true);
+        setActionRequiresLogin(true);
       }
       setActionError(
         getApiErrorMessage(err, "Failed to remove snack from your box.")
@@ -481,8 +480,18 @@ export default function CustomiseBoxDialog({
 
             {actionError && (
               <Alert
-                severity="error"
-                onClose={() => setActionError("")}
+                severity={actionRequiresLogin ? "info" : "error"}
+                onClose={() => {
+                  setActionError("");
+                  setActionRequiresLogin(false);
+                }}
+                action={
+                  actionRequiresLogin ? (
+                    <Button color="inherit" size="small" onClick={redirectToLogin}>
+                      Login
+                    </Button>
+                  ) : null
+                }
                 sx={{ borderRadius: "12px", py: "2px" }}
               >
                 {actionError}

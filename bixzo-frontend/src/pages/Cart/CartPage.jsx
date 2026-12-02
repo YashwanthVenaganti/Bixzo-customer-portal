@@ -228,13 +228,6 @@ export default function CartPage() {
 
   const loadCart = useCallback(
     async (signal) => {
-      if (!authService.isAuthenticated()) {
-        setIsUnauthenticated(true);
-        setCartItems([]);
-        setLoading(false);
-        return;
-      }
-
       setIsUnauthenticated(false);
       setLoading(true);
       setErrorMsg("");
@@ -374,6 +367,16 @@ export default function CartPage() {
     const code = coupon.trim();
     if (!code || couponLoading) return;
 
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Please login to apply a coupon.",
+        requiresLogin: true,
+      });
+      return;
+    }
+
     if (code.length < 3 || code.length > 50) {
       setCartPopup({
         open: true,
@@ -412,6 +415,16 @@ export default function CartPage() {
     if (couponLoading) return;
     if (!couponApplied && !cartSummary.coupon) {
       setCoupon("");
+      return;
+    }
+
+    if (!authService.isAuthenticated()) {
+      setCartPopup({
+        open: true,
+        type: "error",
+        message: "Please login to manage coupons.",
+        requiresLogin: true,
+      });
       return;
     }
 
@@ -1071,7 +1084,7 @@ export default function CartPage() {
 
             <Button
               onClick={applyCoupon}
-              disabled={couponLoading || !coupon.trim()}
+              
               sx={{
                 width: {
                   xs: "calc(50% - 5px)",
@@ -1341,22 +1354,44 @@ export default function CartPage() {
 
           <Button
             component={Link}
-            href="/boxes"
+            href="/boxes/kids"
             fullWidth
             sx={{
               width: "100%",
               height: "45px",
+              minHeight: "45px",
               borderRadius: "30px",
               border: "1px solid #D5D5D5",
-              color: "#111111",
+              backgroundColor: "#FFFFFF",
+              color: "#111111 !important",
               fontFamily: "'Cormorant Garamond', serif !important",
               fontSize: "15px",
+              fontWeight: 500,
               textTransform: "none",
+              whiteSpace: "nowrap",
+              overflow: "visible",
+              WebkitTextFillColor: "#111111",
+
+              "&, &:link, &:visited, &:active": {
+                color: "#111111 !important",
+                WebkitTextFillColor: "#111111",
+                textDecoration: "none",
+              },
+
+              "&:hover": {
+                backgroundColor: "#FFFFFF",
+                borderColor: "#D5D5D5",
+                color: "#111111 !important",
+                WebkitTextFillColor: "#111111",
+              },
+
+              "& .MuiButton-startIcon, & .MuiButton-endIcon": {
+                color: "#111111",
+              },
             }}
           >
             Continue Shopping
           </Button>
-
           <Box
             sx={{
               width: "100%",

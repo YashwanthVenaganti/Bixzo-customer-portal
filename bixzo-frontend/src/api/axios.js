@@ -3,6 +3,7 @@ import axios from "axios";
 export const AUTH_TOKEN_KEY = "bixzo_auth_token";
 export const AUTH_USER_KEY = "bixzo_user";
 export const AUTH_CHANGE_EVENT = "bixzo_auth_change";
+export const GUEST_TOKEN_KEY = "bixzo_guest_cart_token";
 
 function resolveApiBaseUrl() {
   const rawUrl = (
@@ -25,6 +26,24 @@ export function getStoredAuthToken() {
 export function setStoredAuthToken(token) {
   if (typeof window === "undefined" || !token) return;
   localStorage.setItem(AUTH_TOKEN_KEY, token);
+}
+
+export function getStoredGuestToken() {
+  if (typeof window === "undefined") return null;
+  const token = localStorage.getItem(GUEST_TOKEN_KEY);
+  return token && token.trim() ? token.trim() : null;
+}
+
+export function setStoredGuestToken(token) {
+  if (typeof window === "undefined") return;
+  if (typeof token === "string" && token.trim()) {
+    localStorage.setItem(GUEST_TOKEN_KEY, token.trim());
+  }
+}
+
+export function clearGuestToken() {
+  if (typeof window === "undefined") return;
+  localStorage.removeItem(GUEST_TOKEN_KEY);
 }
 
 export function clearAuthStorage() {
@@ -102,6 +121,10 @@ apiClient.interceptors.request.use(
     const token = getStoredAuthToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    }
+    const guestToken = getStoredGuestToken();
+    if (guestToken && !config.headers["x-guest-token"]) {
+      config.headers["x-guest-token"] = guestToken;
     }
     return config;
   },

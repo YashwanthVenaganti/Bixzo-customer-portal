@@ -25,7 +25,7 @@ import BoxHero from "./BoxHero";
 import { useProductBoxCatalog, SORT_OPTIONS } from "./useProductBoxCatalog";
 import { useCart } from "@/context/CartContext";
 import { cartService } from "@/api/cartService";
-import { authService, getApiErrorMessage } from "@/api/authService";
+import { getApiErrorMessage } from "@/api/authService";
 import CartStatusSnackbar from "@/components/CartStatusSnackbar";
 
 function DietaryIcon({ label }) {
@@ -72,21 +72,11 @@ export default function BoxCatalogPage({
     event.stopPropagation();
     if (addingProductId === product.id) return;
 
-    if (!authService.isAuthenticated()) {
-      setCartPopup({
-        open: true,
-        type: "error",
-        message: "Please login to add items to your cart.",
-        requiresLogin: true,
-      });
-      return;
-    }
-
     try {
       setAddingProductId(product.id);
 
       await cartService.addCartItem({
-        item_type: "BIXZO_PRODUCT",
+        item_type: product.item_type || "PRODUCT_BOX",
         reference_id: product.id,
         quantity: 1,
       });
@@ -615,13 +605,14 @@ export default function BoxCatalogPage({
                 height: {
                   xs: "60px",
                   sm: "64px",
-                  md: "40px",
+                  md: "50px",
                 },
                 minHeight: {
                   xs: "60px",
                   sm: "64px",
-                  md: "40px",
+                  md: "50px",
                 },
+                mt: "3px !important",
                 backgroundColor: "#FFFFFF",
                 borderRadius: "8px !important",
                 display: "flex",
@@ -912,12 +903,12 @@ export default function BoxCatalogPage({
                           fontFamily: "'Source Serif 4', serif !important",
                           fontWeight: "300 !important",
                           fontStyle: "normal !important",
-                          fontSize: "13.5px !important",
+                          fontSize: "15px !important",
                           lineHeight: "100% !important",
                           letterSpacing: "0% !important",
                           textAlign: "center",
                           textTransform: "uppercase",
-                          color: "#555555",
+                          color: "#000000",
                           transition: "color 0.2s ease",
                           flexShrink: 0,
                         }}
@@ -932,12 +923,12 @@ export default function BoxCatalogPage({
                           fontFamily: "'Source Serif 4', serif !important",
                           fontWeight: "300 !important",
                           fontStyle: "normal !important",
-                          fontSize: "12px !important",
+                          fontSize: "15px !important",
                           lineHeight: "100% !important",
                           letterSpacing: "0% !important",
                           textAlign: "center",
                           textTransform: "uppercase",
-                          color: "#555555",
+                          color: "#000000",
                           transition: "color 0.2s ease",
                           overflow: "hidden",
                           textOverflow: "ellipsis",

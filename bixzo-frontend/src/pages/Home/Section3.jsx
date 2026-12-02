@@ -21,7 +21,7 @@ import AddIcon from '@mui/icons-material/Add';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { productBoxService } from '@/api/productBoxService';
 import { cartService } from '@/api/cartService';
-import { authService, getApiErrorMessage } from '@/api/authService';
+import { getApiErrorMessage } from '@/api/authService';
 import { useCart } from '@/context/CartContext';
 import Link from 'next/link';
 
@@ -637,16 +637,6 @@ export default function Section3() {
     event.stopPropagation();
     const product = item.box || item;
     if (addingProductId === item.id) return;
-
-    if (!authService.isAuthenticated()) {
-      setCartPopup({
-        open: true,
-        type: 'error',
-        message: 'Please login to add items to your cart.',
-        requiresLogin: true,
-      });
-      return;
-    }
 
     try {
       setAddingProductId(item.id);

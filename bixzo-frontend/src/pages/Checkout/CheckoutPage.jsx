@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { Box } from "@mui/material";
+import { Box,Container} from "@mui/material";
 import OrderCompleteView from "./OrderCompleteView";
 import CheckoutSlider from "./CheckoutSlider";
 import { BG, STEP_DETAILS } from "./checkoutStyles";
@@ -649,79 +649,94 @@ export default function CheckoutPage() {
         mb: "20px !important",
       }}
     >
-      {activeStep !== 5 && (
-        <Box
-          sx={{
-            width: "100%",
-            "& .mui-r517y7": {
-              marginTop: "23px !important",
-            },
-          }}
-        >
-          <CheckoutSlider
-            activeStep={activeStep}
-            title={current.title}
-            description={current.description}
+      <Container
+        maxWidth={false}
+        sx={{
+          width: "100%",
+          maxWidth: "1200px !important",
+          mx: "auto !important",
+          boxSizing: "border-box",
+          px: {
+            xs: "16px !important",
+            sm: "24px !important",
+            md: "32px !important",
+          },
+        }}
+      >
+        {activeStep !== 5 && (
+          <Box
+            sx={{
+              width: "100%",
+              "& .mui-r517y7": {
+                marginTop: "23px !important",
+              },
+            }}
+          >
+            <CheckoutSlider
+              activeStep={activeStep}
+              title={current.title}
+              description={current.description}
+            />
+          </Box>
+        )}
+
+        {activeStep === 1 && (
+          <CustomerDetailsStep
+            data={customerData}
+            onChange={updateCustomer}
+            onNext={handleContactNext}
+            loading={submitting}
           />
-        </Box>
-      )}
+        )}
 
-      {activeStep === 1 && (
-        <CustomerDetailsStep
-          data={customerData}
-          onChange={updateCustomer}
-          onNext={handleContactNext}
-          loading={submitting}
+        {activeStep === 2 && (
+          <DeliveryDetailsStep
+            data={addressData}
+            onChange={updateAddress}
+            onNext={handleAddressNext}
+            onBack={back}
+            loading={submitting}
+          />
+        )}
+
+        {activeStep === 3 && (
+          <DeliveryDateTimeStep
+            data={deliveryData}
+            onChange={updateDelivery}
+            onNext={handleScheduleNext}
+            onBack={back}
+            loading={submitting}
+          />
+        )}
+
+        {activeStep === 4 && (
+          <OrderSummaryStep
+            items={items}
+            subtotal={subtotal}
+            shipping={shipping}
+            discount={discount}
+            tax={tax}
+            total={total}
+            onNext={next}
+            onBack={back}
+          />
+        )}
+
+        {activeStep === 5 && (
+          <PaymentStep
+            total={total}
+            onBack={back}
+            onComplete={handlePaymentComplete}
+            loading={submitting}
+          />
+        )}
+
+        <CartStatusSnackbar
+          popup={popup}
+          onClose={handleClosePopup}
+          fallbackRedirect="/checkout"
         />
-      )}
-
-      {activeStep === 2 && (
-        <DeliveryDetailsStep
-          data={addressData}
-          onChange={updateAddress}
-          onNext={handleAddressNext}
-          onBack={back}
-          loading={submitting}
-        />
-      )}
-
-      {activeStep === 3 && (
-        <DeliveryDateTimeStep
-          data={deliveryData}
-          onChange={updateDelivery}
-          onNext={handleScheduleNext}
-          onBack={back}
-          loading={submitting}
-        />
-      )}
-
-      {activeStep === 4 && (
-        <OrderSummaryStep
-          items={items}
-          subtotal={subtotal}
-          shipping={shipping}
-          discount={discount}
-          tax={tax}
-          total={total}
-          onNext={next}
-          onBack={back}
-        />
-      )}
-
-      {activeStep === 5 && (
-        <PaymentStep
-          total={total}
-          onBack={back}
-          onComplete={handlePaymentComplete}
-          loading={submitting}
-        />
-      )}
-
-      <CartStatusSnackbar
-        popup={popup}
-        onClose={handleClosePopup}
-        fallbackRedirect="/checkout"
-      />
+      </Container>
     </Box>
   );
 }

@@ -346,7 +346,7 @@ export function useProductBoxCatalog(categorySlug) {
           if (activeLevel3.id) {
             params.sub_subcategory_id = activeLevel3.id;
           } else {
-            params.sub_subcategory = activeLevel3.label;
+            params.sub_subcategory_label = activeLevel3.label;
           }
         }
 
@@ -394,7 +394,9 @@ export function useProductBoxCatalog(categorySlug) {
               });
             }
 
-            const subSubName = String(box.sub_subcategory || "").trim();
+            const subSubName = String(
+              box.sub_subcategory_label || box.sub_subcategory || ""
+            ).trim();
             const dedupeKey = `${subName.toLowerCase()}::${subSubName.toLowerCase()}`;
             if (subSubName && !seenL3.has(dedupeKey)) {
               seenL3.add(dedupeKey);
@@ -532,7 +534,7 @@ export function useProductBoxCatalog(categorySlug) {
         activeLevel3 &&
         !matchesLevelFilter(
           box.sub_subcategory_id,
-          box.sub_subcategory,
+          box.sub_subcategory_label || box.sub_subcategory,
           activeLevel3
         )
       ) {

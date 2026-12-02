@@ -1,4 +1,26 @@
-import apiClient from "./axios";
+import apiClient, { clearGuestToken, setStoredGuestToken } from "./axios";
+
+function syncGuestTokenFromResponse(responseData) {
+  const payload =
+    responseData?.data && typeof responseData.data === "object"
+      ? responseData.data
+      : responseData;
+  if (!payload || typeof payload !== "object") return;
+
+  if (payload.is_guest === false) {
+    clearGuestToken();
+    return;
+  }
+
+  const guestToken =
+    payload.guest_token ||
+    payload.cart?.guest_token ||
+    responseData?.guest_token;
+
+  if (typeof guestToken === "string" && guestToken.trim()) {
+    setStoredGuestToken(guestToken.trim());
+  }
+}
 
 function extractCartItemsArray(responseData) {
   if (!responseData || typeof responseData !== "object") return [];
@@ -34,7 +56,12 @@ export function findCartItemByReference(responseData, referenceId) {
     items.find(
       (item) =>
         String(
-          item?.reference_id ?? item?.product_id ?? item?.product?.id ?? ""
+          item?.reference_id ??
+            item?.product_id ??
+            item?.product?.id ??
+            item?.product_box_id ??
+            item?.product_box?.id ??
+            ""
         ) === target
     ) || null
   );
@@ -76,10 +103,20 @@ function resolveSnapshotSubtext(snap, item) {
 
 export function normalizeCartItem(item) {
   if (!item || typeof item !== "object") return null;
-  const snap =
+  const hydratedSource =
+    (item.product_box && typeof item.product_box === "object"
+      ? item.product_box
+      : null) ||
+    (item.product && typeof item.product === "object" ? item.product : null) ||
+    (item.mixzo_product && typeof item.mixzo_product === "object"
+      ? item.mixzo_product
+      : null) ||
+    {};
+  const itemSnapshot =
     item.item_snapshot && typeof item.item_snapshot === "object"
       ? item.item_snapshot
       : {};
+  const snap = { ...hydratedSource, ...itemSnapshot };
 
   const quantity = Math.max(1, Number(item.quantity ?? 1) || 1);
   const rawUnitPrice = Number(
@@ -150,12 +187,16 @@ export function normalizeCartResponse(responseData) {
       : 0,
     coupon: payload.coupon || null,
     total_items: Number(payload.total_items ?? items.length) || 0,
+    is_guest: Boolean(payload.is_guest),
+    requires_login_for_checkout: Boolean(payload.requires_login_for_checkout),
+    guest_token: payload.guest_token || null,
   };
 }
 
 export const cartService = {
   async getCart(config = {}) {
     const response = await apiClient.get("/orders/cart", config);
+    syncGuestTokenFromResponse(response.data);
     return response.data;
   },
 
@@ -172,6 +213,7 @@ export const cartService = {
       },
       config
     );
+    syncGuestTokenFromResponse(response.data);
     return response.data;
   },
 
@@ -181,6 +223,7 @@ export const cartService = {
       { quantity },
       config
     );
+    syncGuestTokenFromResponse(response.data);
     return response.data;
   },
 
@@ -189,11 +232,13 @@ export const cartService = {
       `/orders/cart/items/${encodeURIComponent(itemId)}`,
       config
     );
+    syncGuestTokenFromResponse(response.data);
     return response.data;
   },
 
   async clearCart(config = {}) {
     const response = await apiClient.delete("/orders/cart", config);
+    syncGuestTokenFromResponse(response.data);
     return response.data;
   },
 
