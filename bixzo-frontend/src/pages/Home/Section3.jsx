@@ -170,7 +170,7 @@ function ProductCard({ item, active, adding, onHover, onLeave, onAdd, onSelect }
           position: 'relative',
           width: '100%',
           height: '100%',
-          borderRadius: { xs: 0, md: '28px' },
+          borderRadius: { xs: "14px", md: '28px' },
           bgcolor: active ? COLORS.maroon : '#FFFFFF',
           boxShadow: active
             ? '0 18px 36px rgba(79, 21, 36, 0.22)'
@@ -284,7 +284,7 @@ function ProductCard({ item, active, adding, onHover, onLeave, onAdd, onSelect }
               minWidth: '108px',
               flexShrink: 0,
               gap: '8px',
-              borderRadius: { xs: 0, md: '44px' },
+              borderRadius: { xs: "24px", md: '44px' },
               border: active ? '0.5px solid #FFFFFF' : '0.5px solid #000000',
               padding: '3px 8px !important',
               color: active ? '#FFFFFF' : '#000000',

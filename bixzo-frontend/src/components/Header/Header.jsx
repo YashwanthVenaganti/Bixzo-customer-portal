@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -33,6 +33,7 @@ import {
   KeyboardArrowDown,
   Menu as MenuIcon,
   Close as CloseIcon,
+  AccountCircleOutlined,
 } from "@mui/icons-material";
 
 const navigationLinks = [
@@ -67,32 +68,12 @@ const cities = [
 
 const CITY_SELECTOR_WIDTH = "150px";
 
-function subscribeAuth(callback) {
-  if (typeof window === "undefined") return () => {};
-  window.addEventListener("storage", callback);
-  window.addEventListener(AUTH_CHANGE_EVENT, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(AUTH_CHANGE_EVENT, callback);
-  };
-}
-
-function getAuthSnapshot() {
-  return Boolean(getStoredAuthToken());
-}
-
-function getAuthServerSnapshot() {
-  return false;
-}
-
 export default function Header() {
   const router = useRouter();
   const { totalItemsCount } = useCart();
-  const isLoggedIn = useSyncExternalStore(
-    subscribeAuth,
-    getAuthSnapshot,
-    getAuthServerSnapshot
-  );
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("Hyderabad");
@@ -105,6 +86,22 @@ export default function Header() {
 
   const [mobileBoxesOpen, setMobileBoxesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const syncAuth = () => {
+      setIsLoggedIn(Boolean(getStoredAuthToken()));
+      setAuthChecked(true);
+    };
+
+    syncAuth();
+    window.addEventListener("storage", syncAuth);
+    window.addEventListener(AUTH_CHANGE_EVENT, syncAuth);
+
+    return () => {
+      window.removeEventListener("storage", syncAuth);
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncAuth);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -212,6 +209,23 @@ export default function Header() {
     setCityAnchor(null);
   };
 
+  const handleClientNavigate = (event, href, shouldCloseDrawer = false) => {
+    if (
+      event &&
+      (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+    ) {
+      return;
+    }
+    if (event) {
+      event.preventDefault();
+    }
+    closeAllDesktopDropdowns();
+    if (shouldCloseDrawer) {
+      closeDrawer();
+    }
+    router.push(href);
+  };
+
   const handleMobileCityOpen = (event) => {
     setCityAnchor(event.currentTarget);
   };
@@ -301,9 +315,9 @@ export default function Header() {
               },
 
               "&:hover .city-dropdown-image, &.Mui-selected .city-dropdown-image":
-              {
-                filter: "brightness(0) invert(1)",
-              },
+                {
+                  filter: "brightness(0) invert(1)",
+                },
             }}
           >
             <Box
@@ -344,7 +358,6 @@ export default function Header() {
         elevation={isScrolled ? 4 : 0}
         sx={{
           backgroundColor: "#5C1628",
-
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -369,14 +382,14 @@ export default function Header() {
           sx={{
             minHeight: isScrolled
               ? {
-                xs: "58px !important",
-                sm: "62px !important",
-                md: "70px !important",
-              }
+                  xs: "58px !important",
+                  sm: "62px !important",
+                  md: "70px !important",
+                }
               : {
-                xs: "70px !important",
-                md: "100px !important",
-              },
+                  xs: "70px !important",
+                  md: "100px !important",
+                },
             height: isScrolled
               ? { xs: "58px", sm: "62px", md: "70px" }
               : { xs: "70px", md: "100px" },
@@ -440,8 +453,6 @@ export default function Header() {
             </Box>
           </Box>
 
-
-
           <Box
             onMouseEnter={handleDesktopCityEnter}
             onMouseLeave={handleDesktopCityLeave}
@@ -454,6 +465,7 @@ export default function Header() {
             }}
           >
             <Button
+              type="button"
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -628,8 +640,6 @@ export default function Header() {
             )}
           </Box>
 
-
-
           <Box
             sx={{
               display: { xs: "none", lg: "flex" },
@@ -654,7 +664,7 @@ export default function Header() {
                   >
                     <Button
                       type="button"
-                      onClick={() => setBoxesHoverOpen((prev) => !prev)}
+                      onClick={(e) => handleClientNavigate(e, item.href)}
                       sx={{
                         position: "relative",
                         width: "100%",
@@ -701,6 +711,10 @@ export default function Header() {
                       </Box>
 
                       <KeyboardArrowDown
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setBoxesHoverOpen((prev) => !prev);
+                        }}
                         sx={{
                           color: "#FFFFFF",
                           fontSize: "20px",
@@ -771,8 +785,8 @@ export default function Header() {
                   </Box>
                 ) : (
                   <Button
-                    component={Link}
-                    href={item.href}
+                    type="button"
+                    onClick={(e) => handleClientNavigate(e, item.href)}
                     onMouseEnter={closeAllDesktopDropdowns}
                     sx={{
                       color: "#F5E6D0",
@@ -822,8 +836,8 @@ export default function Header() {
             }}
           >
             <IconButton
-              component={Link}
-              href="/cart"
+              type="button"
+              onClick={(e) => handleClientNavigate(e, "/cart")}
               aria-label="Shopping cart"
               sx={{
                 width: isScrolled ? "40px" : "54px",
@@ -868,10 +882,39 @@ export default function Header() {
               </Badge>
             </IconButton>
 
-            {!isLoggedIn && (
+            {authChecked && isLoggedIn && (
+              <IconButton
+                type="button"
+                onClick={(e) => handleClientNavigate(e, "/account")}
+                aria-label="My account"
+                title="My Account"
+                sx={{
+                  width: isScrolled ? "40px" : "48px",
+                  height: isScrolled ? "40px" : "48px",
+                  minWidth: isScrolled ? "40px" : "48px",
+                  padding: 0,
+                  color: "#F5E6D0",
+                  transition:
+                    "width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease",
+
+                  "&:hover": {
+                    color: "#D9A441",
+                  },
+                }}
+              >
+                <AccountCircleOutlined
+                  sx={{
+                    fontSize: isScrolled ? 25 : 29,
+                    transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  }}
+                />
+              </IconButton>
+            )}
+
+            {authChecked && !isLoggedIn && (
               <Button
-                component={Link}
-                href="/login"
+                type="button"
+                onClick={(e) => handleClientNavigate(e, "/login")}
                 sx={{
                   width: "111px",
                   height: isScrolled ? "36px" : "40px",
@@ -917,8 +960,8 @@ export default function Header() {
             )}
 
             <Button
-              component={Link}
-              href="/contact"
+              type="button"
+              onClick={(e) => handleClientNavigate(e, "/contact")}
               variant="outlined"
               sx={{
                 width: "111px",
@@ -951,7 +994,6 @@ export default function Header() {
             </Button>
           </Box>
 
-
           <Box
             sx={{
               display: { xs: "flex", lg: "none" },
@@ -961,8 +1003,8 @@ export default function Header() {
             }}
           >
             <IconButton
-              component={Link}
-              href="/cart"
+              type="button"
+              onClick={(e) => handleClientNavigate(e, "/cart")}
               aria-label="Shopping cart"
               sx={{
                 display: { xs: "flex", sm: "none" },
@@ -1001,7 +1043,33 @@ export default function Header() {
               </Badge>
             </IconButton>
 
+            {authChecked && isLoggedIn && (
+              <IconButton
+                type="button"
+                onClick={(e) => handleClientNavigate(e, "/account")}
+                aria-label="My account"
+                title="My Account"
+                sx={{
+                  display: { xs: "flex", sm: "none" },
+                  color: "#F5E6D0",
+                  padding: isScrolled ? "4px" : "8px",
+                  transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease",
+                  "&:hover": {
+                    color: "#D9A441",
+                  },
+                }}
+              >
+                <AccountCircleOutlined
+                  sx={{
+                    fontSize: isScrolled ? "23px" : "25px",
+                    transition: "font-size 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  }}
+                />
+              </IconButton>
+            )}
+
             <IconButton
+              type="button"
               onClick={toggleDrawer}
               aria-label="Open navigation menu"
               sx={{
@@ -1082,6 +1150,7 @@ export default function Header() {
             </Typography>
 
             <IconButton
+              type="button"
               onClick={closeDrawer}
               aria-label="Close navigation menu"
               sx={{
@@ -1116,6 +1185,7 @@ export default function Header() {
             }}
           >
             <Button
+              type="button"
               onClick={handleMobileCityOpen}
               sx={{
                 justifyContent: "flex-start",
@@ -1262,9 +1332,9 @@ export default function Header() {
                             disablePadding
                           >
                             <ListItemButton
-                              component={Link}
-                              href={category.href}
-                              onClick={closeDrawer}
+                              onClick={(e) =>
+                                handleClientNavigate(e, category.href, true)
+                              }
                               sx={{
                                 minHeight: "42px",
                                 px: "12px !important",
@@ -1302,9 +1372,9 @@ export default function Header() {
                   </>
                 ) : (
                   <ListItemButton
-                    component={Link}
-                    href={item.href}
-                    onClick={closeDrawer}
+                    onClick={(e) =>
+                      handleClientNavigate(e, item.href, true)
+                    }
                     sx={{
                       width: "100%",
                       minHeight: "54px",
@@ -1363,8 +1433,7 @@ export default function Header() {
             }}
           >
             <Button
-              component={Link}
-              href="/cart"
+              type="button"
               startIcon={
                 <Badge
                   badgeContent={totalItemsCount}
@@ -1385,7 +1454,7 @@ export default function Header() {
                   <ShoppingCartOutlined />
                 </Badge>
               }
-              onClick={closeDrawer}
+              onClick={(e) => handleClientNavigate(e, "/cart", true)}
               sx={{
                 width: {
                   xs: "100% !important",
@@ -1411,11 +1480,42 @@ export default function Header() {
               Cart
             </Button>
 
-            {!isLoggedIn && (
+            {authChecked && isLoggedIn && (
               <Button
-                component={Link}
-                href="/login"
-                onClick={closeDrawer}
+                type="button"
+                startIcon={<AccountCircleOutlined />}
+                onClick={(e) => handleClientNavigate(e, "/account", true)}
+                sx={{
+                  width: {
+                    xs: "100% !important",
+                    sm: "auto !important",
+                  },
+                  minHeight: "46px",
+                  px: "20px !important",
+                  py: "10px !important",
+                  justifyContent: "flex-start",
+                  color: "#FFFFFF",
+                  backgroundColor: "rgba(255,255,255,0.12)",
+                  border: "1px solid rgba(255,255,255,0.5)",
+                  borderRadius: "5px",
+                  fontFamily: "Alga, serif",
+                  fontSize: "16px",
+                  fontWeight: 400,
+                  textTransform: "none",
+
+                  "&:hover": {
+                    backgroundColor: "rgba(255,255,255,0.2)",
+                  },
+                }}
+              >
+                My Account
+              </Button>
+            )}
+
+            {authChecked && !isLoggedIn && (
+              <Button
+                type="button"
+                onClick={(e) => handleClientNavigate(e, "/login", true)}
                 sx={{
                   width: {
                     xs: "100% !important",
@@ -1444,9 +1544,8 @@ export default function Header() {
             )}
 
             <Button
-              component={Link}
-              href="/contact"
-              onClick={closeDrawer}
+              type="button"
+              onClick={(e) => handleClientNavigate(e, "/contact", true)}
               variant="outlined"
               sx={{
                 width: {

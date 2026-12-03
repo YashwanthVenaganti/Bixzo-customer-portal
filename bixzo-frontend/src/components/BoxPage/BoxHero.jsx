@@ -98,8 +98,8 @@ export default function BoxHero({
             sx={{
               fontFamily: "Alga, serif",
               fontSize: {
-                xs: "26px",
-                sm: "34px",
+                xs: "36px",
+                
                 md: "54px",
               },
               fontWeight: 400,
@@ -119,9 +119,9 @@ export default function BoxHero({
               sx={{
                 fontFamily: "Delight, sans-serif",
                 fontSize: {
-                  xs: "12px",
-                  sm: "13.5px",
-                  md: "15px",
+                  xs: "16px",
+                 
+                  md: "18px",
                 },
                 fontWeight: 300,
                 fontStyle: "normal",

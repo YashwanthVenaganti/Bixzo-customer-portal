@@ -78,11 +78,33 @@ const textFieldStyles = {
       fontWeight: 400,
       fontSize: "12px",
     },
+
+    "&:-webkit-autofill": {
+      WebkitBoxShadow: "0 0 0 100px #76000A inset !important",
+      WebkitTextFillColor: "#FFFFFF !important",
+      caretColor: "#FFFFFF",
+    },
   },
 
   "& .MuiInputAdornment-root": {
     marginRight: "8px",
   },
+};
+
+const noAutoFillHtmlInputProps = {
+  autoComplete: "off",
+  autoCorrect: "off",
+  autoCapitalize: "off",
+  spellCheck: false,
+  "data-lpignore": "true",
+  "data-1p-ignore": "true",
+  "data-bwignore": "true",
+  "data-form-type": "other",
+};
+
+const noAutoFillPasswordHtmlInputProps = {
+  ...noAutoFillHtmlInputProps,
+  autoComplete: "new-password",
 };
 
 const defaultTypographyStyles = {
@@ -92,7 +114,7 @@ const defaultTypographyStyles = {
   fontSize: "20px",
   lineHeight: "100%",
   letterSpacing: "0%",
-  mb: "10px !important"
+  mb: "10px !important",
 };
 
 export default function RegistrationPage() {
@@ -109,6 +131,15 @@ export default function RegistrationPage() {
     subscribeNewsletter: true,
   });
 
+  // Unlock fields on user focus/click so browsers do not auto-open saved-data popups
+  const [unlockedFields, setUnlockedFields] = useState({
+    fullName: false,
+    phone: false,
+    email: false,
+    password: false,
+    confirmPassword: false,
+  });
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -122,6 +153,10 @@ export default function RegistrationPage() {
       }
     };
   }, []);
+
+  const unlockField = (fieldKey) => {
+    setUnlockedFields((prev) => (prev[fieldKey] ? prev : { ...prev, [fieldKey]: true }));
+  };
 
   const calculatePasswordStrength = (pass) => {
     if (!pass) return { score: 0, label: "", color: "" };
@@ -146,6 +181,15 @@ export default function RegistrationPage() {
   };
 
   const strength = calculatePasswordStrength(formData.password);
+
+  const handleFieldValueChange = (fieldKey, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      [fieldKey]: value,
+    }));
+
+    if (errorMsg) setErrorMsg("");
+  };
 
   const handleChange = (e) => {
     const { name, value, checked, type } = e.target;
@@ -210,7 +254,7 @@ export default function RegistrationPage() {
 
       setSuccessMsg(
         responseData?.message ||
-        "Account created successfully! Welcome to Bixzo."
+          "Account created successfully! Welcome to Bixzo."
       );
 
       if (redirectTimerRef.current) {
@@ -397,7 +441,7 @@ export default function RegistrationPage() {
                   backgroundColor: "rgba(255,255,255,0.25)",
                   borderRadius: "4px",
                 },
-                boxShadow: "0px 4px 55px 15px #D2D2D240"
+                boxShadow: "0px 4px 55px 15px #D2D2D240",
               }}
             >
               <Box sx={{ mb: { xs: 2, md: 1.5, lg: 2 } }}>
@@ -410,9 +454,7 @@ export default function RegistrationPage() {
                       xs: "14px !important",
                       md: "10px !important",
                       lg: "14px !important",
-
                     },
-
                   }}
                 >
                   <Box
@@ -526,6 +568,7 @@ export default function RegistrationPage() {
               <Box
                 component="form"
                 onSubmit={handleSubmit}
+                autoComplete="off"
                 noValidate
                 sx={{
                   width: "100%",
@@ -551,12 +594,24 @@ export default function RegistrationPage() {
 
                   <TextField
                     fullWidth
-                    name="fullName"
+                    name="bixzo_reg_person"
+                    type="text"
                     value={formData.fullName}
-                    onChange={handleChange}
+                    onChange={(e) =>
+                      handleFieldValueChange("fullName", e.target.value)
+                    }
+                    onFocus={() => unlockField("fullName")}
+                    onPointerDown={() => unlockField("fullName")}
                     placeholder="ex: john marcus"
+                    autoComplete="off"
                     required
                     sx={textFieldStyles}
+                    slotProps={{
+                      htmlInput: {
+                        ...noAutoFillHtmlInputProps,
+                        readOnly: !unlockedFields.fullName,
+                      },
+                    }}
                   />
                 </Box>
 
@@ -580,12 +635,24 @@ export default function RegistrationPage() {
 
                   <TextField
                     fullWidth
-                    name="phone"
+                    name="bixzo_reg_contact_no"
+                    type="text"
                     value={formData.phone}
-                    onChange={handleChange}
+                    onChange={(e) =>
+                      handleFieldValueChange("phone", e.target.value)
+                    }
+                    onFocus={() => unlockField("phone")}
+                    onPointerDown={() => unlockField("phone")}
                     placeholder="ex: +91 00023442"
+                    autoComplete="off"
                     required
                     sx={textFieldStyles}
+                    slotProps={{
+                      htmlInput: {
+                        ...noAutoFillHtmlInputProps,
+                        readOnly: !unlockedFields.phone,
+                      },
+                    }}
                   />
                 </Box>
 
@@ -609,13 +676,24 @@ export default function RegistrationPage() {
 
                   <TextField
                     fullWidth
-                    name="email"
-                    type="email"
+                    name="bixzo_reg_mail_id"
+                    type="text"
                     value={formData.email}
-                    onChange={handleChange}
+                    onChange={(e) =>
+                      handleFieldValueChange("email", e.target.value)
+                    }
+                    onFocus={() => unlockField("email")}
+                    onPointerDown={() => unlockField("email")}
                     placeholder="ex: john@gmail.com"
+                    autoComplete="off"
                     required
                     sx={textFieldStyles}
+                    slotProps={{
+                      htmlInput: {
+                        ...noAutoFillHtmlInputProps,
+                        readOnly: !unlockedFields.email,
+                      },
+                    }}
                   />
                 </Box>
 
@@ -639,21 +717,28 @@ export default function RegistrationPage() {
 
                   <TextField
                     fullWidth
-                    name="password"
+                    name="bixzo_reg_secret"
                     type={showPassword ? "text" : "password"}
                     value={formData.password}
-                    onChange={handleChange}
+                    onChange={(e) =>
+                      handleFieldValueChange("password", e.target.value)
+                    }
+                    onFocus={() => unlockField("password")}
+                    onPointerDown={() => unlockField("password")}
                     placeholder="Ex: ABCD@1234"
+                    autoComplete="new-password"
                     required
                     sx={textFieldStyles}
                     slotProps={{
+                      htmlInput: {
+                        ...noAutoFillPasswordHtmlInputProps,
+                        readOnly: !unlockedFields.password,
+                      },
                       input: {
                         endAdornment: (
                           <InputAdornment position="end">
                             <IconButton
-                              onClick={() =>
-                                setShowPassword((prev) => !prev)
-                              }
+                              onClick={() => setShowPassword((prev) => !prev)}
                               edge="end"
                               size="small"
                               aria-label="Toggle password visibility"
@@ -741,14 +826,23 @@ export default function RegistrationPage() {
 
                   <TextField
                     fullWidth
-                    name="confirmPassword"
+                    name="bixzo_reg_secret_verify"
                     type={showConfirmPassword ? "text" : "password"}
                     value={formData.confirmPassword}
-                    onChange={handleChange}
+                    onChange={(e) =>
+                      handleFieldValueChange("confirmPassword", e.target.value)
+                    }
+                    onFocus={() => unlockField("confirmPassword")}
+                    onPointerDown={() => unlockField("confirmPassword")}
                     placeholder="Ex: ABCD@1234"
+                    autoComplete="new-password"
                     required
                     sx={textFieldStyles}
                     slotProps={{
+                      htmlInput: {
+                        ...noAutoFillPasswordHtmlInputProps,
+                        readOnly: !unlockedFields.confirmPassword,
+                      },
                       input: {
                         endAdornment: (
                           <InputAdornment position="end">
@@ -901,10 +995,7 @@ export default function RegistrationPage() {
                   }}
                 >
                   {loading ? (
-                    <CircularProgress
-                      size={18}
-                      sx={{ color: "#FFFFFF" }}
-                    />
+                    <CircularProgress size={18} sx={{ color: "#FFFFFF" }} />
                   ) : (
                     "Create Account"
                   )}
@@ -938,12 +1029,26 @@ export default function RegistrationPage() {
                   component={Link}
                   href="/login"
                   sx={{
+                    display: "inline-block",
                     fontFamily: "Delight, sans-serif",
-                    fontSize: "11px",
-                    color: "#FFFFFF",
+                    fontSize: { xs: "12px", sm: "13px", md: "14px" },
+                    fontWeight: 500,
+                    color: "#FFFFFF !important",
+                    WebkitTextFillColor: "#FFFFFF",
                     textDecoration: "underline",
+                    textUnderlineOffset: "3px",
+                    opacity: "1 !important",
+                    visibility: "visible !important",
+                    position: "relative",
+                    zIndex: 2,
+                    cursor: "pointer",
+                    "&:visited, &:active": {
+                      color: "#FFFFFF !important",
+                      WebkitTextFillColor: "#FFFFFF",
+                    },
                     "&:hover": {
-                      color: "#F2C5C9",
+                      color: "#F2C5C9 !important",
+                      WebkitTextFillColor: "#F2C5C9",
                     },
                   }}
                 >

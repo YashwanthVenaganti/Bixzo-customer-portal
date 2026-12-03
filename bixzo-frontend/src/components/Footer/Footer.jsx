@@ -149,6 +149,16 @@ export default function Footer() {
         backgroundRepeat: "no-repeat",
         overflow: "hidden",
         boxSizing: "border-box",
+        paddingLeft: {
+            xs: "25px !important",
+           
+            md: "0px !important",
+          },
+          paddingRight: {
+            xs: "25px !important",
+           
+            md: "0px !important",
+          },
       }}
     >
       <Container
@@ -163,18 +173,9 @@ export default function Footer() {
           px: {
             xs: "16px",
             sm: "24px",
-            md: "32px",
-          },
-          paddingLeft: {
-            xs: "16px !important",
-            sm: "24px !important",
             md: "32px !important",
           },
-          paddingRight: {
-            xs: "16px !important",
-            sm: "24px !important",
-            md: "32px !important",
-          },
+          
           pt: "30px !important",
           mt: "20px !important",
         }}
@@ -311,7 +312,7 @@ export default function Footer() {
                     fontWeight: "300 !important",
                     fontSize: FONT_BODY,
                     fontStyle: "normal !important",
-                    lineHeight: "100% !important",
+                    lineHeight: "120% !important",
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
                   }}
@@ -380,7 +381,7 @@ export default function Footer() {
                     fontWeight: "300 !important",
                     fontSize: "14px !important",
                     fontStyle: "normal !important",
-                    lineHeight: "100% !important",
+                    lineHeight: "130% !important",
                     letterSpacing: "0% !important",
                     color: "#000000 !important",
                     position: "relative",
@@ -460,6 +461,7 @@ export default function Footer() {
               alignItems: "center",
               minWidth: 0,
               mt: { xs: "0px", md: "40px !important" },
+              mb: { xs: "20px !important", md: "0px !important"}
             }}
           >
             <Stack

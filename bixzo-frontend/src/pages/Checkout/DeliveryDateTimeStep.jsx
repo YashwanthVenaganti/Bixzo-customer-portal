@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -13,6 +12,7 @@ import {
 
 const DAY_NAMES = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const TOTAL_UPCOMING_DAYS = 30;
+const MIN_LEAD_HOURS = 10;
 
 const TIME_SLOTS = [
   { label: "10:00 AM - 11:00AM", startHour: 10, endHour: 11 },
@@ -27,10 +27,34 @@ const TIME_SLOTS = [
   { label: "7:00PM - 8:00PM", startHour: 19, endHour: 20 },
 ];
 
-function buildUpcomingDates(daysCount = TOTAL_UPCOMING_DAYS) {
-  const minDateStr = getMinimumDeliveryDate();
-  const [year, month, day] = minDateStr.split("-").map(Number);
+function getSlotStartTimestamp(dateStr, startHour) {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  return new Date(year, month - 1, day, startHour, 0, 0, 0).getTime();
+}
+
+function getAvailableSlotsForDate(dateStr, minAllowedTimestamp) {
+  if (!dateStr) return [];
+  return TIME_SLOTS.filter(
+    (slot) => getSlotStartTimestamp(dateStr, slot.startHour) >= minAllowedTimestamp
+  );
+}
+
+function buildUpcomingDates(daysCount = TOTAL_UPCOMING_DAYS, minAllowedTimestamp) {
+  const sharedMinDateStr = getMinimumDeliveryDate();
+  const earliestAllowedDateStr = formatLocalDate(new Date(minAllowedTimestamp));
+  const startDateStr =
+    sharedMinDateStr && sharedMinDateStr > earliestAllowedDateStr
+      ? sharedMinDateStr
+      : earliestAllowedDateStr;
+
+  const [year, month, day] = startDateStr.split("-").map(Number);
   const start = new Date(year, month - 1, day);
+
+  // If the first day has zero slots >= now + 10 hours (e.g., ordered after 9:00 AM for today),
+  // advance the starting date to the next day so the user never lands on an empty date.
+  if (getAvailableSlotsForDate(formatLocalDate(start), minAllowedTimestamp).length === 0) {
+    start.setDate(start.getDate() + 1);
+  }
 
   return Array.from({ length: daysCount }, (_, index) => {
     const current = new Date(start);
@@ -47,12 +71,15 @@ function buildUpcomingDates(daysCount = TOTAL_UPCOMING_DAYS) {
 
 export default function DeliveryDateTimeStep({
   data = {},
-  onChange = () => { },
+  onChange = () => {},
   onNext,
   onBack,
 }) {
+  const minAllowedTimestamp = Date.now() + MIN_LEAD_HOURS * 60 * 60 * 1000;
+
   const dates = useMemo(
-    () => buildUpcomingDates(TOTAL_UPCOMING_DAYS),
+    () => buildUpcomingDates(TOTAL_UPCOMING_DAYS, minAllowedTimestamp),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
 
@@ -83,29 +110,22 @@ export default function DeliveryDateTimeStep({
     dates[0]?.year ||
     String(new Date().getFullYear());
 
-  // For today, hide only slots whose end time has already passed.
-  // For tomorrow and future dates, show every time slot.
-  const now = new Date();
-  const todayStr = formatLocalDate(now);
-  const currentTimeDecimal =
-    now.getHours() + now.getMinutes() / 60;
+  // Only show slots whose start time is at least 10 hours from the current time
+  // (works seamlessly across both same-day and next-day early morning slots).
+  const visibleSlots = getAvailableSlotsForDate(
+    selectedDate,
+    minAllowedTimestamp
+  );
 
-  const visibleSlots =
-    selectedDate === todayStr
-      ? TIME_SLOTS.filter(
-        (slot) => slot.endHour > currentTimeDecimal
-      )
-      : TIME_SLOTS;
-
-  // Clear the selected slot only if it is no longer available.
+  // Clear the selected slot if it falls within the 10-hour lead window.
   useEffect(() => {
     if (
       data?.timeSlot &&
       !visibleSlots.some((slot) => slot.label === data.timeSlot)
     ) {
-      onChange("timeSlot", "");
+      onChange("timeSlot", visibleSlots[0]?.label || "");
     }
-  }, [data?.timeSlot, selectedDate, onChange]);
+  }, [data?.timeSlot, selectedDate, visibleSlots, onChange]);
 
   const defaultSelectedSlot = visibleSlots[0]?.label || "";
 
@@ -276,8 +296,8 @@ export default function DeliveryDateTimeStep({
             py: "8px",
           }}
         >
-          No remaining slots available for today. Please select tomorrow or a
-          later date.
+          No remaining slots available for this date (orders require at least 10
+          hours advance notice). Please select a later date.
         </Typography>
       ) : (
         <Box
@@ -332,7 +352,8 @@ export default function DeliveryDateTimeStep({
           mt: { xs: "20px !important", md: "30px !important" },
           p: "12px !important",
           borderRadius: "9px",
-          background: "linear-gradient(90deg, #FFFFFF 40%, rgba(255, 255, 255, 0) 60%)",
+          background:
+            "linear-gradient(90deg, #FFFFFF 40%, rgba(255, 255, 255, 0) 60%)",
           border: "1px solid #F4EEEE",
         }}
       >

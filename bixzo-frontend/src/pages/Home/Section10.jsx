@@ -318,6 +318,7 @@ export default function Section10() {
                                         textTransform: "none",
                                         textDecoration: "none !important",
                                         boxShadow: "none",
+                                        padding: "12px !important",
                                         transition: "background-color 0.3s ease, box-shadow 0.3s ease",
 
                                         "&, &:link, &:visited, &:active": {
@@ -383,8 +384,10 @@ export default function Section10() {
                                         textAlign: "center",
                                         textTransform: "none",
                                         backgroundColor: "transparent !important",
+                                        padding: "12px !important",
                                         backgroundImage: "none !important",
                                         whiteSpace: "nowrap",
+                                        
                                         transition:
                                             "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
 

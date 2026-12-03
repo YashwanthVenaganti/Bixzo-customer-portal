@@ -513,7 +513,7 @@ export default function MixzoPage({ onStartBuilding }) {
           minHeight: "100vh",
           display: "flex",
           flexDirection: "column",
-          backgroundImage: "url('/Frame 606.png')",
+          backgroundColor: "#FDF6F0",
           backgroundSize: "cover",
           backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",
@@ -537,12 +537,12 @@ export default function MixzoPage({ onStartBuilding }) {
             },
             margin: "0 auto !important",
             paddingLeft: {
-              xs: "16px !important",
+              xs: "0px !important",
               sm: "24px !important",
-              md: "32px !important",
+              md: "40px !important",
             },
             paddingRight: {
-              xs: "16px !important",
+              xs: "0px !important",
               sm: "24px !important",
               md: "37px !important",
             },
@@ -664,7 +664,7 @@ export default function MixzoPage({ onStartBuilding }) {
               },
               gap: {
                 xs: "16px !important",
-                md: "16px !important",
+                md: "48px !important",
               },
               alignItems: "start",
             }}

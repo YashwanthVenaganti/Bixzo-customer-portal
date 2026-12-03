@@ -653,13 +653,13 @@ export default function CheckoutPage() {
         maxWidth={false}
         sx={{
           width: "100%",
-          maxWidth: "1200px !important",
+          
           mx: "auto !important",
           boxSizing: "border-box",
           px: {
-            xs: "16px !important",
+            xs: "10px !important",
             sm: "24px !important",
-            md: "32px !important",
+            md: "25px !important",
           },
         }}
       >

@@ -38,15 +38,22 @@ export const fieldStyles = {
     fontSize: { xs: "13px", sm: "12px", md: "11px" },
     color: "#222222",
     boxShadow: "0px 4px 25px 0px #FFE1E1A8",
+    transition: "background-color 0.2s ease, border-color 0.2s ease",
     "& fieldset": {
       borderColor: "#E6DEDF",
     },
-    "&:hover fieldset": {
-      borderColor: PRIMARY,
+    "&:hover": {
+      backgroundColor: "#FFFFFF",
+      "& fieldset": {
+        borderColor: PRIMARY,
+      },
     },
-    "&.Mui-focused fieldset": {
-      borderColor: PRIMARY,
-      borderWidth: "1px",
+    "&.Mui-focused": {
+      backgroundColor: "#FFFFFF",
+      "& fieldset": {
+        borderColor: PRIMARY,
+        borderWidth: "1px",
+      },
     },
   },
   "& .MuiOutlinedInput-input": {
@@ -56,6 +63,10 @@ export const fieldStyles = {
       color: "#B9B5B5",
       opacity: 1,
       textAlign: "left !important",
+    },
+    "&:-webkit-autofill": {
+      WebkitBoxShadow: "0 0 0 100px #FFFFFF inset",
+      WebkitTextFillColor: "#222222",
     },
   },
   "& .MuiFormHelperText-root": {

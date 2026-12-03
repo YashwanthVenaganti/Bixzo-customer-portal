@@ -326,6 +326,37 @@ export const orderService = {
     return response.data;
   },
 
+  async getMyOrders(
+    { page = 1, limit = 10, status, payment_status } = {},
+    config = {}
+  ) {
+    const params = { page, limit };
+    if (status) {
+      params.status = status;
+    }
+    if (payment_status) {
+      params.payment_status = payment_status;
+    }
+
+    const response = await apiClient.get("/orders/my-orders", {
+      ...config,
+      params: {
+        ...params,
+        ...(config.params || {}),
+      },
+    });
+    return response.data;
+  },
+
+  async cancelOrder(orderId, config = {}) {
+    const response = await apiClient.patch(
+      `/orders/${encodeURIComponent(orderId)}/cancel`,
+      undefined,
+      config
+    );
+    return response.data;
+  },
+
   async getOrderById(orderId, config = {}) {
     const response = await apiClient.get(
       `/orders/${encodeURIComponent(orderId)}`,

@@ -262,7 +262,7 @@ export default function Enquiry({
         px: {
           xs: "16px !important",
           sm: "28px !important",
-          md: "40px !important",
+          md: "0px !important",
         },
         boxSizing: "border-box",
         fontFamily: "'Source Serif 4', serif !important",

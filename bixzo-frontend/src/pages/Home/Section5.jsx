@@ -167,7 +167,10 @@ function FavouriteCard({ item, adding, onAdd, onSelect }) {
                         "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease",
 
                     "&:hover": {
-                        transform: "translateY(-24px)",
+                        transform: {
+                            xs: "none",
+                            md: "translateY(-24px)",
+                        },
                         borderColor: "transparent",
                         boxShadow: "0px 18px 36px rgba(85, 0, 17, 0.16)",
                     },
@@ -1009,7 +1012,7 @@ export default function Section5() {
                     }}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.99 }}
-                    style={{ width: "100%" }}
+                    style={{ width: "100%", display: "flex", justifyContent: "center" }}
                 >
                     <Button
                         component={Link}
@@ -1021,6 +1024,17 @@ export default function Section5() {
                                 sm: "40px !important",
                                 md: "44px !important",
                             },
+                            width: {
+                                xs: "100% !important",
+                                sm: "min(100%, 850px) !important",
+                                md: "min(100%, 1300px) !important",
+                            },
+                            maxWidth: {
+                                xs: "400px !important",
+                                sm: "850px !important",
+                                md: "1300px !important",
+                            },
+                            mx: "auto !important",
                             height: {
                                 xs: "42px",
                                 md: "48px",

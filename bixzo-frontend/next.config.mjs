@@ -20,7 +20,7 @@ const nextConfig = {
       },
       {
         source: "/account",
-        destination: "/Login",
+        destination: "/Account",
       },
       {
         source: "/registration",

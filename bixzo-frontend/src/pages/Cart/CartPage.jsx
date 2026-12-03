@@ -627,7 +627,7 @@ export default function CartPage() {
                 ...headerTypography,
                 fontFamily: "'Cormorant Garamond', serif !important",
                 pl: {
-                  xs: "0px !important",
+                  xs: "10px !important",
                   sm: "28px !important",
                   md: "32px !important",
                   lg: "34px !important",

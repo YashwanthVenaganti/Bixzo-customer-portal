@@ -166,6 +166,16 @@ export default function OccasionsContent({ onConnectClick }) {
               sm: 1.5,
               md: 1.5,
             },
+            paddingLeft: {
+              xs: "5px !important",
+              
+              md: "5px !important",
+            },
+            paddingRight: {
+              xs: "5px !important",
+              
+              md: "5px !important",
+            },
           }}
         >
           {occasions.map((occasion) => (

@@ -127,7 +127,7 @@ export default function Section4() {
                 boxSizing: "border-box",
                 overflow: "hidden",
                 paddingLeft: {
-                    xs: "16px !important",
+                    // xs: "16px !important",
 
                     md: "15px !important",
                 },
@@ -415,7 +415,7 @@ export default function Section4() {
                                     },
                                     position: "relative",
                                     ml: {
-                                        xs: 0,
+                                        xs: "10px !important",
                                         sm: "10px",
                                         md: "20px !important",
                                     },
@@ -561,7 +561,7 @@ export default function Section4() {
                     sx={{
                         display: "flex",
                         flexDirection: "column",
-                        ...viewportHeight,
+                        height: { xs: "500px", sm: "350px", md: "auto" },
                         overflow: "hidden",
                     }}
                 >
@@ -584,6 +584,7 @@ export default function Section4() {
                             sx={{
                                 width: "100%",
                                 flex: 1,
+                                height: { xs: "280px", sm: "350px", md: "auto" },
                                 ...viewportHeight,
                                 backgroundImage: `url('${rightBgImage}')`,
                                 backgroundSize: "cover",
@@ -605,9 +606,6 @@ export default function Section4() {
                                     flexDirection: "column",
                                     alignItems: "flex-end",
                                     gap: "8px",
-                                     
-                                    
-
                                 }}
                             >
                                 {[
@@ -644,9 +642,7 @@ export default function Section4() {
                                                     xs: "4px !important",
                                                     md: "5px !important",
                                                 },
-
-                                                boxShadow:
-                                                    "0 4px 14px rgba(0, 0, 0, 0.12)",
+                                                boxShadow: "0 4px 14px rgba(0, 0, 0, 0.12)",
                                                 whiteSpace: "nowrap",
                                             }}
                                         >

@@ -105,6 +105,7 @@ export default function Section8() {
                     md: "64px !important",
                     lg: "72px !important",
                 },
+                marginTop: { xs: "100px !important", md: "0px !important" },
             }}
         >
             <Box
@@ -114,6 +115,7 @@ export default function Section8() {
                     backgroundColor: "#FDF6F0 !important",
                     zIndex: 0,
                     pointerEvents: "none",
+
                 }}
             />
 
@@ -131,7 +133,7 @@ export default function Section8() {
                         xs: "20px !important",
                         sm: "35px !important",
                         md: "2.5% !important",
-                        lg: "2.5% !important",
+                        lg: "2.7% !important",
                     },
                     pt: "0px !important",
                     pb: "0px !important",
@@ -437,12 +439,8 @@ export default function Section8() {
                                             backgroundColor: "#550011 !important",
                                             backgroundImage: "none !important",
                                             color: "#FFFFFF !important",
-                                            fontFamily: "Alga, serif !important",
-                                            fontSize: {
-                                                xs: "13.5px !important",
-                                                md: "14.5px !important",
-                                                lg: "15px !important",
-                                            },
+                                            fontFamily: "'Cormorant Garamond', serif !important",
+                                            fontSize: {xs:"16px", sm:"20px"} ,
                                             fontWeight: "400 !important",
                                             fontStyle: "normal !important",
                                             lineHeight: "100% !important",
@@ -466,8 +464,7 @@ export default function Section8() {
                                                 backgroundColor: "#750018 !important",
                                                 backgroundImage: "none !important",
                                                 color: "#FFFFFF !important",
-                                                boxShadow:
-                                                    "0 6px 18px rgba(85, 0, 17, 0.25) !important",
+                                                boxShadow: "0 6px 18px rgba(85, 0, 17, 0.25) !important",
                                                 "& .MuiButton-startIcon": {
                                                     backgroundColor: "#FFFFFF !important",
                                                 },
@@ -532,12 +529,8 @@ export default function Section8() {
                                             borderRadius: "88px !important",
                                             border: "0.5px solid #550011 !important",
                                             color: "#550011 !important",
-                                            fontFamily: "Alga, serif !important",
-                                            fontSize: {
-                                                xs: "13.5px !important",
-                                                md: "14.5px !important",
-                                                lg: "15px !important",
-                                            },
+                                            fontFamily: "'Cormorant Garamond', serif !important",
+                                            fontSize: {xs:"16px", sm:"20px"} ,
                                             fontWeight: "400 !important",
                                             fontStyle: "normal !important",
                                             lineHeight: "100% !important",
@@ -562,8 +555,7 @@ export default function Section8() {
                                                 backgroundColor: "#550011 !important",
                                                 backgroundImage: "none !important",
                                                 color: "#FFFFFF !important",
-                                                boxShadow:
-                                                    "0 6px 18px rgba(85, 0, 17, 0.22) !important",
+                                                boxShadow: "0 6px 18px rgba(85, 0, 17, 0.22) !important",
                                                 "& .MuiButton-startIcon svg": {
                                                     color: "#FFFFFF !important",
                                                     transform: "translateX(-3px)",
@@ -574,8 +566,7 @@ export default function Section8() {
                                                 margin: "0 !important",
                                                 "& svg": {
                                                     color: "#550011",
-                                                    transition:
-                                                        "transform 0.3s ease, color 0.3s ease",
+                                                    transition: "transform 0.3s ease, color 0.3s ease",
                                                 },
                                             },
                                         }}

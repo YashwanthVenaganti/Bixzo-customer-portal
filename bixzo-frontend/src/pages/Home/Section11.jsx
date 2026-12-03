@@ -41,8 +41,22 @@ const fadeUpItem = {
   },
 };
 
+const imageReveal = {
+  hidden: { opacity: 0, scale: 0.94, x: 24 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    x: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function Section11() {
   const { getSectionByOrder } = useHomeSections();
+  const router = useRouter();
 
   const sectionData = getSectionByOrder(5);
 
@@ -52,14 +66,13 @@ export default function Section11() {
     sectionData?.content?.subheading ||
     "Planning an event, gifting your team, or simply looking for the right BIXZO box?";
 
-  const bgImage = useMemo(() => {
+  const boxImage = useMemo(() => {
     const activeImages = (sectionData?.images || [])
       .filter((img) => img.is_active && img.image_url)
       .sort((a, b) => a.display_order - b.display_order);
 
-    return activeImages[0]?.image_url || "/section11.svg";
+    return activeImages[0]?.image_url || "/snack.svg";
   }, [sectionData]);
-  const router = useRouter();
 
   return (
     <Box
@@ -68,36 +81,89 @@ export default function Section11() {
         width: "100% !important",
         minHeight: {
           xs: "auto",
-          md: "630px",
-        },
-        height: {
-          xs: "auto",
-          md: "700px",
+          md: "540px",
+          lg: "580px",
         },
         position: "relative",
         overflow: "hidden",
         boxSizing: "border-box",
-        backgroundColor: "#FBF0E1",
-        backgroundImage: `url("${bgImage}")`,
-        backgroundSize: "100% 100%",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
+        backgroundColor: "#FBEFDF !important",
         display: "flex",
-        alignItems: {
-          xs: "flex-start",
-          md: "center",
+        flexDirection: {
+          xs: "column",
+          md: "row",
         },
+        alignItems: "center",
+        justifyContent: "space-between",
         px: {
           xs: "20px !important",
-          sm: "28px !important",
-          md: "28px !important",
+          sm: "35px !important",
+
+
         },
         py: {
-          xs: "35px !important",
-          md: "0px !important",
+          xs: "42px !important",
+          md: "56px !important",
+        },
+        gap: {
+          xs: "36px",
+          md: "24px",
         },
       }}
     >
+      {/* Right-Side Circular Arc Background */}
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          width: {
+            xs: "420px",
+            sm: "580px",
+            md: "760px",
+            lg: "892px",
+          },
+          height: {
+            xs: "420px",
+            sm: "580px",
+            md: "760px",
+            lg: "892px",
+          },
+          borderRadius: "50%",
+          backgroundColor: "#FFDAA8",
+          border: "0.5px solid #D7B791",
+          opacity: 1,
+          transform: "rotate(0deg)",
+          top: {
+            xs: "auto",
+            md: "-160px",
+            lg: "-203px",
+          },
+          bottom: {
+            xs: "-160px",
+            md: "auto",
+          },
+          left: {
+            xs: "50%",
+            md: "auto",
+            xl: "1009px",
+          },
+          right: {
+            xs: "auto",
+            md: "-320px",
+            lg: "-380px",
+            xl: "auto",
+          },
+          marginLeft: {
+            xs: "-210px",
+            sm: "-290px",
+            md: "0px",
+          },
+          pointerEvents: "none",
+          zIndex: 1,
+        }}
+      />
+
+      {/* Left Side: Content */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -109,6 +175,9 @@ export default function Section11() {
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
+          flex: "1 1 55%",
+          maxWidth: "700px",
+          width: "100%",
         }}
       >
         <motion.div
@@ -119,24 +188,24 @@ export default function Section11() {
             minHeight: "4px",
             backgroundColor: "#4F1524",
             transformOrigin: "left center",
-            marginBottom: "6px",
+            marginBottom: "10px",
           }}
         />
 
-        <motion.div variants={fadeUpItem}>
+        <motion.div variants={fadeUpItem} style={{ width: "100%" }}>
           <Typography
             component="h2"
             sx={{
-              fontFamily: "'Cormorant Garamond', serif !important",
+              fontFamily: "'Cormorant Garamond', Georgia, serif !important",
               fontWeight: "500 !important",
               fontStyle: "normal !important",
               fontSize: {
-                xs: "26px !important",
-                sm: "32px !important",
-                md: "38px !important",
+                xs: "28px !important",
+                sm: "36px !important",
+                md: "44px !important",
                 lg: "54px !important",
               },
-              lineHeight: "100% !important",
+              lineHeight: "108% !important",
               letterSpacing: "0% !important",
               color: "#000000 !important",
               textTransform: "uppercase !important",
@@ -146,39 +215,36 @@ export default function Section11() {
                 md: "700px",
               },
               width: "100% !important",
-              mb: "10px !important",
+              mb: "12px !important",
             }}
           >
             {headingText}
           </Typography>
         </motion.div>
 
-        <motion.div variants={fadeUpItem}>
+        <motion.div variants={fadeUpItem} style={{ width: "100%" }}>
           <Typography
             sx={{
-              fontFamily: "'Source Serif 4', serif !important",
+              fontFamily: "'Source Serif 4', Georgia, serif !important",
               fontWeight: "300 !important",
               fontStyle: "normal !important",
               fontSize: {
-                xs: "12.5px !important",
-                sm: "13.5px !important",
-                md: "14px !important",
+                xs: "13px !important",
+                sm: "14px !important",
+                md: "15px !important",
               },
-              lineHeight: "100% !important",
+              lineHeight: "140% !important",
               letterSpacing: "0% !important",
               color: "#5A5149 !important",
               width: "100% !important",
-              mb: "18px !important",
+              mb: "22px !important",
             }}
           >
             {subheadingText}
           </Typography>
         </motion.div>
 
-        <motion.div
-          variants={fadeUpItem}
-          style={{ width: "100%" }}
-        >
+        <motion.div variants={fadeUpItem} style={{ width: "100%" }}>
           <Box
             sx={{
               display: "flex !important",
@@ -187,9 +253,9 @@ export default function Section11() {
                 sm: "row",
               },
               alignItems: "center !important",
-              gap: "12px !important",
+              gap: "14px !important",
               width: "100% !important",
-              mt: "20px !important",
+              mt: "8px !important",
             }}
           >
             {/* Get In Touch */}
@@ -209,9 +275,9 @@ export default function Section11() {
                   <Box
                     className="btn-arrow-circle"
                     sx={{
-                      width: "22px !important",
-                      height: "22px !important",
-                      minWidth: "22px !important",
+                      width: "24px !important",
+                      height: "24px !important",
+                      minWidth: "24px !important",
                       borderRadius: "50% !important",
                       backgroundColor: "#F9EBD9 !important",
                       display: "flex !important",
@@ -220,7 +286,7 @@ export default function Section11() {
                       transition: "transform 0.3s ease",
                     }}
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -235,21 +301,19 @@ export default function Section11() {
                   position: "relative !important",
                   width: {
                     xs: "100% !important",
-                    sm: "311px !important",
+                    sm: "280px !important",
+                    lg: "311px !important",
                   },
                   maxWidth: "311px !important",
-                  minWidth: {
-                    xs: "0 !important",
-                    sm: "311px !important",
-                  },
+                  minWidth: "0 !important",
                   height: "54px !important",
                   minHeight: "54px !important",
                   borderRadius: "44px !important",
                   backgroundColor: "#4F1524 !important",
                   color: "#FFFFFF !important",
-                  fontFamily: "'Cormorant Garamond', serif !important",
+                  fontFamily: "'Cormorant Garamond', Georgia, serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "14px !important",
+                  fontSize: "15px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -257,7 +321,7 @@ export default function Section11() {
                   boxShadow: "none !important",
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
-                  px: "24px !important",
+                  px: "26px !important",
                   cursor: "pointer",
                   transition: "background-color 0.3s ease, box-shadow 0.3s ease",
 
@@ -271,7 +335,7 @@ export default function Section11() {
 
                   "& .MuiButton-endIcon": {
                     position: "absolute !important",
-                    right: "12px !important",
+                    right: "14px !important",
                     top: "50% !important",
                     transform: "translateY(-50%) !important",
                     margin: "0 !important",
@@ -308,7 +372,7 @@ export default function Section11() {
                       },
                     }}
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M5 12H19M19 12L12 5M19 12L12 19"
                         stroke="#4F1524"
@@ -323,21 +387,19 @@ export default function Section11() {
                   position: "relative !important",
                   width: {
                     xs: "100% !important",
-                    sm: "311px !important",
+                    sm: "280px !important",
+                    lg: "311px !important",
                   },
                   maxWidth: "311px !important",
-                  minWidth: {
-                    xs: "0 !important",
-                    sm: "311px !important",
-                  },
+                  minWidth: "0 !important",
                   height: "54px !important",
                   minHeight: "54px !important",
                   borderRadius: "44px !important",
                   border: "1px solid #A99B8C !important",
                   color: "#4F1524 !important",
-                  fontFamily: "'Cormorant Garamond', serif !important",
+                  fontFamily: "'Cormorant Garamond', Georgia, serif !important",
                   fontWeight: "400 !important",
-                  fontSize: "14px !important",
+                  fontSize: "15px !important",
                   fontStyle: "normal !important",
                   lineHeight: "100% !important",
                   letterSpacing: "0% !important",
@@ -346,7 +408,7 @@ export default function Section11() {
                   backgroundImage: "none !important",
                   justifyContent: "flex-start !important",
                   textAlign: "left !important",
-                  px: "24px !important",
+                  px: "26px !important",
                   cursor: "pointer",
                   transition:
                     "border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease",
@@ -380,6 +442,49 @@ export default function Section11() {
           </Box>
         </motion.div>
       </motion.div>
+
+      {/* Right Side: Transparent Product Box Image over the Arc */}
+      <Box
+        sx={{
+          display: { xs: "none", md: "flex" },
+          flex: "1 1 45%",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          zIndex: 2,
+        }}
+      >
+        <motion.div
+          variants={imageReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.25 }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100%",
+          }}
+        >
+          <Box
+            component="img"
+            src={boxImage}
+            alt="BIXZO curated hexagonal snack box"
+            sx={{
+              width: {
+                md: "430px",
+                lg: "500px",
+              },
+              maxWidth: "100%",
+              height: "auto",
+              display: "block",
+              objectFit: "contain",
+              backgroundColor: "transparent !important",
+              filter: "drop-shadow(0px 18px 32px rgba(53, 0, 6, 0.14))",
+            }}
+          />
+        </motion.div>
+      </Box>
     </Box>
   );
 }

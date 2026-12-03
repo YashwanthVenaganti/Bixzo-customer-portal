@@ -462,7 +462,7 @@ export default function LoginPage() {
                     value={formData.usernameOrEmail}
                     onChange={handleChange}
                     placeholder="example@gmail.com"
-                    autoComplete="username"
+                    autoComplete="off"
                     required
                     size="small"
                     sx={{
@@ -497,6 +497,10 @@ export default function LoginPage() {
                         letterSpacing: "0%",
                         padding: "12px 16px !important",
                         color: "#222222",
+                        "&:-webkit-autofill": {
+                          WebkitBoxShadow: "0 0 0 100px #FFFFFF inset",
+                          WebkitTextFillColor: "#222222",
+                        },
                       },
                       "& .MuiOutlinedInput-input::placeholder": {
                         textAlign: "left !important",
@@ -509,6 +513,16 @@ export default function LoginPage() {
                         letterSpacing: "0%",
                         color: "#AAAAAA",
                         opacity: "1 !important",
+                      },
+                    }}
+                    slotProps={{
+                      htmlInput: {
+                        autoComplete: "off",
+                        autoCorrect: "off",
+                        autoCapitalize: "off",
+                        spellCheck: false,
+                        "data-lpignore": "true",
+                        "data-form-type": "other",
                       },
                     }}
                   />
@@ -535,7 +549,7 @@ export default function LoginPage() {
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••••••"
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                     required
                     size="small"
                     sx={{
@@ -570,6 +584,10 @@ export default function LoginPage() {
                         letterSpacing: "0%",
                         padding: "12px 8px 12px 16px !important",
                         color: "#222222",
+                        "&:-webkit-autofill": {
+                          WebkitBoxShadow: "0 0 0 100px #FFFFFF inset",
+                          WebkitTextFillColor: "#222222",
+                        },
                       },
                       "& .MuiOutlinedInput-input::placeholder": {
                         textAlign: "left !important",
@@ -589,6 +607,14 @@ export default function LoginPage() {
                       },
                     }}
                     slotProps={{
+                      htmlInput: {
+                        autoComplete: "new-password",
+                        autoCorrect: "off",
+                        autoCapitalize: "off",
+                        spellCheck: false,
+                        "data-lpignore": "true",
+                        "data-form-type": "other",
+                      },
                       input: {
                         endAdornment: (
                           <InputAdornment position="end">
@@ -660,6 +686,38 @@ export default function LoginPage() {
                   }}
                 >
                   <Button
+                    type="submit"
+                    fullWidth
+                    disabled={loading}
+                    variant="contained"
+                    sx={{
+                      height: "48px",
+                      borderRadius: "30px",
+                      backgroundColor: "#850015",
+                      color: "#FFFFFF",
+                      fontFamily: "Alga, serif",
+                      fontSize: "16px",
+                      fontWeight: 400,
+                      textTransform: "none",
+                      boxShadow: "none",
+                      "&:hover": {
+                        backgroundColor: "#550011",
+                        boxShadow: "none",
+                      },
+                      "&.Mui-disabled": {
+                        backgroundColor: "#B88A91",
+                        color: "#FFFFFF",
+                      },
+                    }}
+                  >
+                    {loading ? (
+                      <CircularProgress size={22} sx={{ color: "#FFFFFF" }} />
+                    ) : (
+                      "Login"
+                    )}
+                  </Button>
+
+                  <Button
                     component={Link}
                     href="/registration"
                     fullWidth
@@ -695,37 +753,6 @@ export default function LoginPage() {
                   >
                     Create Account
                   </Button>
-                  <Button
-                    type="submit"
-                    fullWidth
-                    disabled={loading}
-                    variant="contained"
-                    sx={{
-                      height: "48px",
-                      borderRadius: "30px",
-                      backgroundColor: "#850015",
-                      color: "#FFFFFF",
-                      fontFamily: "Alga, serif",
-                      fontSize: "16px",
-                      fontWeight: 400,
-                      textTransform: "none",
-                      boxShadow: "none",
-                      "&:hover": {
-                        backgroundColor: "#550011",
-                        boxShadow: "none",
-                      },
-                      "&.Mui-disabled": {
-                        backgroundColor: "#B88A91",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    {loading ? (
-                      <CircularProgress size={22} sx={{ color: "#FFFFFF" }} />
-                    ) : (
-                      "Login"
-                    )}
-                  </Button>
                 </Box>
               </Box>
             </Box>
@@ -744,12 +771,44 @@ export default function LoginPage() {
           severity={snackbar.severity}
           variant="filled"
           sx={{
-            width: "100%",
-            borderRadius: "10px",
+            width: "auto",
+            minWidth: "280px",
+            maxWidth: "450px",
+            height: "auto",
+            minHeight: "50px",
+            boxSizing: "border-box",
+            display: "flex",
+            alignItems: "center",
+            borderRadius: "6px",
+            px: "10px",
+            py: "0px",
             fontFamily: "Delight, sans-serif",
             fontSize: "14px",
+            lineHeight: "30px",
             boxShadow: "0 10px 28px rgba(53, 0, 6, 0.2)",
-            height: "auto",
+
+            "& .MuiAlert-icon": {
+              fontSize: "16px",
+              py: 0,
+              mr: "8px",
+              alignItems: "center",
+            },
+
+            "& .MuiAlert-message": {
+              padding: 0,
+              display: "flex",
+              alignItems: "center",
+            },
+
+            "& .MuiAlert-action": {
+              padding: 0,
+              marginRight: 0,
+              alignItems: "center",
+            },
+
+            "& .MuiAlert-action .MuiIconButton-root": {
+              padding: "2px",
+            },
           }}
         >
           {snackbar.message}

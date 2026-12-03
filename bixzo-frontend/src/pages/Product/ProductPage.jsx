@@ -834,14 +834,24 @@ function ProductDetails({
           title="Product Information"
           items={PRODUCT_INFO_ITEMS}
           open={productInfoOpen}
-          onToggle={onToggleProductInfo}
+          onToggle={() => {
+            if (!productInfoOpen && deliveryOpen) {
+              onToggleDelivery();
+            }
+            onToggleProductInfo();
+          }}
         />
 
         <InfoAccordion
           title="Delivery Information"
           items={DELIVERY_INFO_ITEMS}
           open={deliveryOpen}
-          onToggle={onToggleDelivery}
+          onToggle={() => {
+            if (!deliveryOpen && productInfoOpen) {
+              onToggleProductInfo();
+            }
+            onToggleDelivery();
+          }}
         />
       </Box>
     </Box>
@@ -863,17 +873,20 @@ function SnackCard({
       sx={{
         position: "relative",
         width: "100%",
+        height: "auto !important",
+        minHeight: "unset !important",
         pt: "0px !important",
-        pb: "12px !important",
+        pb: "16px !important",
         pl: "0px !important",
         pr: "0px !important",
         borderRadius: "22px",
+        overflow: "hidden",
         backgroundColor: "#FFFFFF",
         border: selected ? `1.5px solid ${BURGUNDY}` : "1px solid #F0E2E4",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         textAlign: "center",
         cursor: onClick ? "pointer" : "default",
         transition:
@@ -900,8 +913,8 @@ function SnackCard({
           }}
           sx={{
             position: "absolute",
-            top: "16px",
-            right: "16px",
+            top: "12px",
+            right: "12px",
             width: "28px",
             height: "28px",
             padding: 0,
@@ -944,10 +957,11 @@ function SnackCard({
         }}
         sx={{
           width: "100%",
-          height: { xs: "115px", sm: "130px", md: "145px" },
+          height: { xs: "155px", sm: "185px", md: "220px" },
+          minHeight: { xs: "155px", sm: "185px", md: "220px" },
           objectFit: "cover",
-          borderTopLeftRadius: "16px",
-          borderTopRightRadius: "16px",
+          borderTopLeftRadius: "21px",
+          borderTopRightRadius: "21px",
           borderBottomLeftRadius: 0,
           borderBottomRightRadius: 0,
           display: "block",
@@ -958,13 +972,13 @@ function SnackCard({
       <Typography
         sx={{
           fontFamily: "'Cormorant Garamond', serif !important",
-          fontSize: { xs: "13.5px", md: "15px" },
+          fontSize: { xs: "14px", md: "16px" },
           fontWeight: 400,
           color: TEXT_COLOR,
           lineHeight: "115%",
           textAlign: "center",
-          mt: "12px !important",
-          px: "8px !important",
+          mt: "14px !important",
+          px: "10px !important",
           maxWidth: "100%",
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -977,11 +991,11 @@ function SnackCard({
       <Typography
         sx={{
           fontFamily: "'Source Serif 4', serif !important",
-          fontSize: { xs: "11.5px", md: "12.5px" },
+          fontSize: { xs: "12px", md: "13px" },
           fontWeight: 400,
           color: "#5A4D50",
           lineHeight: "100%",
-          mt: "5px !important",
+          mt: "6px !important",
         }}
       >
         ₹{snack.price}
@@ -1033,6 +1047,7 @@ function SnackSection({
             sm: "repeat(3, minmax(0, 1fr)) !important",
             md: "repeat(5, minmax(0, 1fr)) !important",
           },
+          alignItems: "start",
           gap: { xs: "12px", md: "16px" },
         }}
       >
@@ -1595,7 +1610,7 @@ export default function ProductPage() {
         maxWidth={false}
         sx={{
           width: "100%",
-          maxWidth: "1200px !important",
+          maxWidth: "false",
           mx: "auto !important",
           boxSizing: "border-box",
           textAlign: "left !important",

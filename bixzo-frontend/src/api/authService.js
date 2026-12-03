@@ -221,13 +221,100 @@ export const authService = {
     return responseData;
   },
 
-  async getMe() {
-    const response = await apiClient.get("/auth/me");
+  async getMe(config = {}) {
+    const response = await apiClient.get("/auth/me", config);
     const user = extractUserPayload(response.data);
     if (user) {
       setStoredUser(user);
     }
     return response.data;
+  },
+
+  async changePassword({ current_password, new_password }, config = {}) {
+    const response = await apiClient.put(
+      "/auth/change-password",
+      {
+        current_password,
+        new_password,
+      },
+      config
+    );
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(responseData.message || "Failed to change password.");
+    }
+    clearAuthStorage();
+    return responseData;
+  },
+
+  async getAddresses(config = {}) {
+    const response = await apiClient.get("/auth/addresses", config);
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(responseData.message || "Failed to load addresses.");
+    }
+    return responseData;
+  },
+
+  async getAddressById(addressId, config = {}) {
+    const response = await apiClient.get(
+      `/auth/addresses/${encodeURIComponent(addressId)}`,
+      config
+    );
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(responseData.message || "Failed to load address.");
+    }
+    return responseData;
+  },
+
+  async createAddress(payload, config = {}) {
+    const response = await apiClient.post("/auth/addresses", payload, config);
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(responseData.message || "Failed to create address.");
+    }
+    return responseData;
+  },
+
+  async updateAddress(addressId, payload, config = {}) {
+    const response = await apiClient.put(
+      `/auth/addresses/${encodeURIComponent(addressId)}`,
+      payload,
+      config
+    );
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(responseData.message || "Failed to update address.");
+    }
+    return responseData;
+  },
+
+  async setDefaultAddress(addressId, config = {}) {
+    const response = await apiClient.patch(
+      `/auth/addresses/${encodeURIComponent(addressId)}/default`,
+      undefined,
+      config
+    );
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(
+        responseData.message || "Failed to set default address."
+      );
+    }
+    return responseData;
+  },
+
+  async deleteAddress(addressId, config = {}) {
+    const response = await apiClient.delete(
+      `/auth/addresses/${encodeURIComponent(addressId)}`,
+      config
+    );
+    const responseData = response.data;
+    if (responseData?.success === false) {
+      throw new Error(responseData.message || "Failed to delete address.");
+    }
+    return responseData;
   },
 
   async refreshToken() {
