@@ -105,7 +105,7 @@ export default function Section8() {
                     md: "64px !important",
                     lg: "72px !important",
                 },
-                marginTop: { xs: "100px !important", md: "0px !important" },
+                marginTop: { xs: "50px !important", md: "0px !important" },
             }}
         >
             <Box

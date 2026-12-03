@@ -1610,7 +1610,7 @@ export default function ProductPage() {
         maxWidth={false}
         sx={{
           width: "100%",
-          maxWidth: "false",
+          maxWidth: "none",
           mx: "auto !important",
           boxSizing: "border-box",
           textAlign: "left !important",
@@ -1626,72 +1626,82 @@ export default function ProductPage() {
           pb: "40px !important",
         }}
       >
-        <ProductHeader title={productName} onBack={() => router.back()} />
-
-        {loadingProduct && !fetchedProduct && (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-            <CircularProgress size={18} sx={{ color: BURGUNDY }} />
-            <Typography
-              sx={{
-                fontFamily: "Delight, sans-serif",
-                fontSize: "13px",
-                color: "#5A4D50",
-              }}
-            >
-              Loading product details...
-            </Typography>
-          </Box>
-        )}
-
-        {fetchError && (
-          <Alert severity="warning" sx={{ mb: 2 }}>
-            {fetchError}
-          </Alert>
-        )}
-
+        {/* Centered 1200px wrapper for ProductHeader + ProductGallery + ProductDetails */}
         <Box
           sx={{
             width: "100%",
-            display: "grid !important",
-            gridTemplateColumns: {
-              xs: "minmax(0, 1fr) !important",
-              md: "repeat(2, minmax(0, 1fr)) !important",
-            },
-            gap: {
-              xs: "24px",
-              md: "40px",
-            },
-            alignItems: "start !important",
-            justifyItems: "stretch !important",
+            maxWidth: "1200px",
+            mx: "auto !important",
           }}
         >
-          <ProductGallery
-            images={productImages}
-            fallbackImage={productImage}
-            productName={productName}
-            selectedImage={selectedImage}
-            onSelectImage={setSelectedImage}
-          />
+          <ProductHeader title={productName} onBack={() => router.back()} />
 
-          <ProductDetails
-            productName={productName}
-            productType={product.type}
-            productDescription={productDescription}
-            productPrice={productPrice}
-            quantity={quantity}
-            onDecrement={handleDecrement}
-            onIncrement={handleIncrement}
-            isAdded={isAdded}
-            cartSubmitting={cartSubmitting}
-            onAddToCart={handleAddToCart}
-            onCustomise={handleOpenCustomise}
-            productInfoOpen={productInfoOpen}
-            onToggleProductInfo={() => setProductInfoOpen((prev) => !prev)}
-            deliveryOpen={deliveryOpen}
-            onToggleDelivery={() => setDeliveryOpen((prev) => !prev)}
-          />
+          {loadingProduct && !fetchedProduct && (
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
+              <CircularProgress size={18} sx={{ color: BURGUNDY }} />
+              <Typography
+                sx={{
+                  fontFamily: "Delight, sans-serif",
+                  fontSize: "13px",
+                  color: "#5A4D50",
+                }}
+              >
+                Loading product details...
+              </Typography>
+            </Box>
+          )}
+
+          {fetchError && (
+            <Alert severity="warning" sx={{ mb: 2 }}>
+              {fetchError}
+            </Alert>
+          )}
+
+          <Box
+            sx={{
+              width: "100%",
+              display: "grid !important",
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr) !important",
+                md: "repeat(2, minmax(0, 1fr)) !important",
+              },
+              gap: {
+                xs: "24px",
+                md: "40px",
+              },
+              alignItems: "start !important",
+              justifyItems: "stretch !important",
+            }}
+          >
+            <ProductGallery
+              images={productImages}
+              fallbackImage={productImage}
+              productName={productName}
+              selectedImage={selectedImage}
+              onSelectImage={setSelectedImage}
+            />
+
+            <ProductDetails
+              productName={productName}
+              productType={product.type}
+              productDescription={productDescription}
+              productPrice={productPrice}
+              quantity={quantity}
+              onDecrement={handleDecrement}
+              onIncrement={handleIncrement}
+              isAdded={isAdded}
+              cartSubmitting={cartSubmitting}
+              onAddToCart={handleAddToCart}
+              onCustomise={handleOpenCustomise}
+              productInfoOpen={productInfoOpen}
+              onToggleProductInfo={() => setProductInfoOpen((prev) => !prev)}
+              deliveryOpen={deliveryOpen}
+              onToggleDelivery={() => setDeliveryOpen((prev) => !prev)}
+            />
+          </Box>
         </Box>
 
+        {/* Full 100% width sections */}
         <SnackSection title="What’s inside the box!" items={insideBox} />
 
         {recommendedSnacks.length > 0 && (

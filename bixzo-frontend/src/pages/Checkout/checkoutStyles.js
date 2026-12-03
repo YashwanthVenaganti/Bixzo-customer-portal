@@ -33,7 +33,7 @@ export const fieldStyles = {
   "& .MuiOutlinedInput-root": {
     minHeight: "38px",
     borderRadius: "7px",
-    backgroundColor: "#FDF6F0",
+    backgroundColor: "#FFFFFF",
     fontFamily: "Delight, sans-serif",
     fontSize: { xs: "13px", sm: "12px", md: "11px" },
     color: "#222222",

@@ -42,9 +42,9 @@ export default function ContactHero() {
           alignItems: "center",
           px: {
             xs: "20px !important",
-            sm: "36px !important",
-            md: "56px !important",
-            lg: "72px !important",
+            
+            md: "35px !important",
+            
           },
           boxSizing: "border-box",
         }}

@@ -59,8 +59,8 @@ const AboutFooter = () => {
                     pl: {
                         xs: "20px !important",
                         sm: "32px !important",
-                        md: "48px !important",
-                        lg: "64px !important",
+                        
+                        
                     },
                     pr: {
                         xs: "20px !important",

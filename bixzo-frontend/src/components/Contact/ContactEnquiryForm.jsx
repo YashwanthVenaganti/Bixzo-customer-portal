@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import {
   Box,
+  Grid,
   Typography,
   TextField,
   Select,
@@ -34,9 +35,13 @@ const ENQUIRY_TYPES = [
 ];
 
 const getFieldStyle = (hasValue) => ({
-  width: "100%",
+  width: "100% !important",
+  display: "block",
+  "& .MuiFormControl-root": {
+    width: "100% !important",
+  },
   "& .MuiOutlinedInput-root": {
-    width: "100%",
+    width: "100% !important",
     height: { xs: "50px", sm: "54px", md: "58px" },
     borderRadius: "8px",
     backgroundColor: "#FFFFFF",
@@ -64,6 +69,7 @@ const getFieldStyle = (hasValue) => ({
     },
   },
   "& .MuiInputBase-input": {
+    width: "100% !important",
     height: "100%",
     boxSizing: "border-box",
     padding: { xs: "14px 16px !important", md: "16px 20px !important" },
@@ -193,16 +199,7 @@ export default function ContactEnquiryForm() {
         width: "100%",
         background: "#FDF6F06B",
         backgroundColor: "#FDF6F06B",
-        py: {
-          xs: "40px !important",
-          sm: "56px !important",
-          md: "72px !important",
-        },
-        px: {
-          xs: "16px !important",
-          sm: "28px !important",
-          md: "48px !important",
-        },
+      
         boxSizing: "border-box",
         fontFamily: "'Source Serif 4', serif !important",
       }}
@@ -210,28 +207,23 @@ export default function ContactEnquiryForm() {
       <Box
         sx={{
           width: "100%",
-          maxWidth: "1310px",
-          mx: "auto !important",
+          
+         
         }}
       >
-        <Box
+        <Grid
+          container
+          spacing={{ xs: 2, md: 3 }}
+          alignItems="center"
           sx={{
             width: "100%",
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "minmax(0, 1fr)",
-              md: "repeat(12, minmax(0, 1fr))",
-            },
-            alignItems: "center",
-            gap: { xs: "14px", md: "24px" },
             mb: { xs: "32px !important", sm: "40px !important", md: "48px !important" },
           }}
         >
-          <Box
-            sx={{
-              gridColumn: { xs: "1 / -1", md: "1 / 6" },
-              textAlign: "left !important",
-            }}
+          <Grid
+            
+            size={{ xs: 12, md: 5 }}
+            sx={{ textAlign: "left !important" }}
           >
             <Typography
               component="h2"
@@ -255,13 +247,12 @@ export default function ContactEnquiryForm() {
               <br />
               SPECIFIC IN MIND?
             </Typography>
-          </Box>
+          </Grid>
 
-          <Box
-            sx={{
-              gridColumn: { xs: "1 / -1", md: "6 / 12" },
-              textAlign: "left !important",
-            }}
+          <Grid
+            
+            size={{ xs: 12, md: 7 }}
+            sx={{ textAlign: "left !important" }}
           >
             <Typography
               sx={{
@@ -278,8 +269,8 @@ export default function ContactEnquiryForm() {
               celebration or arranging corporate gifting, tell us a little about
               what you need.
             </Typography>
-          </Box>
-        </Box>
+          </Grid>
+        </Grid>
 
         {submitted && (
           <Alert
@@ -327,19 +318,17 @@ export default function ContactEnquiryForm() {
             textAlign: "left !important",
           }}
         >
-          <Box
-            sx={{
-              width: "100%",
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "minmax(0, 1fr)",
-                md: "repeat(2, minmax(0, 1fr))",
-              },
-              columnGap: { xs: "16px", md: "24px" },
-              rowGap: { xs: "20px", sm: "24px", md: "28px" },
-            }}
+          <Grid
+            container
+            columnSpacing={{ xs: 2, md: 3 }}
+            rowSpacing={{ xs: 2.5, sm: 3, md: 3.5 }}
+            sx={{ width: "100%" }}
           >
-            <Box sx={{ width: "100%", minWidth: 0 }}>
+            <Grid
+            
+              size={{ xs: 12, md: 6 }}
+              sx={{ width: "100%", minWidth: 0 }}
+            >
               <Typography sx={labelStyle}>Full Name*</Typography>
               <TextField
                 fullWidth
@@ -349,9 +338,13 @@ export default function ContactEnquiryForm() {
                 onChange={handleChange("fullName")}
                 sx={getFieldStyle(Boolean(formData.fullName.trim()))}
               />
-            </Box>
+            </Grid>
 
-            <Box sx={{ width: "100%", minWidth: 0 }}>
+            <Grid
+              
+              size={{ xs: 12, md: 6 }}
+              sx={{ width: "100%", minWidth: 0 }}
+            >
               <Typography sx={labelStyle}>Phone Number*</Typography>
               <TextField
                 fullWidth
@@ -361,9 +354,13 @@ export default function ContactEnquiryForm() {
                 onChange={handleChange("phoneNumber")}
                 sx={getFieldStyle(Boolean(formData.phoneNumber.trim()))}
               />
-            </Box>
+            </Grid>
 
-            <Box sx={{ width: "100%", minWidth: 0 }}>
+            <Grid
+              
+              size={{ xs: 12, md: 6 }}
+              sx={{ width: "100%", minWidth: 0 }}
+            >
               <Typography sx={labelStyle}>Enquiry Type</Typography>
               <Select
                 fullWidth
@@ -388,7 +385,7 @@ export default function ContactEnquiryForm() {
                   },
                 }}
                 sx={{
-                  width: "100%",
+                  width: "100% !important",
                   height: { xs: "50px", sm: "54px", md: "58px" },
                   borderRadius: "8px",
                   backgroundColor: "#FFFFFF",
@@ -453,9 +450,13 @@ export default function ContactEnquiryForm() {
                   </MenuItem>
                 ))}
               </Select>
-            </Box>
+            </Grid>
 
-            <Box sx={{ width: "100%", minWidth: 0 }}>
+            <Grid
+             
+              size={{ xs: 12, md: 6 }}
+              sx={{ width: "100%", minWidth: 0 }}
+            >
               <Typography sx={labelStyle}>Email Address</Typography>
               <TextField
                 fullWidth
@@ -465,9 +466,13 @@ export default function ContactEnquiryForm() {
                 onChange={handleChange("emailAddress")}
                 sx={getFieldStyle(Boolean(formData.emailAddress.trim()))}
               />
-            </Box>
+            </Grid>
 
-            <Box sx={{ gridColumn: { xs: "1", md: "1 / -1" }, width: "100%" }}>
+            <Grid
+              
+              size={{ xs: 12 }}
+              sx={{ width: "100%", minWidth: 0 }}
+            >
               <Typography sx={labelStyle}>
                 Additional Requirements / Message
               </Typography>
@@ -480,8 +485,13 @@ export default function ContactEnquiryForm() {
                 value={formData.message}
                 onChange={handleChange("message")}
                 sx={{
-                  width: "100%",
+                  width: "100% !important",
+                  display: "block",
+                  "& .MuiFormControl-root": {
+                    width: "100% !important",
+                  },
                   "& .MuiOutlinedInput-root": {
+                    width: "100% !important",
                     backgroundColor: "#FFFFFF",
                     borderRadius: "8px",
                     fontFamily: "'Source Serif 4', serif !important",
@@ -511,6 +521,7 @@ export default function ContactEnquiryForm() {
                     },
                   },
                   "& .MuiOutlinedInput-input, & .MuiInputBase-inputMultiline": {
+                    width: "100% !important",
                     fontFamily: "'Source Serif 4', serif !important",
                     fontSize: { xs: "13.5px", sm: "14.5px", md: "15px" },
                     color: "#171313",
@@ -532,8 +543,8 @@ export default function ContactEnquiryForm() {
                   },
                 }}
               />
-            </Box>
-          </Box>
+            </Grid>
+          </Grid>
 
           <Box
             sx={{

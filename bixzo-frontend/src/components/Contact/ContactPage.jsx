@@ -40,7 +40,7 @@ export default function ContactPage() {
           maxWidth={false}
           sx={{
             py: { xs: "32px !important", sm: "48px !important", md: "64px !important" },
-            px: { xs: "16px !important", sm: "24px !important", md: "36px !important", lg: "48px !important" },
+            px: { xs: "16px !important", sm: "24px !important", md: "36px !important",  },
             width: "100% !important",
             boxSizing: "border-box !important",
           }}

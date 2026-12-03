@@ -9,7 +9,6 @@ import {
   Chip,
   CircularProgress,
   Divider,
-  Grid,
   Stack,
   Typography,
 } from "@mui/material";
@@ -93,7 +92,7 @@ export default function ProfileTab({
             color="inherit"
             size="small"
             onClick={onRefresh}
-            sx={{ fontFamily: CORMORANT, fontWeight: 600, fontSize: "15px" }}
+            sx={{ fontFamily: "'Cormorant Garamond', serif !important", fontWeight: 600, fontSize: "15px" }}
           >
             Retry
           </Button>
@@ -101,7 +100,7 @@ export default function ProfileTab({
         sx={{
           borderRadius: "14px",
           p: "16px 20px !important",
-          fontFamily: SOURCE_SERIF,
+          fontFamily: "'Source Serif 4', serif",
         }}
       >
         {error}
@@ -131,44 +130,82 @@ export default function ProfileTab({
     },
   ];
 
+  const quickActions = [
+    {
+      tab: "addresses",
+      title: "Saved Addresses",
+      description:
+        "Add, edit, delete, or choose your default delivery address.",
+      icon: <LocationOnOutlined sx={{ color: PRIMARY, fontSize: 24 }} />,
+    },
+    {
+      tab: "orders",
+      title: "Most Recent Order",
+      description:
+        "Check live order status, inspect items, or cancel eligible orders.",
+      icon: <ReceiptLongOutlined sx={{ color: PRIMARY, fontSize: 24 }} />,
+    },
+    {
+      tab: "password",
+      title: "Security & Password",
+      description:
+        "Update your password to keep your BIXZO account secure.",
+      icon: <LockOutlined sx={{ color: PRIMARY, fontSize: 24 }} />,
+    },
+  ];
+
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: "28px" }}>
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: "100%",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        gap: { xs: "20px", sm: "24px", md: "28px" },
+      }}
+    >
       {/* Member Identity Card */}
       <Box
         sx={{
+          width: "100%",
+          boxSizing: "border-box",
           borderRadius: "18px",
           backgroundColor: SOFT_ROSE,
           border: "1.5px solid #EFC2CA",
           boxShadow: "0px 10px 28px rgba(101, 0, 20, 0.06)",
           p: {
-            xs: "24px 20px !important",
-            sm: "28px 32px !important",
+            xs: "20px 16px !important",
+            sm: "26px 28px !important",
             md: "34px 38px !important",
           },
           display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
-          alignItems: { xs: "flex-start", sm: "center" },
+          flexDirection: { xs: "column", md: "row" },
+          alignItems: { xs: "stretch", md: "center" },
           justifyContent: "space-between",
-          gap: "24px",
+          gap: { xs: "18px", md: "24px" },
         }}
       >
+        {/* Single Responsive Avatar + Details Wrapper */}
         <Box
           sx={{
             display: "flex",
-            alignItems: "center",
-            gap: { xs: "18px", md: "24px" },
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "flex-start", sm: "center" },
+            gap: { xs: "14px", sm: "18px", md: "24px" },
+            width: "100%",
             minWidth: 0,
           }}
         >
           <Avatar
             sx={{
-              width: { xs: 64, md: 76 },
-              height: { xs: 64, md: 76 },
+              width: { xs: 56, sm: 64, md: 76 },
+              height: { xs: 56, sm: 64, md: 76 },
               backgroundColor: DARK_MAROON,
               border: `2px solid ${GOLD_ACCENT}`,
               color: "#FFFFFF",
               fontFamily: CORMORANT,
-              fontSize: { xs: "26px", md: "30px" },
+              fontSize: { xs: "22px", sm: "26px", md: "30px" },
               fontWeight: 600,
               flexShrink: 0,
               boxShadow: "0 8px 20px rgba(79, 21, 36, 0.22)",
@@ -177,71 +214,111 @@ export default function ProfileTab({
             {getInitials(user)}
           </Avatar>
 
-          <Box sx={{ minWidth: 0 }}>
+          <Box
+            sx={{
+              width: "100%",
+              minWidth: 0,
+              overflow: "hidden",
+            }}
+          >
             <Typography
               sx={{
                 fontFamily: CORMORANT,
-                fontSize: { xs: "25px", sm: "30px", md: "34px" },
+                fontSize: { xs: "22px", sm: "28px", md: "34px" },
                 fontWeight: 500,
-                lineHeight: 1.1,
+                lineHeight: 1.15,
                 color: DARK_MAROON,
                 textTransform: "uppercase",
+                overflowWrap: "anywhere",
                 wordBreak: "break-word",
               }}
             >
               {fullName}
             </Typography>
 
-            <Typography
+            <Box
               sx={{
-                fontFamily: SOURCE_SERIF,
-                fontSize: { xs: "14px", sm: "15.5px" },
-                fontWeight: 400,
-                color: "#5C2A35",
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                flexWrap: "wrap",
+                alignItems: { xs: "flex-start", sm: "center" },
+                gap: { xs: "4px", sm: "8px" },
                 mt: "6px !important",
-                wordBreak: "break-word",
+                width: "100%",
+                minWidth: 0,
               }}
             >
-              {user?.email || "No email on file"}
-              {user?.phone ? ` • ${user.phone}` : ""}
-            </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "'Source Serif 4', serif",
+                  fontSize: { xs: "13.5px", sm: "15px", md: "15.5px" },
+                  fontWeight: 400,
+                  color: "#5C2A35",
+                  lineHeight: 1.4,
+                  overflowWrap: "anywhere",
+                  wordBreak: "break-word",
+                  maxWidth: "100%",
+                }}
+              >
+                {user?.email || "No email on file"}
+              </Typography>
+
+              {user?.phone && (
+                <Typography
+                  sx={{
+                    fontFamily: "'Source Serif 4', serif",
+                    fontSize: { xs: "13px", sm: "15px", md: "15.5px" },
+                    fontWeight: 400,
+                    color: "#5C2A35",
+                    lineHeight: 1.4,
+                    "&::before": {
+                      content: { xs: '""', sm: '"• "' },
+                    },
+                  }}
+                >
+                  {user.phone}
+                </Typography>
+              )}
+            </Box>
 
             <Stack
               direction="row"
               useFlexGap
               flexWrap="wrap"
               sx={{
-                gap: "10px !important",
-                mt: "16px !important",
+                gap: { xs: "8px !important", sm: "10px !important" },
+                mt: { xs: "12px !important", sm: "16px !important" },
+                width: "100%",
               }}
             >
               <Chip
                 icon={
                   <VerifiedUserOutlined
                     sx={{
-                      fontSize: "16px !important",
+                      fontSize: { xs: "14px !important", sm: "16px !important" },
                       color: "#166534 !important",
                     }}
                   />
                 }
                 label={user?.status ? String(user.status).toUpperCase() : "ACTIVE"}
                 sx={{
-                  height: "32px",
-                  px: "6px !important",
+                  height: { xs: "28px", sm: "32px" },
+                  maxWidth: "100%",
+                  px: "4px !important",
                   borderRadius: "999px",
                   backgroundColor: "#E7F6EC",
                   color: "#166534",
                   border: "1px solid #B4E2C3",
-                  fontFamily: SOURCE_SERIF,
-                  fontSize: "12px",
+                  fontFamily: "'Source Serif 4', serif",
+                  fontSize: { xs: "11px", sm: "12px" },
                   fontWeight: 600,
-                  letterSpacing: "0.05em",
+                  letterSpacing: "0.04em",
                   "& .MuiChip-icon": {
                     ml: "6px !important",
                     mr: "0px !important",
                   },
                   "& .MuiChip-label": {
-                    pl: "8px !important",
+                    pl: "6px !important",
                     pr: "10px !important",
                     py: "0px !important",
                   },
@@ -252,18 +329,19 @@ export default function ProfileTab({
                 <Chip
                   label={String(user.account_type).toUpperCase()}
                   sx={{
-                    height: "32px",
-                    px: "4px !important",
+                    height: { xs: "28px", sm: "32px" },
+                    maxWidth: "100%",
+                    px: "2px !important",
                     borderRadius: "999px",
                     backgroundColor: "#FFFFFF",
                     color: DARK_MAROON,
                     border: "1px solid #E8C7CD",
-                    fontFamily: SOURCE_SERIF,
-                    fontSize: "12px",
+                    fontFamily: "'Source Serif 4', serif",
+                    fontSize: { xs: "11px", sm: "12px" },
                     fontWeight: 600,
-                    letterSpacing: "0.05em",
+                    letterSpacing: "0.04em",
                     "& .MuiChip-label": {
-                      px: "14px !important",
+                      px: { xs: "12px !important", sm: "14px !important" },
                       py: "0px !important",
                     },
                   }}
@@ -275,17 +353,18 @@ export default function ProfileTab({
                   key={role}
                   label={role}
                   sx={{
-                    height: "32px",
-                    px: "4px !important",
+                    height: { xs: "28px", sm: "32px" },
+                    maxWidth: "100%",
+                    px: "2px !important",
                     borderRadius: "999px",
                     backgroundColor: DARK_MAROON,
                     color: "#FFFFFF",
-                    fontFamily: SOURCE_SERIF,
-                    fontSize: "12px",
+                    fontFamily: "'Source Serif 4', serif",
+                    fontSize: { xs: "11px", sm: "12px" },
                     fontWeight: 600,
-                    letterSpacing: "0.05em",
+                    letterSpacing: "0.04em",
                     "& .MuiChip-label": {
-                      px: "14px !important",
+                      px: { xs: "12px !important", sm: "14px !important" },
                       py: "0px !important",
                     },
                   }}
@@ -309,7 +388,8 @@ export default function ProfileTab({
             ...secondaryButtonStyles,
             backgroundColor: "#FFFFFF",
             flexShrink: 0,
-            alignSelf: { xs: "stretch", sm: "center" },
+            width: { xs: "100%", sm: "auto" },
+            alignSelf: { xs: "stretch", sm: "flex-start", md: "center" },
           }}
         >
           Refresh Profile
@@ -320,9 +400,11 @@ export default function ProfileTab({
       <Box
         sx={{
           ...cardStyles,
+          width: "100%",
+          boxSizing: "border-box",
           p: {
-            xs: "24px 20px !important",
-            sm: "30px 32px !important",
+            xs: "20px 16px !important",
+            sm: "28px 28px !important",
             md: "36px 40px !important",
           },
         }}
@@ -334,14 +416,14 @@ export default function ProfileTab({
             justifyContent: "space-between",
             alignItems: { xs: "flex-start", sm: "center" },
             gap: "8px",
-            mb: "20px !important",
+            mb: { xs: "16px !important", md: "20px !important" },
           }}
         >
           <Box>
             <Typography
               sx={{
-                fontFamily: CORMORANT,
-                fontSize: { xs: "24px", md: "28px" },
+                fontFamily: "'Cormorant Garamond', serif !important",
+                fontSize: { xs: "22px", sm: "25px", md: "28px" },
                 fontWeight: 500,
                 color: INK,
                 textTransform: "uppercase",
@@ -352,8 +434,8 @@ export default function ProfileTab({
             </Typography>
             <Typography
               sx={{
-                fontFamily: SOURCE_SERIF,
-                fontSize: "14.5px",
+                fontFamily: "'Source Serif 4', serif",
+                fontSize: { xs: "13.5px", sm: "14.5px" },
                 color: MUTED,
                 mt: "6px !important",
               }}
@@ -363,177 +445,188 @@ export default function ProfileTab({
           </Box>
         </Box>
 
-        <Divider sx={{ borderColor: BORDER_COLOR, mb: "26px !important" }} />
+        <Divider
+          sx={{
+            borderColor: BORDER_COLOR,
+            mb: { xs: "18px !important", md: "26px !important" },
+          }}
+        />
 
-        <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }}>
+        <Box
+          sx={{
+            width: "100%",
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "minmax(0, 1fr)",
+              sm: "repeat(2, minmax(0, 1fr))",
+              md: "repeat(3, minmax(0, 1fr))",
+            },
+            gap: { xs: "14px", sm: "18px", md: "24px" },
+          }}
+        >
           {detailFields.map((field) => (
-            <Grid key={field.label} size={{ xs: 12, sm: 6, md: 4 }}>
-              <Box
+            <Box
+              key={field.label}
+              sx={{
+                backgroundColor: BG,
+                border: `1.5px solid ${BORDER_COLOR}`,
+                borderRadius: "12px",
+                p: { xs: "16px 16px !important", md: "18px 20px !important" },
+                minWidth: 0,
+                boxSizing: "border-box",
+                transition: "border-color 0.2s ease, background-color 0.2s ease",
+                "&:hover": {
+                  borderColor: "#D8B9BE",
+                  backgroundColor: "#FFFBF7",
+                },
+              }}
+            >
+              <Typography
                 sx={{
-                  backgroundColor: BG,
-                  border: `1.5px solid ${BORDER_COLOR}`,
-                  borderRadius: "12px",
-                  p: "18px 20px !important",
-                  height: "100%",
-                  boxSizing: "border-box",
-                  transition: "border-color 0.2s ease, background-color 0.2s ease",
-                  "&:hover": {
-                    borderColor: "#D8B9BE",
-                    backgroundColor: "#FFFBF7",
-                  },
+                  fontFamily: "'Cormorant Garamond', serif !important",
+                  fontSize: { xs: "13.5px", md: "14.5px" },
+                  fontWeight: 600,
+                  color: MUTED,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.06em",
                 }}
               >
-                <Typography
-                  sx={{
-                    fontFamily: CORMORANT,
-                    fontSize: "14.5px",
-                    fontWeight: 600,
-                    color: MUTED,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                  }}
-                >
-                  {field.label}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: SOURCE_SERIF,
-                    fontSize: "16.5px",
-                    fontWeight: 500,
-                    color: INK,
-                    mt: "8px !important",
-                    wordBreak: "break-word",
-                  }}
-                >
-                  {field.value}
-                </Typography>
-              </Box>
-            </Grid>
+                {field.label}
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "'Source Serif 4', serif",
+                  fontSize: { xs: "15px", md: "16.5px" },
+                  fontWeight: 500,
+                  color: INK,
+                  mt: "8px !important",
+                  overflowWrap: "anywhere",
+                  wordBreak: "break-word",
+                }}
+              >
+                {field.value}
+              </Typography>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Box>
 
       {/* Quick Action Cards */}
-      <Grid container spacing={{ xs: 2, md: 3 }}>
-        {[
-          {
-            tab: "addresses",
-            title: "Saved Addresses",
-            description:
-              "Add, edit, delete, or choose your default delivery address.",
-            icon: <LocationOnOutlined sx={{ color: PRIMARY, fontSize: 24 }} />,
+      <Box
+        sx={{
+          width: "100%",
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: "repeat(3, minmax(0, 1fr))",
           },
-          {
-            tab: "orders",
-            title: "Most Recent Order",
-            description:
-              "Check live order status, inspect items, or cancel eligible orders.",
-            icon: <ReceiptLongOutlined sx={{ color: PRIMARY, fontSize: 24 }} />,
-          },
-          {
-            tab: "password",
-            title: "Security & Password",
-            description:
-              "Update your password to keep your BIXZO account secure.",
-            icon: <LockOutlined sx={{ color: PRIMARY, fontSize: 24 }} />,
-          },
-        ].map((item) => (
-          <Grid key={item.tab} size={{ xs: 12, md: 4 }}>
+          gap: { xs: "14px", sm: "18px", md: "24px" },
+        }}
+      >
+        {quickActions.map((item) => (
+          <Box
+            key={item.tab}
+            onClick={() => onSwitchTab(item.tab)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSwitchTab(item.tab);
+              }
+            }}
+            sx={{
+              ...cardStyles,
+              backgroundColor: SOFT_CREAM,
+              borderColor: "#E5D3C4",
+              p: { xs: "20px 18px !important", md: "24px 26px !important" },
+              minWidth: 0,
+              boxSizing: "border-box",
+              cursor: "pointer",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: "16px",
+              transition:
+                "transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease",
+              "&:hover": {
+                borderColor: PRIMARY,
+                transform: "translateY(-3px)",
+                boxShadow: "0 14px 28px rgba(101, 0, 20, 0.11)",
+              },
+              "&:hover .quick-arrow": {
+                transform: "translateX(4px)",
+              },
+            }}
+          >
             <Box
-              onClick={() => onSwitchTab(item.tab)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onSwitchTab(item.tab);
-                }
-              }}
               sx={{
-                ...cardStyles,
-                backgroundColor: SOFT_CREAM,
-                borderColor: "#E5D3C4",
-                p: "24px 26px !important",
-                height: "100%",
-                boxSizing: "border-box",
-                cursor: "pointer",
                 display: "flex",
-                flexDirection: "column",
+                alignItems: "center",
                 justifyContent: "space-between",
-                gap: "16px",
-                transition:
-                  "transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease",
-                "&:hover": {
-                  borderColor: PRIMARY,
-                  transform: "translateY(-3px)",
-                  boxShadow: "0 14px 28px rgba(101, 0, 20, 0.11)",
-                },
-                "&:hover .quick-arrow": {
-                  transform: "translateX(4px)",
-                },
+                gap: "12px",
               }}
             >
               <Box
                 sx={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "12px",
+                  gap: "14px",
+                  minWidth: 0,
                 }}
               >
-                <Box sx={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                  <Box
-                    sx={{
-                      width: 46,
-                      height: 46,
-                      borderRadius: "12px",
-                      backgroundColor: "#FFFFFF",
-                      border: "1.5px solid #EBD9CE",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
-                    {item.icon}
-                  </Box>
-                  <Typography
-                    sx={{
-                      fontFamily: CORMORANT,
-                      fontSize: "22px",
-                      fontWeight: 600,
-                      color: DARK_MAROON,
-                      lineHeight: 1.15,
-                    }}
-                  >
-                    {item.title}
-                  </Typography>
-                </Box>
-
-                <ArrowForwardOutlined
-                  className="quick-arrow"
+                <Box
                   sx={{
-                    fontSize: 18,
-                    color: PRIMARY,
-                    transition: "transform 0.22s ease",
+                    width: 44,
+                    height: 44,
+                    borderRadius: "12px",
+                    backgroundColor: "#FFFFFF",
+                    border: "1.5px solid #EBD9CE",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
                   }}
-                />
+                >
+                  {item.icon}
+                </Box>
+                <Typography
+                  sx={{
+                    fontFamily: "'Cormorant Garamond', serif !important",
+                    fontSize: { xs: "20px", md: "22px" },
+                    fontWeight: 600,
+                    color: DARK_MAROON,
+                    lineHeight: 1.15,
+                  }}
+                >
+                  {item.title}
+                </Typography>
               </Box>
 
-              <Typography
+              <ArrowForwardOutlined
+                className="quick-arrow"
                 sx={{
-                  fontFamily: SOURCE_SERIF,
-                  fontSize: "14.5px",
-                  color: "#4F3F41",
-                  lineHeight: 1.55,
+                  fontSize: 18,
+                  color: PRIMARY,
+                  flexShrink: 0,
+                  transition: "transform 0.22s ease",
                 }}
-              >
-                {item.description}
-              </Typography>
+              />
             </Box>
-          </Grid>
+
+            <Typography
+              sx={{
+                fontFamily: "'Source Serif 4', serif",
+                fontSize: { xs: "14px", md: "14.5px" },
+                color: "#4F3F41",
+                lineHeight: 1.55,
+              }}
+            >
+              {item.description}
+            </Typography>
+          </Box>
         ))}
-      </Grid>
+      </Box>
     </Box>
   );
 }

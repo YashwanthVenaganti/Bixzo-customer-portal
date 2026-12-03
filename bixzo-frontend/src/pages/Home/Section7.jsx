@@ -135,8 +135,8 @@ export default function Section7() {
           px: {
             xs: "18px !important",
             sm: "28px !important",
-            md: "2.5% !important",
-            lg: "2.5% !important",
+            md: "2.7% !important",
+            lg: "2.7% !important",
           },
           pt: {
             xs: "64px !important",

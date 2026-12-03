@@ -68,7 +68,7 @@ export default function FaqsPage() {
             px: {
               xs: "16px !important",
               sm: "24px !important",
-              md: "36px !important",
+              
             },
             boxSizing: "border-box !important",
           }}

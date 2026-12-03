@@ -2,10 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Container, IconButton, Typography } from "@mui/material";
+import {
+  ChevronLeftRounded,
+  ChevronRightRounded,
+} from "@mui/icons-material";
 import { apiClient } from "@/api";
 
 const CARD_VARIANTS = ["dark", "light", "outlined"];
+const AUTO_SCROLL_INTERVAL_MS = 4000;
 
 const headingVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -45,6 +50,8 @@ const cardItemVariants = {
 
 export default function Section9() {
   const [testimonials, setTestimonials] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -53,8 +60,6 @@ export default function Section9() {
       try {
         const response = await apiClient.get("/testimonials/public");
         if (!active) return;
-
-        console.log("Raw testimonials API response:", response?.data);
 
         const payload = response?.data?.data ?? response?.data;
 
@@ -68,10 +73,9 @@ export default function Section9() {
                 ? payload.rows
                 : [];
 
-        const topThree = rawList
+        const activeTestimonials = rawList
           .filter((item) => item?.is_active !== false)
           .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0))
-          .slice(0, 3)
           .map((item, idx) => ({
             id: item.id || `testimonial-${idx}`,
             quote: String(item.testimonial || item.quote || "")
@@ -82,7 +86,8 @@ export default function Section9() {
             variant: CARD_VARIANTS[idx % CARD_VARIANTS.length],
           }));
 
-        setTestimonials(topThree);
+        setTestimonials(activeTestimonials);
+        setCurrentIndex(0);
       } catch (error) {
         console.error("Error fetching testimonials:", error);
       }
@@ -95,9 +100,41 @@ export default function Section9() {
     };
   }, []);
 
+  const isCarousel = testimonials.length > 3;
+
+  useEffect(() => {
+    if (!isCarousel || isPaused) return;
+
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+    }, AUTO_SCROLL_INTERVAL_MS);
+
+    return () => clearInterval(timer);
+  }, [isCarousel, isPaused, testimonials.length]);
+
   if (testimonials.length === 0) {
     return null;
   }
+
+  const visibleTestimonials = isCarousel
+    ? [0, 1, 2].map((offset) => {
+        const targetIdx = (currentIndex + offset) % testimonials.length;
+        return {
+          ...testimonials[targetIdx],
+          variant: CARD_VARIANTS[offset],
+        };
+      })
+    : testimonials;
+
+  const handlePrev = () => {
+    setCurrentIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+  };
 
   return (
     <Box
@@ -203,7 +240,7 @@ export default function Section9() {
         </motion.div>
 
         <motion.div
-          key={testimonials.map((t) => t.id).join("-")}
+          key={isCarousel ? "carousel-wrapper" : testimonials.map((t) => t.id).join("-")}
           variants={gridContainerVariants}
           initial="hidden"
           whileInView="visible"
@@ -211,6 +248,8 @@ export default function Section9() {
           style={{ width: "100%" }}
         >
           <Box
+            onMouseEnter={() => isCarousel && setIsPaused(true)}
+            onMouseLeave={() => isCarousel && setIsPaused(false)}
             sx={{
               width: "100% !important",
               display: "grid",
@@ -239,14 +278,24 @@ export default function Section9() {
               boxSizing: "border-box",
             }}
           >
-            {testimonials.map((item, index) => (
+            {visibleTestimonials.map((item, index) => (
               <motion.div
-                key={item.id || item.name}
+                key={`${item.id}-${index}`}
+                layout={isCarousel}
                 variants={cardItemVariants}
+                initial={isCarousel ? { opacity: 0.45, x: 28 } : "hidden"}
+                animate={isCarousel ? { opacity: 1, x: 0 } : undefined}
+                transition={{
+                  duration: 0.55,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 style={{
                   width: "100%",
                   minWidth: 0,
-                  display: "flex",
+                  display:
+                    isCarousel && index > 0
+                      ? undefined
+                      : "flex",
                   justifyContent: "center",
                 }}
               >
@@ -288,7 +337,10 @@ export default function Section9() {
                       md: "26px !important",
                       lg: "32px !important",
                     },
-                    display: "flex",
+                    display: {
+                      xs: isCarousel && index > 0 ? "none" : "flex",
+                      md: "flex",
+                    },
                     flexDirection: "column",
                     justifyContent: "space-between",
                     backgroundColor:
@@ -448,6 +500,87 @@ export default function Section9() {
               </motion.div>
             ))}
           </Box>
+
+          {isCarousel && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "14px",
+                mt: { xs: "20px !important", md: "28px !important" },
+              }}
+            >
+              <IconButton
+                onClick={handlePrev}
+                aria-label="Previous testimonial"
+                sx={{
+                  width: "36px",
+                  height: "36px",
+                  border: "1px solid #D9D5D2",
+                  color: "#550011",
+                  backgroundColor: "#FFFFFF",
+                  "&:hover": {
+                    backgroundColor: "#4A121D",
+                    borderColor: "#4A121D",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <ChevronLeftRounded fontSize="small" />
+              </IconButton>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                {testimonials.map((t, dotIdx) => {
+                  const active = dotIdx === currentIndex;
+                  return (
+                    <Box
+                      key={t.id || dotIdx}
+                      component="button"
+                      type="button"
+                      onClick={() => setCurrentIndex(dotIdx)}
+                      aria-label={`Go to testimonial ${dotIdx + 1}`}
+                      sx={{
+                        width: active ? "22px" : "8px",
+                        height: "8px",
+                        p: "0 !important",
+                        border: "none",
+                        borderRadius: "999px",
+                        cursor: "pointer",
+                        backgroundColor: active ? "#4A121D" : "#D9D5D2",
+                        transition: "all 0.3s ease",
+                      }}
+                    />
+                  );
+                })}
+              </Box>
+
+              <IconButton
+                onClick={handleNext}
+                aria-label="Next testimonial"
+                sx={{
+                  width: "36px",
+                  height: "36px",
+                  border: "1px solid #D9D5D2",
+                  color: "#550011",
+                  backgroundColor: "#FFFFFF",
+                  "&:hover": {
+                    backgroundColor: "#4A121D",
+                    borderColor: "#4A121D",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <ChevronRightRounded fontSize="small" />
+              </IconButton>
+            </Box>
+          )}
         </motion.div>
       </Container>
     </Box>

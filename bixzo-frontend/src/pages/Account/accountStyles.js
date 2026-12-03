@@ -48,7 +48,7 @@ export const fieldStyles = {
   "& .MuiOutlinedInput-input": {
     padding: "12px 16px !important",
     textAlign: "left !important",
-    fontFamily: SOURCE_SERIF,
+    fontFamily: "'Source Serif 4', serif",
     fontSize: "15px",
     color: INK,
     "&::placeholder": {
@@ -64,14 +64,14 @@ export const fieldStyles = {
   "& .MuiFormHelperText-root": {
     marginLeft: "0px !important",
     marginTop: "6px !important",
-    fontFamily: SOURCE_SERIF,
+    fontFamily: "'Source Serif 4', serif",
     fontSize: "12px",
   },
 };
 
 export const labelStyles = {
   display: "block",
-  fontFamily: CORMORANT,
+  fontFamily: "'Cormorant Garamond', serif !important",
   fontSize: "17px",
   fontWeight: 600,
   fontStyle: "normal",

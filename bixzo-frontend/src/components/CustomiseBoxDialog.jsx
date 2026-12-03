@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/router";
 import {
   Alert,
   Box,
@@ -25,7 +24,7 @@ import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import SearchIcon from "@mui/icons-material/Search";
 import { productBoxService } from "@/api/productBoxService";
 import { productService } from "@/api/productService";
-import { authService, getApiErrorMessage } from "@/api/authService";
+import { getApiErrorMessage } from "@/api/authService";
 
 const BURGUNDY = "#590018";
 const TEXT_COLOR = "#302327";
@@ -44,12 +43,9 @@ export default function CustomiseBoxDialog({
   productName,
   onCustomizedBoxChange,
 }) {
-  const router = useRouter();
-
   const [customizedBox, setCustomizedBox] = useState(null);
   const [loadingBox, setLoadingBox] = useState(false);
   const [boxError, setBoxError] = useState("");
-  const [requiresLogin, setRequiresLogin] = useState(false);
 
   const [catalogSnacks, setCatalogSnacks] = useState([]);
   const [loadingSnacks, setLoadingSnacks] = useState(false);
@@ -58,12 +54,6 @@ export default function CustomiseBoxDialog({
 
   const [mutatingProductId, setMutatingProductId] = useState(null);
   const [actionError, setActionError] = useState("");
-  const [actionRequiresLogin, setActionRequiresLogin] = useState(false);
-
-  const redirectToLogin = useCallback(() => {
-    const redirectPath = router.asPath || "/Product";
-    router.push(`/login?redirect=${encodeURIComponent(redirectPath)}`);
-  }, [router]);
 
   const loadCustomizationData = useCallback(
     async (signal) => {
@@ -73,8 +63,6 @@ export default function CustomiseBoxDialog({
         return;
       }
 
-      setRequiresLogin(false);
-      setActionRequiresLogin(false);
       setCustomizedBox((prev) =>
         prev && String(prev.product_box_id) === String(boxId) ? prev : null
       );
@@ -93,9 +81,6 @@ export default function CustomiseBoxDialog({
         .catch((err) => {
           if (err?.name === "CanceledError" || err?.code === "ERR_CANCELED") {
             return;
-          }
-          if (err?.response?.status === 401) {
-            setRequiresLogin(true);
           }
           setBoxError(
             getApiErrorMessage(err, "Unable to load box customisation.")
@@ -164,16 +149,9 @@ export default function CustomiseBoxDialog({
   const handleAddSnack = async (productId) => {
     if (!boxId || !productId || mutatingProductId) return;
 
-    if (!authService.isAuthenticated()) {
-      setActionRequiresLogin(true);
-      setActionError("Please login to customise snacks in this box.");
-      return;
-    }
-
     try {
       setMutatingProductId(productId);
       setActionError("");
-      setActionRequiresLogin(false);
       const updated = await productBoxService.addProductToCustomizedBox(boxId, {
         product_id: productId,
         quantity: 1,
@@ -181,9 +159,6 @@ export default function CustomiseBoxDialog({
       setCustomizedBox(updated);
       onCustomizedBoxChange?.(updated);
     } catch (err) {
-      if (err?.response?.status === 401) {
-        setActionRequiresLogin(true);
-      }
       setActionError(
         getApiErrorMessage(err, "Failed to add snack to your box.")
       );
@@ -195,16 +170,9 @@ export default function CustomiseBoxDialog({
   const handleRemoveSnack = async (productId) => {
     if (!boxId || !productId || mutatingProductId) return;
 
-    if (!authService.isAuthenticated()) {
-      setActionRequiresLogin(true);
-      setActionError("Please login to customise snacks in this box.");
-      return;
-    }
-
     try {
       setMutatingProductId(productId);
       setActionError("");
-      setActionRequiresLogin(false);
       const updated = await productBoxService.removeProductFromCustomizedBox(
         boxId,
         productId
@@ -212,9 +180,6 @@ export default function CustomiseBoxDialog({
       setCustomizedBox(updated);
       onCustomizedBoxChange?.(updated);
     } catch (err) {
-      if (err?.response?.status === 401) {
-        setActionRequiresLogin(true);
-      }
       setActionError(
         getApiErrorMessage(err, "Failed to remove snack from your box.")
       );
@@ -340,19 +305,7 @@ export default function CustomiseBoxDialog({
           gap: "14px",
         }}
       >
-        {requiresLogin ? (
-          <Alert
-            severity="info"
-            action={
-              <Button color="inherit" size="small" onClick={redirectToLogin}>
-                Login
-              </Button>
-            }
-            sx={{ borderRadius: "12px" }}
-          >
-            Please login to customise snacks in this box.
-          </Alert>
-        ) : loadingBox && !customizedBox ? (
+        {loadingBox && !customizedBox ? (
           <Box
             sx={{
               display: "flex",
@@ -480,18 +433,8 @@ export default function CustomiseBoxDialog({
 
             {actionError && (
               <Alert
-                severity={actionRequiresLogin ? "info" : "error"}
-                onClose={() => {
-                  setActionError("");
-                  setActionRequiresLogin(false);
-                }}
-                action={
-                  actionRequiresLogin ? (
-                    <Button color="inherit" size="small" onClick={redirectToLogin}>
-                      Login
-                    </Button>
-                  ) : null
-                }
+                severity="error"
+                onClose={() => setActionError("")}
                 sx={{ borderRadius: "12px", py: "2px" }}
               >
                 {actionError}
@@ -706,24 +649,36 @@ export default function CustomiseBoxDialog({
                 slotProps={{
                   input: {
                     startAdornment: (
-                      <InputAdornment position="start">
+                      <InputAdornment
+                        position="start"
+                        sx={{
+                          pl: "4px !important",
+                          pr: "6px !important",
+                          mr: "4px !important",
+                          display: "flex",
+                          alignItems: "center",
+                        }}
+                      >
                         <SearchIcon
-                          sx={{ fontSize: "19px", color: BURGUNDY }}
+                          sx={{
+                            fontSize: "19px",
+                            color: BURGUNDY,
+                            p: "2px !important",
+                          }}
                         />
                       </InputAdornment>
                     ),
                   },
                 }}
                 sx={{
-                  mb: "10px",
+                  mb: "10px !important",
                   "& .MuiOutlinedInput-root": {
-                    height: "40px",
-                    minHeight: "40px",
+                    height: "42px",
+                    minHeight: "42px",
                     borderRadius: "12px",
                     backgroundColor: "#FFFFFF",
                     fontSize: "14px",
-                    mb:"10px",
-                    px: "14px",
+                    px: "12px !important",
                     "& fieldset": {
                       borderColor: "#E5CFD3",
                     },
@@ -735,7 +690,8 @@ export default function CustomiseBoxDialog({
                     },
                   },
                   "& .MuiOutlinedInput-input": {
-                    py: "12px",
+                    py: "10px !important",
+                    pl: "4px !important",
                   },
                 }}
               />

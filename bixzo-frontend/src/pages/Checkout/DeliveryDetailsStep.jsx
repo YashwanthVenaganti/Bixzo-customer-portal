@@ -11,8 +11,37 @@ import {
 } from "./checkoutStyles";
 import { ArrowIcon } from "./CheckoutIcons";
 import { Field } from "./CheckoutShared";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
-export default function DeliveryDetailsStep({ data = {}, onChange = () => {}, onNext, onBack }) {
+const BURGUNDY = "#4F1524";
+const CITIES = ["Hyderabad", "Bengaluru", "Chennai"];
+
+function CircularSelectIcon(props) {
+  return (
+    <Box
+      {...props}
+      sx={{
+        ...props.sx,
+        width: "24px !important",
+        height: "24px !important",
+        minWidth: "24px !important",
+        borderRadius: "50%",
+        backgroundColor: BURGUNDY,
+        color: "#FFFFFF !important",
+        display: "flex !important",
+        alignItems: "center",
+        justifyContent: "center",
+        right: "14px !important",
+        top: "calc(50% - 12px) !important",
+        pointerEvents: "none",
+      }}
+    >
+      <KeyboardArrowDownIcon sx={{ fontSize: "16px", color: "#FFFFFF" }} />
+    </Box>
+  );
+}
+
+export default function DeliveryDetailsStep({ data = {}, onChange = () => { }, onNext, onBack }) {
   const [errors, setErrors] = useState({});
 
   const submit = (event) => {
@@ -61,17 +90,81 @@ export default function DeliveryDetailsStep({ data = {}, onChange = () => {}, on
             size="small"
             value={data?.city || ""}
             onChange={(e) => onChange("city", e.target.value)}
-            sx={fieldStyles}
+            slotProps={{
+              select: {
+                displayEmpty: true,
+                IconComponent: CircularSelectIcon,
+                renderValue: (selected) => {
+                  if (!selected) {
+                    return (
+                      <Box component="span" sx={{ color: "#BDBDBD" }}>
+                        Select city
+                      </Box>
+                    );
+                  }
+                  return selected;
+                },
+                MenuProps: {
+                  disableScrollLock: true,
+                  PaperProps: {
+                    sx: {
+                      mt: "8px !important",
+                      borderRadius: "12px",
+                      border: "0.5px solid #E5D4D7",
+                      boxShadow: "0px 8px 24px rgba(79, 21, 36, 0.12)",
+                      "& .MuiList-root": {
+                        padding: "8px 0 !important",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "6px",
+                      },
+                    },
+                  },
+                },
+              },
+            }}
+            sx={{
+              ...fieldStyles,
+              width: "100% !important",
+              "& .MuiSelect-select": {
+                paddingRight: "46px !important",
+                textAlign: "left !important",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start !important",
+              },
+            }}
           >
-            {[
-              "Hyderabad",
-              "Bengaluru",
-              "Mumbai",
-              "Delhi",
-              "Chennai",
-              "Pune",
-            ].map((city) => (
-              <MenuItem key={city} value={city}>
+            {CITIES.map((city) => (
+              <MenuItem
+                key={city}
+                value={city}
+                sx={{
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontSize: "14.5px",
+                  display: "flex",
+                  justifyContent: "flex-start !important",
+                  textAlign: "left !important",
+                  ml: "20px !important",
+                  mr: "12px !important",
+                  px: "14px !important",
+                  py: "10px !important",
+                  borderRadius: "8px",
+                  transition: "all 0.2s ease",
+                  "&:hover": {
+                    backgroundColor: `${BURGUNDY} !important`,
+                    color: "#FFFFFF !important",
+                  },
+                  "&.Mui-selected": {
+                    backgroundColor: `${BURGUNDY} !important`,
+                    color: "#FFFFFF !important",
+                    "&:hover": {
+                      backgroundColor: "#65192D !important",
+                      color: "#FFFFFF !important",
+                    },
+                  },
+                }}
+              >
                 {city}
               </MenuItem>
             ))}

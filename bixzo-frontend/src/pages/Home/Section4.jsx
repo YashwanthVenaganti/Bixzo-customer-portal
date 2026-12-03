@@ -406,7 +406,7 @@ export default function Section4() {
                                         md: "20px",
                                     },
                                     mt: {
-                                        xs: "36px !important",
+                                        xs: "20px !important",
                                         md: "40px !important",
                                     },
                                     mb: {
@@ -584,7 +584,7 @@ export default function Section4() {
                             sx={{
                                 width: "100%",
                                 flex: 1,
-                                height: { xs: "280px", sm: "350px", md: "auto" },
+                                height: { xs: "auto", sm: "350px", md: "auto" },
                                 ...viewportHeight,
                                 backgroundImage: `url('${rightBgImage}')`,
                                 backgroundSize: "cover",

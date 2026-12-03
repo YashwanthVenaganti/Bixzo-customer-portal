@@ -150,15 +150,15 @@ export default function Footer() {
         overflow: "hidden",
         boxSizing: "border-box",
         paddingLeft: {
-            xs: "25px !important",
-           
-            md: "0px !important",
-          },
-          paddingRight: {
-            xs: "25px !important",
-           
-            md: "0px !important",
-          },
+          xs: "25px !important",
+
+          md: "0px !important",
+        },
+        paddingRight: {
+          xs: "25px !important",
+
+          md: "0px !important",
+        },
       }}
     >
       <Container
@@ -175,7 +175,7 @@ export default function Footer() {
             sm: "24px",
             md: "32px !important",
           },
-          
+
           pt: "30px !important",
           mt: "20px !important",
         }}
@@ -461,7 +461,7 @@ export default function Footer() {
               alignItems: "center",
               minWidth: 0,
               mt: { xs: "0px", md: "40px !important" },
-              mb: { xs: "20px !important", md: "0px !important"}
+              mb: { xs: "20px !important", md: "0px !important" }
             }}
           >
             <Stack
@@ -590,25 +590,37 @@ export default function Footer() {
               ml: "auto !important",
             }}
           >
-            <Typography
-              sx={{
-                fontFamily: "'Source Serif 4', serif !important",
-                fontWeight: 300,
-                fontStyle: "normal",
-                fontSize: {
-                  xs: "11px",
-                  sm: "13px",
-                  md: "14px",
-                },
-                lineHeight: "100%",
-                letterSpacing: "0%",
-                color: "#FFFFFF",
-                whiteSpace: "nowrap",
-                textAlign: "right",
-              }}
+            <Link
+              href="https://www.waytowebs.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              underline="none"
+              sx={{ display: "inline-flex" }}
             >
-              Developed By Waytowebs
-            </Typography>
+              <Typography
+                sx={{
+                  fontFamily: "'Source Serif 4', serif !important",
+                  fontWeight: 300,
+                  fontStyle: "normal",
+                  fontSize: {
+                    xs: "11px",
+                    sm: "13px",
+                    md: "14px",
+                  },
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  color: "#FFFFFF",
+                  whiteSpace: "nowrap",
+                  textAlign: "right",
+                  cursor: "pointer",
+                  "&:hover": {
+                    textDecoration: "underline",
+                  },
+                }}
+              >
+                Developed By Waytowebs
+              </Typography>
+            </Link>
           </Grid>
         </Grid>
       </Box>
