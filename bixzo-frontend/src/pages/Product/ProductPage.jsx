@@ -1630,7 +1630,7 @@ export default function ProductPage() {
         <Box
           sx={{
             width: "100%",
-            maxWidth: "1200px",
+            // maxWidth: "1200px",
             mx: "auto !important",
           }}
         >

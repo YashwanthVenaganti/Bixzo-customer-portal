@@ -579,7 +579,7 @@ export default function CartPage() {
       <Box
         sx={{
           width: "100%",
-          maxWidth: "1440px",
+          
           mx: "auto !important",
           p: {
             xs: "16px !important",

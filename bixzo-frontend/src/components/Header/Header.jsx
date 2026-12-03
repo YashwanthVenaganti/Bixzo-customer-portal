@@ -259,6 +259,9 @@ export default function Header() {
   const selectedCityData =
     cities.find((city) => city.name === selectedCity) || cities[0];
 
+  const accountHref = isLoggedIn ? "/account" : "/login";
+  const accountLabel = isLoggedIn ? "My Account" : "Account / Login";
+
   const mobileCityMenu = (
     <Menu
       anchorEl={cityAnchor}
@@ -826,12 +829,13 @@ export default function Header() {
             ))}
           </Box>
 
+          {/* Tablet / Desktop Right Actions */}
           <Box
             onMouseEnter={closeAllDesktopDropdowns}
             sx={{
               display: { xs: "none", sm: "flex" },
               alignItems: "center",
-              gap: { sm: 1, md: 1.5 },
+              gap: { sm: "14px", md: "18px" },
               flexShrink: 0,
             }}
           >
@@ -994,11 +998,12 @@ export default function Header() {
             </Button>
           </Box>
 
+          {/* Mobile Right Icons: Cart, Account, Menu */}
           <Box
             sx={{
               display: { xs: "flex", lg: "none" },
               alignItems: "center",
-              gap: "4px",
+              gap: { xs: "14px", sm: "16px" },
               flexShrink: 0,
             }}
           >
@@ -1009,7 +1014,7 @@ export default function Header() {
               sx={{
                 display: { xs: "flex", sm: "none" },
                 color: "#F5E6D0",
-                padding: isScrolled ? "4px" : "8px",
+                padding: isScrolled ? "6px" : "8px",
                 transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                 "&:hover": {
                   color: "#D9A441",
@@ -1043,17 +1048,18 @@ export default function Header() {
               </Badge>
             </IconButton>
 
-            {authChecked && isLoggedIn && (
+            {authChecked && (
               <IconButton
                 type="button"
-                onClick={(e) => handleClientNavigate(e, "/account")}
-                aria-label="My account"
-                title="My Account"
+                onClick={(e) => handleClientNavigate(e, accountHref)}
+                aria-label={accountLabel}
+                title={accountLabel}
                 sx={{
                   display: { xs: "flex", sm: "none" },
                   color: "#F5E6D0",
-                  padding: isScrolled ? "4px" : "8px",
-                  transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease",
+                  padding: isScrolled ? "6px" : "8px",
+                  transition:
+                    "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease",
                   "&:hover": {
                     color: "#D9A441",
                   },
@@ -1074,7 +1080,7 @@ export default function Header() {
               aria-label="Open navigation menu"
               sx={{
                 color: "#FFFFFF",
-                padding: isScrolled ? "4px" : "8px",
+                padding: isScrolled ? "6px" : "8px",
                 transition: "padding 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
             >
@@ -1263,17 +1269,14 @@ export default function Header() {
                 {item.label === "BIXZO Boxes" ? (
                   <>
                     <ListItemButton
-                      onClick={() =>
-                        setMobileBoxesOpen((prev) => !prev)
-                      }
+                      onClick={() => setMobileBoxesOpen((prev) => !prev)}
                       sx={{
                         width: "100%",
                         minHeight: "54px",
                         px: "8px !important",
                         py: "8px !important",
                         justifyContent: "flex-start",
-                        borderBottom:
-                          "1px solid rgba(255,255,255,0.15)",
+                        borderBottom: "1px solid rgba(255,255,255,0.15)",
                         borderRadius: 0,
                         color: "#FFFFFF",
 
@@ -1308,11 +1311,7 @@ export default function Header() {
                       />
                     </ListItemButton>
 
-                    <Collapse
-                      in={mobileBoxesOpen}
-                      timeout="auto"
-                      unmountOnExit
-                    >
+                    <Collapse in={mobileBoxesOpen} timeout="auto" unmountOnExit>
                       <List
                         disablePadding
                         sx={{
@@ -1320,17 +1319,13 @@ export default function Header() {
                           py: "6px !important",
                           pl: "18px !important",
                           backgroundColor: "rgba(255,255,255,0.07)",
-                          borderLeft:
-                            "2px solid rgba(255,255,255,0.45)",
+                          borderLeft: "2px solid rgba(255,255,255,0.45)",
                           ml: "8px !important",
                           boxSizing: "border-box",
                         }}
                       >
                         {boxCategories.map((category) => (
-                          <ListItem
-                            key={category.label}
-                            disablePadding
-                          >
+                          <ListItem key={category.label} disablePadding>
                             <ListItemButton
                               onClick={(e) =>
                                 handleClientNavigate(e, category.href, true)
@@ -1343,8 +1338,7 @@ export default function Header() {
                                 color: "#FFFFFF",
 
                                 "&:hover": {
-                                  backgroundColor:
-                                    "rgba(255,255,255,0.12)",
+                                  backgroundColor: "rgba(255,255,255,0.12)",
                                 },
                               }}
                             >
@@ -1372,17 +1366,14 @@ export default function Header() {
                   </>
                 ) : (
                   <ListItemButton
-                    onClick={(e) =>
-                      handleClientNavigate(e, item.href, true)
-                    }
+                    onClick={(e) => handleClientNavigate(e, item.href, true)}
                     sx={{
                       width: "100%",
                       minHeight: "54px",
                       px: "8px !important",
                       py: "8px !important",
                       justifyContent: "flex-start",
-                      borderBottom:
-                        "1px solid rgba(255,255,255,0.15)",
+                      borderBottom: "1px solid rgba(255,255,255,0.15)",
                       borderRadius: 0,
                       color: "#FFFFFF",
 
@@ -1426,10 +1417,14 @@ export default function Header() {
                 xs: "column",
                 sm: "row",
               },
+              flexWrap: "wrap",
               alignItems: "stretch",
               justifyContent: "flex-start",
-              gap: "12px !important",
-              mt: "22px !important",
+              gap: {
+                xs: "18px !important",
+                sm: "22px !important",
+              },
+              mt: "24px !important",
             }}
           >
             <Button
@@ -1471,7 +1466,10 @@ export default function Header() {
                 textTransform: "none",
                 border: "1px solid rgba(255,255,255,0.5)",
                 borderRadius: "5px",
-
+                "& .MuiButton-startIcon": {
+                  mr: "12px !important",
+                  ml: "0px !important",
+                },
                 "&:hover": {
                   backgroundColor: "rgba(255,255,255,0.12)",
                 },
@@ -1480,11 +1478,11 @@ export default function Header() {
               Cart
             </Button>
 
-            {authChecked && isLoggedIn && (
+            {authChecked && (
               <Button
                 type="button"
                 startIcon={<AccountCircleOutlined />}
-                onClick={(e) => handleClientNavigate(e, "/account", true)}
+                onClick={(e) => handleClientNavigate(e, accountHref, true)}
                 sx={{
                   width: {
                     xs: "100% !important",
@@ -1502,44 +1500,16 @@ export default function Header() {
                   fontSize: "16px",
                   fontWeight: 400,
                   textTransform: "none",
-
+                  "& .MuiButton-startIcon": {
+                    mr: "12px !important",
+                    ml: "0px !important",
+                  },
                   "&:hover": {
                     backgroundColor: "rgba(255,255,255,0.2)",
                   },
                 }}
               >
-                My Account
-              </Button>
-            )}
-
-            {authChecked && !isLoggedIn && (
-              <Button
-                type="button"
-                onClick={(e) => handleClientNavigate(e, "/login", true)}
-                sx={{
-                  width: {
-                    xs: "100% !important",
-                    sm: "auto !important",
-                  },
-                  minHeight: "46px",
-                  px: "20px !important",
-                  py: "10px !important",
-                  justifyContent: "flex-start",
-                  color: "#FFFFFF",
-                  backgroundColor: "rgba(255,255,255,0.12)",
-                  border: "1px solid rgba(255,255,255,0.5)",
-                  borderRadius: "5px",
-                  fontFamily: "Alga, serif",
-                  fontSize: "16px",
-                  fontWeight: 400,
-                  textTransform: "none",
-
-                  "&:hover": {
-                    backgroundColor: "rgba(255,255,255,0.2)",
-                  },
-                }}
-              >
-                Login
+                {isLoggedIn ? "My Account" : "Login"}
               </Button>
             )}
 

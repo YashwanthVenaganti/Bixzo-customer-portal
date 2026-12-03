@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Box, Container, IconButton, Typography } from "@mui/material";
 import {
   ChevronLeftRounded,
@@ -48,9 +48,25 @@ const cardItemVariants = {
   },
 };
 
+const slideVariants = {
+  enter: (direction) => ({
+    opacity: 0,
+    x: direction >= 0 ? 60 : -60,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (direction) => ({
+    opacity: 0,
+    x: direction >= 0 ? -60 : 60,
+  }),
+};
+
 export default function Section9() {
   const [testimonials, setTestimonials] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -106,6 +122,7 @@ export default function Section9() {
     if (!isCarousel || isPaused) return;
 
     const timer = setInterval(() => {
+      setDirection(1);
       setCurrentIndex((prev) => (prev + 1) % testimonials.length);
     }, AUTO_SCROLL_INTERVAL_MS);
 
@@ -127,14 +144,204 @@ export default function Section9() {
     : testimonials;
 
   const handlePrev = () => {
+    setDirection(-1);
     setCurrentIndex(
       (prev) => (prev - 1 + testimonials.length) % testimonials.length
     );
   };
 
   const handleNext = () => {
+    setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
+
+  const handleDotClick = (targetIdx) => {
+    setDirection(targetIdx >= currentIndex ? 1 : -1);
+    setCurrentIndex(targetIdx);
+  };
+
+  const renderTestimonialCard = (item, index) => (
+    <Box
+      sx={{
+        position: "relative",
+        transform: {
+          xs: "none",
+          md: index === 1 ? "translateY(-18px)" : "translateY(16px)",
+          lg: index === 1 ? "translateY(-22px)" : "translateY(18px)",
+        },
+        width: {
+          xs: "100% !important",
+          sm: "450px !important",
+        },
+        maxWidth: "450px !important",
+        mx: "auto !important",
+        height: {
+          xs: "auto",
+          md: "340px",
+          lg: "360px",
+        },
+        minHeight: {
+          xs: "270px",
+          md: "340px",
+        },
+        opacity: 1,
+        borderRadius: "20px",
+        boxSizing: "border-box",
+        p: {
+          xs: "22px !important",
+          sm: "24px !important",
+          md: "26px !important",
+          lg: "32px !important",
+        },
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        backgroundColor:
+          item.variant === "dark"
+            ? "#4A121D"
+            : item.variant === "light"
+              ? "#FBF5EF"
+              : "#FFFFFF",
+        border:
+          item.variant === "outlined" ? "1px solid #D9D5D2" : "none",
+        color: item.variant === "dark" ? "#FFFFFF" : "#292323",
+        transition:
+          "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
+        "&:hover": {
+          transform: {
+            xs: "translateY(-6px)",
+            md: index === 1 ? "translateY(-24px)" : "translateY(10px)",
+            lg: index === 1 ? "translateY(-28px)" : "translateY(12px)",
+          },
+          boxShadow: "0px 18px 36px rgba(74, 18, 29, 0.14)",
+        },
+      }}
+    >
+      <Box>
+        <Typography
+          component="div"
+          sx={{
+            fontFamily: "Georgia, 'Times New Roman', serif !important",
+            fontSize: {
+              xs: "32px",
+              sm: "34px",
+              md: "38px",
+              lg: "42px",
+            },
+            fontWeight: 700,
+            lineHeight: 0.8,
+            height: {
+              xs: "26px",
+              md: "30px",
+              lg: "34px",
+            },
+            color: item.variant === "dark" ? "#FFFFFF" : "#000000",
+            mb: {
+              xs: "10px !important",
+              md: "14px !important",
+              lg: "16px !important",
+            },
+            userSelect: "none",
+          }}
+        >
+          “
+        </Typography>
+
+        <Typography
+          sx={{
+            fontFamily: "'Cormorant Garamond', serif !important",
+            fontSize: {
+              xs: "15px !important",
+              sm: "16px !important",
+              md: "17px !important",
+              lg: "21px !important",
+            },
+            fontWeight: "400 !important",
+            fontStyle: "normal !important",
+            lineHeight: "135% !important",
+            letterSpacing: "0% !important",
+            color:
+              item.variant === "dark"
+                ? "#F5EDE8 !important"
+                : "#292323 !important",
+          }}
+        >
+          {item.variant === "dark"
+            ? `“ ${item.quote} ”`
+            : `“${item.quote}”`}
+        </Typography>
+      </Box>
+
+      <Box sx={{ width: "100%" }}>
+        <Box
+          sx={{
+            width: "100%",
+            height: "1px",
+            flexShrink: 0,
+            backgroundColor:
+              item.variant === "dark"
+                ? "rgba(255, 255, 255, 0.22)"
+                : item.variant === "light"
+                  ? "rgba(0, 0, 0, 0.14)"
+                  : "#D8D5D2",
+            mt: {
+              xs: "16px !important",
+              md: "20px !important",
+            },
+            mb: {
+              xs: "10px !important",
+              md: "12px !important",
+            },
+          }}
+        />
+
+        <Typography
+          sx={{
+            fontFamily: "'Cormorant Garamond', serif !important",
+            fontSize: {
+              xs: "14.5px !important",
+              sm: "15px !important",
+              md: "16px !important",
+              lg: "17px !important",
+            },
+            fontWeight: "400 !important",
+            fontStyle: "normal !important",
+            lineHeight: "115% !important",
+            letterSpacing: "0% !important",
+            color:
+              item.variant === "dark"
+                ? "#FFFFFF !important"
+                : "#292323 !important",
+            mb: "6px !important",
+          }}
+        >
+          {item.name}
+        </Typography>
+
+        <Typography
+          sx={{
+            fontFamily: "'Source Serif 4', serif !important",
+            fontSize: {
+              xs: "12px !important",
+              sm: "13px !important",
+              md: "13px !important",
+              lg: "14px !important",
+            },
+            fontWeight: "300 !important",
+            fontStyle: "normal !important",
+            lineHeight: "125% !important",
+            letterSpacing: "0% !important",
+            color:
+              item.variant === "dark"
+                ? "rgba(255, 255, 255, 0.78) !important"
+                : "#4A4545 !important",
+          }}
+        >
+          {item.role}
+        </Typography>
+      </Box>
+    </Box>
+  );
 
   return (
     <Box
@@ -239,269 +446,129 @@ export default function Section9() {
           </Box>
         </motion.div>
 
-        <motion.div
-          key={isCarousel ? "carousel-wrapper" : testimonials.map((t) => t.id).join("-")}
-          variants={gridContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          style={{ width: "100%" }}
-        >
-          <Box
-            onMouseEnter={() => isCarousel && setIsPaused(true)}
-            onMouseLeave={() => isCarousel && setIsPaused(false)}
-            sx={{
-              width: "100% !important",
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "minmax(0, 1fr)",
-                md: "repeat(3, auto)",
-              },
-              justifyContent: "center",
-              gap: {
-                xs: "20px",
-                sm: "22px",
-                md: "20px",
-                lg: "28px",
-              },
-              alignItems: "stretch",
-              pt: {
-                xs: "0px !important",
-                md: "18px !important",
-                lg: "22px !important",
-              },
-              pb: {
-                xs: "0px !important",
-                md: "18px !important",
-                lg: "22px !important",
-              },
-              boxSizing: "border-box",
-            }}
+        {!isCarousel ? (
+          <motion.div
+            key={testimonials.map((t) => t.id).join("-")}
+            variants={gridContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            style={{ width: "100%" }}
           >
-            {visibleTestimonials.map((item, index) => (
+            <Box
+              sx={{
+                width: "100% !important",
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "minmax(0, 1fr)",
+                  md: "repeat(3, auto)",
+                },
+                justifyContent: "center",
+                gap: {
+                  xs: "20px",
+                  sm: "22px",
+                  md: "20px",
+                  lg: "28px",
+                },
+                alignItems: "stretch",
+                pt: {
+                  xs: "0px !important",
+                  md: "18px !important",
+                  lg: "22px !important",
+                },
+                pb: {
+                  xs: "0px !important",
+                  md: "18px !important",
+                  lg: "22px !important",
+                },
+                boxSizing: "border-box",
+              }}
+            >
+              {visibleTestimonials.map((item, index) => (
+                <motion.div
+                  key={item.id || item.name}
+                  variants={cardItemVariants}
+                  style={{
+                    width: "100%",
+                    minWidth: 0,
+                    display: "flex",
+                    justifyContent: "center",
+                  }}
+                >
+                  {renderTestimonialCard(item, index)}
+                </motion.div>
+              ))}
+            </Box>
+          </motion.div>
+        ) : (
+          <Box
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            sx={{ width: "100%" }}
+          >
+            <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               <motion.div
-                key={`${item.id}-${index}`}
-                layout={isCarousel}
-                variants={cardItemVariants}
-                initial={isCarousel ? { opacity: 0.45, x: 28 } : "hidden"}
-                animate={isCarousel ? { opacity: 1, x: 0 } : undefined}
+                key={currentIndex}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 transition={{
-                  duration: 0.55,
+                  duration: 0.5,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                style={{
-                  width: "100%",
-                  minWidth: 0,
-                  display:
-                    isCarousel && index > 0
-                      ? undefined
-                      : "flex",
-                  justifyContent: "center",
-                }}
+                style={{ width: "100%" }}
               >
                 <Box
                   sx={{
-                    position: "relative",
-                    transform: {
-                      xs: "none",
-                      md:
-                        index === 1
-                          ? "translateY(-18px)"
-                          : "translateY(16px)",
-                      lg:
-                        index === 1
-                          ? "translateY(-22px)"
-                          : "translateY(18px)",
+                    width: "100% !important",
+                    display: "grid",
+                    gridTemplateColumns: {
+                      xs: "minmax(0, 1fr)",
+                      md: "repeat(3, auto)",
                     },
-                    width: {
-                      xs: "100% !important",
-                      sm: "450px !important",
+                    justifyContent: "center",
+                    gap: {
+                      xs: "20px",
+                      sm: "22px",
+                      md: "20px",
+                      lg: "28px",
                     },
-                    maxWidth: "450px !important",
-                    mx: "auto !important",
-                    height: {
-                      xs: "auto",
-                      md: "340px",
-                      lg: "360px",
+                    alignItems: "stretch",
+                    pt: {
+                      xs: "0px !important",
+                      md: "18px !important",
+                      lg: "22px !important",
                     },
-                    minHeight: {
-                      xs: "270px",
-                      md: "340px",
+                    pb: {
+                      xs: "0px !important",
+                      md: "18px !important",
+                      lg: "22px !important",
                     },
-                    opacity: 1,
-                    borderRadius: "20px",
                     boxSizing: "border-box",
-                    p: {
-                      xs: "22px !important",
-                      sm: "24px !important",
-                      md: "26px !important",
-                      lg: "32px !important",
-                    },
-                    display: {
-                      xs: isCarousel && index > 0 ? "none" : "flex",
-                      md: "flex",
-                    },
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    backgroundColor:
-                      item.variant === "dark"
-                        ? "#4A121D"
-                        : item.variant === "light"
-                          ? "#FBF5EF"
-                          : "#FFFFFF",
-                    border:
-                      item.variant === "outlined"
-                        ? "1px solid #D9D5D2"
-                        : "none",
-                    color: item.variant === "dark" ? "#FFFFFF" : "#292323",
-                    transition:
-                      "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease",
-                    "&:hover": {
-                      transform: {
-                        xs: "translateY(-6px)",
-                        md:
-                          index === 1
-                            ? "translateY(-24px)"
-                            : "translateY(10px)",
-                        lg:
-                          index === 1
-                            ? "translateY(-28px)"
-                            : "translateY(12px)",
-                      },
-                      boxShadow: "0px 18px 36px rgba(74, 18, 29, 0.14)",
-                    },
                   }}
                 >
-                  <Box>
-                    <Typography
-                      component="div"
-                      sx={{
-                        fontFamily:
-                          "Georgia, 'Times New Roman', serif !important",
-                        fontSize: {
-                          xs: "32px",
-                          sm: "34px",
-                          md: "38px",
-                          lg: "42px",
-                        },
-                        fontWeight: 700,
-                        lineHeight: 0.8,
-                        height: {
-                          xs: "26px",
-                          md: "30px",
-                          lg: "34px",
-                        },
-                        color: item.variant === "dark" ? "#FFFFFF" : "#000000",
-                        mb: {
-                          xs: "10px !important",
-                          md: "14px !important",
-                          lg: "16px !important",
-                        },
-                        userSelect: "none",
-                      }}
-                    >
-                      “
-                    </Typography>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "'Cormorant Garamond', serif !important",
-                        fontSize: {
-                          xs: "15px !important",
-                          sm: "16px !important",
-                          md: "17px !important",
-                          lg: "21px !important",
-                        },
-                        fontWeight: "400 !important",
-                        fontStyle: "normal !important",
-                        lineHeight: "135% !important",
-                        letterSpacing: "0% !important",
-                        color:
-                          item.variant === "dark"
-                            ? "#F5EDE8 !important"
-                            : "#292323 !important",
-                      }}
-                    >
-                      {item.variant === "dark"
-                        ? `“ ${item.quote} ”`
-                        : `“${item.quote}”`}
-                    </Typography>
-                  </Box>
-
-                  <Box sx={{ width: "100%" }}>
+                  {visibleTestimonials.map((item, index) => (
                     <Box
+                      key={`${item.id}-${index}`}
                       sx={{
                         width: "100%",
-                        height: "1px",
-                        flexShrink: 0,
-                        backgroundColor:
-                          item.variant === "dark"
-                            ? "rgba(255, 255, 255, 0.22)"
-                            : item.variant === "light"
-                              ? "rgba(0, 0, 0, 0.14)"
-                              : "#D8D5D2",
-                        mt: {
-                          xs: "16px !important",
-                          md: "20px !important",
+                        minWidth: 0,
+                        display: {
+                          xs: index > 0 ? "none" : "flex",
+                          md: "flex",
                         },
-                        mb: {
-                          xs: "10px !important",
-                          md: "12px !important",
-                        },
-                      }}
-                    />
-
-                    <Typography
-                      sx={{
-                        fontFamily: "'Cormorant Garamond', serif !important",
-                        fontSize: {
-                          xs: "14.5px !important",
-                          sm: "15px !important",
-                          md: "16px !important",
-                          lg: "17px !important",
-                        },
-                        fontWeight: "400 !important",
-                        fontStyle: "normal !important",
-                        lineHeight: "115% !important",
-                        letterSpacing: "0% !important",
-                        color:
-                          item.variant === "dark"
-                            ? "#FFFFFF !important"
-                            : "#292323 !important",
-                        mb: "6px !important",
+                        justifyContent: "center",
                       }}
                     >
-                      {item.name}
-                    </Typography>
-
-                    <Typography
-                      sx={{
-                        fontFamily: "'Source Serif 4', serif !important",
-                        fontSize: {
-                          xs: "12px !important",
-                          sm: "13px !important",
-                          md: "13px !important",
-                          lg: "14px !important",
-                        },
-                        fontWeight: "300 !important",
-                        fontStyle: "normal !important",
-                        lineHeight: "125% !important",
-                        letterSpacing: "0% !important",
-                        color:
-                          item.variant === "dark"
-                            ? "rgba(255, 255, 255, 0.78) !important"
-                            : "#4A4545 !important",
-                      }}
-                    >
-                      {item.role}
-                    </Typography>
-                  </Box>
+                      {renderTestimonialCard(item, index)}
+                    </Box>
+                  ))}
                 </Box>
               </motion.div>
-            ))}
-          </Box>
+            </AnimatePresence>
 
-          {isCarousel && (
             <Box
               sx={{
                 display: "flex",
@@ -544,7 +611,7 @@ export default function Section9() {
                       key={t.id || dotIdx}
                       component="button"
                       type="button"
-                      onClick={() => setCurrentIndex(dotIdx)}
+                      onClick={() => handleDotClick(dotIdx)}
                       aria-label={`Go to testimonial ${dotIdx + 1}`}
                       sx={{
                         width: active ? "22px" : "8px",
@@ -580,8 +647,8 @@ export default function Section9() {
                 <ChevronRightRounded fontSize="small" />
               </IconButton>
             </Box>
-          )}
-        </motion.div>
+          </Box>
+        )}
       </Container>
     </Box>
   );

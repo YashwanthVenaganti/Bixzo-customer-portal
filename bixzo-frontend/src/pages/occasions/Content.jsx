@@ -64,23 +64,22 @@ export default function OccasionsContent({ onConnectClick }) {
     <Box
       component="section"
       sx={{
-        width: "100%",
+        width: "100% !important",
+        minWidth: "100% !important",
+        maxWidth: "none !important",
+        flex: "1 1 100%",
+        alignSelf: "stretch",
+        display: "block",
         py: {
           xs: "35px !important",
           sm: "45px !important",
           md: "55px !important",
         },
-        paddingLeft: {
+        px: {
           xs: "16px !important",
           sm: "24px !important",
-          md: "32px !important",
+          md: "37px !important",
         },
-        paddingRight: {
-          xs: "16px !important",
-          sm: "24px !important",
-          md: "38px !important",
-        },
-
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",
@@ -89,12 +88,17 @@ export default function OccasionsContent({ onConnectClick }) {
     >
       <Container
         maxWidth={false}
+        disableGutters
         sx={{
+          width: "100% !important",
+          maxWidth: "none !important",
           px: "0 !important",
+          mx: "0 !important",
         }}
       >
         <Box
           sx={{
+            width: "100% !important",
             textAlign: "center",
             px: { xs: "8px", sm: 0 },
             mb: {
@@ -152,45 +156,37 @@ export default function OccasionsContent({ onConnectClick }) {
           container
           rowSpacing={{
             xs: 2,
-            sm: 1.5,
-            md: 1.5,
+            sm: 2,
+            md: 2,
           }}
           columnSpacing={{
             xs: 2,
-            sm: 1.5,
-            md: 1.5,
+            sm: 2,
+            md: 2,
           }}
           sx={{
+            width: "100% !important",
             pb: {
               xs: 2,
               sm: 1.5,
               md: 1.5,
-            },
-            paddingLeft: {
-              xs: "5px !important",
-              
-              md: "5px !important",
-            },
-            paddingRight: {
-              xs: "5px !important",
-              
-              md: "5px !important",
             },
           }}
         >
           {occasions.map((occasion) => (
             <Grid
               key={occasion.title}
-              size={{ xs: 12, sm: 6, md: 3 }}
+              size={{ xs: 12, sm: 6, md: 4, lg: 2.4 }}
               sx={{
+                width: "100%",
+                minWidth: 0,
                 display: "flex",
-                justifyContent: "center",
               }}
             >
               <Box
                 sx={{
-                  width: "100%",
-                  maxWidth: { xs: "100%", sm: "330px" },
+                  width: "100% !important",
+                  maxWidth: "none !important",
                   height: { xs: "340px", sm: "360px", md: "380px" },
                   position: "relative",
                   overflow: "hidden",

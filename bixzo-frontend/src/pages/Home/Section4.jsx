@@ -105,11 +105,11 @@ export default function Section4() {
     ];
 
     const viewportHeight = {
-        minHeight: "90vh",
-        "@supports (min-height: 90svh)": {
-            minHeight: "90svh",
-        },
-    };
+    minHeight: { xs: "auto", md: "90vh" },
+    "@supports (min-height: 90svh)": {
+        minHeight: { xs: "auto", md: "90svh" },
+    },
+};
 
     return (
         <Box
@@ -430,7 +430,7 @@ export default function Section4() {
                                         },
                                         position: "absolute",
                                         top: {
-                                            sm: "28px",
+                                            xs: "0px",
                                             md: "39px",
                                         },
                                         left: 0,
