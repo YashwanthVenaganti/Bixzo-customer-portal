@@ -73,7 +73,7 @@ const TABS = [
   { label: 'Kids', category: 'kids' },
   { label: 'Healthy', category: 'healthy' },
   { label: 'Premium', category: 'premium' },
-  { label: 'Normal', category: 'normal' },
+  { label: 'Classic', category: 'classic' },
 ];
 
 const TAB_CATEGORY_MAP = Object.fromEntries(

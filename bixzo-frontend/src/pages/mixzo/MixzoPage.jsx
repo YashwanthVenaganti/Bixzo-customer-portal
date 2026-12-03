@@ -39,7 +39,7 @@ const CITY_CHANGE_EVENT = "bixzo_city_change";
 const DEFAULT_CITY = "Hyderabad";
 
 function subscribeCity(callback) {
-  if (typeof window === "undefined") return () => {};
+  if (typeof window === "undefined") return () => { };
   window.addEventListener("storage", callback);
   window.addEventListener(CITY_CHANGE_EVENT, callback);
   return () => {
@@ -58,7 +58,7 @@ function getCityServerSnapshot() {
 }
 
 export default function MixzoPage({ onStartBuilding }) {
-   const seo = usePageSeo(
+  const seo = usePageSeo(
     SEO_ENTITY_TYPES.PAGE,
     "Mixzo",
     "Mixzo"
@@ -553,14 +553,24 @@ export default function MixzoPage({ onStartBuilding }) {
               width: "100%",
               display: "flex",
               flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: "center !important",
+              flexWrap: { xs: "nowrap", sm: "wrap" },
+              justifyContent: { xs: "flex-start", sm: "center" },
               alignItems: "center",
               gap: {
                 xs: "6px !important",
                 sm: "8px !important",
               },
               marginBottom: "18px !important",
+
+              // Mobile horizontal scrolling
+              overflowX: { xs: "auto", sm: "visible" },
+              overflowY: "hidden",
+              whiteSpace: { xs: "nowrap", sm: "normal" },
+              WebkitOverflowScrolling: "touch",
+              scrollbarWidth: "none",
+              "&::-webkit-scrollbar": {
+                display: "none",
+              },
             }}
           >
             {subcategories.map((subcategory) => {
@@ -573,24 +583,15 @@ export default function MixzoPage({ onStartBuilding }) {
                   aria-pressed={active}
                   sx={{
                     width: {
-                      xs: "calc(50% - 3px) !important",
+                      xs: "120px !important",
                       sm: "120px !important",
                     },
-                    minWidth: {
-                      xs: "calc(50% - 3px) !important",
-                      sm: "120px !important",
-                    },
-                    maxWidth: {
-                      xs: "calc(50% - 3px) !important",
-                      sm: "120px !important",
-                    },
+                    minWidth: "120px !important",
+                    maxWidth: "120px !important",
                     height: "44px !important",
                     minHeight: "44px !important",
                     maxHeight: "44px !important",
-                    flex: {
-                      xs: "0 0 calc(50% - 3px) !important",
-                      sm: "0 0 120px !important",
-                    },
+                    flex: "0 0 120px !important",
                     padding: {
                       xs: "4px 8px !important",
                       sm: "4px 10px !important",
@@ -617,9 +618,9 @@ export default function MixzoPage({ onStartBuilding }) {
                     justifyContent: "center",
                     gap: "4px",
                     transition: "all 0.25s ease",
+                    flexShrink: 0,
 
-                    "&:hover, &:active, &.Mui-selected, &[aria-pressed='true']":
-                    {
+                    "&:hover, &:active, &.Mui-selected, &[aria-pressed='true']": {
                       backgroundColor: "#4F1524 !important",
                       backgroundImage: "none !important",
                       color: "#FFFFFF !important",
@@ -920,7 +921,7 @@ export default function MixzoPage({ onStartBuilding }) {
                                       overflow: "hidden",
                                       cursor:
                                         !selected &&
-                                        selectedProducts.length >= maxItems
+                                          selectedProducts.length >= maxItems
                                           ? "not-allowed"
                                           : "pointer",
                                       transition:
@@ -1118,18 +1119,18 @@ export default function MixzoPage({ onStartBuilding }) {
                       (subcategory) =>
                         !getSubcategoryProducts(subcategory).length
                     ) && (
-                    <Typography
-                      sx={{
-                        fontFamily: "Delight, sans-serif",
-                        fontSize: "13px",
-                        color: "#777777",
-                        textAlign: "center",
-                        padding: "25px !important",
-                      }}
-                    >
-                      No products found. Select a subcategory to explore.
-                    </Typography>
-                  )}
+                      <Typography
+                        sx={{
+                          fontFamily: "Delight, sans-serif",
+                          fontSize: "13px",
+                          color: "#777777",
+                          textAlign: "center",
+                          padding: "25px !important",
+                        }}
+                      >
+                        No products found. Select a subcategory to explore.
+                      </Typography>
+                    )}
                 </>
               )}
             </Box>

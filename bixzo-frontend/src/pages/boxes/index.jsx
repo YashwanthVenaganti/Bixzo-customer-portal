@@ -72,14 +72,14 @@ const collections = [
     itemsCount: "8 Curated Boxes",
   },
   {
-    id: "normal",
-    title: "Everyday Favourites (Normal Boxes)",
+    id: "classic",
+    title: "Everyday Favourites (Classic Boxes)",
     subtitle: "Comfort in Every Bite",
     tagline: "Pocket-Friendly Crunch · 4 PM Chai Companions",
     description:
       "Crowd-pleasing classic savory chips, Osmania butter biscuits, roasted chana, and cold brews curated for daily gatherings.",
     startingAt: "₹199",
-    href: "/boxes/normal",
+    href: "/boxes/classic",
     image:
       "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=85",
     icon: LocalOfferIcon,
@@ -96,7 +96,7 @@ export default function BoxesPage() {
         <title>BIXZO Boxes | Curated Snack Boxes for Every Moment</title>
         <meta
           name="description"
-          content="Explore Bixzo's 4 signature snack box categories: Kids, Healthy, Premium, and Everyday Favourites (Normal). Freshly packed and delivered across Hyderabad & Chennai."
+          content="Explore Bixzo's 4 signature snack box categories: Kids, Healthy, Premium, and Everyday Favourites (Classic). Freshly packed and delivered across Hyderabad & Chennai."
         />
       </Head>
 

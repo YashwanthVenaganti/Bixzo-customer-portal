@@ -1,5 +1,5 @@
 export const PRIMARY = "#650014";
-export const BG = "#FFFFFF";
+export const BG = "#FDF6F0";
 
 export const STEP_DETAILS = {
   1: {
@@ -33,7 +33,7 @@ export const fieldStyles = {
   "& .MuiOutlinedInput-root": {
     minHeight: "38px",
     borderRadius: "7px",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#FDF6F0",
     fontFamily: "Delight, sans-serif",
     fontSize: { xs: "13px", sm: "12px", md: "11px" },
     color: "#222222",
@@ -66,10 +66,13 @@ export const fieldStyles = {
 
 export const labelStyles = {
   display: "block",
-  fontFamily: "Delight, sans-serif",
-  fontSize: { xs: "13px", sm: "12px", md: "11px" },
-  fontWeight: 500,
-  color: "#171313",
+  fontFamily: "'Source Serif 4', serif",
+  fontSize: "16px",
+  fontWeight: 400,
+  fontStyle: "normal",
+  color: "#000000",
+  lineHeight: "100%",
+  letterSpacing: "0%",
   mb: "5px !important",
 };
 

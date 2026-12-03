@@ -73,12 +73,16 @@ export default function OrderSummaryStep({
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Typography
                   sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontSize: { xs: "13px", sm: "14px", md: "16px" },
+                    fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
+                    fontSize: { xs: "14px", sm: "15px", md: "16px" },
                     fontWeight: 500,
                     fontStyle: "normal",
-                    lineHeight: "100%",
+                    lineHeight: 1.2,
                     letterSpacing: "0%",
+                    color: "#000000 !important",
+                    WebkitTextFillColor: "#000000",
+                    opacity: "1 !important",
+                    visibility: "visible !important",
                     m: "0px !important",
                   }}
                 >
@@ -87,13 +91,16 @@ export default function OrderSummaryStep({
 
                 <Typography
                   sx={{
-                    fontFamily: "Delight, sans-serif",
-                    fontSize: { xs: "11px", sm: "12px", md: "14px" },
+                    fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
+                    fontSize: { xs: "12px", sm: "13px", md: "14px" },
                     fontWeight: 400,
                     fontStyle: "normal",
-                    lineHeight: { xs: "120%", md: "100%" },
+                    lineHeight: 1.35,
                     letterSpacing: "0%",
-                    color: "#999393",
+                    color: "#7A7474 !important",
+                    WebkitTextFillColor: "#7A7474",
+                    opacity: "1 !important",
+                    visibility: "visible !important",
                     mt: "4px !important",
                     mb: "0px !important",
                   }}
@@ -113,13 +120,17 @@ export default function OrderSummaryStep({
               >
                 <Typography
                   sx={{
-                    fontFamily: "Delight, sans-serif",
+                    fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
                     fontSize: { xs: "15px", sm: "17px", md: "20px" },
                     fontWeight: 400,
                     fontStyle: "normal",
-                    lineHeight: "100%",
+                    lineHeight: 1.2,
                     letterSpacing: "0%",
                     textAlign: "right",
+                    color: "#000000 !important",
+                    WebkitTextFillColor: "#000000",
+                    opacity: "1 !important",
+                    visibility: "visible !important",
                     m: "0px !important",
                   }}
                 >
@@ -164,12 +175,13 @@ export default function OrderSummaryStep({
           >
             <Typography
               sx={{
-                fontFamily: "Delight, sans-serif",
-                fontSize: { xs: "15px", sm: "17px", md: "20px" },
+                fontFamily: "'Cormorant Garamond', serif",
+                fontSize: "20px",
                 fontWeight: 400,
                 fontStyle: "normal",
                 lineHeight: "100%",
                 letterSpacing: "0%",
+                color: "#FFFFFF",
                 m: "0px !important",
               }}
             >
@@ -197,8 +209,8 @@ export default function OrderSummaryStep({
             >
               <Typography
                 sx={{
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: { xs: "13px", sm: "14px", md: "16px" },
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: "16px",
                   fontWeight: 400,
                   fontStyle: "normal",
                   lineHeight: "100%",
@@ -212,8 +224,8 @@ export default function OrderSummaryStep({
 
               <Typography
                 sx={{
-                  fontFamily: "Delight, sans-serif",
-                  fontSize: { xs: "15px", sm: "17px", md: "20px" },
+                  fontFamily: "'Source Serif 4', serif",
+                  fontSize: "20px",
                   fontWeight: 400,
                   fontStyle: "normal",
                   lineHeight: "100%",

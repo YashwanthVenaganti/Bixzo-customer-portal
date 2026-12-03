@@ -696,7 +696,7 @@ function ProductDetails({
         <IconButton
           size="small"
           onClick={onDecrement}
-          disabled={quantity <= 1}
+          disabled={quantity <= 10}
           sx={{
             width: "28px",
             height: "28px",
@@ -726,7 +726,7 @@ function ProductDetails({
         <IconButton
           size="small"
           onClick={onIncrement}
-          disabled={quantity >= 10}
+
           sx={{
             width: "28px",
             height: "28px",
@@ -1451,17 +1451,19 @@ export default function ProductPage() {
     }
     scheduleCartQuantitySync(nextQty);
   };
+  const onDecrement = () => {
+    setQuantity((prev) => Math.max(10, prev - 1));
+  };
+  const handleIncrement = () => {
+    const nextQty = Math.min(50, quantity + 1);
+    if (nextQty === quantity) return;
+    setQuantity(nextQty);
+    scheduleCartQuantitySync(nextQty);
+  };
 
   // const handleIncrement = () => {
-  //   const nextQty = Math.min(50, quantity + 1);
-  //   if (nextQty === quantity) return;
-  //   setQuantity(nextQty);
-  //   scheduleCartQuantitySync(nextQty);
+  //   setQuantity((prev) => Math.min(10, prev + 1));
   // };
-
-  const handleIncrement = () => {
-    setQuantity((prev) => Math.min(10, prev + 1));
-  };
 
 
   const handleOpenCustomise = () => {

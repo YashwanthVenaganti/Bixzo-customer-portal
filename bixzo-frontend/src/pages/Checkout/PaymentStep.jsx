@@ -19,24 +19,30 @@ import {
 } from "./checkoutStyles";
 
 const cardFieldStyles = {
-  width: "100%",
+  width: "347px",
+  maxWidth: "100%",
+  height: "48px",
+  opacity: 1,
+
   "& .MuiOutlinedInput-root": {
-    height: "37px",
+    height: "58px",
     padding: "0px",
     backgroundColor: "transparent",
-    borderRadius: "5px",
+    borderRadius: "8px",
     fontFamily: "Delight, sans-serif",
     fontSize: { xs: "10px", md: "11px" },
     color: "#FFFFFF",
+    boxSizing: "border-box",
 
     "& fieldset": {
-      borderColor: "rgba(255,255,255,0.35)",
+      border: "0.5px solid #A7A7A7",
+      borderRadius: "8px",
     },
     "&:hover fieldset": {
-      borderColor: "rgba(255,255,255,0.65)",
+      border: "0.5px solid #A7A7A7",
     },
     "&.Mui-focused fieldset": {
-      borderColor: "#FFFFFF",
+      border: "0.5px solid #A7A7A7",
     },
   },
 
@@ -93,10 +99,13 @@ const upiFieldStyles = {
 };
 
 const cardLabelStyles = {
-  fontFamily: "Delight, sans-serif",
-  fontSize: "10px",
+  fontFamily: "'Cormorant Garamond', serif",
+  fontSize: "16px",
   fontWeight: 400,
+  fontStyle: "normal",
   color: "#FFFFFF",
+  lineHeight: "100%",
+  letterSpacing: "0%",
   mb: "6px !important",
 };
 
@@ -189,11 +198,11 @@ export default function PaymentStep({
       <Box sx={{ mb: "16px !important" }}>
         <Typography
           sx={{
-            fontFamily: "Alga, serif",
-            fontSize: { xs: "20px", sm: "24px", md: "28px" },
-            fontWeight: 400,
+            fontFamily: "'Cormorant Garamond', serif",
+            fontSize: "32px",
+            fontWeight: 300,
             fontStyle: "normal",
-            lineHeight: { xs: "115%", md: "100%" },
+            lineHeight: "100%",
             letterSpacing: "0%",
             color: "#171313",
             textTransform: "uppercase",
@@ -205,11 +214,11 @@ export default function PaymentStep({
         <Typography
           sx={{
             mt: "6px !important",
-            fontFamily: "Delight, sans-serif",
-            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            fontFamily: "'Source Serif 4', serif",
+            fontSize: "16px",
             fontWeight: 400,
             fontStyle: "normal",
-            lineHeight: { xs: "135%", md: "100%" },
+            lineHeight: "100%",
             letterSpacing: "0%",
             color: "#999393",
             maxWidth: "450px",
@@ -239,12 +248,10 @@ export default function PaymentStep({
             sx={{
               width: "100%",
               minWidth: 0,
-              backgroundImage:
-                "linear-gradient(rgba(75, 10, 5, 0.18), rgba(75, 10, 5, 0.18)), url('/payment.jpg')",
-              backgroundSize: "cover",
+
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
-              backgroundColor: "#4A1008",
+              backgroundColor: "#5C1628",
               borderRadius: "8px",
               color: "#FFFFFF",
               overflow: "hidden",

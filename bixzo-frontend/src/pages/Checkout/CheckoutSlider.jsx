@@ -19,7 +19,7 @@ export default function CheckoutSlider({
         pt: { xs: "30px !important", sm: "50px !important", md: "80px !important" },
         pb: "12px !important",
         boxSizing: "border-box",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "#FDF6F0",
       }}
     >
       <Box
@@ -34,11 +34,11 @@ export default function CheckoutSlider({
         <Box sx={{ minWidth: 0 }}>
           <Typography
             sx={{
-              fontFamily: "Alga, serif",
-              fontSize: { xs: "20px", sm: "24px", md: "28px" },
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "32px",
               fontWeight: 300,
               fontStyle: "normal",
-              lineHeight: { xs: "115%", md: "100%" },
+              lineHeight: "100%",
               letterSpacing: "0%",
               color: "#171313",
               textTransform: "uppercase",
@@ -51,11 +51,11 @@ export default function CheckoutSlider({
             sx={{
               mt: "6px !important",
               maxWidth: "450px",
-              fontFamily: "Delight, sans-serif",
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
+              fontFamily: "'Source Serif 4', serif",
+              fontSize: "16px",
               fontWeight: 400,
               fontStyle: "normal",
-              lineHeight: { xs: "135%", md: "100%" },
+              lineHeight: "100%",
               letterSpacing: "0%",
               color: "#999393",
             }}

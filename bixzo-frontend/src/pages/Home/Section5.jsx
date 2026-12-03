@@ -795,7 +795,7 @@ export default function Section5() {
                     sm: "56px !important",
                     md: "64px !important",
                 },
-                
+
                 mt: "0px !important",
                 mb: "0px !important",
                 overflow: "hidden",
@@ -813,7 +813,7 @@ export default function Section5() {
                         sm: "24px !important",
                         md: "28px !important",
                     },
-                    
+
                 }}
             >
                 <motion.div
@@ -982,7 +982,7 @@ export default function Section5() {
                                     sm: "50px !important",
                                 },
                                 alignItems: "stretch",
-                                
+
                             }}
                         >
                             {favourites.map((item) => (
@@ -1027,8 +1027,9 @@ export default function Section5() {
                             },
                             border: "1px solid #E4DCDC",
                             borderRadius: "30px",
-                            color: "#292323",
-                            fontFamily: "Alga, serif",
+                            color: "#292323 !important",
+                            WebkitTextFillColor: "#292323",
+                            fontFamily: "'Alga', 'Cormorant Garamond', Georgia, serif !important",
                             fontWeight: 400,
                             fontSize: {
                                 xs: "14px",
@@ -1038,10 +1039,15 @@ export default function Section5() {
                             textDecoration: "none",
                             backgroundColor: "rgba(255,255,255,0.5)",
                             transition: "all 0.3s ease",
-                            "&:hover": {
-                                backgroundColor: "#4F1524",
-                                borderColor: "#4F1524",
-                                color: "#FFFFFF",
+                            "&:visited, &:link": {
+                                color: "#292323 !important",
+                                WebkitTextFillColor: "#292323",
+                            },
+                            "&&:hover": {
+                                backgroundColor: "#4F1524 !important",
+                                borderColor: "#4F1524 !important",
+                                color: "#FFFFFF !important",
+                                WebkitTextFillColor: "#FFFFFF",
                                 boxShadow: "0px 4px 12px rgba(79,21,36,0.20)",
                             },
                         }}

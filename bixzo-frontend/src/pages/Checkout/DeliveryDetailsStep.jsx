@@ -77,7 +77,7 @@ export default function DeliveryDetailsStep({ data = {}, onChange = () => {}, on
             ))}
           </TextField>
 
-          <Box sx={{ mt: { xs: "14px", md: "13px" } }}>
+          <Box sx={{ mt: { xs: "14px !important", md: "13px !important" } }}>
             <Field
               label="Landmark"
               placeholder="Near Royal Enclave, Opposite City Central Mall..."

@@ -46,7 +46,7 @@ const boxCategories = [
   { label: "Kids", href: "/boxes/kids" },
   { label: "Healthy", href: "/boxes/healthy" },
   { label: "Premium", href: "/boxes/premium" },
-  { label: "Classic", href: "/boxes/normal" },
+  { label: "Classic", href: "/boxes/classic" },
   // { label: "Curated Boxes", href: "/boxes/curated" },
 ];
 

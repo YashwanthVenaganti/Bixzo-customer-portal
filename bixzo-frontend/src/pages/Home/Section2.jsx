@@ -52,7 +52,7 @@ const fallbackCollections = [
         title: "Everyday Favourites",
         description:
             "Everyday favourites curated into convenient snack boxes.",
-        href: "/boxes/normal",
+        href: "/boxes/classic",
         iconImage: "/fav.svg",
         image: "/section2.1.svg",
     },

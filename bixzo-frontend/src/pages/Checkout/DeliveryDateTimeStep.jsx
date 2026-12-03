@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -12,6 +13,19 @@ import {
 
 const DAY_NAMES = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const TOTAL_UPCOMING_DAYS = 30;
+
+const TIME_SLOTS = [
+  { label: "10:00 AM - 11:00AM", startHour: 10, endHour: 11 },
+  { label: "11:00AM - 12:00PM", startHour: 11, endHour: 12 },
+  { label: "12:00PM - 1:00PM", startHour: 12, endHour: 13 },
+  { label: "1:00PM - 2:00PM", startHour: 13, endHour: 14 },
+  { label: "2:00PM - 3:00PM", startHour: 14, endHour: 15 },
+  { label: "3:00PM - 4:00PM", startHour: 15, endHour: 16 },
+  { label: "4:00PM - 5:00PM", startHour: 16, endHour: 17 },
+  { label: "5:00PM - 6:00PM", startHour: 17, endHour: 18 },
+  { label: "6:00PM - 7:00PM", startHour: 18, endHour: 19 },
+  { label: "7:00PM - 8:00PM", startHour: 19, endHour: 20 },
+];
 
 function buildUpcomingDates(daysCount = TOTAL_UPCOMING_DAYS) {
   const minDateStr = getMinimumDeliveryDate();
@@ -31,13 +45,23 @@ function buildUpcomingDates(daysCount = TOTAL_UPCOMING_DAYS) {
   });
 }
 
-export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, onNext, onBack }) {
-  const dates = useMemo(() => buildUpcomingDates(TOTAL_UPCOMING_DAYS), []);
+export default function DeliveryDateTimeStep({
+  data = {},
+  onChange = () => { },
+  onNext,
+  onBack,
+}) {
+  const dates = useMemo(
+    () => buildUpcomingDates(TOTAL_UPCOMING_DAYS),
+    []
+  );
+
   const minDateValue = dates[0]?.value || "";
   const [localSelectedDate, setLocalSelectedDate] = useState(minDateValue);
 
   const hasValidPropDate =
     typeof data?.date === "string" && data.date >= minDateValue;
+
   const selectedDate = hasValidPropDate
     ? data.date
     : data?.date
@@ -50,24 +74,40 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
     }
   }, [data?.date, minDateValue, onChange]);
 
-  const selectedDateItem = dates.find((item) => item.value === selectedDate);
+  const selectedDateItem = dates.find(
+    (item) => item.value === selectedDate
+  );
+
   const displayYear =
     selectedDateItem?.year ||
     dates[0]?.year ||
     String(new Date().getFullYear());
 
-  const slots = [
-    "10:00 AM - 11:00AM",
-    "11:00AM - 12:00AM",
-    "12:00AM - 1:00PM",
-    "1:00PM - 2:00PM",
-    "2:00PM - 3:00PM",
-    "3:00PM - 4:00PM",
-    "4:00PM - 5:00PM",
-    "5:00PM - 6:00PM",
-    "6:00PM - 7:00PM",
-    "7:00PM - 8:00PM",
-  ];
+  // For today, hide only slots whose end time has already passed.
+  // For tomorrow and future dates, show every time slot.
+  const now = new Date();
+  const todayStr = formatLocalDate(now);
+  const currentTimeDecimal =
+    now.getHours() + now.getMinutes() / 60;
+
+  const visibleSlots =
+    selectedDate === todayStr
+      ? TIME_SLOTS.filter(
+        (slot) => slot.endHour > currentTimeDecimal
+      )
+      : TIME_SLOTS;
+
+  // Clear the selected slot only if it is no longer available.
+  useEffect(() => {
+    if (
+      data?.timeSlot &&
+      !visibleSlots.some((slot) => slot.label === data.timeSlot)
+    ) {
+      onChange("timeSlot", "");
+    }
+  }, [data?.timeSlot, selectedDate, onChange]);
+
+  const defaultSelectedSlot = visibleSlots[0]?.label || "";
 
   return (
     <Box
@@ -87,9 +127,16 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
       >
         <Typography
           sx={{
-            fontFamily: "Delight",
-            fontSize: { xs: "12px", md: "13px" },
-            fontWeight: 600,
+            fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
+            fontSize: "20px",
+            fontWeight: 500,
+            fontStyle: "normal",
+            lineHeight: 1.2,
+            letterSpacing: "0%",
+            color: "#171313 !important",
+            WebkitTextFillColor: "#171313",
+            opacity: "1 !important",
+            visibility: "visible !important",
           }}
         >
           Delivery Date
@@ -99,10 +146,19 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
           sx={{
             border: "1px solid #E5DDDE",
             borderRadius: "6px",
+            backgroundColor: "#FFFFFF",
             px: "9px !important",
-            py: "3px !important",
-            fontSize: { xs: "10px", md: "11px" },
-            fontFamily: "Delight",
+            py: "4px !important",
+            fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
+            fontSize: "16px",
+            fontWeight: 400,
+            fontStyle: "normal",
+            lineHeight: 1.2,
+            letterSpacing: "0%",
+            color: "#171313 !important",
+            WebkitTextFillColor: "#171313",
+            opacity: "1 !important",
+            visibility: "visible !important",
           }}
         >
           {displayYear}
@@ -148,14 +204,19 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
-                backgroundColor: active ? PRIMARY : "#FFFFFF",
+                backgroundColor: active ? PRIMARY : "#FDF6F0",
                 color: active ? "#FFFFFF" : "#171313",
               }}
             >
               <Typography
                 sx={{
-                  fontFamily: "Delight",
-                  fontSize: { xs: "9px", md: "10px" },
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: "16px",
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  textAlign: "center",
                 }}
               >
                 {item.day}
@@ -163,9 +224,15 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
 
               <Typography
                 sx={{
-                  fontFamily: "Alga",
-                  fontSize: { xs: "18px", md: "23px" },
-                  mt: { xs: "3px", md: "5px" },
+                  fontFamily: "'Source Serif 4', serif",
+                  fontSize: "25px",
+                  fontWeight: 300,
+                  fontStyle: "normal",
+                  lineHeight: "100%",
+                  letterSpacing: "0%",
+                  textAlign: "center",
+                  textTransform: "uppercase",
+                  mt: { xs: "3px !important", md: "10px !important" },
                 }}
               >
                 {item.date}
@@ -175,64 +242,88 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
         })}
       </Box>
 
-      <Divider sx={{ my: { xs: "18px !important", md: "25px !important" }, borderColor: "#EDE8E8" }} />
+      <Divider
+        sx={{
+          my: { xs: "18px !important", md: "25px !important" },
+          borderColor: "#EDE8E8",
+        }}
+      />
 
       <Typography
         sx={{
-          fontFamily: "Delight",
-          fontSize: { xs: "12px", md: "13px" },
-          fontWeight: 600,
+          fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
+          fontSize: "20px",
+          fontWeight: 500,
+          fontStyle: "normal",
+          lineHeight: 1.2,
+          letterSpacing: "0%",
+          color: "#171313 !important",
+          WebkitTextFillColor: "#171313",
+          opacity: "1 !important",
+          visibility: "visible !important",
           mb: "10px !important",
         }}
       >
         Available Time Slot
       </Typography>
 
-      <Box
-        sx={{
-          display: { xs: "grid", sm: "flex" },
-          gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "unset" },
-          flexWrap: "wrap",
-          gap: "8px",
-        }}
-      >
-        {slots.map((slot, index) => {
-          const disabled = index === 1 || index === 4;
-          const active =
-            data?.timeSlot === slot || (!data?.timeSlot && index === 2);
+      {visibleSlots.length === 0 ? (
+        <Typography
+          sx={{
+            fontFamily: "Delight",
+            fontSize: { xs: "11px", md: "12px" },
+            color: "#7A6F71",
+            py: "8px",
+          }}
+        >
+          No remaining slots available for today. Please select tomorrow or a
+          later date.
+        </Typography>
+      ) : (
+        <Box
+          sx={{
+            display: { xs: "grid", sm: "flex" },
+            gridTemplateColumns: {
+              xs: "repeat(2, minmax(0, 1fr))",
+              sm: "unset",
+            },
+            flexWrap: "wrap",
+            gap: "8px",
+          }}
+        >
+          {visibleSlots.map((slot) => {
+            const active = data?.timeSlot
+              ? data.timeSlot === slot.label
+              : slot.label === defaultSelectedSlot;
 
-          return (
-            <Button
-              key={slot}
-              disabled={disabled}
-              onClick={() => onChange("timeSlot", slot)}
-              sx={{
-                minWidth: { xs: "auto", sm: "117px" },
-                width: { xs: "100%", sm: "auto" },
-                height: "32px",
-                px: { xs: "6px !important", md: "10px !important" },
-                border: `1px solid ${active ? PRIMARY : "#E3DADB"}`,
-                borderRadius: "7px",
-                backgroundColor: active ? PRIMARY : "#FFFFFF",
-                color: active ? "#FFFFFF" : "#171313",
-                fontFamily: "Delight",
-                fontSize: { xs: "9.5px", md: "10px" },
-                fontWeight: 400,
-                textTransform: "none",
-                "&:hover": {
-                  backgroundColor: active ? PRIMARY : "#FFF8F8",
-                },
-                "&.Mui-disabled": {
-                  color: "#BDB6B6",
-                  borderColor: "#EEE9E9",
-                },
-              }}
-            >
-              {slot}
-            </Button>
-          );
-        })}
-      </Box>
+            return (
+              <Button
+                key={slot.label}
+                onClick={() => onChange("timeSlot", slot.label)}
+                sx={{
+                  minWidth: { xs: "auto", sm: "117px" },
+                  width: { xs: "100%", sm: "auto" },
+                  height: "32px",
+                  px: { xs: "6px !important", md: "10px !important" },
+                  border: `1px solid ${active ? PRIMARY : "#E3DADB"}`,
+                  borderRadius: "7px",
+                  backgroundColor: active ? PRIMARY : "#FDF6F0",
+                  color: active ? "#FFFFFF" : "#171313",
+                  fontFamily: "Delight",
+                  fontSize: { xs: "9.5px", md: "10px" },
+                  fontWeight: 400,
+                  textTransform: "none",
+                  "&:hover": {
+                    backgroundColor: active ? PRIMARY : "#FFF8F8",
+                  },
+                }}
+              >
+                {slot.label}
+              </Button>
+            );
+          })}
+        </Box>
+      )}
 
       <StepButtons onNext={onNext} onBack={onBack} />
 
@@ -241,7 +332,7 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
           mt: { xs: "20px !important", md: "30px !important" },
           p: "12px !important",
           borderRadius: "9px",
-          backgroundColor: "#FFFFFF",
+          background: "linear-gradient(90deg, #FFFFFF 40%, rgba(255, 255, 255, 0) 60%)",
           border: "1px solid #F4EEEE",
         }}
       >
@@ -256,9 +347,16 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
           <InfoIcon />
           <Typography
             sx={{
-              fontFamily: "Delight",
-              fontSize: { xs: "10px", md: "11px" },
+              fontFamily: "'Source Serif 4', Georgia, 'Times New Roman', serif !important",
+              fontSize: "16px",
               fontWeight: 600,
+              fontStyle: "normal",
+              lineHeight: 1.2,
+              letterSpacing: "0%",
+              color: "#171313 !important",
+              WebkitTextFillColor: "#171313",
+              opacity: "1 !important",
+              visibility: "visible !important",
             }}
           >
             Note
@@ -270,7 +368,7 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
           sx={{
             m: "0px !important",
             pl: "15px !important",
-            fontFamily: "Delight, sans-serif",
+            fontFamily: "'Source Serif 4', serif",
             fontWeight: 400,
             fontStyle: "normal",
             fontSize: { xs: "12px", sm: "14px", md: "16px" },
@@ -295,7 +393,9 @@ export default function DeliveryDateTimeStep({ data = {}, onChange = () => {}, o
             Available dates and time slots depend on the selected city and
             order availability.
           </li>
-          <li>Delivery slots are subject to availability and confirmation.</li>
+          <li>
+            Delivery slots are subject to availability and confirmation.
+          </li>
         </Box>
       </Box>
     </Box>

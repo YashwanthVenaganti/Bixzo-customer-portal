@@ -883,14 +883,16 @@ export default function BoxCatalogPage({
                         letterSpacing: "0% !important",
                         mt: { xs: "10px !important", md: "14px !important" },
                         mb: "8px !important",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
+
+                        whiteSpace: "normal",
+                        overflow: "visible",
+                        textOverflow: "unset",
+                        overflowWrap: "break-word",
+                        wordBreak: "normal",
                       }}
                     >
                       {product.name}
                     </Typography>
-
                     <Box
                       sx={{
                         width: "100%",

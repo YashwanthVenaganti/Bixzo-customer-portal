@@ -6,7 +6,7 @@ import { BG, buttonStyles } from "./checkoutStyles";
 import { ArrowIcon, InfoIcon } from "./CheckoutIcons";
 import { Field, StepButtons } from "./CheckoutShared";
 
-export default function CustomerDetailsStep({ data = {}, onChange = () => {}, onNext }) {
+export default function CustomerDetailsStep({ data = {}, onChange = () => { }, onNext }) {
   const [errors, setErrors] = useState({});
 
   const submit = (event) => {
@@ -111,7 +111,7 @@ export default function CustomerDetailsStep({ data = {}, onChange = () => {}, on
           px: "10px !important",
           py: "12px !important",
           boxSizing: "border-box",
-          backgroundColor: "#FFFFFF",
+          background: "linear-gradient(90deg, #FFFFFF 40%, rgba(255, 255, 255, 0) 60%)",
           borderRadius: "9px",
           border: "1px solid #F4EEEE",
         }}
@@ -127,9 +127,12 @@ export default function CustomerDetailsStep({ data = {}, onChange = () => {}, on
           <InfoIcon />
           <Typography
             sx={{
-              fontFamily: "Delight, sans-serif",
-              fontSize: { xs: "10px", sm: "11px" },
+              fontFamily: "'Source Serif 4', serif",
+              fontSize: "16px",
               fontWeight: 600,
+              fontStyle: "normal",
+              lineHeight: "100%",
+              letterSpacing: "0%",
               color: "#171313",
             }}
           >
@@ -141,25 +144,28 @@ export default function CustomerDetailsStep({ data = {}, onChange = () => {}, on
           component="ul"
           sx={{
             m: 0,
-            pl: "15px",
+            pl: 0,
+            listStylePosition: "inside",
             color: "#171313",
-            fontFamily: "Delight, sans-serif",
-            fontWeight: 400,
+            fontFamily: "'Source Serif 4', serif",
+            fontWeight: 300,
             fontStyle: "normal",
-            fontSize: { xs: "12px", sm: "14px", md: "16px" },
-            lineHeight: { xs: "140%", md: "140%" },
+            fontSize: "16px",
+            lineHeight: "100%",
             letterSpacing: "0%",
           }}
         >
-          <Box component="li" sx={{ mb: "7px" }}>
+          <Box component="li" sx={{ mb: "7px !important", mt: "7px !important" }}>
             Your order confirmation and PDF invoice will be sent to this email
             address.
           </Box>
 
-          <Box component="li">
+          <Box component="li" sx={{ mb: "7px !important", mt: "7px !important" }}>
             For logged-in customers, automatically populate their registered
             details.
-            <br />
+          </Box>
+
+          <Box component="li" sx={{ mt: "7px !important" }}>
             Allow customers to edit their details if required.
           </Box>
         </Box>

@@ -5,19 +5,19 @@ import { BoxCatalogPage } from "@/components/BoxPage";
 import { SEO_ENTITY_TYPES } from "@/api";
 import { usePageSeo } from "@/hooks/usePageSeo";
 
-export default function NormalPage() {
+export default function ClassicPage() {
   const seo = usePageSeo(
     SEO_ENTITY_TYPES.PAGE,
-    "Normal",
-    "Normal"
+    "Classic",
+    "Classic"
   );
 
   return (
     <BoxCatalogPage
-      categorySlug="normal"
+      categorySlug="classic"
       heroTitle={"Everyday\nMunches."}
       heroSubtitle="Your go-to snack boxes for casual cravings and any occasion."
-      heroImage="/normal.png"
+      heroImage="/classic.png"
       heroImageAlt="BIXZO everyday snack boxes"
       fallbackLabel="CURATED EVERYDAY BOX"
     />

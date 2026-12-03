@@ -72,7 +72,7 @@ const navigationSections = [
     size: { xs: 6, md: 2.5 },
     links: [
       { label: "Home", href: "/" },
-      { label: "BIXZO Boxes", href: "/boxes" },
+      { label: "BIXZO Boxes", href: "/boxes/kids" },
       { label: "MIXZO", href: "/mixzo" },
       { label: "Occasions", href: "/occasions" },
     ],
@@ -84,7 +84,7 @@ const navigationSections = [
       { label: "Kids", href: "/boxes/kids" },
       { label: "Healthy", href: "/boxes/healthy" },
       { label: "Premium", href: "/boxes/premium" },
-      { label: "Normal", href: "/boxes/normal" },
+      { label: "Classic", href: "/boxes/classic" },
     ],
   },
   {

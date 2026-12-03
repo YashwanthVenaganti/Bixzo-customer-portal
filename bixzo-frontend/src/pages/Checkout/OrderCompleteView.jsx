@@ -20,7 +20,7 @@ export default function OrderCompleteView({
             sx={{
                 width: "100%",
                 minHeight: "100vh",
-                backgroundColor: "#FFF9F9",
+                backgroundColor: "#FDF6F0",
                 px: {
                     xs: "12px !important",
                     sm: "25px !important",
@@ -50,17 +50,15 @@ export default function OrderCompleteView({
 
             <Typography
                 sx={{
-                    fontFamily: "Alga",
-                    fontSize: {
-                        xs: "18px",
-
-                        md: "28px",
-                    },
-                    fontWeight: 400,
+                    fontFamily: "'Cormorant Garamond', serif",
+                    fontSize: "32px",
+                    fontWeight: 300,
                     fontStyle: "normal",
-                    lineHeight: { xs: "115%", md: "100%" },
+                    lineHeight: "100%",
+                    letterSpacing: "0%",
                     color: "#171313",
                     textAlign: "center",
+                    textTransform: "uppercase",
                     m: "0px !important",
                 }}
             >
@@ -69,11 +67,13 @@ export default function OrderCompleteView({
 
             <Typography
                 sx={{
-                    fontFamily: "Delight",
-                    fontSize: { xs: "11px", md: "16px" },
+                    fontFamily: "'Source Serif 4', serif",
+                    fontSize: "16px",
                     fontWeight: 400,
+                    fontStyle: "normal",
+                    lineHeight: "100%",
+                    letterSpacing: "0%",
                     color: "#999393",
-                    lineHeight: "130%",
                     textAlign: "center",
                     mt: "8px !important",
                     mb: "0px !important",
@@ -114,15 +114,11 @@ export default function OrderCompleteView({
                     <Box key={label}>
                         <Typography
                             sx={{
-                                fontFamily: "Alga, serif",
-                                fontSize: {
-                                    xs: "16px",
-                                    sm: "18px",
-                                    md: "20px",
-                                },
-                                fontWeight: 400,
+                                fontFamily: "'Cormorant Garamond', serif",
+                                fontSize: "20px",
+                                fontWeight: 300,
                                 fontStyle: "normal",
-                                color: "#550011",
+                                color: "#4F1524",
                                 lineHeight: "100%",
                                 letterSpacing: "0%",
                                 m: "0px !important",
@@ -133,15 +129,11 @@ export default function OrderCompleteView({
 
                         <Typography
                             sx={{
-                                fontFamily: "Delight, sans-serif",
-                                fontSize: {
-                                    xs: "13px",
-                                    sm: "14px",
-                                    md: "16px",
-                                },
+                                fontFamily: "'Source Serif 4', serif",
+                                fontSize: "16px",
                                 fontWeight: 600,
                                 fontStyle: "normal",
-                                color: "#550011",
+                                color: "#4F1524",
                                 lineHeight: "100%",
                                 letterSpacing: "0%",
                                 mt: "6px !important",
@@ -203,10 +195,13 @@ export default function OrderCompleteView({
                 >
                     <Typography
                         sx={{
-                            fontFamily: "Delight",
-                            fontSize: { xs: "13px", md: "14px" },
+                            fontFamily: "'Cormorant Garamond', serif",
+                            fontSize: "20px",
                             fontWeight: 500,
+                            fontStyle: "normal",
                             color: "#171313",
+                            lineHeight: "100%",
+                            letterSpacing: "0%",
                             m: "0px !important",
                         }}
                     >
@@ -289,12 +284,8 @@ export default function OrderCompleteView({
                                 >
                                     <Typography
                                         sx={{
-                                            fontFamily: "Delight, sans-serif",
-                                            fontSize: {
-                                                xs: "13px",
-                                                sm: "14px",
-                                                md: "16px",
-                                            },
+                                            fontFamily: "'Source Serif 4', serif",
+                                            fontSize: "16px",
                                             fontWeight: 500,
                                             fontStyle: "normal",
                                             color: "#171313",
@@ -308,12 +299,8 @@ export default function OrderCompleteView({
 
                                     <Typography
                                         sx={{
-                                            fontFamily: "Delight, sans-serif",
-                                            fontSize: {
-                                                xs: "12px",
-                                                sm: "13px",
-                                                md: "14px",
-                                            },
+                                            fontFamily: "'Source Serif 4', serif",
+                                            fontSize: "14px",
                                             fontWeight: 400,
                                             fontStyle: "normal",
                                             color: "#999393",
@@ -397,12 +384,8 @@ export default function OrderCompleteView({
                         >
                             <Typography
                                 sx={{
-                                    fontFamily: "Delight, sans-serif",
-                                    fontSize: {
-                                        xs: "16px",
-                                        sm: "18px",
-                                        md: "20px",
-                                    },
+                                    fontFamily: "'Cormorant Garamond', serif",
+                                    fontSize: "20px",
                                     fontWeight: 400,
                                     fontStyle: "normal",
                                     color: "#FFFFFF",
@@ -435,12 +418,8 @@ export default function OrderCompleteView({
                             >
                                 <Typography
                                     sx={{
-                                        fontFamily: "Delight, sans-serif",
-                                        fontSize: {
-                                            xs: "13px",
-                                            sm: "14px",
-                                            md: "16px",
-                                        },
+                                        fontFamily: "'Cormorant Garamond', serif",
+                                        fontSize: "16px",
                                         fontWeight: 400,
                                         fontStyle: "normal",
                                         color: "#838383",
@@ -463,12 +442,8 @@ export default function OrderCompleteView({
                                     >
                                         <Typography
                                             sx={{
-                                                fontFamily: "Delight, sans-serif",
-                                                fontSize: {
-                                                    xs: "16px",
-                                                    sm: "18px",
-                                                    md: "20px",
-                                                },
+                                                fontFamily: "'Source Serif 4', serif",
+                                                fontSize: "20px",
                                                 fontWeight: 400,
                                                 fontStyle: "normal",
                                                 color: "#20A52A",
